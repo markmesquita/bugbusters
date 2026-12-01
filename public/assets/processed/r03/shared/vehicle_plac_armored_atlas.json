@@ -1,0 +1,183 @@
+{
+  "frames": {
+    "plac_van_side_right": {
+      "frame": {
+        "x": 8,
+        "y": 8,
+        "w": 435,
+        "h": 208
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 435,
+        "h": 208
+      },
+      "sourceSize": {
+        "w": 435,
+        "h": 208
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "plac_van_drive_01": {
+      "frame": {
+        "x": 451,
+        "y": 8,
+        "w": 278,
+        "h": 141
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 278,
+        "h": 141
+      },
+      "sourceSize": {
+        "w": 278,
+        "h": 141
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "plac_van_drive_02": {
+      "frame": {
+        "x": 737,
+        "y": 8,
+        "w": 314,
+        "h": 141
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 314,
+        "h": 141
+      },
+      "sourceSize": {
+        "w": 314,
+        "h": 141
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "plac_van_drive_03": {
+      "frame": {
+        "x": 1059,
+        "y": 8,
+        "w": 318,
+        "h": 141
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 318,
+        "h": 141
+      },
+      "sourceSize": {
+        "w": 318,
+        "h": 141
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "plac_van_drive_04": {
+      "frame": {
+        "x": 1385,
+        "y": 8,
+        "w": 329,
+        "h": 140
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 329,
+        "h": 140
+      },
+      "sourceSize": {
+        "w": 329,
+        "h": 140
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "plac_van_drive_05": {
+      "frame": {
+        "x": 8,
+        "y": 224,
+        "w": 341,
+        "h": 139
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 139
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 139
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "plac_van_drive_06": {
+      "frame": {
+        "x": 357,
+        "y": 224,
+        "w": 345,
+        "h": 140
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 345,
+        "h": 140
+      },
+      "sourceSize": {
+        "w": 345,
+        "h": 140
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    }
+  },
+  "meta": {
+    "app": "BUGBUSTERS-R03-Pipeline",
+    "version": "3.0.0",
+    "image": "vehicle_plac_armored_atlas.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1722,
+      "h": 372
+    },
+    "scale": "1"
+  }
+}

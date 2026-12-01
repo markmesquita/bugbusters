@@ -1,0 +1,35 @@
+import Phaser from 'phaser';
+import { GAME_RESOLUTION } from './constants';
+import { BootScene } from '../scenes/BootScene';
+import { PreloadScene } from '../scenes/PreloadScene';
+import { MainMenuScene } from '../scenes/MainMenuScene';
+import { CharacterSelectScene } from '../scenes/CharacterSelectScene';
+import { Stage01Scene } from '../scenes/Stage01Scene';
+
+export const phaserGameConfig: Phaser.Types.Core.GameConfig = {
+  type: Phaser.AUTO,
+  parent: 'app',
+  title: 'BUGBUSTERS – A Batalha pela Antecipação',
+  backgroundColor: '#090d16',
+  width: GAME_RESOLUTION.WIDTH,
+  height: GAME_RESOLUTION.HEIGHT,
+  pixelArt: true,
+  roundPixels: true,
+  scale: {
+    mode: Phaser.Scale.FIT,
+    autoCenter: Phaser.Scale.CENTER_BOTH,
+    width: GAME_RESOLUTION.WIDTH,
+    height: GAME_RESOLUTION.HEIGHT
+  },
+  fps: {
+    target: GAME_RESOLUTION.TARGET_FPS,
+    forceSetTimeOut: false
+  },
+  input: {
+    keyboard: true,
+    mouse: true,
+    touch: true,
+    gamepad: true
+  },
+  scene: [BootScene, PreloadScene, MainMenuScene, CharacterSelectScene, Stage01Scene]
+};

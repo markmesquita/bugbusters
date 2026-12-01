@@ -1,0 +1,495 @@
+{
+  "frames": {
+    "idle_01": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 420,
+        "h": 462
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 420,
+        "h": 462
+      },
+      "sourceSize": {
+        "w": 420,
+        "h": 462
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 379,
+        "h": 462,
+        "category": "IDLE",
+        "description": "Guarda ágil (boina branca / capa azul)"
+      }
+    },
+    "walk_01": {
+      "frame": {
+        "x": 560,
+        "y": 0,
+        "w": 408,
+        "h": 433
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 408,
+        "h": 433
+      },
+      "sourceSize": {
+        "w": 408,
+        "h": 433
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 393,
+        "h": 433,
+        "category": "WALK",
+        "description": "Corrida quadro 1"
+      }
+    },
+    "walk_02": {
+      "frame": {
+        "x": 1120,
+        "y": 0,
+        "w": 346,
+        "h": 454
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 346,
+        "h": 454
+      },
+      "sourceSize": {
+        "w": 346,
+        "h": 454
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 344,
+        "h": 454,
+        "category": "WALK",
+        "description": "Corrida quadro 2"
+      }
+    },
+    "walk_03": {
+      "frame": {
+        "x": 1680,
+        "y": 0,
+        "w": 444,
+        "h": 444
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 444,
+        "h": 444
+      },
+      "sourceSize": {
+        "w": 444,
+        "h": 444
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 412,
+        "h": 444,
+        "category": "WALK",
+        "description": "Corrida quadro 3"
+      }
+    },
+    "attack_jab_01": {
+      "frame": {
+        "x": 0,
+        "y": 520,
+        "w": 560,
+        "h": 447
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 447
+      },
+      "sourceSize": {
+        "w": 560,
+        "h": 447
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 420,
+        "h": 447,
+        "category": "ATTACK",
+        "description": "Soco rápido direto"
+      }
+    },
+    "attack_upper_02": {
+      "frame": {
+        "x": 560,
+        "y": 520,
+        "w": 408,
+        "h": 485
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 408,
+        "h": 485
+      },
+      "sourceSize": {
+        "w": 408,
+        "h": 485
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 341,
+        "h": 485,
+        "category": "ATTACK",
+        "description": "Gancho ascendente"
+      }
+    },
+    "attack_kick_python_03": {
+      "frame": {
+        "x": 1120,
+        "y": 520,
+        "w": 560,
+        "h": 382
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 382
+      },
+      "sourceSize": {
+        "w": 560,
+        "h": 382
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 567,
+        "h": 382,
+        "category": "ATTACK",
+        "description": "Voadora Dupla Python"
+      }
+    },
+    "attack_weapon_plac_04": {
+      "frame": {
+        "x": 1680,
+        "y": 520,
+        "w": 560,
+        "h": 447
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 447
+      },
+      "sourceSize": {
+        "w": 560,
+        "h": 447
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 489,
+        "h": 447,
+        "category": "WEAPON",
+        "description": "Arremesso de Notebook PLAC"
+      }
+    },
+    "special_hotfix_01": {
+      "frame": {
+        "x": 0,
+        "y": 1040,
+        "w": 516,
+        "h": 394
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 516,
+        "h": 394
+      },
+      "sourceSize": {
+        "w": 516,
+        "h": 394
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 480,
+        "h": 394,
+        "category": "SPECIAL",
+        "description": "Hotfix Relâmpago (dash elétrico azul)"
+      }
+    },
+    "jump_rise_01": {
+      "frame": {
+        "x": 560,
+        "y": 1040,
+        "w": 358,
+        "h": 490
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 358,
+        "h": 490
+      },
+      "sourceSize": {
+        "w": 358,
+        "h": 490
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 332,
+        "h": 490,
+        "category": "JUMP",
+        "description": "Impulso de salto"
+      }
+    },
+    "jump_kick_02": {
+      "frame": {
+        "x": 1120,
+        "y": 1040,
+        "w": 560,
+        "h": 313
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 313
+      },
+      "sourceSize": {
+        "w": 560,
+        "h": 313
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 444,
+        "h": 313,
+        "category": "JUMP_ATTACK",
+        "description": "Chute aéreo diagonal"
+      }
+    },
+    "crouch_land_03": {
+      "frame": {
+        "x": 1680,
+        "y": 1040,
+        "w": 332,
+        "h": 344
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 332,
+        "h": 344
+      },
+      "sourceSize": {
+        "w": 332,
+        "h": 344
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 325,
+        "h": 344,
+        "category": "LAND",
+        "description": "Pouso acrobático"
+      }
+    },
+    "hurt_01": {
+      "frame": {
+        "x": 0,
+        "y": 1560,
+        "w": 392,
+        "h": 476
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 392,
+        "h": 476
+      },
+      "sourceSize": {
+        "w": 392,
+        "h": 476
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 347,
+        "h": 476,
+        "category": "HURT",
+        "description": "Impacto de dano (Hit Stun)"
+      }
+    },
+    "knockdown_02": {
+      "frame": {
+        "x": 560,
+        "y": 1560,
+        "w": 560,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 560,
+        "h": 194
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 494,
+        "h": 194,
+        "category": "KNOCKDOWN",
+        "description": "Caído no chão"
+      }
+    },
+    "getup_03": {
+      "frame": {
+        "x": 1120,
+        "y": 1560,
+        "w": 408,
+        "h": 426
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 408,
+        "h": 426
+      },
+      "sourceSize": {
+        "w": 408,
+        "h": 426
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 388,
+        "h": 426,
+        "category": "GETUP",
+        "description": "Recuperação acrobática"
+      }
+    },
+    "victory_01": {
+      "frame": {
+        "x": 1680,
+        "y": 1560,
+        "w": 350,
+        "h": 486
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 350,
+        "h": 486
+      },
+      "sourceSize": {
+        "w": 350,
+        "h": 486
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 326,
+        "h": 486,
+        "category": "VICTORY",
+        "description": "Pose de vitória (ajustando a boina)"
+      }
+    }
+  },
+  "meta": {
+    "app": "bugbusters-r02c-hero-pipeline",
+    "version": "2.1.0",
+    "image": "carlos_atlas.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 2240,
+      "h": 2080
+    },
+    "scale": "1"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "bugbusters-game",
+  "version": "0.2.0",
+  "private": true,
+  "description": "BUGBUSTERS – A Batalha pela Antecipação (Beat 'em up 2.5D em Phaser 3 + TypeScript + Vite)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "assets:stage": "node scripts/stage-assets.mjs",
+    "assets:heroes": "python3 scripts/process-heroes-r02.py"
+  },
+  "dependencies": {
+    "phaser": "^3.88.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  }
+}

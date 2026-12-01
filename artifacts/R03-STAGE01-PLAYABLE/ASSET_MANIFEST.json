@@ -1,0 +1,284 @@
+{
+  "round": "R03-STAGE01-PLAYABLE",
+  "totalNewArtFilesInspected": 43,
+  "characterAtlases": [
+    {
+      "id": "hero_roberio",
+      "source": "assets/originals/art-r03/hero_roberio_base_sheet.png",
+      "atlasPng": "public/assets/processed/r03/heroes/hero_roberio_r03_atlas.png",
+      "atlasJson": "public/assets/processed/r03/heroes/hero_roberio_r03_atlas.json",
+      "frameCount": 52,
+      "cellSize": {
+        "w": 220,
+        "h": 200
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "greenHaloStripped": true
+    },
+    {
+      "id": "hero_carlos",
+      "source": "assets/originals/art-r03/hero_carlos_base_sheet.png",
+      "atlasPng": "public/assets/processed/r03/heroes/hero_carlos_r03_atlas.png",
+      "atlasJson": "public/assets/processed/r03/heroes/hero_carlos_r03_atlas.json",
+      "frameCount": 52,
+      "cellSize": {
+        "w": 220,
+        "h": 200
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "greenHaloStripped": false
+    },
+    {
+      "id": "hero_mark",
+      "source": "assets/originals/art-r03/hero_mark_base_sheet.png",
+      "atlasPng": "public/assets/processed/r03/heroes/hero_mark_r03_atlas.png",
+      "atlasJson": "public/assets/processed/r03/heroes/hero_mark_r03_atlas.json",
+      "frameCount": 52,
+      "cellSize": {
+        "w": 220,
+        "h": 200
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "greenHaloStripped": false
+    },
+    {
+      "id": "npc_renata",
+      "source": "assets/originals/art-r03/npc_renata_sheet.png",
+      "atlasPng": "public/assets/processed/r03/npcs/npc_renata_atlas.png",
+      "atlasJson": "public/assets/processed/r03/npcs/npc_renata_atlas.json",
+      "frameCount": 48,
+      "cellSize": {
+        "w": 220,
+        "h": 200
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "greenHaloStripped": false
+    },
+    {
+      "id": "npc_joao",
+      "source": "assets/originals/art-r03/npc_joao_sheet.png",
+      "atlasPng": "public/assets/processed/r03/npcs/npc_joao_atlas.png",
+      "atlasJson": "public/assets/processed/r03/npcs/npc_joao_atlas.json",
+      "frameCount": 48,
+      "cellSize": {
+        "w": 220,
+        "h": 200
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "greenHaloStripped": false
+    },
+    {
+      "id": "npc_luciano",
+      "source": "assets/originals/art-r03/npc_luciano_sheet.png",
+      "atlasPng": "public/assets/processed/r03/npcs/npc_luciano_atlas.png",
+      "atlasJson": "public/assets/processed/r03/npcs/npc_luciano_atlas.json",
+      "frameCount": 48,
+      "cellSize": {
+        "w": 220,
+        "h": 200
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "greenHaloStripped": false
+    },
+    {
+      "id": "enemy_green_beetle",
+      "source": "assets/originals/art-r03/enemy_green_beetle_sheet.png",
+      "atlasPng": "public/assets/processed/r03/enemies/enemy_green_beetle_atlas.png",
+      "atlasJson": "public/assets/processed/r03/enemies/enemy_green_beetle_atlas.json",
+      "frameCount": 48,
+      "cellSize": {
+        "w": 220,
+        "h": 200
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "greenHaloStripped": false
+    },
+    {
+      "id": "enemy_http_400",
+      "source": "assets/originals/art-r03/enemy_http_400_sheet.png",
+      "atlasPng": "public/assets/processed/r03/enemies/enemy_http_400_atlas.png",
+      "atlasJson": "public/assets/processed/r03/enemies/enemy_http_400_atlas.json",
+      "frameCount": 48,
+      "cellSize": {
+        "w": 220,
+        "h": 200
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "greenHaloStripped": false
+    },
+    {
+      "id": "enemy_purple_goblin",
+      "source": "assets/originals/art-r03/enemy_purple_goblin_sheet.png",
+      "atlasPng": "public/assets/processed/r03/enemies/enemy_purple_goblin_atlas.png",
+      "atlasJson": "public/assets/processed/r03/enemies/enemy_purple_goblin_atlas.json",
+      "frameCount": 48,
+      "cellSize": {
+        "w": 220,
+        "h": 200
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "greenHaloStripped": false
+    },
+    {
+      "id": "boss_capitao_timeout",
+      "source": "assets/originals/art-r03/boss_01_capitao_timeout_sheet.png",
+      "atlasPng": "public/assets/processed/r03/bosses/boss_capitao_timeout_atlas.png",
+      "atlasJson": "public/assets/processed/r03/bosses/boss_capitao_timeout_atlas.json",
+      "frameCount": 48,
+      "cellSize": {
+        "w": 220,
+        "h": 200
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "greenHaloStripped": false
+    }
+  ],
+  "stage01AndSharedAtlases": {
+    "stage01_hydrant_atlas": {
+      "frames": 26,
+      "size": [
+        1952,
+        775
+      ]
+    },
+    "stage01_gates_atlas": {
+      "frames": 18,
+      "size": [
+        2019,
+        389
+      ]
+    },
+    "stage01_r03_props_atlas": {
+      "frames": 64,
+      "size": [
+        2035,
+        1330
+      ]
+    },
+    "shared_items_atlas": {
+      "frames": 27,
+      "size": [
+        2012,
+        331
+      ]
+    },
+    "shared_vfx_atlas": {
+      "frames": 32,
+      "size": [
+        1919,
+        265
+      ]
+    },
+    "vehicle_plac_armored_atlas": {
+      "frames": 7,
+      "size": [
+        1722,
+        372
+      ]
+    },
+    "stage01_parallax_sky": {
+      "size": [
+        1672,
+        540
+      ]
+    }
+  },
+  "catalogedFutureAssets": [
+    {
+      "file": "assets/originals/art-r03/boss_02_golem_escopo_sheet.png",
+      "targetRound": "R04/R05 (Fases 2 a 6)"
+    },
+    {
+      "file": "assets/originals/art-r03/boss_03_dona_fisco_sheet.png",
+      "targetRound": "R04/R05 (Fases 2 a 6)"
+    },
+    {
+      "file": "assets/originals/art-r03/boss_04_mecha_mainframe_sheet.png",
+      "targetRound": "R04/R05 (Fases 2 a 6)"
+    },
+    {
+      "file": "assets/originals/art-r03/boss_05_genio_corrompido_sheet.png",
+      "targetRound": "R04/R05 (Fases 2 a 6)"
+    },
+    {
+      "file": "assets/originals/art-r03/boss_06_apocalipse_zero_day_sheet.png",
+      "targetRound": "R04/R05 (Fases 2 a 6)"
+    },
+    {
+      "file": "assets/originals/art-r03/enemy_digital_serpent_sheet.png",
+      "targetRound": "R04/R05 (Fases 2 a 6)"
+    },
+    {
+      "file": "assets/originals/art-r03/enemy_digital_specter_sheet.png",
+      "targetRound": "R04/R05 (Fases 2 a 6)"
+    },
+    {
+      "file": "assets/originals/art-r03/enemy_http_401_sheet.png",
+      "targetRound": "R04/R05 (Fases 2 a 6)"
+    },
+    {
+      "file": "assets/originals/art-r03/enemy_http_500_drone_sheet.png",
+      "targetRound": "R04/R05 (Fases 2 a 6)"
+    },
+    {
+      "file": "assets/originals/art-r03/enemy_trojan_horse_sheet.png",
+      "targetRound": "R04/R05 (Fases 2 a 6)"
+    },
+    {
+      "file": "assets/originals/art-r03/npc_banco_parceiro_sheet.png",
+      "targetRound": "R04/R05 (Fases 2 a 6)"
+    },
+    {
+      "file": "assets/originals/art-r03/npc_ze_infra_sheet.png",
+      "targetRound": "R04/R05 (Fases 2 a 6)"
+    }
+  ],
+  "rejectedOrRestrictedElements": [
+    {
+      "asset": "stage01_office_street_concept.png / stage01_zone02_concept.png / stage01_zone03_concept.png / stage01_boss_arena_concept.png",
+      "reason": "Imagens conceituais com banners de UI/logotipos incorporados e marcas não canônicas (MAGNI, BUGBUSTERS IT SOLUTIONS). Utilizadas apenas como referência visual de composição; não usadas como fundo integral."
+    },
+    {
+      "asset": "stage01_urban_tileset_v02.png / enemy_trojan_horse_sheet.png / boss_03_dona_fisco_sheet.png",
+      "reason": "Fundo quadriculado (checkerboard) ou semi-opaco incorporado no canal alfa. Documentados para tratamento dedicado nas Fases 2-4."
+    },
+    {
+      "asset": "vehicle_plac_armored_sheet.png (Row 4 - Turret)",
+      "reason": "Torreta bélica na linha 4 excluída do atlas de gameplay por restrição explícita do GDD/PO (veículo usado apenas na travessia RDM de Luciano)."
+    },
+    {
+      "asset": "stage01_destruction_sheet_v02.png (Edifícios e veículos civis em chamas)",
+      "reason": "Pelo GDD e instruções da R03, edifícios, árvores e veículos estacionados não devem ser todos destrutíveis; apenas hidrantes, caixas de homologação, barris e obstáculos de bloqueio."
+    }
+  ]
+}

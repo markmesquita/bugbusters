@@ -1,0 +1,495 @@
+{
+  "frames": {
+    "idle_01": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 428,
+        "h": 473
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 428,
+        "h": 473
+      },
+      "sourceSize": {
+        "w": 428,
+        "h": 473
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 386,
+        "h": 473,
+        "category": "IDLE",
+        "description": "Guarda tática (headphone / capa escura)"
+      }
+    },
+    "walk_01": {
+      "frame": {
+        "x": 560,
+        "y": 0,
+        "w": 346,
+        "h": 470
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 346,
+        "h": 470
+      },
+      "sourceSize": {
+        "w": 346,
+        "h": 470
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 321,
+        "h": 470,
+        "category": "WALK",
+        "description": "Caminhada tática quadro 1"
+      }
+    },
+    "walk_02": {
+      "frame": {
+        "x": 1120,
+        "y": 0,
+        "w": 358,
+        "h": 470
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 358,
+        "h": 470
+      },
+      "sourceSize": {
+        "w": 358,
+        "h": 470
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 348,
+        "h": 470,
+        "category": "WALK",
+        "description": "Caminhada tática quadro 2"
+      }
+    },
+    "walk_03": {
+      "frame": {
+        "x": 1680,
+        "y": 0,
+        "w": 338,
+        "h": 464
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 338,
+        "h": 464
+      },
+      "sourceSize": {
+        "w": 338,
+        "h": 464
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 311,
+        "h": 464,
+        "category": "WALK",
+        "description": "Caminhada tática quadro 3"
+      }
+    },
+    "attack_palm_01": {
+      "frame": {
+        "x": 0,
+        "y": 520,
+        "w": 560,
+        "h": 458
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 458
+      },
+      "sourceSize": {
+        "w": 560,
+        "h": 458
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 439,
+        "h": 458,
+        "category": "ATTACK",
+        "description": "Golpe marcial de palma"
+      }
+    },
+    "attack_kick_02": {
+      "frame": {
+        "x": 560,
+        "y": 520,
+        "w": 560,
+        "h": 442
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 442
+      },
+      "sourceSize": {
+        "w": 560,
+        "h": 442
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 394,
+        "h": 442,
+        "category": "ATTACK",
+        "description": "Chute lateral preciso"
+      }
+    },
+    "attack_json_burst_03": {
+      "frame": {
+        "x": 1120,
+        "y": 520,
+        "w": 560,
+        "h": 460
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 460
+      },
+      "sourceSize": {
+        "w": 560,
+        "h": 460
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 480,
+        "h": 460,
+        "category": "ATTACK",
+        "description": "Rajada <JSON> </> à queima-roupa"
+      }
+    },
+    "attack_weapon_api_04": {
+      "frame": {
+        "x": 1680,
+        "y": 520,
+        "w": 560,
+        "h": 460
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 460
+      },
+      "sourceSize": {
+        "w": 560,
+        "h": 460
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 451,
+        "h": 460,
+        "category": "WEAPON",
+        "description": "Disparo com Pistola API / REST"
+      }
+    },
+    "special_bass_wave_01": {
+      "frame": {
+        "x": 0,
+        "y": 1040,
+        "w": 560,
+        "h": 490
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 490
+      },
+      "sourceSize": {
+        "w": 560,
+        "h": 490
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 517,
+        "h": 490,
+        "category": "SPECIAL",
+        "description": "Onda Sonora Bass (pulsos sônicos)"
+      }
+    },
+    "jump_rise_01": {
+      "frame": {
+        "x": 560,
+        "y": 1040,
+        "w": 344,
+        "h": 473
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 344,
+        "h": 473
+      },
+      "sourceSize": {
+        "w": 344,
+        "h": 473
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 339,
+        "h": 473,
+        "category": "JUMP",
+        "description": "Impulso de salto"
+      }
+    },
+    "jump_air_02": {
+      "frame": {
+        "x": 1120,
+        "y": 1040,
+        "w": 408,
+        "h": 469
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 408,
+        "h": 469
+      },
+      "sourceSize": {
+        "w": 408,
+        "h": 469
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 388,
+        "h": 469,
+        "category": "JUMP",
+        "description": "Flutuação / Pico aéreo"
+      }
+    },
+    "crouch_land_03": {
+      "frame": {
+        "x": 1680,
+        "y": 1040,
+        "w": 472,
+        "h": 343
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 472,
+        "h": 343
+      },
+      "sourceSize": {
+        "w": 472,
+        "h": 343
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 380,
+        "h": 343,
+        "category": "LAND",
+        "description": "Pouso tático em um joelho"
+      }
+    },
+    "hurt_01": {
+      "frame": {
+        "x": 0,
+        "y": 1560,
+        "w": 446,
+        "h": 459
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 446,
+        "h": 459
+      },
+      "sourceSize": {
+        "w": 446,
+        "h": 459
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 421,
+        "h": 459,
+        "category": "HURT",
+        "description": "Recuo defensivo de dano"
+      }
+    },
+    "knockdown_02": {
+      "frame": {
+        "x": 560,
+        "y": 1560,
+        "w": 548,
+        "h": 265
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 548,
+        "h": 265
+      },
+      "sourceSize": {
+        "w": 548,
+        "h": 265
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 463,
+        "h": 265,
+        "category": "KNOCKDOWN",
+        "description": "Caído no chão"
+      }
+    },
+    "getup_03": {
+      "frame": {
+        "x": 1120,
+        "y": 1560,
+        "w": 364,
+        "h": 363
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 364,
+        "h": 363
+      },
+      "sourceSize": {
+        "w": 364,
+        "h": 363
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 337,
+        "h": 363,
+        "category": "GETUP",
+        "description": "Levantando-se"
+      }
+    },
+    "victory_01": {
+      "frame": {
+        "x": 1680,
+        "y": 1560,
+        "w": 390,
+        "h": 476
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 476
+      },
+      "sourceSize": {
+        "w": 390,
+        "h": 476
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 348,
+        "h": 476,
+        "category": "VICTORY",
+        "description": "Pose de vitória (sinal positivo)"
+      }
+    }
+  },
+  "meta": {
+    "app": "bugbusters-r02c-hero-pipeline",
+    "version": "2.1.0",
+    "image": "mark_atlas.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 2240,
+      "h": 2080
+    },
+    "scale": "1"
+  }
+}

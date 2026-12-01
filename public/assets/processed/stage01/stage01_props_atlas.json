@@ -1,0 +1,279 @@
+{
+  "frames": {
+    "hydrant_intact": {
+      "frame": {
+        "x": 16,
+        "y": 16,
+        "w": 240,
+        "h": 231
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 231
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 231
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_cracked": {
+      "frame": {
+        "x": 272,
+        "y": 16,
+        "w": 242,
+        "h": 236
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 242,
+        "h": 236
+      },
+      "sourceSize": {
+        "w": 242,
+        "h": 236
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_gushing": {
+      "frame": {
+        "x": 530,
+        "y": 16,
+        "w": 241,
+        "h": 217
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 241,
+        "h": 217
+      },
+      "sourceSize": {
+        "w": 241,
+        "h": 217
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_broken": {
+      "frame": {
+        "x": 787,
+        "y": 16,
+        "w": 258,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 160
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "car_sedan_dark": {
+      "frame": {
+        "x": 1061,
+        "y": 16,
+        "w": 487,
+        "h": 287
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 487,
+        "h": 287
+      },
+      "sourceSize": {
+        "w": 487,
+        "h": 287
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "car_sedan_silver": {
+      "frame": {
+        "x": 16,
+        "y": 319,
+        "w": 463,
+        "h": 282
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 463,
+        "h": 282
+      },
+      "sourceSize": {
+        "w": 463,
+        "h": 282
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "trash_can_closed": {
+      "frame": {
+        "x": 495,
+        "y": 319,
+        "w": 127,
+        "h": 195
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 127,
+        "h": 195
+      },
+      "sourceSize": {
+        "w": 127,
+        "h": 195
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "trash_can_full": {
+      "frame": {
+        "x": 638,
+        "y": 319,
+        "w": 121,
+        "h": 204
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 121,
+        "h": 204
+      },
+      "sourceSize": {
+        "w": 121,
+        "h": 204
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "trash_can_small": {
+      "frame": {
+        "x": 775,
+        "y": 319,
+        "w": 122,
+        "h": 171
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 122,
+        "h": 171
+      },
+      "sourceSize": {
+        "w": 122,
+        "h": 171
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "crate_wood_01": {
+      "frame": {
+        "x": 913,
+        "y": 319,
+        "w": 254,
+        "h": 239
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 254,
+        "h": 239
+      },
+      "sourceSize": {
+        "w": 254,
+        "h": 239
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "crate_wood_02": {
+      "frame": {
+        "x": 1183,
+        "y": 319,
+        "w": 223,
+        "h": 240
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 223,
+        "h": 240
+      },
+      "sourceSize": {
+        "w": 223,
+        "h": 240
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    }
+  },
+  "meta": {
+    "app": "bugbusters-stage01-props-pipeline",
+    "version": "1.0.0",
+    "image": "stage01_props_atlas.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1600,
+      "h": 900
+    },
+    "scale": "1"
+  }
+}

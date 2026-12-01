@@ -1,0 +1,495 @@
+{
+  "frames": {
+    "idle_01": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 438,
+        "h": 484
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 438,
+        "h": 484
+      },
+      "sourceSize": {
+        "w": 438,
+        "h": 484
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 394,
+        "h": 484,
+        "category": "IDLE",
+        "description": "Guarda base Fullstack (emblema JS)"
+      }
+    },
+    "walk_01": {
+      "frame": {
+        "x": 560,
+        "y": 0,
+        "w": 354,
+        "h": 477
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 354,
+        "h": 477
+      },
+      "sourceSize": {
+        "w": 354,
+        "h": 477
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 328,
+        "h": 477,
+        "category": "WALK",
+        "description": "Passada 1 (perna direita à frente)"
+      }
+    },
+    "walk_02": {
+      "frame": {
+        "x": 1120,
+        "y": 0,
+        "w": 358,
+        "h": 464
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 358,
+        "h": 464
+      },
+      "sourceSize": {
+        "w": 358,
+        "h": 464
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 358,
+        "h": 464,
+        "category": "WALK",
+        "description": "Passada 2 (transição central)"
+      }
+    },
+    "walk_03": {
+      "frame": {
+        "x": 1680,
+        "y": 0,
+        "w": 370,
+        "h": 478
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 370,
+        "h": 478
+      },
+      "sourceSize": {
+        "w": 370,
+        "h": 478
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 336,
+        "h": 478,
+        "category": "WALK",
+        "description": "Passada 3 (perna esquerda à frente)"
+      }
+    },
+    "attack_jab_01": {
+      "frame": {
+        "x": 0,
+        "y": 520,
+        "w": 560,
+        "h": 475
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 475
+      },
+      "sourceSize": {
+        "w": 560,
+        "h": 475
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 407,
+        "h": 475,
+        "category": "ATTACK",
+        "description": "Soco Direto (Jab)"
+      }
+    },
+    "attack_cross_02": {
+      "frame": {
+        "x": 560,
+        "y": 520,
+        "w": 560,
+        "h": 473
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 473
+      },
+      "sourceSize": {
+        "w": 560,
+        "h": 473
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 484,
+        "h": 473,
+        "category": "ATTACK",
+        "description": "Cruzado de Código (Heavy Punch)"
+      }
+    },
+    "attack_slam_java_03": {
+      "frame": {
+        "x": 1120,
+        "y": 520,
+        "w": 528,
+        "h": 443
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 528,
+        "h": 443
+      },
+      "sourceSize": {
+        "w": 528,
+        "h": 443
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 466,
+        "h": 443,
+        "category": "ATTACK",
+        "description": "Impacto JAVA no chão"
+      }
+    },
+    "attack_weapon_kb_04": {
+      "frame": {
+        "x": 1680,
+        "y": 520,
+        "w": 560,
+        "h": 462
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 462
+      },
+      "sourceSize": {
+        "w": 560,
+        "h": 462
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 497,
+        "h": 462,
+        "category": "WEAPON",
+        "description": "Golpe com Teclado Mecânico Pesado"
+      }
+    },
+    "special_stackoverflow_01": {
+      "frame": {
+        "x": 0,
+        "y": 1040,
+        "w": 510,
+        "h": 457
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 510,
+        "h": 457
+      },
+      "sourceSize": {
+        "w": 510,
+        "h": 457
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 497,
+        "h": 457,
+        "category": "SPECIAL",
+        "description": "Stack Overflow (giro de capa vermelha)"
+      }
+    },
+    "jump_rise_01": {
+      "frame": {
+        "x": 560,
+        "y": 1040,
+        "w": 356,
+        "h": 485
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 356,
+        "h": 485
+      },
+      "sourceSize": {
+        "w": 356,
+        "h": 485
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 339,
+        "h": 485,
+        "category": "JUMP",
+        "description": "Impulso de salto"
+      }
+    },
+    "jump_kick_02": {
+      "frame": {
+        "x": 1120,
+        "y": 1040,
+        "w": 560,
+        "h": 389
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 389
+      },
+      "sourceSize": {
+        "w": 560,
+        "h": 389
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 499,
+        "h": 389,
+        "category": "JUMP_ATTACK",
+        "description": "Voadora horizontal"
+      }
+    },
+    "crouch_land_03": {
+      "frame": {
+        "x": 1680,
+        "y": 1040,
+        "w": 400,
+        "h": 352
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 352
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 352
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 379,
+        "h": 352,
+        "category": "LAND",
+        "description": "Aterrissagem / Agachamento"
+      }
+    },
+    "hurt_01": {
+      "frame": {
+        "x": 0,
+        "y": 1560,
+        "w": 388,
+        "h": 464
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 388,
+        "h": 464
+      },
+      "sourceSize": {
+        "w": 388,
+        "h": 464
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 344,
+        "h": 464,
+        "category": "HURT",
+        "description": "Impacto de dano (Hit Stun)"
+      }
+    },
+    "knockdown_02": {
+      "frame": {
+        "x": 560,
+        "y": 1560,
+        "w": 560,
+        "h": 266
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 266
+      },
+      "sourceSize": {
+        "w": 560,
+        "h": 266
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 496,
+        "h": 266,
+        "category": "KNOCKDOWN",
+        "description": "Caído no chão"
+      }
+    },
+    "getup_03": {
+      "frame": {
+        "x": 1120,
+        "y": 1560,
+        "w": 432,
+        "h": 343
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 432,
+        "h": 343
+      },
+      "sourceSize": {
+        "w": 432,
+        "h": 343
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 403,
+        "h": 343,
+        "category": "GETUP",
+        "description": "Levantando-se"
+      }
+    },
+    "victory_01": {
+      "frame": {
+        "x": 1680,
+        "y": 1560,
+        "w": 406,
+        "h": 498
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 406,
+        "h": 498
+      },
+      "sourceSize": {
+        "w": 406,
+        "h": 498
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "realBBox": {
+        "w": 351,
+        "h": 498,
+        "category": "VICTORY",
+        "description": "Pose de vitória (punho erguido)"
+      }
+    }
+  },
+  "meta": {
+    "app": "bugbusters-r02c-hero-pipeline",
+    "version": "2.1.0",
+    "image": "roberio_atlas.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 2240,
+      "h": 2080
+    },
+    "scale": "1"
+  }
+}

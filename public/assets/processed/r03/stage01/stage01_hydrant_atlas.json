@@ -1,0 +1,639 @@
+{
+  "frames": {
+    "hydrant_intact_01": {
+      "frame": {
+        "x": 8,
+        "y": 8,
+        "w": 152,
+        "h": 224
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 224
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 224
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_intact_02": {
+      "frame": {
+        "x": 168,
+        "y": 8,
+        "w": 136,
+        "h": 222
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 222
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 222
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_intact_03": {
+      "frame": {
+        "x": 312,
+        "y": 8,
+        "w": 132,
+        "h": 225
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 132,
+        "h": 225
+      },
+      "sourceSize": {
+        "w": 132,
+        "h": 225
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_intact_04": {
+      "frame": {
+        "x": 452,
+        "y": 8,
+        "w": 135,
+        "h": 222
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 135,
+        "h": 222
+      },
+      "sourceSize": {
+        "w": 135,
+        "h": 222
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_intact_05": {
+      "frame": {
+        "x": 595,
+        "y": 8,
+        "w": 140,
+        "h": 224
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 224
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 224
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_leak_01": {
+      "frame": {
+        "x": 743,
+        "y": 8,
+        "w": 166,
+        "h": 222
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 166,
+        "h": 222
+      },
+      "sourceSize": {
+        "w": 166,
+        "h": 222
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_leak_02": {
+      "frame": {
+        "x": 917,
+        "y": 8,
+        "w": 163,
+        "h": 222
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 163,
+        "h": 222
+      },
+      "sourceSize": {
+        "w": 163,
+        "h": 222
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_leak_03": {
+      "frame": {
+        "x": 1088,
+        "y": 8,
+        "w": 188,
+        "h": 223
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 223
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 223
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_leak_04": {
+      "frame": {
+        "x": 1284,
+        "y": 8,
+        "w": 334,
+        "h": 232
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 334,
+        "h": 232
+      },
+      "sourceSize": {
+        "w": 334,
+        "h": 232
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_dmg_01": {
+      "frame": {
+        "x": 1626,
+        "y": 8,
+        "w": 153,
+        "h": 232
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 153,
+        "h": 232
+      },
+      "sourceSize": {
+        "w": 153,
+        "h": 232
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_dmg_02": {
+      "frame": {
+        "x": 1787,
+        "y": 8,
+        "w": 157,
+        "h": 232
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 157,
+        "h": 232
+      },
+      "sourceSize": {
+        "w": 157,
+        "h": 232
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_dmg_03": {
+      "frame": {
+        "x": 8,
+        "y": 248,
+        "w": 158,
+        "h": 225
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 158,
+        "h": 225
+      },
+      "sourceSize": {
+        "w": 158,
+        "h": 225
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_burst_01": {
+      "frame": {
+        "x": 174,
+        "y": 248,
+        "w": 215,
+        "h": 208
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 215,
+        "h": 208
+      },
+      "sourceSize": {
+        "w": 215,
+        "h": 208
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_collapse_01": {
+      "frame": {
+        "x": 397,
+        "y": 248,
+        "w": 289,
+        "h": 143
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 289,
+        "h": 143
+      },
+      "sourceSize": {
+        "w": 289,
+        "h": 143
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_collapse_02": {
+      "frame": {
+        "x": 694,
+        "y": 248,
+        "w": 275,
+        "h": 124
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 275,
+        "h": 124
+      },
+      "sourceSize": {
+        "w": 275,
+        "h": 124
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_destroyed_01": {
+      "frame": {
+        "x": 977,
+        "y": 248,
+        "w": 309,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 309,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 309,
+        "h": 85
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_geyser_01": {
+      "frame": {
+        "x": 1294,
+        "y": 248,
+        "w": 145,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 145,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 145,
+        "h": 95
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_geyser_02": {
+      "frame": {
+        "x": 1447,
+        "y": 248,
+        "w": 148,
+        "h": 153
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 148,
+        "h": 153
+      },
+      "sourceSize": {
+        "w": 148,
+        "h": 153
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_geyser_03": {
+      "frame": {
+        "x": 1603,
+        "y": 248,
+        "w": 150,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 150,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 150,
+        "h": 197
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_geyser_04": {
+      "frame": {
+        "x": 1761,
+        "y": 248,
+        "w": 148,
+        "h": 236
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 148,
+        "h": 236
+      },
+      "sourceSize": {
+        "w": 148,
+        "h": 236
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_geyser_05": {
+      "frame": {
+        "x": 8,
+        "y": 492,
+        "w": 164,
+        "h": 269
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 164,
+        "h": 269
+      },
+      "sourceSize": {
+        "w": 164,
+        "h": 269
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_geyser_06": {
+      "frame": {
+        "x": 180,
+        "y": 492,
+        "w": 159,
+        "h": 275
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 159,
+        "h": 275
+      },
+      "sourceSize": {
+        "w": 159,
+        "h": 275
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_geyser_07": {
+      "frame": {
+        "x": 347,
+        "y": 492,
+        "w": 159,
+        "h": 236
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 159,
+        "h": 236
+      },
+      "sourceSize": {
+        "w": 159,
+        "h": 236
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_geyser_08": {
+      "frame": {
+        "x": 514,
+        "y": 492,
+        "w": 154,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 154,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 154,
+        "h": 194
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_geyser_09": {
+      "frame": {
+        "x": 676,
+        "y": 492,
+        "w": 156,
+        "h": 139
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 156,
+        "h": 139
+      },
+      "sourceSize": {
+        "w": 156,
+        "h": 139
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_geyser_10": {
+      "frame": {
+        "x": 840,
+        "y": 492,
+        "w": 158,
+        "h": 91
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 158,
+        "h": 91
+      },
+      "sourceSize": {
+        "w": 158,
+        "h": 91
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    }
+  },
+  "meta": {
+    "app": "BUGBUSTERS-R03-Pipeline",
+    "version": "3.0.0",
+    "image": "stage01_hydrant_atlas.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1952,
+      "h": 775
+    },
+    "scale": "1"
+  }
+}

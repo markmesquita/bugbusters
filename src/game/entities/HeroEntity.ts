@@ -3,11 +3,11 @@ import { HeroProfile } from '../config/heroesConfig';
 import { HeroAnimationState, HERO_ANIMATION_REGISTRY } from '../animations/HeroAnimationRegistry';
 import { CommandSnapshot } from '../input/CommandTypes';
 import { DepthSystem } from '../systems/DepthSystem';
-import { StageMapSystem } from '../systems/StageMapSystem';
+import { GroundHazardSpec, StageMapSystem } from '../systems/StageMapSystem';
 
 export const HERO_FOOT_BOX = {
-  WIDTH: 38,
-  HEIGHT: 14
+  WIDTH: 42,
+  HEIGHT: 15
 } as const;
 
 export interface ActiveHeroAttack {
@@ -37,12 +37,25 @@ export class HeroEntity {
   public hp: number;
   public isDefeated = false;
 
+  // Estado de Queda Ambiental em Bueiro Aberto / Cratera (Seção 9)
+  public isFallingInHazard = false;
+  public fallCount = 0;
+  private fallTimerMs = 0;
+  private fallDurationMs = 680;
+  private fallSinkOffsetPx = 0;
+  private pendingHazard: GroundHazardSpec | null = null;
+  private readonly fallMaskGraphics: Phaser.GameObjects.Graphics;
+  private readonly fallGeometryMask: Phaser.Display.Masks.GeometryMask;
+
+  public onFallIntoHazard?: (hazard: GroundHazardSpec, damageApplied: number) => void;
+
   // Buffs e Debuffs contextuais do GDD
-  public consentBuffTimerMs = 0; // Chave de Consentimento: 8s invencível + 2x dano
-  public timeSlowTimerMs = 0;    // Capitão Timeout: lentidão de 45% no relógio da sprint
-  public stunTimerMs = 0;        // João (Client): Balão de Escopo atordoante
+  public consentBuffTimerMs = 0;
+  public timeSlowTimerMs = 0;
+  public stunTimerMs = 0;
   public invulnerableTimerMs = 0;
 
+  private readonly scene: Phaser.Scene;
   private readonly shadowEllipse: Phaser.GameObjects.Ellipse;
   private readonly bodyContainer: Phaser.GameObjects.Container;
   private readonly auraSprite: Phaser.GameObjects.Sprite;
@@ -69,6 +82,7 @@ export class HeroEntity {
     startY: number,
     playerName: string
   ) {
+    this.scene = scene;
     this.profile = profile;
     this.groundX = startX;
     this.groundY = startY;
@@ -78,8 +92,8 @@ export class HeroEntity {
     this.shadowEllipse = scene.add.ellipse(
       this.groundX,
       this.groundY,
-      58,
-      18,
+      64,
+      20,
       0x000000,
       0.48
     );
@@ -89,7 +103,7 @@ export class HeroEntity {
     this.auraSprite = scene.add
       .sprite(0, 4, 'shared_vfx_atlas', 'aura_blue_03')
       .setOrigin(0.5, 1.0)
-      .setScale(0.95)
+      .setScale(1.1)
       .setAlpha(0.85)
       .setVisible(false);
 
@@ -98,8 +112,12 @@ export class HeroEntity {
       .setOrigin(profile.virtualOrigin.x, profile.virtualOrigin.y)
       .setScale(profile.baseScale);
 
+    // Máscara de oclusão usada durante a queda em bueiro/cratera para ocultar as pernas abaixo da borda do buraco
+    this.fallMaskGraphics = scene.make.graphics({ x: 0, y: 0 }, false);
+    this.fallGeometryMask = this.fallMaskGraphics.createGeometryMask();
+
     this.playerNameLabel = scene.add
-      .text(0, -158, playerName, {
+      .text(0, -182, playerName, {
         fontFamily: 'monospace',
         fontSize: '11px',
         color: '#f8fafc',
@@ -110,7 +128,7 @@ export class HeroEntity {
       .setOrigin(0.5);
 
     this.statusTagLabel = scene.add
-      .text(0, -176, '', {
+      .text(0, -202, '', {
         fontFamily: 'monospace',
         fontSize: '11px',
         color: '#facc15',
@@ -188,24 +206,25 @@ export class HeroEntity {
 
   public getHurtBoxRect(): Phaser.Geom.Rectangle {
     return new Phaser.Geom.Rectangle(
-      this.groundX - 24,
-      this.groundY - this.jumpHeightZ - 115,
-      48,
-      115
+      this.groundX - 28,
+      this.groundY - this.jumpHeightZ - 152,
+      56,
+      152
     );
   }
 
-  /**
-   * Retorna a Hitbox ativa apenas durante a janela ativa do golpe (entre 22% e 78% da duração do ataque),
-   * respeitando preparação -> janela ativa -> recuperação.
-   */
   public getActiveAttack(): ActiveHeroAttack | null {
-    if (!this.currentAttackType || this.actionLockTimerMs <= 0 || this.actionTotalDurationMs <= 0) {
+    if (
+      this.isFallingInHazard ||
+      !this.currentAttackType ||
+      this.actionLockTimerMs <= 0 ||
+      this.actionTotalDurationMs <= 0
+    ) {
       return null;
     }
 
     const elapsedRatio = 1 - this.actionLockTimerMs / this.actionTotalDurationMs;
-    if (elapsedRatio < 0.20 || elapsedRatio > 0.82) {
+    if (elapsedRatio < 0.2 || elapsedRatio > 0.82) {
       return null;
     }
 
@@ -234,7 +253,7 @@ export class HeroEntity {
     }
 
     const reachX = c.attackReachX;
-    const hx = this.facing === 1 ? this.groundX + 6 : this.groundX - reachX - 6;
+    const hx = this.facing === 1 ? this.groundX + 8 : this.groundX - reachX - 8;
     const baseDmg =
       this.currentAttackType === 'ATTACK_1'
         ? c.attack1Damage
@@ -251,7 +270,7 @@ export class HeroEntity {
       swingId: this.currentSwingId,
       state: this.currentAttackType,
       damage: Math.round(baseDmg * mult),
-      knockbackX: this.facing * (isFinisher ? 92 : 42),
+      knockbackX: this.facing * (isFinisher ? 96 : 46),
       isKnockdown: isFinisher,
       isStun: false,
       hitRect: new Phaser.Geom.Rectangle(
@@ -286,7 +305,12 @@ export class HeroEntity {
   }
 
   public applyScopeBalloonStun(durationMs = 1100): boolean {
-    if (this.consentBuffTimerMs > 0 || this.invulnerableTimerMs > 0 || this.isDefeated) {
+    if (
+      this.consentBuffTimerMs > 0 ||
+      this.invulnerableTimerMs > 0 ||
+      this.isDefeated ||
+      this.isFallingInHazard
+    ) {
       return false;
     }
     this.stunTimerMs = Math.max(this.stunTimerMs, durationMs);
@@ -298,8 +322,21 @@ export class HeroEntity {
     return true;
   }
 
-  public receiveDamage(amount: number, sourceX: number, isHeavy = false): boolean {
-    if (this.isDefeated || this.invulnerableTimerMs > 0 || this.consentBuffTimerMs > 0) {
+  /**
+   * Recebe dano com knockback resolvido pelo sistema de colisão (Seção 11: impede atravessar obstáculos).
+   */
+  public receiveDamage(
+    amount: number,
+    sourceX: number,
+    isHeavy = false,
+    mapSystem?: StageMapSystem
+  ): boolean {
+    if (
+      this.isDefeated ||
+      this.isFallingInHazard ||
+      this.invulnerableTimerMs > 0 ||
+      this.consentBuffTimerMs > 0
+    ) {
       return false;
     }
 
@@ -308,7 +345,22 @@ export class HeroEntity {
     this.currentAttackType = null;
 
     const pushDir = this.groundX >= sourceX ? 1 : -1;
-    this.groundX = Phaser.Math.Clamp(this.groundX + pushDir * (isHeavy ? 42 : 22), 30, 5470);
+    const desiredKnockX = this.groundX + pushDir * (isHeavy ? 44 : 24);
+    if (mapSystem) {
+      const res = mapSystem.resolveHeroMovement(
+        this.groundX,
+        this.groundY,
+        desiredKnockX,
+        this.groundY,
+        HERO_FOOT_BOX.WIDTH,
+        HERO_FOOT_BOX.HEIGHT,
+        this.jumpHeightZ
+      );
+      this.groundX = res.x;
+      this.groundY = res.y;
+    } else {
+      this.groundX = DepthSystem.clampWorldX(desiredKnockX);
+    }
 
     if (this.hp <= 0) {
       this.isDefeated = true;
@@ -328,8 +380,123 @@ export class HeroEntity {
     return true;
   }
 
+  /**
+   * Inicia queda ambiental em bueiro aberto ou cratera (Seção 9):
+   * - Utiliza composição temporária coerente dos sprites disponíveis (HURT + afundamento vertical + máscara de oclusão na borda do buraco + efeito de poeira).
+   * - Ao concluir, aplica a penalidade de HP configurada e retorna o herói à posição segura (safeRespawn) com invencibilidade temporária para evitar loops de queda.
+   */
+  public triggerHazardFall(hazard: GroundHazardSpec, mapSystem: StageMapSystem): void {
+    if (this.isFallingInHazard || this.isDefeated) return;
+
+    this.isFallingInHazard = true;
+    this.fallCount += 1;
+    this.pendingHazard = hazard;
+    this.fallTimerMs = this.fallDurationMs;
+    this.fallSinkOffsetPx = 0;
+    this.currentAttackType = null;
+    this.actionLockTimerMs = this.fallDurationMs;
+    this.actionTotalDurationMs = this.fallDurationMs;
+    this.jumpHeightZ = 0;
+    this.velocityZ = 0;
+
+    // Centraliza suavemente sobre a abertura do buraco durante a queda
+    this.groundX = hazard.openingRect.x + hazard.openingRect.w * 0.5;
+    this.groundY = hazard.openingRect.y + hazard.openingRect.h * 0.55;
+
+    this.currentState = 'HURT';
+    this.playStateAnimation('HURT', true);
+
+    // Ativa máscara de oclusão na linha da borda do buraco para ocultar as pernas enquanto afunda
+    this.fallMaskGraphics.clear();
+    this.fallMaskGraphics.fillStyle(0xffffff, 1);
+    this.fallMaskGraphics.fillRect(
+      this.groundX - 180,
+      this.groundY - 260,
+      360,
+      264
+    );
+    this.sprite.setMask(this.fallGeometryMask);
+
+    // Efeito visual de poeira/impacto na borda da abertura
+    if (this.scene.textures.exists('shared_vfx_atlas')) {
+      const dust = this.scene.add
+        .sprite(this.groundX, this.groundY + 4, 'shared_vfx_atlas', 'dust_02')
+        .setScale(0.75)
+        .setDepth(DepthSystem.computeDepthFromGroundY(this.groundY, 14));
+      this.scene.tweens.add({
+        targets: dust,
+        scale: 1.25,
+        alpha: 0,
+        duration: 420,
+        onComplete: () => dust.destroy()
+      });
+    }
+
+    this.syncTransforms();
+    void mapSystem;
+  }
+
+  private completeHazardFallRecovery(mapSystem?: StageMapSystem): void {
+    const haz = this.pendingHazard;
+    this.isFallingInHazard = false;
+    this.pendingHazard = null;
+    this.fallSinkOffsetPx = 0;
+    this.sprite.clearMask(false);
+    this.sprite.setScale(this.profile.baseScale);
+
+    const dmg = haz ? haz.damageHp : 15;
+    this.hp = Math.max(0, this.hp - dmg);
+
+    if (this.onFallIntoHazard && haz) {
+      this.onFallIntoHazard(haz, dmg);
+    }
+
+    if (this.hp <= 0) {
+      this.isDefeated = true;
+      this.currentState = 'KNOCKDOWN';
+      this.actionLockTimerMs = 1400;
+      this.actionTotalDurationMs = 1400;
+      this.playStateAnimation('KNOCKDOWN', true);
+      this.syncTransforms();
+      return;
+    }
+
+    // Reposiciona no ponto seguro (safeRespawn) garantidamente fora da abertura do buraco
+    const safeX = haz ? haz.safeRespawn.x : this.groundX - 75;
+    const safeY = haz ? haz.safeRespawn.y : this.groundY;
+    if (mapSystem) {
+      const resolved = mapSystem.resolveHeroMovement(
+        safeX,
+        safeY,
+        safeX,
+        safeY,
+        HERO_FOOT_BOX.WIDTH,
+        HERO_FOOT_BOX.HEIGHT,
+        0
+      );
+      this.groundX = resolved.x;
+      this.groundY = resolved.y;
+    } else {
+      this.groundX = safeX;
+      this.groundY = safeY;
+    }
+
+    // Invulnerabilidade pós-recuperação (1.4s) para impedir loops de queda
+    this.invulnerableTimerMs = 1400;
+    this.currentState = 'GETUP';
+    this.actionLockTimerMs = 340;
+    this.actionTotalDurationMs = 340;
+    this.playStateAnimation('GETUP', true);
+    this.syncTransforms();
+  }
+
   public reviveFull(): void {
     this.isDefeated = false;
+    this.isFallingInHazard = false;
+    this.pendingHazard = null;
+    this.fallSinkOffsetPx = 0;
+    this.sprite.clearMask(false);
+    this.sprite.setScale(this.profile.baseScale);
     this.hp = this.maxHp;
     this.invulnerableTimerMs = 1500;
     this.stunTimerMs = 0;
@@ -363,6 +530,22 @@ export class HeroEntity {
     }
     if (this.specialCooldownMs > 0) {
       this.specialCooldownMs = Math.max(0, this.specialCooldownMs - dtMs);
+    }
+
+    // Atualização do Estado de Queda Ambiental em Bueiro/Cratera (Seção 9)
+    if (this.isFallingInHazard) {
+      this.fallTimerMs = Math.max(0, this.fallTimerMs - dtMs);
+      const progress = 1 - this.fallTimerMs / Math.max(1, this.fallDurationMs);
+      this.fallSinkOffsetPx = Math.round(progress * 96);
+      const shrink = Phaser.Math.Linear(1.0, 0.42, progress);
+      this.sprite.setScale(this.profile.baseScale * shrink);
+
+      if (this.fallTimerMs <= 0) {
+        this.completeHazardFallRecovery(mapSystem);
+      } else {
+        this.syncTransforms();
+      }
+      return;
     }
 
     if (this.actionLockTimerMs > 0) {
@@ -406,9 +589,9 @@ export class HeroEntity {
         this.specialCooldownMs = 1400;
         this.playStateAnimation('SPECIAL', true);
 
-        // Hotfix Relâmpago (Carlos): avanço elétrico rápido na direção atual
+        // Hotfix Relâmpago (Carlos): avanço elétrico rápido resolvido com substeps anti-tunneling
         if (this.profile.id === 'carlos' && mapSystem) {
-          const dashTargetX = this.groundX + this.facing * 155;
+          const dashTargetX = this.groundX + this.facing * 165;
           const res = mapSystem.resolveHeroMovement(
             this.groundX,
             this.groundY,
@@ -442,6 +625,21 @@ export class HeroEntity {
           this.actionLockTimerMs = dur;
           this.actionTotalDurationMs = dur;
           this.playStateAnimation(nextState, true);
+
+          // Pequeno avanço frontal no golpe finalizador respeitando colisores
+          if (nextState === 'ATTACK_3' && mapSystem) {
+            const stepForwardX = this.groundX + this.facing * 18;
+            const res = mapSystem.resolveHeroMovement(
+              this.groundX,
+              this.groundY,
+              stepForwardX,
+              this.groundY,
+              HERO_FOOT_BOX.WIDTH,
+              HERO_FOOT_BOX.HEIGHT,
+              this.jumpHeightZ
+            );
+            this.groundX = res.x;
+          }
         }
       }
     }
@@ -501,7 +699,6 @@ export class HeroEntity {
           this.playStateAnimation('LAND', true);
         }
       } else if (this.currentState === 'JUMP') {
-        // Sincroniza frame de salto com a trajetória física Z
         if (this.velocityZ > 180) {
           this.sprite.setFrame('jump_02');
         } else if (Math.abs(this.velocityZ) <= 180) {
@@ -509,6 +706,23 @@ export class HeroEntity {
         } else {
           this.sprite.setFrame('jump_05');
         }
+      }
+    }
+
+    // Verificação de Queda em Buraco Aberto / Cratera (Seção 9):
+    // - Caminhando sobre a abertura (jumpHeightZ === 0) OU ao aterrissar dentro da abertura!
+    // - Saltar por cima (jumpHeightZ > 12) permite ultrapassar sem cair!
+    if (mapSystem && this.invulnerableTimerMs <= 0 && !this.isFallingInHazard) {
+      const hazard = mapSystem.checkGroundHazardAt(
+        this.groundX,
+        this.groundY,
+        HERO_FOOT_BOX.WIDTH,
+        HERO_FOOT_BOX.HEIGHT,
+        this.jumpHeightZ
+      );
+      if (hazard) {
+        this.triggerHazardFall(hazard, mapSystem);
+        return;
       }
     }
 
@@ -541,17 +755,24 @@ export class HeroEntity {
     const depth = DepthSystem.computeDepthFromGroundY(this.groundY, 10);
 
     this.shadowEllipse.setPosition(this.groundX, this.groundY);
-    const shadowScale = Phaser.Math.Clamp(1 - this.jumpHeightZ / 320, 0.45, 1);
+    const shadowScale = this.isFallingInHazard
+      ? 0.2
+      : Phaser.Math.Clamp(1 - this.jumpHeightZ / 320, 0.45, 1);
     this.shadowEllipse.setScale(shadowScale);
     this.shadowEllipse.setDepth(depth - 1);
 
-    this.bodyContainer.setPosition(this.groundX, this.groundY - this.jumpHeightZ);
+    this.bodyContainer.setPosition(
+      this.groundX,
+      this.groundY - this.jumpHeightZ + this.fallSinkOffsetPx
+    );
     this.bodyContainer.setDepth(depth);
 
     this.sprite.setFlipX(this.facing === -1);
 
-    // Feedback visual de buffs/debuffs
-    if (this.stunTimerMs > 0) {
+    if (this.isFallingInHazard) {
+      this.sprite.setTint(0xfda4af);
+      this.statusTagLabel.setText('⚠️ QUEDA NO BURACO!').setColor('#f43f5e').setVisible(true);
+    } else if (this.stunTimerMs > 0) {
       this.sprite.setTint(0xfef08a);
       this.statusTagLabel.setText('⚡ ATORDOADO (ESCOPO!)').setColor('#facc15').setVisible(true);
     } else if (this.consentBuffTimerMs > 0) {
@@ -589,13 +810,13 @@ export class HeroEntity {
     const renderedW = frame.cutWidth * this.sprite.scaleX;
     const renderedH = frame.cutHeight * this.sprite.scaleY;
 
-    // 1. BBox visual do Sprite (Ciano)
-    this.debugGraphics.lineStyle(1.5, 0x22d3ee, 0.85);
+    // 1. BBox da célula do Atlas (Ciano tracejado)
+    this.debugGraphics.lineStyle(1.5, 0x22d3ee, 0.75);
     this.debugGraphics.strokeRect(-renderedW / 2, -renderedH, renderedW, renderedH);
 
     // 2. Hurtbox de recebimento de dano (Amarelo)
-    this.debugGraphics.lineStyle(1.5, 0xfacc15, 0.85);
-    this.debugGraphics.strokeRect(-24, -115, 48, 115);
+    this.debugGraphics.lineStyle(1.5, 0xfacc15, 0.9);
+    this.debugGraphics.strokeRect(-28, -152, 56, 152);
 
     // 3. Hitbox ativa de ataque (Vermelho vivo quando na janela ativa)
     const activeAtk = this.getActiveAttack();
@@ -632,6 +853,7 @@ export class HeroEntity {
   }
 
   public destroy(): void {
+    this.fallMaskGraphics.destroy();
     this.shadowEllipse.destroy();
     this.bodyContainer.destroy(true);
   }

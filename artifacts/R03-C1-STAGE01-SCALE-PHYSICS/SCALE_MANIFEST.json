@@ -1,0 +1,2101 @@
+{
+  "round": "R03-C1-STAGE01-SCALE-PHYSICS",
+  "logicalResolution": {
+    "width": 1280,
+    "height": 720
+  },
+  "referenceUnit": {
+    "entityId": "hero_roberio",
+    "pose": "idle_01",
+    "proportion": 1.0,
+    "targetVisibleHeightPx": 172
+  },
+  "characters": {
+    "hero_roberio": {
+      "atlasName": "hero_roberio_r03_atlas",
+      "proportionToRoberio": 1.0,
+      "rawIdleVisibleWidthPx": 116,
+      "rawIdleVisibleHeightPx": 158,
+      "targetVisibleHeightPx": 172,
+      "targetVisibleWidthPx": 126,
+      "renderScale": 1.0886,
+      "cellSize": {
+        "w": 240,
+        "h": 220
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "ySplits": [
+        0,
+        181,
+        362,
+        543,
+        724,
+        905,
+        1086,
+        1260,
+        1448
+      ],
+      "oldClippedCount": 5,
+      "newClippedCount": 0
+    },
+    "hero_carlos": {
+      "atlasName": "hero_carlos_r03_atlas",
+      "proportionToRoberio": 0.97,
+      "rawIdleVisibleWidthPx": 129,
+      "rawIdleVisibleHeightPx": 162,
+      "targetVisibleHeightPx": 167,
+      "targetVisibleWidthPx": 133,
+      "renderScale": 1.0309,
+      "cellSize": {
+        "w": 240,
+        "h": 220
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "ySplits": [
+        0,
+        181,
+        362,
+        543,
+        724,
+        905,
+        1086,
+        1263,
+        1448
+      ],
+      "oldClippedCount": 6,
+      "newClippedCount": 0
+    },
+    "hero_mark": {
+      "atlasName": "hero_mark_r03_atlas",
+      "proportionToRoberio": 0.98,
+      "rawIdleVisibleWidthPx": 133,
+      "rawIdleVisibleHeightPx": 161,
+      "targetVisibleHeightPx": 169,
+      "targetVisibleWidthPx": 140,
+      "renderScale": 1.0497,
+      "cellSize": {
+        "w": 240,
+        "h": 220
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "ySplits": [
+        0,
+        181,
+        365,
+        544,
+        724,
+        906,
+        1094,
+        1267,
+        1448
+      ],
+      "oldClippedCount": 32,
+      "newClippedCount": 0
+    },
+    "npc_renata": {
+      "atlasName": "npc_renata_atlas",
+      "proportionToRoberio": 0.94,
+      "rawIdleVisibleWidthPx": 88,
+      "rawIdleVisibleHeightPx": 163,
+      "targetVisibleHeightPx": 162,
+      "targetVisibleWidthPx": 87,
+      "renderScale": 0.9939,
+      "cellSize": {
+        "w": 240,
+        "h": 220
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "ySplits": [
+        0,
+        181,
+        362,
+        543,
+        724,
+        905,
+        1086,
+        1267,
+        1448
+      ],
+      "oldClippedCount": 0,
+      "newClippedCount": 0
+    },
+    "npc_joao": {
+      "atlasName": "npc_joao_atlas",
+      "proportionToRoberio": 0.96,
+      "rawIdleVisibleWidthPx": 86,
+      "rawIdleVisibleHeightPx": 166,
+      "targetVisibleHeightPx": 165,
+      "targetVisibleWidthPx": 85,
+      "renderScale": 0.994,
+      "cellSize": {
+        "w": 240,
+        "h": 220
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "ySplits": [
+        0,
+        181,
+        362,
+        543,
+        724,
+        905,
+        1086,
+        1267,
+        1448
+      ],
+      "oldClippedCount": 0,
+      "newClippedCount": 0
+    },
+    "npc_luciano": {
+      "atlasName": "npc_luciano_atlas",
+      "proportionToRoberio": 0.96,
+      "rawIdleVisibleWidthPx": 93,
+      "rawIdleVisibleHeightPx": 166,
+      "targetVisibleHeightPx": 165,
+      "targetVisibleWidthPx": 92,
+      "renderScale": 0.994,
+      "cellSize": {
+        "w": 240,
+        "h": 220
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "ySplits": [
+        0,
+        181,
+        362,
+        543,
+        724,
+        905,
+        1086,
+        1267,
+        1448
+      ],
+      "oldClippedCount": 1,
+      "newClippedCount": 0
+    },
+    "enemy_green_beetle": {
+      "atlasName": "enemy_green_beetle_atlas",
+      "proportionToRoberio": 0.5,
+      "rawIdleVisibleWidthPx": 152,
+      "rawIdleVisibleHeightPx": 97,
+      "targetVisibleHeightPx": 86,
+      "targetVisibleWidthPx": 135,
+      "renderScale": 0.8866,
+      "cellSize": {
+        "w": 240,
+        "h": 220
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "ySplits": [
+        0,
+        181,
+        362,
+        543,
+        724,
+        905,
+        1086,
+        1267,
+        1448
+      ],
+      "oldClippedCount": 1,
+      "newClippedCount": 0
+    },
+    "enemy_http_400": {
+      "atlasName": "enemy_http_400_atlas",
+      "proportionToRoberio": 1.02,
+      "rawIdleVisibleWidthPx": 140,
+      "rawIdleVisibleHeightPx": 159,
+      "targetVisibleHeightPx": 175,
+      "targetVisibleWidthPx": 154,
+      "renderScale": 1.1006,
+      "cellSize": {
+        "w": 240,
+        "h": 220
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "ySplits": [
+        0,
+        181,
+        362,
+        543,
+        724,
+        905,
+        1086,
+        1267,
+        1448
+      ],
+      "oldClippedCount": 5,
+      "newClippedCount": 0
+    },
+    "enemy_purple_goblin": {
+      "atlasName": "enemy_purple_goblin_atlas",
+      "proportionToRoberio": 0.9,
+      "rawIdleVisibleWidthPx": 135,
+      "rawIdleVisibleHeightPx": 151,
+      "targetVisibleHeightPx": 155,
+      "targetVisibleWidthPx": 139,
+      "renderScale": 1.0265,
+      "cellSize": {
+        "w": 240,
+        "h": 220
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "ySplits": [
+        0,
+        181,
+        362,
+        543,
+        724,
+        905,
+        1086,
+        1267,
+        1448
+      ],
+      "oldClippedCount": 5,
+      "newClippedCount": 0
+    },
+    "boss_capitao_timeout": {
+      "atlasName": "boss_capitao_timeout_atlas",
+      "proportionToRoberio": 1.3,
+      "rawIdleVisibleWidthPx": 140,
+      "rawIdleVisibleHeightPx": 171,
+      "targetVisibleHeightPx": 224,
+      "targetVisibleWidthPx": 183,
+      "renderScale": 1.3099,
+      "cellSize": {
+        "w": 240,
+        "h": 220
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "ySplits": [
+        0,
+        181,
+        362,
+        543,
+        724,
+        902,
+        1086,
+        1267,
+        1448
+      ],
+      "oldClippedCount": 5,
+      "newClippedCount": 0
+    }
+  },
+  "propsAndVehicles": {
+    "hydrant_intact_01": {
+      "proportionToRoberio": 0.42,
+      "rawVisibleWidthPx": 152,
+      "rawVisibleHeightPx": 224,
+      "frameWidthPx": 152,
+      "frameHeightPx": 224,
+      "targetVisibleWidthPx": 49,
+      "targetVisibleHeightPx": 72,
+      "renderScale": 0.3214,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_intact_02": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 136,
+      "rawVisibleHeightPx": 222,
+      "frameWidthPx": 136,
+      "frameHeightPx": 222,
+      "targetVisibleWidthPx": 61,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.4505,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_intact_03": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 132,
+      "rawVisibleHeightPx": 225,
+      "frameWidthPx": 132,
+      "frameHeightPx": 225,
+      "targetVisibleWidthPx": 59,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.4444,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_intact_04": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 135,
+      "rawVisibleHeightPx": 222,
+      "frameWidthPx": 135,
+      "frameHeightPx": 222,
+      "targetVisibleWidthPx": 61,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.4505,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_intact_05": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 140,
+      "rawVisibleHeightPx": 224,
+      "frameWidthPx": 140,
+      "frameHeightPx": 224,
+      "targetVisibleWidthPx": 62,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.4464,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_leak_01": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 166,
+      "rawVisibleHeightPx": 222,
+      "frameWidthPx": 166,
+      "frameHeightPx": 222,
+      "targetVisibleWidthPx": 75,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.4505,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_leak_02": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 163,
+      "rawVisibleHeightPx": 222,
+      "frameWidthPx": 163,
+      "frameHeightPx": 222,
+      "targetVisibleWidthPx": 73,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.4505,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_leak_03": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 188,
+      "rawVisibleHeightPx": 223,
+      "frameWidthPx": 188,
+      "frameHeightPx": 223,
+      "targetVisibleWidthPx": 84,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.4484,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_leak_04": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 334,
+      "rawVisibleHeightPx": 232,
+      "frameWidthPx": 334,
+      "frameHeightPx": 232,
+      "targetVisibleWidthPx": 144,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.431,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_dmg_01": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 153,
+      "rawVisibleHeightPx": 232,
+      "frameWidthPx": 153,
+      "frameHeightPx": 232,
+      "targetVisibleWidthPx": 66,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.431,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_dmg_02": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 157,
+      "rawVisibleHeightPx": 232,
+      "frameWidthPx": 157,
+      "frameHeightPx": 232,
+      "targetVisibleWidthPx": 68,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.431,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_dmg_03": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 158,
+      "rawVisibleHeightPx": 225,
+      "frameWidthPx": 158,
+      "frameHeightPx": 225,
+      "targetVisibleWidthPx": 70,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.4444,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_burst_01": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 215,
+      "rawVisibleHeightPx": 208,
+      "frameWidthPx": 215,
+      "frameHeightPx": 208,
+      "targetVisibleWidthPx": 103,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.4808,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_collapse_01": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 289,
+      "rawVisibleHeightPx": 143,
+      "frameWidthPx": 289,
+      "frameHeightPx": 143,
+      "targetVisibleWidthPx": 202,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.6993,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_collapse_02": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 275,
+      "rawVisibleHeightPx": 124,
+      "frameWidthPx": 275,
+      "frameHeightPx": 124,
+      "targetVisibleWidthPx": 222,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.8065,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_destroyed_01": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 309,
+      "rawVisibleHeightPx": 85,
+      "frameWidthPx": 309,
+      "frameHeightPx": 85,
+      "targetVisibleWidthPx": 364,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 1.1765,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_geyser_01": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 145,
+      "rawVisibleHeightPx": 95,
+      "frameWidthPx": 145,
+      "frameHeightPx": 95,
+      "targetVisibleWidthPx": 153,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 1.0526,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_geyser_02": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 148,
+      "rawVisibleHeightPx": 153,
+      "frameWidthPx": 148,
+      "frameHeightPx": 153,
+      "targetVisibleWidthPx": 97,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.6536,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_geyser_03": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 150,
+      "rawVisibleHeightPx": 197,
+      "frameWidthPx": 150,
+      "frameHeightPx": 197,
+      "targetVisibleWidthPx": 76,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.5076,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_geyser_04": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 148,
+      "rawVisibleHeightPx": 236,
+      "frameWidthPx": 148,
+      "frameHeightPx": 236,
+      "targetVisibleWidthPx": 63,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.4237,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_geyser_05": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 164,
+      "rawVisibleHeightPx": 269,
+      "frameWidthPx": 164,
+      "frameHeightPx": 269,
+      "targetVisibleWidthPx": 61,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.3717,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_geyser_06": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 159,
+      "rawVisibleHeightPx": 275,
+      "frameWidthPx": 159,
+      "frameHeightPx": 275,
+      "targetVisibleWidthPx": 58,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.3636,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_geyser_07": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 159,
+      "rawVisibleHeightPx": 236,
+      "frameWidthPx": 159,
+      "frameHeightPx": 236,
+      "targetVisibleWidthPx": 67,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.4237,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_geyser_08": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 154,
+      "rawVisibleHeightPx": 194,
+      "frameWidthPx": 154,
+      "frameHeightPx": 194,
+      "targetVisibleWidthPx": 79,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.5155,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_geyser_09": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 156,
+      "rawVisibleHeightPx": 139,
+      "frameWidthPx": 156,
+      "frameHeightPx": 139,
+      "targetVisibleWidthPx": 112,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.7194,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_geyser_10": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 158,
+      "rawVisibleHeightPx": 91,
+      "frameWidthPx": 158,
+      "frameHeightPx": 91,
+      "targetVisibleWidthPx": 174,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 1.0989,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "sliding_gate_closed": {
+      "proportionToRoberio": 1.15,
+      "rawVisibleWidthPx": 342,
+      "rawVisibleHeightPx": 175,
+      "frameWidthPx": 360,
+      "frameHeightPx": 180,
+      "targetVisibleWidthPx": 387,
+      "targetVisibleHeightPx": 198,
+      "renderScale": 1.1314,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "sliding_gate_half": {
+      "proportionToRoberio": 1.15,
+      "rawVisibleWidthPx": 358,
+      "rawVisibleHeightPx": 173,
+      "frameWidthPx": 360,
+      "frameHeightPx": 180,
+      "targetVisibleWidthPx": 410,
+      "targetVisibleHeightPx": 198,
+      "renderScale": 1.1445,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "sliding_gate_open": {
+      "proportionToRoberio": 1.15,
+      "rawVisibleWidthPx": 334,
+      "rawVisibleHeightPx": 173,
+      "frameWidthPx": 360,
+      "frameHeightPx": 180,
+      "targetVisibleWidthPx": 382,
+      "targetVisibleHeightPx": 198,
+      "renderScale": 1.1445,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "sliding_gate_closed_02": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 355,
+      "rawVisibleHeightPx": 175,
+      "frameWidthPx": 360,
+      "frameHeightPx": 180,
+      "targetVisibleWidthPx": 203,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.5714,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "boom_gate_closed": {
+      "proportionToRoberio": 0.62,
+      "rawVisibleWidthPx": 196,
+      "rawVisibleHeightPx": 131,
+      "frameWidthPx": 216,
+      "frameHeightPx": 156,
+      "targetVisibleWidthPx": 160,
+      "targetVisibleHeightPx": 107,
+      "renderScale": 0.8168,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "boom_gate_rising_01": {
+      "proportionToRoberio": 0.62,
+      "rawVisibleWidthPx": 179,
+      "rawVisibleHeightPx": 129,
+      "frameWidthPx": 216,
+      "frameHeightPx": 156,
+      "targetVisibleWidthPx": 146,
+      "targetVisibleHeightPx": 105,
+      "renderScale": 0.8168,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "boom_gate_rising_02": {
+      "proportionToRoberio": 0.62,
+      "rawVisibleWidthPx": 177,
+      "rawVisibleHeightPx": 129,
+      "frameWidthPx": 216,
+      "frameHeightPx": 156,
+      "targetVisibleWidthPx": 145,
+      "targetVisibleHeightPx": 105,
+      "renderScale": 0.8168,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "boom_gate_open": {
+      "proportionToRoberio": 0.62,
+      "rawVisibleWidthPx": 65,
+      "rawVisibleHeightPx": 141,
+      "frameWidthPx": 216,
+      "frameHeightPx": 156,
+      "targetVisibleWidthPx": 53,
+      "targetVisibleHeightPx": 115,
+      "renderScale": 0.8168,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "retract_gate_01": {
+      "proportionToRoberio": 1.12,
+      "rawVisibleWidthPx": 201,
+      "rawVisibleHeightPx": 133,
+      "frameWidthPx": 212,
+      "frameHeightPx": 140,
+      "targetVisibleWidthPx": 292,
+      "targetVisibleHeightPx": 193,
+      "renderScale": 1.4511,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "retract_gate_02": {
+      "proportionToRoberio": 1.12,
+      "rawVisibleWidthPx": 200,
+      "rawVisibleHeightPx": 134,
+      "frameWidthPx": 212,
+      "frameHeightPx": 140,
+      "targetVisibleWidthPx": 288,
+      "targetVisibleHeightPx": 193,
+      "renderScale": 1.4403,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "retract_gate_03": {
+      "proportionToRoberio": 1.12,
+      "rawVisibleWidthPx": 191,
+      "rawVisibleHeightPx": 129,
+      "frameWidthPx": 212,
+      "frameHeightPx": 140,
+      "targetVisibleWidthPx": 286,
+      "targetVisibleHeightPx": 193,
+      "renderScale": 1.4961,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "retract_gate_04": {
+      "proportionToRoberio": 1.12,
+      "rawVisibleWidthPx": 196,
+      "rawVisibleHeightPx": 126,
+      "frameWidthPx": 212,
+      "frameHeightPx": 140,
+      "targetVisibleWidthPx": 300,
+      "targetVisibleHeightPx": 193,
+      "renderScale": 1.5317,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "retract_gate_05": {
+      "proportionToRoberio": 1.12,
+      "rawVisibleWidthPx": 189,
+      "rawVisibleHeightPx": 124,
+      "frameWidthPx": 212,
+      "frameHeightPx": 140,
+      "targetVisibleWidthPx": 294,
+      "targetVisibleHeightPx": 193,
+      "renderScale": 1.5565,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "guard_booth_intact": {
+      "proportionToRoberio": 1.35,
+      "rawVisibleWidthPx": 237,
+      "rawVisibleHeightPx": 183,
+      "frameWidthPx": 237,
+      "frameHeightPx": 183,
+      "targetVisibleWidthPx": 300,
+      "targetVisibleHeightPx": 232,
+      "renderScale": 1.2678,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "turnstile_01": {
+      "proportionToRoberio": 0.64,
+      "rawVisibleWidthPx": 154,
+      "rawVisibleHeightPx": 143,
+      "frameWidthPx": 154,
+      "frameHeightPx": 143,
+      "targetVisibleWidthPx": 118,
+      "targetVisibleHeightPx": 110,
+      "renderScale": 0.7692,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "turnstile_02": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 116,
+      "rawVisibleHeightPx": 141,
+      "frameWidthPx": 116,
+      "frameHeightPx": 141,
+      "targetVisibleWidthPx": 82,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.7092,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "turnstile_03": {
+      "proportionToRoberio": 0.64,
+      "rawVisibleWidthPx": 95,
+      "rawVisibleHeightPx": 140,
+      "frameWidthPx": 95,
+      "frameHeightPx": 140,
+      "targetVisibleWidthPx": 75,
+      "targetVisibleHeightPx": 110,
+      "renderScale": 0.7857,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "turnstile_04": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 96,
+      "rawVisibleHeightPx": 139,
+      "frameWidthPx": 96,
+      "frameHeightPx": 139,
+      "targetVisibleWidthPx": 69,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.7194,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "facade_plac_official": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 714,
+      "rawVisibleHeightPx": 376,
+      "frameWidthPx": 714,
+      "frameHeightPx": 376,
+      "targetVisibleWidthPx": 190,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.266,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "tree_urban_large": {
+      "proportionToRoberio": 1.65,
+      "rawVisibleWidthPx": 379,
+      "rawVisibleHeightPx": 235,
+      "frameWidthPx": 379,
+      "frameHeightPx": 235,
+      "targetVisibleWidthPx": 458,
+      "targetVisibleHeightPx": 284,
+      "renderScale": 1.2085,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "planter_bush_large": {
+      "proportionToRoberio": 0.92,
+      "rawVisibleWidthPx": 297,
+      "rawVisibleHeightPx": 223,
+      "frameWidthPx": 297,
+      "frameHeightPx": 223,
+      "targetVisibleWidthPx": 210,
+      "targetVisibleHeightPx": 158,
+      "renderScale": 0.7085,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "planter_square": {
+      "proportionToRoberio": 0.56,
+      "rawVisibleWidthPx": 93,
+      "rawVisibleHeightPx": 137,
+      "frameWidthPx": 93,
+      "frameHeightPx": 137,
+      "targetVisibleWidthPx": 65,
+      "targetVisibleHeightPx": 96,
+      "renderScale": 0.7007,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "planter_tall": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 85,
+      "rawVisibleHeightPx": 174,
+      "frameWidthPx": 85,
+      "frameHeightPx": 174,
+      "targetVisibleWidthPx": 49,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.5747,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "bench_wood": {
+      "proportionToRoberio": 0.46,
+      "rawVisibleWidthPx": 172,
+      "rawVisibleHeightPx": 110,
+      "frameWidthPx": 172,
+      "frameHeightPx": 110,
+      "targetVisibleWidthPx": 124,
+      "targetVisibleHeightPx": 79,
+      "renderScale": 0.7182,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "trash_bin_tall": {
+      "proportionToRoberio": 0.46,
+      "rawVisibleWidthPx": 71,
+      "rawVisibleHeightPx": 122,
+      "frameWidthPx": 71,
+      "frameHeightPx": 122,
+      "targetVisibleWidthPx": 46,
+      "targetVisibleHeightPx": 79,
+      "renderScale": 0.6475,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "street_lamp_single": {
+      "proportionToRoberio": 1.35,
+      "rawVisibleWidthPx": 68,
+      "rawVisibleHeightPx": 192,
+      "frameWidthPx": 68,
+      "frameHeightPx": 192,
+      "targetVisibleWidthPx": 82,
+      "targetVisibleHeightPx": 232,
+      "renderScale": 1.2083,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "wall_brick_fence_segment": {
+      "proportionToRoberio": 1.24,
+      "rawVisibleWidthPx": 111,
+      "rawVisibleHeightPx": 123,
+      "frameWidthPx": 111,
+      "frameHeightPx": 123,
+      "targetVisibleWidthPx": 192,
+      "targetVisibleHeightPx": 213,
+      "renderScale": 1.7317,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "traffic_cone": {
+      "proportionToRoberio": 0.34,
+      "rawVisibleWidthPx": 82,
+      "rawVisibleHeightPx": 98,
+      "frameWidthPx": 82,
+      "frameHeightPx": 98,
+      "targetVisibleWidthPx": 49,
+      "targetVisibleHeightPx": 58,
+      "renderScale": 0.5918,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "sawhorse_barrier": {
+      "proportionToRoberio": 0.48,
+      "rawVisibleWidthPx": 145,
+      "rawVisibleHeightPx": 89,
+      "frameWidthPx": 145,
+      "frameHeightPx": 89,
+      "targetVisibleWidthPx": 135,
+      "targetVisibleHeightPx": 83,
+      "renderScale": 0.9326,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "water_barrier_red": {
+      "proportionToRoberio": 0.46,
+      "rawVisibleWidthPx": 132,
+      "rawVisibleHeightPx": 84,
+      "frameWidthPx": 132,
+      "frameHeightPx": 84,
+      "targetVisibleWidthPx": 124,
+      "targetVisibleHeightPx": 79,
+      "renderScale": 0.9405,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "newspaper_stand": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 111,
+      "rawVisibleHeightPx": 65,
+      "frameWidthPx": 111,
+      "frameHeightPx": 65,
+      "targetVisibleWidthPx": 171,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 1.5385,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "metal_crowd_barrier": {
+      "proportionToRoberio": 0.54,
+      "rawVisibleWidthPx": 170,
+      "rawVisibleHeightPx": 95,
+      "frameWidthPx": 170,
+      "frameHeightPx": 95,
+      "targetVisibleWidthPx": 166,
+      "targetVisibleHeightPx": 93,
+      "renderScale": 0.9789,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "crate_wood_single": {
+      "proportionToRoberio": 0.42,
+      "rawVisibleWidthPx": 95,
+      "rawVisibleHeightPx": 82,
+      "frameWidthPx": 95,
+      "frameHeightPx": 82,
+      "targetVisibleWidthPx": 83,
+      "targetVisibleHeightPx": 72,
+      "renderScale": 0.878,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "cafe_table_umbrella": {
+      "proportionToRoberio": 0.94,
+      "rawVisibleWidthPx": 114,
+      "rawVisibleHeightPx": 116,
+      "frameWidthPx": 114,
+      "frameHeightPx": 116,
+      "targetVisibleWidthPx": 159,
+      "targetVisibleHeightPx": 162,
+      "renderScale": 1.3966,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "crate_pallet_stack": {
+      "proportionToRoberio": 0.5,
+      "rawVisibleWidthPx": 131,
+      "rawVisibleHeightPx": 144,
+      "frameWidthPx": 131,
+      "frameHeightPx": 144,
+      "targetVisibleWidthPx": 78,
+      "targetVisibleHeightPx": 86,
+      "renderScale": 0.5972,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "planter_hedge_long": {
+      "proportionToRoberio": 0.54,
+      "rawVisibleWidthPx": 233,
+      "rawVisibleHeightPx": 148,
+      "frameWidthPx": 233,
+      "frameHeightPx": 148,
+      "targetVisibleWidthPx": 146,
+      "targetVisibleHeightPx": 93,
+      "renderScale": 0.6284,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "wall_fence_pillar_segment": {
+      "proportionToRoberio": 1.18,
+      "rawVisibleWidthPx": 328,
+      "rawVisibleHeightPx": 158,
+      "frameWidthPx": 328,
+      "frameHeightPx": 158,
+      "targetVisibleWidthPx": 421,
+      "targetVisibleHeightPx": 203,
+      "renderScale": 1.2848,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "truck_delivery_plac": {
+      "proportionToRoberio": 1.16,
+      "rawVisibleWidthPx": 446,
+      "rawVisibleHeightPx": 190,
+      "frameWidthPx": 446,
+      "frameHeightPx": 190,
+      "targetVisibleWidthPx": 469,
+      "targetVisibleHeightPx": 200,
+      "renderScale": 1.0526,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "forklift_yellow": {
+      "proportionToRoberio": 0.94,
+      "rawVisibleWidthPx": 194,
+      "rawVisibleHeightPx": 145,
+      "frameWidthPx": 194,
+      "frameHeightPx": 145,
+      "targetVisibleWidthPx": 217,
+      "targetVisibleHeightPx": 162,
+      "renderScale": 1.1172,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "van_white_service": {
+      "proportionToRoberio": 1.06,
+      "rawVisibleWidthPx": 310,
+      "rawVisibleHeightPx": 153,
+      "frameWidthPx": 310,
+      "frameHeightPx": 153,
+      "targetVisibleWidthPx": 369,
+      "targetVisibleHeightPx": 182,
+      "renderScale": 1.1895,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "generator_industrial": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 191,
+      "rawVisibleHeightPx": 178,
+      "frameWidthPx": 191,
+      "frameHeightPx": 178,
+      "targetVisibleWidthPx": 107,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.5618,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "server_rack_unit": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 261,
+      "rawVisibleHeightPx": 176,
+      "frameWidthPx": 261,
+      "frameHeightPx": 176,
+      "targetVisibleWidthPx": 148,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.5682,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "car_suv_white": {
+      "proportionToRoberio": 0.98,
+      "rawVisibleWidthPx": 216,
+      "rawVisibleHeightPx": 106,
+      "frameWidthPx": 216,
+      "frameHeightPx": 106,
+      "targetVisibleWidthPx": 344,
+      "targetVisibleHeightPx": 169,
+      "renderScale": 1.5943,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "car_pickup_red": {
+      "proportionToRoberio": 0.94,
+      "rawVisibleWidthPx": 215,
+      "rawVisibleHeightPx": 95,
+      "frameWidthPx": 215,
+      "frameHeightPx": 95,
+      "targetVisibleWidthPx": 367,
+      "targetVisibleHeightPx": 162,
+      "renderScale": 1.7053,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "car_sedan_grey": {
+      "proportionToRoberio": 0.84,
+      "rawVisibleWidthPx": 171,
+      "rawVisibleHeightPx": 83,
+      "frameWidthPx": 171,
+      "frameHeightPx": 83,
+      "targetVisibleWidthPx": 297,
+      "targetVisibleHeightPx": 144,
+      "renderScale": 1.7349,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "speed_bump_asphalt": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 193,
+      "rawVisibleHeightPx": 86,
+      "frameWidthPx": 193,
+      "frameHeightPx": 86,
+      "targetVisibleWidthPx": 224,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 1.1628,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "cable_crater_open": {
+      "proportionToRoberio": 0.48,
+      "rawVisibleWidthPx": 231,
+      "rawVisibleHeightPx": 79,
+      "frameWidthPx": 231,
+      "frameHeightPx": 79,
+      "targetVisibleWidthPx": 243,
+      "targetVisibleHeightPx": 83,
+      "renderScale": 1.0506,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "manhole_open": {
+      "proportionToRoberio": 0.36,
+      "rawVisibleWidthPx": 182,
+      "rawVisibleHeightPx": 80,
+      "frameWidthPx": 182,
+      "frameHeightPx": 80,
+      "targetVisibleWidthPx": 141,
+      "targetVisibleHeightPx": 62,
+      "renderScale": 0.775,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "manhole_closed": {
+      "proportionToRoberio": 0.24,
+      "rawVisibleWidthPx": 65,
+      "rawVisibleHeightPx": 39,
+      "frameWidthPx": 65,
+      "frameHeightPx": 39,
+      "targetVisibleWidthPx": 68,
+      "targetVisibleHeightPx": 41,
+      "renderScale": 1.0513,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "blue_glitch_puddle": {
+      "proportionToRoberio": 0.3,
+      "rawVisibleWidthPx": 185,
+      "rawVisibleHeightPx": 61,
+      "frameWidthPx": 185,
+      "frameHeightPx": 61,
+      "targetVisibleWidthPx": 158,
+      "targetVisibleHeightPx": 52,
+      "renderScale": 0.8525,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "facade_plac_building": {
+      "proportionToRoberio": 1.68,
+      "rawVisibleWidthPx": 478,
+      "rawVisibleHeightPx": 204,
+      "frameWidthPx": 478,
+      "frameHeightPx": 204,
+      "targetVisibleWidthPx": 677,
+      "targetVisibleHeightPx": 289,
+      "renderScale": 1.4167,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "guardhouse_portaria": {
+      "proportionToRoberio": 1.38,
+      "rawVisibleWidthPx": 227,
+      "rawVisibleHeightPx": 204,
+      "frameWidthPx": 227,
+      "frameHeightPx": 204,
+      "targetVisibleWidthPx": 264,
+      "targetVisibleHeightPx": 237,
+      "renderScale": 1.1618,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "loading_dock_bay": {
+      "proportionToRoberio": 1.48,
+      "rawVisibleWidthPx": 299,
+      "rawVisibleHeightPx": 188,
+      "frameWidthPx": 299,
+      "frameHeightPx": 188,
+      "targetVisibleWidthPx": 406,
+      "targetVisibleHeightPx": 255,
+      "renderScale": 1.3564,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "security_bollard_tall": {
+      "proportionToRoberio": 0.56,
+      "rawVisibleWidthPx": 88,
+      "rawVisibleHeightPx": 176,
+      "frameWidthPx": 88,
+      "frameHeightPx": 176,
+      "targetVisibleWidthPx": 48,
+      "targetVisibleHeightPx": 96,
+      "renderScale": 0.5455,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "door_office_glass": {
+      "proportionToRoberio": 1.22,
+      "rawVisibleWidthPx": 76,
+      "rawVisibleHeightPx": 157,
+      "frameWidthPx": 76,
+      "frameHeightPx": 157,
+      "targetVisibleWidthPx": 102,
+      "targetVisibleHeightPx": 210,
+      "renderScale": 1.3376,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "facade_coffee_shop": {
+      "proportionToRoberio": 1.45,
+      "rawVisibleWidthPx": 188,
+      "rawVisibleHeightPx": 162,
+      "frameWidthPx": 188,
+      "frameHeightPx": 162,
+      "targetVisibleWidthPx": 289,
+      "targetVisibleHeightPx": 249,
+      "renderScale": 1.537,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "facade_modern_office": {
+      "proportionToRoberio": 1.62,
+      "rawVisibleWidthPx": 324,
+      "rawVisibleHeightPx": 168,
+      "frameWidthPx": 324,
+      "frameHeightPx": 168,
+      "targetVisibleWidthPx": 538,
+      "targetVisibleHeightPx": 279,
+      "renderScale": 1.6607,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "gate_arch_portaria": {
+      "proportionToRoberio": 1.52,
+      "rawVisibleWidthPx": 237,
+      "rawVisibleHeightPx": 152,
+      "frameWidthPx": 237,
+      "frameHeightPx": 152,
+      "targetVisibleWidthPx": 407,
+      "targetVisibleHeightPx": 261,
+      "renderScale": 1.7171,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "sign_estacionamento": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 194,
+      "rawVisibleHeightPx": 64,
+      "frameWidthPx": 194,
+      "frameHeightPx": 64,
+      "targetVisibleWidthPx": 303,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 1.5625,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "sign_carga_descarga": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 118,
+      "rawVisibleHeightPx": 72,
+      "frameWidthPx": 118,
+      "frameHeightPx": 72,
+      "targetVisibleWidthPx": 164,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 1.3889,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "sign_vaga_78": {
+      "proportionToRoberio": 0.42,
+      "rawVisibleWidthPx": 67,
+      "rawVisibleHeightPx": 61,
+      "frameWidthPx": 67,
+      "frameHeightPx": 61,
+      "targetVisibleWidthPx": 79,
+      "targetVisibleHeightPx": 72,
+      "renderScale": 1.1803,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "sign_vaga_79": {
+      "proportionToRoberio": 0.42,
+      "rawVisibleWidthPx": 67,
+      "rawVisibleHeightPx": 61,
+      "frameWidthPx": 67,
+      "frameHeightPx": 61,
+      "targetVisibleWidthPx": 79,
+      "targetVisibleHeightPx": 72,
+      "renderScale": 1.1803,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "sign_vaga_80": {
+      "proportionToRoberio": 0.42,
+      "rawVisibleWidthPx": 68,
+      "rawVisibleHeightPx": 61,
+      "frameWidthPx": 68,
+      "frameHeightPx": 61,
+      "targetVisibleWidthPx": 80,
+      "targetVisibleHeightPx": 72,
+      "renderScale": 1.1803,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "fence_brick_iron": {
+      "proportionToRoberio": 1.15,
+      "rawVisibleWidthPx": 183,
+      "rawVisibleHeightPx": 104,
+      "frameWidthPx": 183,
+      "frameHeightPx": 104,
+      "targetVisibleWidthPx": 348,
+      "targetVisibleHeightPx": 198,
+      "renderScale": 1.9038,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "fence_chain_segment": {
+      "proportionToRoberio": 1.12,
+      "rawVisibleWidthPx": 178,
+      "rawVisibleHeightPx": 112,
+      "frameWidthPx": 178,
+      "frameHeightPx": 112,
+      "targetVisibleWidthPx": 307,
+      "targetVisibleHeightPx": 193,
+      "renderScale": 1.7232,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "fence_iron_segment": {
+      "proportionToRoberio": 1.15,
+      "rawVisibleWidthPx": 171,
+      "rawVisibleHeightPx": 114,
+      "frameWidthPx": 171,
+      "frameHeightPx": 114,
+      "targetVisibleWidthPx": 297,
+      "targetVisibleHeightPx": 198,
+      "renderScale": 1.7368,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_crate_01": {
+      "proportionToRoberio": 0.42,
+      "rawVisibleWidthPx": 124,
+      "rawVisibleHeightPx": 112,
+      "frameWidthPx": 124,
+      "frameHeightPx": 112,
+      "targetVisibleWidthPx": 80,
+      "targetVisibleHeightPx": 72,
+      "renderScale": 0.6429,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_crate_02": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 124,
+      "rawVisibleHeightPx": 111,
+      "frameWidthPx": 124,
+      "frameHeightPx": 111,
+      "targetVisibleWidthPx": 112,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.9009,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_crate_03": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 133,
+      "rawVisibleHeightPx": 109,
+      "frameWidthPx": 133,
+      "frameHeightPx": 109,
+      "targetVisibleWidthPx": 122,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.9174,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_crate_04": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 135,
+      "rawVisibleHeightPx": 94,
+      "frameWidthPx": 135,
+      "frameHeightPx": 94,
+      "targetVisibleWidthPx": 144,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 1.0638,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_pallet_01": {
+      "proportionToRoberio": 0.46,
+      "rawVisibleWidthPx": 129,
+      "rawVisibleHeightPx": 108,
+      "frameWidthPx": 129,
+      "frameHeightPx": 108,
+      "targetVisibleWidthPx": 94,
+      "targetVisibleHeightPx": 79,
+      "renderScale": 0.7315,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_pallet_02": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 134,
+      "rawVisibleHeightPx": 104,
+      "frameWidthPx": 134,
+      "frameHeightPx": 104,
+      "targetVisibleWidthPx": 129,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.9615,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_pallet_03": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 137,
+      "rawVisibleHeightPx": 103,
+      "frameWidthPx": 137,
+      "frameHeightPx": 103,
+      "targetVisibleWidthPx": 133,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.9709,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_pallet_04": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 147,
+      "rawVisibleHeightPx": 83,
+      "frameWidthPx": 147,
+      "frameHeightPx": 83,
+      "targetVisibleWidthPx": 177,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 1.2048,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_barrel_red_01": {
+      "proportionToRoberio": 0.48,
+      "rawVisibleWidthPx": 87,
+      "rawVisibleHeightPx": 111,
+      "frameWidthPx": 87,
+      "frameHeightPx": 111,
+      "targetVisibleWidthPx": 65,
+      "targetVisibleHeightPx": 83,
+      "renderScale": 0.7477,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_barrel_red_02": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 87,
+      "rawVisibleHeightPx": 111,
+      "frameWidthPx": 87,
+      "frameHeightPx": 111,
+      "targetVisibleWidthPx": 78,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.9009,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_barrel_red_03": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 106,
+      "rawVisibleHeightPx": 115,
+      "frameWidthPx": 106,
+      "frameHeightPx": 115,
+      "targetVisibleWidthPx": 92,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.8696,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_barrel_red_04": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 128,
+      "rawVisibleHeightPx": 96,
+      "frameWidthPx": 128,
+      "frameHeightPx": 96,
+      "targetVisibleWidthPx": 133,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 1.0417,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_barrel_blue_01": {
+      "proportionToRoberio": 0.48,
+      "rawVisibleWidthPx": 84,
+      "rawVisibleHeightPx": 116,
+      "frameWidthPx": 84,
+      "frameHeightPx": 116,
+      "targetVisibleWidthPx": 60,
+      "targetVisibleHeightPx": 83,
+      "renderScale": 0.7155,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_barrel_blue_02": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 88,
+      "rawVisibleHeightPx": 105,
+      "frameWidthPx": 88,
+      "frameHeightPx": 105,
+      "targetVisibleWidthPx": 84,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.9524,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_barrel_blue_03": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 98,
+      "rawVisibleHeightPx": 114,
+      "frameWidthPx": 98,
+      "frameHeightPx": 114,
+      "targetVisibleWidthPx": 86,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.8772,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_barrel_blue_04": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 207,
+      "rawVisibleHeightPx": 99,
+      "frameWidthPx": 207,
+      "frameHeightPx": 99,
+      "targetVisibleWidthPx": 209,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 1.0101,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_boxes_01": {
+      "proportionToRoberio": 0.45,
+      "rawVisibleWidthPx": 126,
+      "rawVisibleHeightPx": 100,
+      "frameWidthPx": 126,
+      "frameHeightPx": 100,
+      "targetVisibleWidthPx": 97,
+      "targetVisibleHeightPx": 77,
+      "renderScale": 0.77,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_boxes_02": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 106,
+      "rawVisibleHeightPx": 103,
+      "frameWidthPx": 106,
+      "frameHeightPx": 103,
+      "targetVisibleWidthPx": 103,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.9709,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_boxes_03": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 125,
+      "rawVisibleHeightPx": 99,
+      "frameWidthPx": 125,
+      "frameHeightPx": 99,
+      "targetVisibleWidthPx": 126,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 1.0101,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_boxes_04": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 133,
+      "rawVisibleHeightPx": 82,
+      "frameWidthPx": 133,
+      "frameHeightPx": 82,
+      "targetVisibleWidthPx": 162,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 1.2195,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_case_01": {
+      "proportionToRoberio": 0.46,
+      "rawVisibleWidthPx": 127,
+      "rawVisibleHeightPx": 113,
+      "frameWidthPx": 127,
+      "frameHeightPx": 113,
+      "targetVisibleWidthPx": 89,
+      "targetVisibleHeightPx": 79,
+      "renderScale": 0.6991,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_case_02": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 115,
+      "rawVisibleHeightPx": 103,
+      "frameWidthPx": 115,
+      "frameHeightPx": 103,
+      "targetVisibleWidthPx": 112,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.9709,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_case_03": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 118,
+      "rawVisibleHeightPx": 103,
+      "frameWidthPx": 118,
+      "frameHeightPx": 103,
+      "targetVisibleWidthPx": 115,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.9709,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "destruct_case_04": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 152,
+      "rawVisibleHeightPx": 78,
+      "frameWidthPx": 152,
+      "frameHeightPx": 78,
+      "targetVisibleWidthPx": 195,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 1.2821,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_intact": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 240,
+      "rawVisibleHeightPx": 231,
+      "frameWidthPx": 240,
+      "frameHeightPx": 231,
+      "targetVisibleWidthPx": 104,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.4329,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_cracked": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 242,
+      "rawVisibleHeightPx": 236,
+      "frameWidthPx": 242,
+      "frameHeightPx": 236,
+      "targetVisibleWidthPx": 103,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.4237,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_gushing": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 241,
+      "rawVisibleHeightPx": 217,
+      "frameWidthPx": 241,
+      "frameHeightPx": 217,
+      "targetVisibleWidthPx": 111,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.4608,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hydrant_broken": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 258,
+      "rawVisibleHeightPx": 160,
+      "frameWidthPx": 258,
+      "frameHeightPx": 160,
+      "targetVisibleWidthPx": 161,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.625,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "car_sedan_dark": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 487,
+      "rawVisibleHeightPx": 287,
+      "frameWidthPx": 487,
+      "frameHeightPx": 287,
+      "targetVisibleWidthPx": 170,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.3484,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "car_sedan_silver": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 463,
+      "rawVisibleHeightPx": 282,
+      "frameWidthPx": 463,
+      "frameHeightPx": 282,
+      "targetVisibleWidthPx": 164,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.3546,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "trash_can_closed": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 127,
+      "rawVisibleHeightPx": 195,
+      "frameWidthPx": 127,
+      "frameHeightPx": 195,
+      "targetVisibleWidthPx": 65,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.5128,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "trash_can_full": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 121,
+      "rawVisibleHeightPx": 204,
+      "frameWidthPx": 121,
+      "frameHeightPx": 204,
+      "targetVisibleWidthPx": 59,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.4902,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "trash_can_small": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 122,
+      "rawVisibleHeightPx": 171,
+      "frameWidthPx": 122,
+      "frameHeightPx": 171,
+      "targetVisibleWidthPx": 71,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.5848,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "crate_wood_01": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 254,
+      "rawVisibleHeightPx": 239,
+      "frameWidthPx": 254,
+      "frameHeightPx": 239,
+      "targetVisibleWidthPx": 106,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.4184,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "crate_wood_02": {
+      "proportionToRoberio": 0.58,
+      "rawVisibleWidthPx": 223,
+      "rawVisibleHeightPx": 240,
+      "frameWidthPx": 223,
+      "frameHeightPx": 240,
+      "targetVisibleWidthPx": 93,
+      "targetVisibleHeightPx": 100,
+      "renderScale": 0.4167,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    }
+  },
+  "cropAuditSummary": {
+    "characterSheetsAudited": 10,
+    "oldRigidGridClippedCellsTotal": 60,
+    "newValleyAwareClippedCellsTotal": 0,
+    "propsAndGatesExtracted": 127
+  }
+}

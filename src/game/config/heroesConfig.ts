@@ -1,3 +1,5 @@
+import { WORLD_CHARACTER_SCALES } from './worldScaleConfig';
+
 export type HeroId = 'roberio' | 'carlos' | 'mark';
 
 export interface HeroAttributes {
@@ -75,10 +77,10 @@ export const HEROES_CONFIG: readonly HeroProfile[] = [
       attack3Damage: 38,
       jumpAttackDamage: 24,
       specialDamage: 44,
-      attackReachX: 96,
-      attackDepthY: 32,
-      specialRadiusX: 165,
-      specialRadiusY: 68
+      attackReachX: 112,
+      attackDepthY: 36,
+      specialRadiusX: 185,
+      specialRadiusY: 74
     },
     basicCombo: ['Soco Direto', 'Golpe de Teclado Mecânico', 'Impacto JAVA no chão'],
     specialMoveName: 'Stack Overflow',
@@ -90,7 +92,7 @@ export const HEROES_CONFIG: readonly HeroProfile[] = [
     atlasKey: 'hero_roberio_r03_atlas',
     atlasTexturePath: 'assets/processed/r03/heroes/hero_roberio_r03_atlas.png',
     atlasJsonPath: 'assets/processed/r03/heroes/hero_roberio_r03_atlas.json',
-    baseScale: 0.86,
+    baseScale: WORLD_CHARACTER_SCALES.roberio.renderScale,
     virtualOrigin: { x: 0.5, y: 1.0 }
   },
   {
@@ -107,11 +109,11 @@ export const HEROES_CONFIG: readonly HeroProfile[] = [
       speed: 5,
       reach: 3
     },
-    moveSpeedX: 315,
-    moveSpeedY: 222,
-    runSpeedX: 465,
-    runSpeedY: 318,
-    jumpVelocity: 545,
+    moveSpeedX: 325,
+    moveSpeedY: 228,
+    runSpeedX: 478,
+    runSpeedY: 326,
+    jumpVelocity: 565,
     combat: {
       maxHp: 110,
       attack1Damage: 13,
@@ -119,10 +121,10 @@ export const HEROES_CONFIG: readonly HeroProfile[] = [
       attack3Damage: 29,
       jumpAttackDamage: 20,
       specialDamage: 35,
-      attackReachX: 78,
-      attackDepthY: 28,
-      specialRadiusX: 190,
-      specialRadiusY: 54
+      attackReachX: 94,
+      attackDepthY: 32,
+      specialRadiusX: 205,
+      specialRadiusY: 60
     },
     basicCombo: ['Sequência relâmpago de socos', 'Gancho Elétrico', 'Voadora Dupla Python'],
     specialMoveName: 'Hotfix Relâmpago',
@@ -134,7 +136,7 @@ export const HEROES_CONFIG: readonly HeroProfile[] = [
     atlasKey: 'hero_carlos_r03_atlas',
     atlasTexturePath: 'assets/processed/r03/heroes/hero_carlos_r03_atlas.png',
     atlasJsonPath: 'assets/processed/r03/heroes/hero_carlos_r03_atlas.json',
-    baseScale: 0.86,
+    baseScale: WORLD_CHARACTER_SCALES.carlos.renderScale,
     virtualOrigin: { x: 0.5, y: 1.0 }
   },
   {
@@ -151,11 +153,11 @@ export const HEROES_CONFIG: readonly HeroProfile[] = [
       speed: 4,
       reach: 4
     },
-    moveSpeedX: 275,
-    moveSpeedY: 195,
-    runSpeedX: 405,
-    runSpeedY: 280,
-    jumpVelocity: 520,
+    moveSpeedX: 285,
+    moveSpeedY: 202,
+    runSpeedX: 418,
+    runSpeedY: 290,
+    jumpVelocity: 540,
     combat: {
       maxHp: 125,
       attack1Damage: 15,
@@ -163,10 +165,10 @@ export const HEROES_CONFIG: readonly HeroProfile[] = [
       attack3Damage: 33,
       jumpAttackDamage: 22,
       specialDamage: 38,
-      attackReachX: 108,
-      attackDepthY: 30,
-      specialRadiusX: 185,
-      specialRadiusY: 60
+      attackReachX: 122,
+      attackDepthY: 34,
+      specialRadiusX: 198,
+      specialRadiusY: 66
     },
     basicCombo: ['Golpe Preciso de Artes Marciais', 'Chute Frontal Técnico', 'Rajada JSON / API'],
     specialMoveName: 'Onda Sonora Bass',
@@ -178,7 +180,7 @@ export const HEROES_CONFIG: readonly HeroProfile[] = [
     atlasKey: 'hero_mark_r03_atlas',
     atlasTexturePath: 'assets/processed/r03/heroes/hero_mark_r03_atlas.png',
     atlasJsonPath: 'assets/processed/r03/heroes/hero_mark_r03_atlas.json',
-    baseScale: 0.86,
+    baseScale: WORLD_CHARACTER_SCALES.mark.renderScale,
     virtualOrigin: { x: 0.5, y: 1.0 }
   }
 ] as const;

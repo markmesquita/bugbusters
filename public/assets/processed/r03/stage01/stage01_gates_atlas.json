@@ -4,319 +4,371 @@
       "frame": {
         "x": 8,
         "y": 8,
-        "w": 342,
-        "h": 182
+        "w": 360,
+        "h": 180
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 342,
-        "h": 182
+        "w": 360,
+        "h": 180
       },
       "sourceSize": {
-        "w": 342,
-        "h": 182
+        "w": 360,
+        "h": 180
       },
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 342,
+        "h": 175
       }
     },
     "sliding_gate_half": {
       "frame": {
-        "x": 358,
+        "x": 376,
         "y": 8,
-        "w": 359,
-        "h": 182
+        "w": 360,
+        "h": 180
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 359,
-        "h": 182
+        "w": 360,
+        "h": 180
       },
       "sourceSize": {
-        "w": 359,
-        "h": 182
+        "w": 360,
+        "h": 180
       },
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 358,
+        "h": 173
       }
     },
     "sliding_gate_open": {
       "frame": {
-        "x": 725,
+        "x": 744,
         "y": 8,
-        "w": 334,
-        "h": 182
+        "w": 360,
+        "h": 180
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 334,
-        "h": 182
+        "w": 360,
+        "h": 180
       },
       "sourceSize": {
-        "w": 334,
-        "h": 182
+        "w": 360,
+        "h": 180
       },
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 334,
+        "h": 173
       }
     },
     "sliding_gate_closed_02": {
       "frame": {
-        "x": 1067,
+        "x": 1112,
         "y": 8,
-        "w": 355,
-        "h": 182
+        "w": 360,
+        "h": 180
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 355,
-        "h": 182
+        "w": 360,
+        "h": 180
       },
       "sourceSize": {
-        "w": 355,
-        "h": 182
+        "w": 360,
+        "h": 180
       },
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 355,
+        "h": 175
       }
     },
     "boom_gate_closed": {
       "frame": {
-        "x": 1430,
+        "x": 1480,
         "y": 8,
-        "w": 198,
-        "h": 148
+        "w": 216,
+        "h": 156
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 198,
-        "h": 148
+        "w": 216,
+        "h": 156
       },
       "sourceSize": {
-        "w": 198,
-        "h": 148
+        "w": 216,
+        "h": 156
       },
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 196,
+        "h": 131
       }
     },
     "boom_gate_rising_01": {
       "frame": {
-        "x": 1636,
+        "x": 1704,
         "y": 8,
-        "w": 182,
-        "h": 148
+        "w": 216,
+        "h": 156
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 182,
-        "h": 148
+        "w": 216,
+        "h": 156
       },
       "sourceSize": {
-        "w": 182,
-        "h": 148
+        "w": 216,
+        "h": 156
       },
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 179,
+        "h": 129
       }
     },
     "boom_gate_rising_02": {
       "frame": {
-        "x": 1826,
-        "y": 8,
-        "w": 177,
-        "h": 148
+        "x": 8,
+        "y": 196,
+        "w": 216,
+        "h": 156
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 177,
-        "h": 148
+        "w": 216,
+        "h": 156
       },
       "sourceSize": {
-        "w": 177,
-        "h": 148
+        "w": 216,
+        "h": 156
       },
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 177,
+        "h": 129
       }
     },
     "boom_gate_open": {
       "frame": {
-        "x": 8,
-        "y": 198,
-        "w": 267,
-        "h": 148
+        "x": 232,
+        "y": 196,
+        "w": 216,
+        "h": 156
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 267,
-        "h": 148
+        "w": 216,
+        "h": 156
       },
       "sourceSize": {
-        "w": 267,
-        "h": 148
+        "w": 216,
+        "h": 156
       },
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 65,
+        "h": 141
       }
     },
     "retract_gate_01": {
       "frame": {
-        "x": 283,
-        "y": 198,
-        "w": 200,
-        "h": 138
+        "x": 456,
+        "y": 196,
+        "w": 212,
+        "h": 140
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 200,
-        "h": 138
+        "w": 212,
+        "h": 140
       },
       "sourceSize": {
-        "w": 200,
-        "h": 138
+        "w": 212,
+        "h": 140
       },
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 201,
+        "h": 133
       }
     },
     "retract_gate_02": {
       "frame": {
-        "x": 491,
-        "y": 198,
-        "w": 198,
-        "h": 138
+        "x": 676,
+        "y": 196,
+        "w": 212,
+        "h": 140
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 198,
-        "h": 138
+        "w": 212,
+        "h": 140
       },
       "sourceSize": {
-        "w": 198,
-        "h": 138
+        "w": 212,
+        "h": 140
       },
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 200,
+        "h": 134
       }
     },
     "retract_gate_03": {
       "frame": {
-        "x": 697,
-        "y": 198,
-        "w": 191,
-        "h": 138
+        "x": 896,
+        "y": 196,
+        "w": 212,
+        "h": 140
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 191,
-        "h": 138
+        "w": 212,
+        "h": 140
       },
       "sourceSize": {
-        "w": 191,
-        "h": 138
+        "w": 212,
+        "h": 140
       },
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 191,
+        "h": 129
       }
     },
     "retract_gate_04": {
       "frame": {
-        "x": 896,
-        "y": 198,
-        "w": 195,
-        "h": 138
+        "x": 1116,
+        "y": 196,
+        "w": 212,
+        "h": 140
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 195,
-        "h": 138
+        "w": 212,
+        "h": 140
       },
       "sourceSize": {
-        "w": 195,
-        "h": 138
+        "w": 212,
+        "h": 140
       },
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 196,
+        "h": 126
       }
     },
     "retract_gate_05": {
       "frame": {
-        "x": 1099,
-        "y": 198,
-        "w": 188,
-        "h": 138
+        "x": 1336,
+        "y": 196,
+        "w": 212,
+        "h": 140
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 188,
-        "h": 138
+        "w": 212,
+        "h": 140
       },
       "sourceSize": {
-        "w": 188,
-        "h": 138
+        "w": 212,
+        "h": 140
       },
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 189,
+        "h": 124
       }
     },
     "guard_booth_intact": {
       "frame": {
-        "x": 1295,
-        "y": 198,
-        "w": 233,
+        "x": 1556,
+        "y": 196,
+        "w": 237,
         "h": 183
       },
       "rotated": false,
@@ -324,123 +376,143 @@
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 233,
+        "w": 237,
         "h": 183
       },
       "sourceSize": {
-        "w": 233,
+        "w": 237,
         "h": 183
       },
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 237,
+        "h": 183
       }
     },
     "turnstile_01": {
       "frame": {
-        "x": 1536,
-        "y": 198,
-        "w": 147,
-        "h": 148
+        "x": 1801,
+        "y": 196,
+        "w": 154,
+        "h": 143
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 147,
-        "h": 148
+        "w": 154,
+        "h": 143
       },
       "sourceSize": {
-        "w": 147,
-        "h": 148
+        "w": 154,
+        "h": 143
       },
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 154,
+        "h": 143
       }
     },
     "turnstile_02": {
       "frame": {
-        "x": 1691,
-        "y": 198,
-        "w": 115,
-        "h": 148
+        "x": 8,
+        "y": 387,
+        "w": 116,
+        "h": 141
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 115,
-        "h": 148
+        "w": 116,
+        "h": 141
       },
       "sourceSize": {
-        "w": 115,
-        "h": 148
+        "w": 116,
+        "h": 141
       },
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 116,
+        "h": 141
       }
     },
     "turnstile_03": {
       "frame": {
-        "x": 1814,
-        "y": 198,
-        "w": 96,
-        "h": 148
+        "x": 132,
+        "y": 387,
+        "w": 95,
+        "h": 140
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 96,
-        "h": 148
+        "w": 95,
+        "h": 140
       },
       "sourceSize": {
-        "w": 96,
-        "h": 148
+        "w": 95,
+        "h": 140
       },
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 95,
+        "h": 140
       }
     },
     "turnstile_04": {
       "frame": {
-        "x": 1918,
-        "y": 198,
-        "w": 93,
-        "h": 148
+        "x": 235,
+        "y": 387,
+        "w": 96,
+        "h": 139
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 93,
-        "h": 148
+        "w": 96,
+        "h": 139
       },
       "sourceSize": {
-        "w": 93,
-        "h": 148
+        "w": 96,
+        "h": 139
       },
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 96,
+        "h": 139
       }
     }
   },
   "meta": {
-    "app": "BUGBUSTERS-R03-Pipeline",
-    "version": "3.0.0",
+    "app": "BUGBUSTERS-R03-C1-Pipeline",
+    "version": "3.1.0",
     "image": "stage01_gates_atlas.png",
     "format": "RGBA8888",
     "size": {
-      "w": 2019,
-      "h": 389
+      "w": 1963,
+      "h": 536
     },
     "scale": "1"
   }

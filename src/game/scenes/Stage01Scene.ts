@@ -2,6 +2,11 @@ import Phaser from 'phaser';
 import { GAME_RESOLUTION, SCENE_KEYS } from '../config/constants';
 import { getHeroProfile, HeroId } from '../config/heroesConfig';
 import {
+  HERO_REFERENCE_VISIBLE_HEIGHT_PX,
+  WORLD_CHARACTER_SCALES,
+  WORLD_OBJECT_SCALES
+} from '../config/worldScaleConfig';
+import {
   HeroAnimationState,
   HERO_ANIMATION_REGISTRY
 } from '../animations/HeroAnimationRegistry';
@@ -110,6 +115,10 @@ export class Stage01Scene extends Phaser.Scene {
   private inspectorMissingText!: Phaser.GameObjects.Text;
   private inspectorFrameStripTexts: Phaser.GameObjects.Text[] = [];
 
+  // Prancha Comparativa de Escala (Seção 5 — 19 elementos sobre o mesmo plano de referência)
+  private scaleBoardContainer!: Phaser.GameObjects.Container;
+  private scaleBoardOpen = false;
+
   constructor() {
     super({ key: SCENE_KEYS.STAGE_01 });
   }
@@ -150,13 +159,13 @@ export class Stage01Scene extends Phaser.Scene {
     this.npcSupport = new NpcSupportSystem(this);
 
     const worldW = this.mapSystem.mapData.dimensions.authoredWorldWidth;
-    this.setArenaBounds(0, 1820); // Bloqueado na Zona 1 até concluir os confrontos obrigatórios
+    this.setArenaBounds(0, 2050); // Bloqueado na Zona 1 até concluir os confrontos obrigatórios
 
-    // Configura estado inicial dos portões dinâmicos
-    this.mapSystem.setGateOpen('gate_zone1_barrier', false);
-    this.mapSystem.setGateOpen('gate_zone2_boom', false);
-    this.mapSystem.setGateOpen('gate_zone3_arena', true); // Aberto para permitir entrada na arena
-    this.mapSystem.setGateOpen('gate_stage01_exit', false);
+    // Configura estado inicial imediato dos portões dinâmicos (CLOSED / OPEN)
+    this.mapSystem.setGateOpen('gate_zone1_barrier', false, true);
+    this.mapSystem.setGateOpen('gate_zone2_boom', false, true);
+    this.mapSystem.setGateOpen('gate_zone3_arena', true, true); // Aberto para permitir entrada na arena
+    this.mapSystem.setGateOpen('gate_stage01_exit', false, true);
 
     this.cameras.main.setBackgroundColor('#090d16');
     this.cameras.main.setBounds(0, 0, worldW, H);
@@ -175,12 +184,19 @@ export class Stage01Scene extends Phaser.Scene {
       state.playerName
     );
     this.hero.setDebugEnabled(false);
+    this.hero.onFallIntoHazard = (haz, dmg) => {
+      this.showEventBanner(
+        `⚠️ QUEDA AMBIENTAL: ${haz.label.toUpperCase()}!`,
+        `Você sofreu -${dmg} HP e retornou à posição segura (${haz.safeRespawn.x}, ${haz.safeRespawn.y})! Salte (ESPAÇO) para transpor buracos!`,
+        3200
+      );
+    };
 
     // Itens iniciais estrategicamente posicionados no cenário
-    this.spawnCollectible('MOEDA_ALADA', 520, 560);
-    this.spawnCollectible('MOEDA_ALADA', 1240, 615);
-    this.spawnCollectible('MOEDA_ALADA', 2240, 535);
-    this.spawnCollectible('CAFE_EXPRESSO', 3880, 585);
+    this.spawnCollectible('MOEDA_ALADA', 510, 548);
+    this.spawnCollectible('MOEDA_ALADA', 1420, 620);
+    this.spawnCollectible('MOEDA_ALADA', 2360, 530);
+    this.spawnCollectible('CAFE_EXPRESSO', 4320, 590);
 
     this.updateHorizontalCamera(true);
 
@@ -195,12 +211,16 @@ export class Stage01Scene extends Phaser.Scene {
       state.touchControlsVisible
     );
 
-    // 4. Camadas de Depuração (F3 = Colisões/Área Caminhável | TAB = Inspetor de Frames) — ocultas por padrão
+    // 4. Camadas de Depuração (F3 = Colisões | F4 = Prancha Comparativa de Escala | TAB = Inspetor)
     this.createExplicitDebugHud();
     this.createHeroTechnicalInspector();
+    this.createScaleCalibrationBoard();
 
     this.input.keyboard?.on('keydown-F3', () => {
       this.toggleWorldDebugMode();
+    });
+    this.input.keyboard?.on('keydown-F4', () => {
+      this.toggleScaleCalibrationBoard();
     });
 
     // Atalhos de troca de herói (1/2/3) e reinício rápido (R)
@@ -274,6 +294,8 @@ export class Stage01Scene extends Phaser.Scene {
         heroX: Math.round(this.hero.groundX),
         heroY: Math.round(this.hero.groundY),
         heroZ: Math.round(this.hero.jumpHeightZ),
+        heroFallingInHazard: this.hero.isFallingInHazard,
+        heroFallCount: this.hero.fallCount,
         hp: this.hero.hp,
         maxHp: this.hero.maxHp,
         score: this.score,
@@ -290,10 +312,16 @@ export class Stage01Scene extends Phaser.Scene {
         zone: this.mapSystem.getZoneAtX(this.hero.groundX).name,
         gates: {
           zone1: this.mapSystem.isGateOpen('gate_zone1_barrier'),
+          zone1State: this.mapSystem.getGateState('gate_zone1_barrier'),
           zone2: this.mapSystem.isGateOpen('gate_zone2_boom'),
+          zone2State: this.mapSystem.getGateState('gate_zone2_boom'),
           zone3Arena: this.mapSystem.isGateOpen('gate_zone3_arena'),
-          exit: this.mapSystem.isGateOpen('gate_stage01_exit')
+          zone3ArenaState: this.mapSystem.getGateState('gate_zone3_arena'),
+          exit: this.mapSystem.isGateOpen('gate_stage01_exit'),
+          exitState: this.mapSystem.getGateState('gate_stage01_exit')
         },
+        debugEnabled: this.debugOverlayEnabled,
+        scaleBoardOpen: this.scaleBoardOpen,
         pauseOpen: this.pauseOpen,
         victoryOpen: this.victoryOpen,
         gameOverOpen: this.gameOverOpen
@@ -301,8 +329,8 @@ export class Stage01Scene extends Phaser.Scene {
       switchHero: (id: HeroId) => this.switchHeroInPlace(id),
       teleportHero: (x: number, y: number) => {
         const clamped = this.mapSystem.resolveHeroMovement(
-          this.hero.groundX,
-          this.hero.groundY,
+          x,
+          y,
           x,
           y,
           HERO_FOOT_BOX.WIDTH,
@@ -314,16 +342,39 @@ export class Stage01Scene extends Phaser.Scene {
         this.hero.syncTransforms();
         this.updateHorizontalCamera(true);
       },
-      setHeroPositionRaw: (x: number, y: number) => {
-        this.hero.groundX = x;
-        this.hero.groundY = y;
-        this.hero.syncTransforms();
-        this.updateHorizontalCamera(true);
+      setArenaBoundsForTest: (minX: number, maxX: number) => {
+        this.setArenaBounds(minX, maxX);
+      },
+      setGateOpenForTest: (gateId: string, open: boolean, immediate = false) => {
+        this.mapSystem.setGateOpen(gateId, open, immediate);
+      },
+      setVirtualControls: (opts: {
+        left?: boolean;
+        right?: boolean;
+        up?: boolean;
+        down?: boolean;
+        run?: boolean;
+        jump?: boolean;
+        attack?: boolean;
+        special?: boolean;
+      }) => {
+        const ts = this.inputAdapter.touchSource;
+        ts.setCommandState('MOVE_LEFT', Boolean(opts.left));
+        ts.setCommandState('MOVE_RIGHT', Boolean(opts.right));
+        ts.setCommandState('MOVE_UP', Boolean(opts.up));
+        ts.setCommandState('MOVE_DOWN', Boolean(opts.down));
+        ts.setCommandState('RUN', Boolean(opts.run));
+        ts.setCommandState('JUMP', Boolean(opts.jump));
+        ts.setCommandState('ATTACK', Boolean(opts.attack));
+        ts.setCommandState('SPECIAL', Boolean(opts.special));
+      },
+      clearVirtualControls: () => {
+        this.inputAdapter.touchSource.clearAll();
       },
       damageAllEnemies: (dmg: number) => {
         for (const enemy of this.enemies) {
           if (!enemy.isDead) {
-            enemy.applyDamage(dmg, 40, false);
+            enemy.applyDamage(dmg, 40, false, this.mapSystem);
             if (enemy.isDead) {
               this.defeatedEnemiesCount += 1;
               this.addComboAndScore(enemy.profile.scoreValue);
@@ -333,7 +384,7 @@ export class Stage01Scene extends Phaser.Scene {
       },
       damageBoss: (dmg: number) => {
         if (this.boss && !this.boss.isDefeated) {
-          this.boss.applyDamage(dmg, 30);
+          this.boss.applyDamage(dmg, 30, this.mapSystem);
           this.addComboAndScore(60);
         }
       },
@@ -345,6 +396,23 @@ export class Stage01Scene extends Phaser.Scene {
       },
       triggerGameOverTest: (reason = 'Simulação de auditoria PO') => {
         this.triggerGameOver(reason);
+      },
+      toggleDebugF3: (force?: boolean) => {
+        if (force !== undefined && this.debugOverlayEnabled !== force) {
+          this.toggleWorldDebugMode();
+        } else if (force === undefined) {
+          this.toggleWorldDebugMode();
+        }
+      },
+      toggleScaleBoard: (force?: boolean) => {
+        this.toggleScaleCalibrationBoard(force);
+      },
+      stepSceneMs: (ms: number) => {
+        const steps = Math.max(1, Math.round(ms / 16.67));
+        for (let i = 0; i < steps; i++) {
+          this.time.now += 16.67;
+          this.update(this.time.now, 16.67);
+        }
       },
       restartStage: () => this.restartStageCleanly()
     };
@@ -368,6 +436,35 @@ export class Stage01Scene extends Phaser.Scene {
         const next = sessionState.toggleTouchControls();
         this.virtualPad.setVisible(next);
       }
+    });
+    this.syncTopHudMetrics();
+  }
+
+  private syncTopHudMetrics(): void {
+    if (!this.topBar || !this.hero) return;
+    const showGo =
+      this.progressionState === 'ZONE1_EXPLORE' ||
+      this.progressionState === 'ZONE1_CLEARED' ||
+      this.progressionState === 'ZONE2_ENTRY' ||
+      this.progressionState === 'ZONE3_UNLOCKED' ||
+      this.progressionState === 'STAGE_VICTORY';
+
+    this.topBar.updateGameplayMetrics({
+      hp: this.hero.hp,
+      maxHp: this.hero.maxHp,
+      score: this.score,
+      comboCount: this.comboCount,
+      sprintRemainingSec: this.sprintRemainingSec,
+      sprintClockFrozen: this.sprintFreezeRemainingMs > 0,
+      showGoArrow: showGo,
+      goPromptText:
+        this.progressionState === 'STAGE_VICTORY'
+          ? 'Saída Liberada!'
+          : 'Avance pela pista ➔',
+      bossVisible: Boolean(this.boss && !this.boss.isDefeated),
+      bossName: 'CAPITÃO TIMEOUT',
+      bossHp: this.boss?.hp ?? 0,
+      bossMaxHp: this.boss?.maxHp ?? 320
     });
   }
 
@@ -631,44 +728,46 @@ export class Stage01Scene extends Phaser.Scene {
     // 1. Exploração da Zona 1 -> Confronto 1 (Bueiros de fibra óptica da Cafeteria)
     if (
       this.progressionState === 'ZONE1_EXPLORE' &&
-      hx >= 420 &&
+      hx >= 440 &&
       !this.triggeredEvents.has('z1_wave1')
     ) {
       this.triggeredEvents.add('z1_wave1');
       this.advanceProgressionTo('ZONE1_COMBAT');
-      this.setArenaBounds(80, 1480);
+      this.setArenaBounds(80, 1580);
 
-      this.spawnEnemyFromManhole('SYNTAX_BUG', 720, 560);
-      this.spawnEnemyFromManhole('SYNTAX_BUG', 860, 625);
-      this.spawnEnemyFromManhole('HTTP_400', 960, 580);
+      this.spawnEnemyFromManhole('SYNTAX_BUG', 820, 560);
+      this.spawnEnemyFromManhole('SYNTAX_BUG', 940, 628);
+      this.spawnEnemyFromManhole('HTTP_400', 1080, 585);
 
       this.showEventBanner(
         '⚠️ SURTO NO BUEIRO DE FIBRA ÓPTICA!',
-        'Bugs de Sintaxe e Erros 400 emergiram no calçadão! Derrote todos para avançar!',
+        'Bugs de Sintaxe e Erros 400 emergiram no calçadão! Cuidado com o bueiro aberto!',
         3000
       );
+      return;
     }
 
-    // 2. Segunda onda da Zona 1 (Calçadão leste + Hidrante)
+    // 2. Segunda onda da Zona 1 (Calçadão leste + Hidrante em frente à Sede PLAC)
     if (
       this.progressionState === 'ZONE1_COMBAT' &&
       this.triggeredEvents.has('z1_wave1') &&
       !this.triggeredEvents.has('z1_wave2') &&
-      (aliveEnemies === 0 || hx >= 1060)
+      (aliveEnemies === 0 || hx >= 1180)
     ) {
       this.triggeredEvents.add('z1_wave2');
-      this.setArenaBounds(420, 1820);
+      this.setArenaBounds(420, 2040);
 
-      this.spawnEnemyFromManhole('SYNTAX_BUG', 1320, 550);
-      this.spawnEnemyFromManhole('SYNTAX_BUG', 1460, 635);
-      this.spawnEnemyFromManhole('HTTP_400', 1580, 565);
-      this.spawnEnemyFromManhole('HTTP_400', 1660, 620);
+      this.spawnEnemyFromManhole('SYNTAX_BUG', 1440, 550);
+      this.spawnEnemyFromManhole('SYNTAX_BUG', 1580, 635);
+      this.spawnEnemyFromManhole('HTTP_400', 1720, 565);
+      this.spawnEnemyFromManhole('HTTP_400', 1820, 620);
 
       this.showEventBanner(
-        '⚠️ REFORÇOS NO CALÇADÃO LESTE!',
+        '⚠️ REFORÇOS EM FRENTE À SEDE PLAC!',
         'Dica: Quebre o hidrante vermelho para lançar um gêiser de água contra os inimigos!',
         3000
       );
+      return;
     }
 
     // 3. Liberação da Zona 1 -> Abre Barreira para o Estacionamento (Zona 2)
@@ -679,46 +778,48 @@ export class Stage01Scene extends Phaser.Scene {
     ) {
       this.advanceProgressionTo('ZONE1_CLEARED');
       this.mapSystem.setGateOpen('gate_zone1_barrier', true);
-      this.setArenaBounds(0, 3680);
+      this.setArenaBounds(0, 4240);
       this.showEventBanner(
         '✅ ZONA 1 LIBERADA!',
-        'A barreira do Estacionamento foi aberta! Siga a seta GO! ➔',
+        'O portão deslizante do Estacionamento está abrindo! Siga a seta GO! ➔',
         2800
       );
+      return;
     }
 
     // 4. Entrada na Zona 2 (Estacionamento)
-    if (this.progressionState === 'ZONE1_CLEARED' && hx >= 1850) {
+    if (this.progressionState === 'ZONE1_CLEARED' && hx >= 2080) {
       this.advanceProgressionTo('ZONE2_ENTRY');
       this.showEventBanner(
         'ZONA 2: ESTACIONAMENTO & SERVIÇOS',
-        'Contorne os veículos estacionados pelas faixas superior e inferior da pista!',
+        'Contorne os veículos pelas faixas superior e inferior e salte sobre as crateras!',
         2800
       );
+      return;
     }
 
     // 5. Evento Obrigatório de João (Client) + Mudança de Escopo
     if (
       (this.progressionState === 'ZONE2_ENTRY' || this.progressionState === 'ZONE1_CLEARED') &&
-      hx >= 2080 &&
+      hx >= 2260 &&
       !this.triggeredEvents.has('z2_joao_event')
     ) {
       this.triggeredEvents.add('z2_joao_event');
       this.advanceProgressionTo('ZONE2_JOAO_EVENT');
-      this.setArenaBounds(1800, 3380);
+      this.setArenaBounds(2020, 3680);
 
       this.npcSupport.triggerJoaoScopeStorm(
-        2420,
-        560,
+        2640,
+        545,
         (projCfg) => this.spawnProjectile(projCfg),
         () => {
           if (this.progressionState === 'ZONE2_JOAO_EVENT') {
             this.advanceProgressionTo('ZONE2_COMBAT');
           }
-          this.spawnEnemyFromManhole('SYNTAX_BUG', 2260, 540);
-          this.spawnEnemyFromManhole('SYNTAX_BUG', 2480, 645);
-          this.spawnEnemyFromManhole('REQ_SPAMMER', 2620, 560);
-          this.spawnEnemyFromManhole('HTTP_400', 2740, 625);
+          this.spawnEnemyFromManhole('SYNTAX_BUG', 2420, 528);
+          this.spawnEnemyFromManhole('SYNTAX_BUG', 2680, 648);
+          this.spawnEnemyFromManhole('REQ_SPAMMER', 2980, 548);
+          this.spawnEnemyFromManhole('HTTP_400', 3120, 632);
         }
       );
 
@@ -727,6 +828,7 @@ export class Stage01Scene extends Phaser.Scene {
         'Desvie dos Balões de Escopo atordoantes! Novos bugs e Spammers surgiram no pátio!',
         3500
       );
+      return;
     }
 
     // 6. Suporte Obrigatório de Renata (AM) + Onda Final do Estacionamento
@@ -735,15 +837,15 @@ export class Stage01Scene extends Phaser.Scene {
       this.triggeredEvents.has('z2_joao_event') &&
       !this.triggeredEvents.has('z2_renata_support') &&
       !this.npcSupport.joaoActive &&
-      ((aliveEnemies === 0 && this.defeatedEnemiesCount >= 9) || hx >= 2850)
+      ((aliveEnemies === 0 && this.defeatedEnemiesCount >= 9) || hx >= 3180)
     ) {
       this.triggeredEvents.add('z2_renata_support');
       this.advanceProgressionTo('ZONE2_RENATA_SUPPORT');
-      this.setArenaBounds(2150, 3680);
+      this.setArenaBounds(2450, 4240);
 
       this.npcSupport.triggerRenataKanbanSupport(
-        2960,
-        560,
+        3360,
+        540,
         (itemType, cx, cy) => this.spawnCollectible(itemType, cx, cy),
         () => {
           // Callback após encerramento da animação da Renata
@@ -751,16 +853,17 @@ export class Stage01Scene extends Phaser.Scene {
       );
 
       // Segunda onda do estacionamento (Spammers de Requisição + HTTP 400)
-      this.spawnEnemyFromManhole('REQ_SPAMMER', 3220, 545);
-      this.spawnEnemyFromManhole('REQ_SPAMMER', 3420, 635);
-      this.spawnEnemyFromManhole('HTTP_400', 3320, 590);
-      this.spawnEnemyFromManhole('SYNTAX_BUG', 3140, 640);
+      this.spawnEnemyFromManhole('REQ_SPAMMER', 3680, 628);
+      this.spawnEnemyFromManhole('REQ_SPAMMER', 3920, 638);
+      this.spawnEnemyFromManhole('HTTP_400', 3840, 608);
+      this.spawnEnemyFromManhole('SYNTAX_BUG', 3620, 645);
 
       this.showEventBanner(
         '☕ SUPORTE DA RENATA (AM): CAFÉ EXPRESSO!',
         'Renata apresentou o Kanban e entregou Cafés Expressos (+35% HP)! Limpe o pátio!',
         3500
       );
+      return;
     }
 
     // 7. Liberação da Cancela da Zona 3 (Portaria Principal)
@@ -778,12 +881,13 @@ export class Stage01Scene extends Phaser.Scene {
         'Avance para a Zona 3: Portaria Principal da PLAC! GO! ➔',
         3000
       );
+      return;
     }
 
     // 8. Entrada na Arena da Portaria Principal -> Fechamento do Portão e Apresentação do Capitão Timeout
     if (
       this.progressionState === 'ZONE3_UNLOCKED' &&
-      hx >= 3840 &&
+      hx >= 4320 &&
       !this.triggeredEvents.has('z3_entry')
     ) {
       this.triggeredEvents.add('z3_entry');
@@ -793,24 +897,33 @@ export class Stage01Scene extends Phaser.Scene {
     if (
       (this.progressionState === 'ZONE3_ARENA_ENTRY' ||
         this.progressionState === 'ZONE3_UNLOCKED') &&
-      hx >= 4040 &&
+      hx >= 4620 &&
       !this.triggeredEvents.has('z3_boss_spawn')
     ) {
       this.triggeredEvents.add('z3_boss_spawn');
       this.advanceProgressionTo('BOSS_INTRO');
 
-      // Bloqueia o portão principal atrás do herói e trava a câmera na Arena
+      // Bloqueia o portão principal atrás do herói e ejeta qualquer sobreposição com a estrutura
       this.mapSystem.setGateOpen('gate_zone3_arena', false);
-      this.setArenaBounds(3820, this.mapSystem.mapData.dimensions.authoredWorldWidth);
+      const safeHero = this.mapSystem.ejectFromClosingGateIfOverlapping(
+        'gate_zone3_arena',
+        this.hero.groundX,
+        this.hero.groundY,
+        HERO_FOOT_BOX.WIDTH,
+        1
+      );
+      this.hero.groundX = safeHero.x;
+      this.hero.groundY = safeHero.y;
+      this.setArenaBounds(4460, 6120);
 
-      this.boss = new CapitaoTimeoutBossEntity(this, 4860, 585);
+      this.boss = new CapitaoTimeoutBossEntity(this, 5560, 590);
       this.boss.setDebugEnabled(this.debugOverlayEnabled);
       this.boss.onTimeFreezeTriggered = () => this.handleBossTimeFreeze();
       this.boss.onSpawnProjectile = (projCfg) => this.spawnProjectile(projCfg);
 
       // Dois guardas iniciais na arena
-      this.spawnEnemyFromManhole('SYNTAX_BUG', 4520, 540);
-      this.spawnEnemyFromManhole('HTTP_400', 4640, 640);
+      this.spawnEnemyFromManhole('SYNTAX_BUG', 5060, 548);
+      this.spawnEnemyFromManhole('HTTP_400', 5240, 642);
 
       this.showEventBanner(
         '⏳ CHEFÃO DA FASE 1: CAPITÃO TIMEOUT!',
@@ -841,12 +954,13 @@ export class Stage01Scene extends Phaser.Scene {
       // Elimina eventuais minions remanescentes na arena
       for (const enemy of this.enemies) {
         if (!enemy.isDead) {
-          enemy.applyDamage(999, 80, false);
+          enemy.applyDamage(999, 80, false, this.mapSystem);
         }
       }
 
-      // Abre o portão final da Fase 1
+      // Abre o portão final da Fase 1 e expande o limite até o fim do mapa
       this.mapSystem.setGateOpen('gate_stage01_exit', true);
+      this.setArenaBounds(4460, this.mapSystem.mapData.dimensions.authoredWorldWidth);
       this.hero.triggerManualState('VICTORY', 1600);
 
       this.showEventBanner(
@@ -865,7 +979,7 @@ export class Stage01Scene extends Phaser.Scene {
     // 10. Saída física da Fase 1 concluída
     if (
       (this.progressionState === 'STAGE_VICTORY' || this.progressionState === 'BOSS_DEFEATED') &&
-      hx >= 5210 &&
+      hx >= 6180 &&
       !this.victoryOpen
     ) {
       this.completeStage01();
@@ -883,7 +997,7 @@ export class Stage01Scene extends Phaser.Scene {
     if (activeAtk) {
       for (const enemy of this.enemies) {
         if (enemy.isDead) continue;
-        const hit = enemy.tryReceiveHeroAttack(activeAtk);
+        const hit = enemy.tryReceiveHeroAttack(activeAtk, this.mapSystem);
         if (hit) {
           this.addComboAndScore(enemy.isDead ? enemy.profile.scoreValue : 25);
           if (enemy.isDead) {
@@ -894,7 +1008,7 @@ export class Stage01Scene extends Phaser.Scene {
 
       // 2. Golpes do Herói vs Capitão Timeout
       if (this.boss && !this.boss.isDefeated) {
-        const hitBoss = this.boss.tryReceiveHeroAttack(activeAtk);
+        const hitBoss = this.boss.tryReceiveHeroAttack(activeAtk, this.mapSystem);
         if (hitBoss) {
           this.addComboAndScore(50);
         }
@@ -908,7 +1022,7 @@ export class Stage01Scene extends Phaser.Scene {
         if (enemy.isDead) continue;
         const dist = Phaser.Math.Distance.Between(prop.x, prop.groundY, enemy.groundX, enemy.groundY);
         if (dist <= 95 && enemy.state !== 'HURT' && enemy.state !== 'STUNNED') {
-          enemy.applyDamage(18, enemy.groundX >= prop.x ? 48 : -48, true);
+          enemy.applyDamage(18, enemy.groundX >= prop.x ? 48 : -48, true, this.mapSystem);
           if (enemy.isDead) {
             this.defeatedEnemiesCount += 1;
             this.addComboAndScore(enemy.profile.scoreValue);
@@ -929,14 +1043,14 @@ export class Stage01Scene extends Phaser.Scene {
         if (Phaser.Geom.Intersects.RectangleToRectangle(pRect, heroHurtRect)) {
           if (proj.config.stunsHero) {
             this.hero.applyScopeBalloonStun(1200);
-            this.hero.receiveDamage(proj.config.damage, proj.x, false);
+            this.hero.receiveDamage(proj.config.damage, proj.x, false, this.mapSystem);
             this.showEventBanner(
               '💬 ATORDOADO PELO BALÃO DE ESCOPO!',
               'João mudou os requisitos no meio da Sprint! Recupere o foco!',
               2200
             );
           } else {
-            this.hero.receiveDamage(proj.config.damage, proj.x, false);
+            this.hero.receiveDamage(proj.config.damage, proj.x, false, this.mapSystem);
           }
           proj.isExpired = true;
           proj.destroy();
@@ -1086,6 +1200,175 @@ export class Stage01Scene extends Phaser.Scene {
     this.enemies.forEach((e) => e.setDebugEnabled(this.debugOverlayEnabled));
     this.boss?.setDebugEnabled(this.debugOverlayEnabled);
     this.debugHudContainer.setVisible(this.debugOverlayEnabled);
+  }
+
+  /**
+   * Prancha Comparativa de Escala (Seção 5):
+   * Posiciona os 19 elementos obrigatórios sobre o MESMO plano de referência (groundY = 586)
+   * em resolução lógica integral 1280 × 720 para verificação direta da coerência antropométrica.
+   */
+  private createScaleCalibrationBoard(): void {
+    const W = GAME_RESOLUTION.WIDTH;
+    const H = GAME_RESOLUTION.HEIGHT;
+    const refGroundY = 568;
+    const refUnitPx = HERO_REFERENCE_VISIBLE_HEIGHT_PX; // 172px = 1.00 U (Róberio IDLE)
+
+    this.scaleBoardContainer = this.add
+      .container(0, 0)
+      .setScrollFactor(0)
+      .setDepth(2150)
+      .setVisible(false);
+
+    const bg = this.add.rectangle(W / 2, H / 2, W, H, 0x090d16, 0.98);
+    const card = this.add
+      .rectangle(W / 2, H / 2, 1264, 704, 0x0f172a, 1)
+      .setStrokeStyle(2, 0x38bdf8, 0.95);
+
+    const header = this.add
+      .text(
+        W / 2,
+        24,
+        'PRANCHA COMPARATIVA DE ESCALA GLOBAL — BUGBUSTERS R03-C1 (1280×720 | 1,00 U = RÓBERIO IDLE = 172 PX)',
+        {
+          fontFamily: 'monospace',
+          fontSize: '14px',
+          color: '#facc15',
+          fontStyle: 'bold'
+        }
+      )
+      .setOrigin(0.5);
+
+    const subHeader = this.add
+      .text(
+        W / 2,
+        44,
+        'Todos os 19 elementos posicionados sobre o mesmo plano de solo (groundY = 586) com pivô nos pés/base (0.5, 1.0) e escala uniforme X=Y',
+        {
+          fontFamily: 'monospace',
+          fontSize: '11px',
+          color: '#94a3b8'
+        }
+      )
+      .setOrigin(0.5);
+
+    const gridGfx = this.add.graphics();
+    // Piso abaixo da linha de referência
+    gridGfx.fillStyle(0x1e293b, 0.9);
+    gridGfx.fillRect(12, refGroundY, W - 24, H - refGroundY - 12);
+
+    // Linhas horizontais de medição antropométrica
+    const rulers = [
+      { ratio: 0.0, color: 0x22c55e, label: '0,00 U (SOLO 0px)' },
+      { ratio: 0.42, color: 0x64748b, label: '0,42 U (72px Hidrante/Caixa)' },
+      { ratio: 0.62, color: 0x64748b, label: '0,62 U (107px Cancela)' },
+      { ratio: 0.85, color: 0x38bdf8, label: '0,85 U (146px Sedan)' },
+      { ratio: 1.0, color: 0xfacc15, label: '1,00 U (172px Róberio IDLE)' },
+      { ratio: 1.22, color: 0xa855f7, label: '1,22 U (210px Porta)' },
+      { ratio: 1.3, color: 0xf43f5e, label: '1,30 U (224px Cap. Timeout)' },
+      { ratio: 1.38, color: 0x22d3ee, label: '1,38 U (237px Guarita)' }
+    ];
+
+    for (const r of rulers) {
+      const ry = Math.round(refGroundY - r.ratio * refUnitPx);
+      gridGfx.lineStyle(r.ratio === 0 || r.ratio === 1 ? 2 : 1, r.color, r.ratio === 0 || r.ratio === 1 ? 0.95 : 0.45);
+      gridGfx.lineBetween(16, ry, W - 16, ry);
+    }
+
+    this.scaleBoardContainer.add([bg, card, gridGfx, header, subHeader]);
+
+    for (const r of rulers) {
+      const ry = Math.round(refGroundY - r.ratio * refUnitPx);
+      const rTxt = this.add
+        .text(18, ry - 12, r.label, {
+          fontFamily: 'monospace',
+          fontSize: '9px',
+          color: '#cbd5e1',
+          backgroundColor: '#090d16cc',
+          padding: { x: 2, y: 1 }
+        });
+      this.scaleBoardContainer.add(rTxt);
+    }
+
+    // Os 19 elementos obrigatórios da Seção 5 sobre o mesmo plano de referência (refGroundY = 568)
+    const items: Array<{
+      num: number;
+      name: string;
+      ratioTxt: string;
+      pxTxt: string;
+      atlas: string;
+      frame: string;
+      scale: number;
+      x: number;
+    }> = [
+      { num: 1, name: 'Róberio', ratioTxt: '1,00U', pxTxt: '172px', atlas: 'hero_roberio_r03_atlas', frame: 'idle_01', scale: WORLD_CHARACTER_SCALES.roberio.renderScale, x: 42 },
+      { num: 2, name: 'Carlos', ratioTxt: '0,97U', pxTxt: '167px', atlas: 'hero_carlos_r03_atlas', frame: 'idle_01', scale: WORLD_CHARACTER_SCALES.carlos.renderScale, x: 94 },
+      { num: 3, name: 'Mark', ratioTxt: '0,98U', pxTxt: '169px', atlas: 'hero_mark_r03_atlas', frame: 'idle_01', scale: WORLD_CHARACTER_SCALES.mark.renderScale, x: 146 },
+      { num: 4, name: 'Renata', ratioTxt: '0,94U', pxTxt: '162px', atlas: 'npc_renata_atlas', frame: 'idle_01', scale: WORLD_CHARACTER_SCALES.npc_renata.renderScale, x: 196 },
+      { num: 5, name: 'João', ratioTxt: '0,96U', pxTxt: '165px', atlas: 'npc_joao_atlas', frame: 'idle_01', scale: WORLD_CHARACTER_SCALES.npc_joao.renderScale, x: 244 },
+      { num: 6, name: 'Cap.Timeout', ratioTxt: '1,30U', pxTxt: '224px', atlas: 'boss_capitao_timeout_atlas', frame: 'idle_01', scale: WORLD_CHARACTER_SCALES.boss_capitao_timeout.renderScale, x: 304 },
+      { num: 7, name: 'BugSintaxe', ratioTxt: '0,50U', pxTxt: '86px', atlas: 'enemy_green_beetle_atlas', frame: 'idle_01', scale: WORLD_CHARACTER_SCALES.enemy_syntax_bug.renderScale, x: 364 },
+      { num: 8, name: 'Erro 400', ratioTxt: '1,02U', pxTxt: '175px', atlas: 'enemy_http_400_atlas', frame: 'idle_01', scale: WORLD_CHARACTER_SCALES.enemy_http_400.renderScale, x: 420 },
+      { num: 9, name: 'Spammer', ratioTxt: '0,90U', pxTxt: '155px', atlas: 'enemy_purple_goblin_atlas', frame: 'idle_01', scale: WORLD_CHARACTER_SCALES.enemy_req_spammer.renderScale, x: 474 },
+      { num: 10, name: 'Hidrante', ratioTxt: '0,42U', pxTxt: '72px', atlas: 'stage01_hydrant_atlas', frame: 'hydrant_intact_01', scale: WORLD_OBJECT_SCALES.hydrant_intact.renderScale, x: 520 },
+      { num: 11, name: 'Caixa', ratioTxt: '0,42U', pxTxt: '72px', atlas: 'stage01_r03_props_atlas', frame: 'destruct_crate_01', scale: WORLD_OBJECT_SCALES.crate_medium.renderScale, x: 562 },
+      { num: 12, name: 'Lixeira', ratioTxt: '0,46U', pxTxt: '79px', atlas: 'stage01_r03_props_atlas', frame: 'trash_bin_tall', scale: WORLD_OBJECT_SCALES.trash_bin.renderScale, x: 604 },
+      { num: 13, name: 'Banco', ratioTxt: '0,46U', pxTxt: '79px', atlas: 'stage01_r03_props_atlas', frame: 'bench_wood', scale: WORLD_OBJECT_SCALES.bench_wood.renderScale, x: 658 },
+      { num: 14, name: 'Porta', ratioTxt: '1,22U', pxTxt: '210px', atlas: 'stage01_r03_props_atlas', frame: 'door_office_glass', scale: WORLD_OBJECT_SCALES.door_office_glass.renderScale, x: 722 },
+      { num: 15, name: 'Cancela', ratioTxt: '0,62U', pxTxt: '107px', atlas: 'stage01_gates_atlas', frame: 'boom_gate_closed', scale: WORLD_OBJECT_SCALES.boom_gate.renderScale, x: 794 },
+      { num: 16, name: 'Automóvel', ratioTxt: '0,85U', pxTxt: '146px', atlas: 'stage01_r03_props_atlas', frame: 'car_sedan_grey', scale: 1.56, x: 892 },
+      { num: 17, name: 'SUV', ratioTxt: '0,98U', pxTxt: '168px', atlas: 'stage01_r03_props_atlas', frame: 'car_suv_white', scale: 1.52, x: 1002 },
+      { num: 18, name: 'BlindadoPLAC', ratioTxt: '1,12U', pxTxt: '192px', atlas: 'vehicle_plac_armored_atlas', frame: 'plac_van_drive_01', scale: 1.28, x: 1118 },
+      { num: 19, name: 'Guarita', ratioTxt: '1,38U', pxTxt: '237px', atlas: 'stage01_r03_props_atlas', frame: 'guardhouse_portaria', scale: WORLD_OBJECT_SCALES.guardhouse_portaria.renderScale, x: 1226 }
+    ];
+
+    for (const item of items) {
+      if (!this.textures.exists(item.atlas)) continue;
+      const sh = this.add.ellipse(item.x, refGroundY, 44, 12, 0x000000, 0.45);
+      const sp = this.add
+        .sprite(item.x, refGroundY, item.atlas, item.frame)
+        .setOrigin(0.5, 1.0)
+        .setScale(item.scale);
+
+      const rowTier = (item.num - 1) % 3;
+      const staggerY = refGroundY + 10 + rowTier * 32;
+      gridGfx.lineStyle(1, 0x38bdf8, 0.55);
+      gridGfx.lineBetween(item.x, refGroundY, item.x, staggerY);
+
+      const lbl = this.add
+        .text(item.x, staggerY, `${item.num}.${item.name}\n${item.ratioTxt} (${item.pxTxt})`, {
+          fontFamily: 'monospace',
+          fontSize: '9px',
+          color: item.num === 1 ? '#facc15' : '#f8fafc',
+          backgroundColor: '#090d16ee',
+          align: 'center',
+          padding: { x: 2, y: 1 }
+        })
+        .setOrigin(0.5, 0);
+
+      // Ponto de pivô no plano de referência
+      const dot = this.add.circle(item.x, refGroundY, 3, 0x22c55e, 1);
+
+      this.scaleBoardContainer.add([sh, sp, dot, lbl]);
+    }
+
+    const footer = this.add
+      .text(
+        W / 2,
+        692,
+        'Referência Arcade: Cadillacs and Dinosaurs (1280×720) • [F4] Fechar Prancha Comparativa de Escala',
+        {
+          fontFamily: 'monospace',
+          fontSize: '11px',
+          color: '#38bdf8'
+        }
+      )
+      .setOrigin(0.5);
+    this.scaleBoardContainer.add(footer);
+  }
+
+  private toggleScaleCalibrationBoard(force?: boolean): void {
+    this.scaleBoardOpen = force !== undefined ? force : !this.scaleBoardOpen;
+    this.scaleBoardContainer.setVisible(this.scaleBoardOpen);
   }
 
   private createHeroTechnicalInspector(): void {

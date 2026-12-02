@@ -1,0 +1,32 @@
+ M docs/ARCHITECTURE.md
+ M docs/ASSET_CATALOG.md
+ M docs/DECISIONS.md
+ M docs/HANDOFF.md
+ M docs/ROADMAP.md
+ M public/assets/maps/stage01_map.json
+ M src/game/config/gameConfig.ts
+ M src/game/scenes/Stage01Scene.ts
+?? artifacts/R03-STAGE01-PLAYABLE/ANIMATION_MATRIX.md
+?? artifacts/R03-STAGE01-PLAYABLE/ARQUIVOS_ALTERADOS.txt
+?? artifacts/R03-STAGE01-PLAYABLE/ASSET_AUDIT.md
+?? artifacts/R03-STAGE01-PLAYABLE/COLLISION_MAP.md
+?? artifacts/R03-STAGE01-PLAYABLE/RELATORIO_EXECUTIVO_R03.md
+?? artifacts/R03-STAGE01-PLAYABLE/STAGE01_LEVEL_DESIGN.md
+?? artifacts/R03-STAGE01-PLAYABLE/TEST_REPORT.md
+?? artifacts/R03-STAGE01-PLAYABLE/character_select_r03.png
+?? artifacts/R03-STAGE01-PLAYABLE/event_joao_scope.png
+?? artifacts/R03-STAGE01-PLAYABLE/event_luciano_rdm.png
+?? artifacts/R03-STAGE01-PLAYABLE/event_renata_coffee.png
+?? artifacts/R03-STAGE01-PLAYABLE/gifs/vehicle_obstacle_contour.gif
+?? artifacts/R03-STAGE01-PLAYABLE/hero_carlos_stage01.png
+?? artifacts/R03-STAGE01-PLAYABLE/hero_mark_stage01.png
+?? artifacts/R03-STAGE01-PLAYABLE/hero_roberio_stage01.png
+?? artifacts/R03-STAGE01-PLAYABLE/main_menu_r03.png
+?? artifacts/R03-STAGE01-PLAYABLE/screenshots/
+?? artifacts/R03-STAGE01-PLAYABLE/stage01_debug_collisions_f3.png
+?? artifacts/R03-STAGE01-PLAYABLE/stage01_gameover_overlay.png
+?? artifacts/R03-STAGE01-PLAYABLE/stage01_victory_complete.png
+?? artifacts/R03-STAGE01-PLAYABLE/vehicle_obstacle_contour.gif
+?? artifacts/R03-STAGE01-PLAYABLE/zone1_calcadao_combat.png
+?? artifacts/R03-STAGE01-PLAYABLE/zone2_estacionamento_combat.png
+?? artifacts/R03-STAGE01-PLAYABLE/zone3_boss_capitao_timeout.png

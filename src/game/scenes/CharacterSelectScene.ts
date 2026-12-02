@@ -118,7 +118,7 @@ export class CharacterSelectScene extends Phaser.Scene {
     const atlasSprite = this.add
       .sprite(x, y + 78, hero.atlasKey, 'idle_01')
       .setOrigin(hero.virtualOrigin.x, hero.virtualOrigin.y)
-      .setScale(hero.baseScale * 1.22);
+      .setScale(hero.baseScale * 1.02);
     this.cardAtlasSprites.push(atlasSprite);
 
     const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);

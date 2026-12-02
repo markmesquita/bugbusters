@@ -63,6 +63,10 @@ export class PreloadScene extends Phaser.Scene {
       'stage01_parallax_sky',
       'assets/processed/r03/stage01/stage01_parallax_sky.png'
     );
+    this.load.image(
+      'stage01_parallax_trees',
+      'assets/processed/r03/stage01/stage01_parallax_trees.png'
+    );
 
     this.load.atlas(
       'stage01_props_atlas',

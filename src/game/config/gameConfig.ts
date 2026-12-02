@@ -23,7 +23,10 @@ export const phaserGameConfig: Phaser.Types.Core.GameConfig = {
   },
   fps: {
     target: GAME_RESOLUTION.TARGET_FPS,
-    forceSetTimeOut: false
+    forceSetTimeOut: true
+  },
+  render: {
+    preserveDrawingBuffer: true
   },
   input: {
     keyboard: true,

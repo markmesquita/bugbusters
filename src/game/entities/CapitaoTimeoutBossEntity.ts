@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { WORLD_CHARACTER_SCALES } from '../config/worldScaleConfig';
 import { DepthSystem } from '../systems/DepthSystem';
 import { StageMapSystem } from '../systems/StageMapSystem';
 import { ActiveHeroAttack, HeroEntity } from './HeroEntity';
@@ -71,10 +72,10 @@ export class CapitaoTimeoutBossEntity {
     this.sprite = scene.add
       .sprite(0, 0, 'boss_capitao_timeout_atlas', 'intro_01')
       .setOrigin(0.5, 1.0)
-      .setScale(0.96);
+      .setScale(WORLD_CHARACTER_SCALES.boss_capitao_timeout.renderScale);
 
     this.statusBanner = scene.add
-      .text(0, -178, '⏳ CAPITÃO TIMEOUT', {
+      .text(0, -234, '⏳ CAPITÃO TIMEOUT', {
         fontFamily: 'monospace',
         fontSize: '12px',
         color: '#22d3ee',
@@ -109,18 +110,21 @@ export class CapitaoTimeoutBossEntity {
 
   public getHurtBoxRect(): Phaser.Geom.Rectangle {
     return new Phaser.Geom.Rectangle(
-      this.groundX - 34,
-      this.groundY - 148,
-      68,
-      148
+      this.groundX - 42,
+      this.groundY - 208,
+      84,
+      208
     );
   }
 
-  public tryReceiveHeroAttack(attack: ActiveHeroAttack): boolean {
+  public tryReceiveHeroAttack(
+    attack: ActiveHeroAttack,
+    mapSystem?: StageMapSystem
+  ): boolean {
     if (this.isDefeated || this.state === 'INTRO') return false;
     if (attack.swingId === this.lastHitByHeroSwingId) return false;
 
-    if (Math.abs(this.groundY - attack.centerGroundY) > attack.depthToleranceY + 10) {
+    if (Math.abs(this.groundY - attack.centerGroundY) > attack.depthToleranceY + 12) {
       return false;
     }
 
@@ -131,14 +135,33 @@ export class CapitaoTimeoutBossEntity {
     this.lastHitByHeroSwingId = attack.swingId;
     const vulnMult = this.state === 'VULNERABLE' ? 1.5 : 1.0;
     const finalDmg = Math.round(attack.damage * vulnMult);
-    this.applyDamage(finalDmg, attack.knockbackX * 0.45);
+    this.applyDamage(finalDmg, attack.knockbackX * 0.45, mapSystem);
     return true;
   }
 
-  public applyDamage(damage: number, knockbackX: number): void {
+  public applyDamage(
+    damage: number,
+    knockbackX: number,
+    mapSystem?: StageMapSystem
+  ): void {
     if (this.isDefeated) return;
     this.hp = Math.max(0, this.hp - damage);
-    this.groundX = Phaser.Math.Clamp(this.groundX + knockbackX, 4160, 5340);
+    const desiredX = this.groundX + knockbackX;
+    if (mapSystem) {
+      const res = mapSystem.resolveHeroMovement(
+        this.groundX,
+        this.groundY,
+        desiredX,
+        this.groundY,
+        54,
+        18,
+        0
+      );
+      this.groundX = res.x;
+      this.groundY = res.y;
+    } else {
+      this.groundX = Phaser.Math.Clamp(desiredX, 4480, 6020);
+    }
 
     if (this.scene.textures.exists('shared_vfx_atlas')) {
       const spark = this.scene.add
@@ -272,8 +295,8 @@ export class CapitaoTimeoutBossEntity {
         this.hasAppliedCurrentHit = true;
         const distX = Math.abs(hero.groundX - this.groundX);
         const distY = Math.abs(hero.groundY - this.groundY);
-        if (distX <= 135 && distY <= 46 && hero.jumpHeightZ < 55) {
-          hero.receiveDamage(24, this.groundX, true);
+        if (distX <= 145 && distY <= 48 && hero.jumpHeightZ < 55) {
+          hero.receiveDamage(24, this.groundX, true, mapSystem);
         }
       }
       if (this.stateTimerMs <= 0) {
@@ -303,8 +326,8 @@ export class CapitaoTimeoutBossEntity {
         this.hasAppliedCurrentHit = true;
         const distX = Math.abs(hero.groundX - this.groundX);
         const distY = Math.abs(hero.groundY - this.groundY);
-        if (distX <= 105 && distY <= 32 && hero.jumpHeightZ < 45) {
-          hero.receiveDamage(18, this.groundX, false);
+        if (distX <= 115 && distY <= 34 && hero.jumpHeightZ < 45) {
+          hero.receiveDamage(18, this.groundX, false, mapSystem);
         } else if (this.onSpawnProjectile) {
           this.onSpawnProjectile({
             kind: 'TIME_PULSE',
@@ -416,9 +439,9 @@ export class CapitaoTimeoutBossEntity {
     this.debugGraphics.clear();
     if (!this.debugEnabled || this.isDefeated) return;
     this.debugGraphics.lineStyle(2, 0xfacc15, 0.9);
-    this.debugGraphics.strokeRect(-34, -148, 68, 148);
+    this.debugGraphics.strokeRect(-42, -208, 84, 208);
     this.debugGraphics.lineStyle(2, 0x22c55e, 0.95);
-    this.debugGraphics.strokeRect(-23, -8, 46, 16);
+    this.debugGraphics.strokeRect(-27, -9, 54, 18);
   }
 
   public destroy(): void {

@@ -1,434 +1,1267 @@
 {
-  "mapId": "stage01_rua_escritorio_plac_r03",
+  "mapId": "stage01_rua_do_escritorio_r03_c1",
   "stageNumber": 1,
-  "title": "FASE 1: A Rua do Escritório & A Paz do Lado de Fora",
-  "version": "3.0.0",
-  "conceptualFormat": "Tiled-Compatible 2.5D BeatEmUp JSON Map (R03 Playable Slice)",
+  "title": "FASE 1: A RUA DO ESCRITÓRIO (SEDE PLAC)",
+  "version": "R03-C1-SCALE-PHYSICS",
   "dimensions": {
     "viewportWidth": 1280,
     "viewportHeight": 720,
-    "authoredWorldWidth": 5504,
+    "authoredWorldWidth": 6400,
     "worldHeight": 720,
-    "targetScreensPerZone": 3,
-    "targetScreensPerStage": 9,
-    "recommendedExpandedWorldWidth": 11520,
-    "expansionNote": "Composição modular de 5504px (~4,3 telas de 1280px) dividida em 3 zonas completas (~3 min de gameplay arcade), sem esticamento horizontal de texturas."
+    "targetScreensPerZone": 1.67,
+    "targetScreensPerStage": 5.0,
+    "recommendedExpandedWorldWidth": 6400,
+    "expansionNote": "Dimensionado em 6400x720px para a escala antropométrica 172px (Cadillacs and Dinosaurs), garantindo corredores reais no estacionamento e arena ampla na Portaria Principal sem alongamento artificial."
   },
   "playerSpawn": {
-    "x": 180,
+    "x": 220,
     "y": 590
   },
   "layers": {
     "parallax": [
       {
-        "id": "sky_parallax_strip",
+        "id": "par_sky_horizon",
         "textureKey": "stage01_parallax_sky",
         "x": 0,
         "y": 0,
-        "width": 5504,
-        "height": 340,
-        "scrollFactorX": 0.35,
+        "width": 6400,
+        "height": 350,
+        "scrollFactorX": 0.22,
         "depth": -95
-      }
-    ],
-    "background": [
-      {
-        "id": "bg_panorama_seg1",
-        "textureKey": "stage01_panorama",
-        "x": 0,
-        "y": 0,
-        "width": 2752,
-        "height": 620,
-        "scrollFactorX": 1.0,
-        "depth": -80
       },
       {
-        "id": "bg_panorama_seg2",
-        "textureKey": "stage01_panorama",
-        "x": 2752,
-        "y": 0,
-        "width": 2752,
-        "height": 620,
-        "scrollFactorX": 1.0,
-        "depth": -80
+        "id": "par_distant_trees",
+        "textureKey": "stage01_parallax_trees",
+        "x": 0,
+        "y": 145,
+        "width": 6400,
+        "height": 260,
+        "scrollFactorX": 0.48,
+        "depth": -85
+      }
+    ],
+    "background": [],
+    "architectureModules": [
+      {
+        "id": "arch_z1_office_west",
+        "label": "Edifício Anexo Oeste",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "facade_modern_office",
+        "x": 250,
+        "groundY": 462,
+        "scale": 1.65
+      },
+      {
+        "id": "arch_z1_tree_01",
+        "label": "Árvore Urbana Calçadão Oeste",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "tree_urban_large",
+        "x": 520,
+        "groundY": 464,
+        "scale": 1.22,
+        "depthOffset": 2
+      },
+      {
+        "id": "arch_z1_coffee_shop",
+        "label": "Cafeteria Café & Código",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "facade_coffee_shop",
+        "x": 760,
+        "groundY": 462,
+        "scale": 1.62
+      },
+      {
+        "id": "arch_z1_tree_02",
+        "label": "Árvore Urbana Central",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "tree_urban_large",
+        "x": 990,
+        "groundY": 464,
+        "scale": 1.22,
+        "depthOffset": 2
+      },
+      {
+        "id": "arch_z1_plac_hq",
+        "label": "Edifício Sede Oficial PLAC",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "facade_plac_official",
+        "x": 1420,
+        "groundY": 464,
+        "scale": 0.92,
+        "depthOffset": 1
+      },
+      {
+        "id": "arch_z1_wall_east",
+        "label": "Muro Corporativo Leste Z1",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "wall_brick_fence_segment",
+        "x": 1910,
+        "groundY": 464,
+        "scale": 1.15
+      },
+      {
+        "id": "arch_z2_wall_01",
+        "label": "Muro e Grade do Estacionamento 01",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "wall_fence_pillar_segment",
+        "x": 2240,
+        "groundY": 462,
+        "scale": 1.28
+      },
+      {
+        "id": "arch_z2_wall_02",
+        "label": "Muro e Grade do Estacionamento 02",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "wall_fence_pillar_segment",
+        "x": 2680,
+        "groundY": 462,
+        "scale": 1.28
+      },
+      {
+        "id": "arch_z2_dock_01",
+        "label": "Doca de Carga e Homologação PLAC",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "loading_dock_bay",
+        "x": 3120,
+        "groundY": 464,
+        "scale": 1.34,
+        "depthOffset": 1
+      },
+      {
+        "id": "arch_z2_wall_03",
+        "label": "Muro e Grade do Estacionamento 03",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "wall_fence_pillar_segment",
+        "x": 3560,
+        "groundY": 462,
+        "scale": 1.28
+      },
+      {
+        "id": "arch_z2_tree_03",
+        "label": "Árvore do Pátio Leste",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "tree_urban_large",
+        "x": 3880,
+        "groundY": 464,
+        "scale": 1.22,
+        "depthOffset": 2
+      },
+      {
+        "id": "arch_z2_guardhouse",
+        "label": "Guarita do Estacionamento",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "guardhouse_portaria",
+        "x": 4140,
+        "groundY": 472,
+        "scale": 1.16,
+        "depthOffset": 3
+      },
+      {
+        "id": "arch_z3_portaria_arch",
+        "label": "Pórtico da Portaria Principal",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "gate_arch_portaria",
+        "x": 4460,
+        "groundY": 468,
+        "scale": 1.65,
+        "depthOffset": 2
+      },
+      {
+        "id": "arch_z3_fence_01",
+        "label": "Gradil Alto da Portaria 01",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "wall_brick_fence_segment",
+        "x": 4790,
+        "groundY": 464,
+        "scale": 1.26
+      },
+      {
+        "id": "arch_z3_plac_annex",
+        "label": "Bloco de Operações PLAC",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "facade_plac_building",
+        "x": 5240,
+        "groundY": 464,
+        "scale": 1.32,
+        "depthOffset": 1
+      },
+      {
+        "id": "arch_z3_fence_02",
+        "label": "Gradil Alto da Portaria 02",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "wall_brick_fence_segment",
+        "x": 5690,
+        "groundY": 464,
+        "scale": 1.26
+      },
+      {
+        "id": "arch_z3_exit_booth",
+        "label": "Guarita de Saída da Fase 1",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "guardhouse_portaria",
+        "x": 6040,
+        "groundY": 472,
+        "scale": 1.16,
+        "depthOffset": 3
+      },
+      {
+        "id": "arch_z3_tree_04",
+        "label": "Árvore da Saída Leste",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "tree_urban_large",
+        "x": 6290,
+        "groundY": 464,
+        "scale": 1.22,
+        "depthOffset": 2
       }
     ],
     "floor": {
       "textureKey": "stage01_floor_tile",
       "x": 0,
-      "y": 576,
-      "width": 5504,
-      "height": 144,
+      "y": 320,
+      "width": 6400,
+      "height": 400,
       "depth": -60
     },
     "groundDecals": [
-      { "id": "manhole_z1_a", "atlasKey": "stage01_r03_props_atlas", "frame": "manhole_open", "x": 540, "y": 585, "scale": 0.72 },
-      { "id": "manhole_z1_b", "atlasKey": "stage01_r03_props_atlas", "frame": "manhole_open", "x": 980, "y": 625, "scale": 0.72 },
-      { "id": "manhole_z1_c", "atlasKey": "stage01_r03_props_atlas", "frame": "cable_crater_open", "x": 1480, "y": 610, "scale": 0.65 },
-      { "id": "puddle_z2_a", "atlasKey": "stage01_r03_props_atlas", "frame": "blue_glitch_puddle", "x": 2360, "y": 615, "scale": 0.68 },
-      { "id": "manhole_z2_b", "atlasKey": "stage01_r03_props_atlas", "frame": "manhole_open", "x": 3080, "y": 605, "scale": 0.72 },
-      { "id": "sign_estac_z2", "atlasKey": "stage01_r03_props_atlas", "frame": "sign_estacionamento", "x": 1910, "y": 465, "scale": 0.75 },
-      { "id": "sign_vaga78", "atlasKey": "stage01_r03_props_atlas", "frame": "sign_vaga_78", "x": 2160, "y": 472, "scale": 0.75 },
-      { "id": "sign_vaga79", "atlasKey": "stage01_r03_props_atlas", "frame": "sign_vaga_79", "x": 2540, "y": 472, "scale": 0.75 },
-      { "id": "sign_vaga80", "atlasKey": "stage01_r03_props_atlas", "frame": "sign_vaga_80", "x": 2920, "y": 472, "scale": 0.75 },
-      { "id": "crater_z3_boss", "atlasKey": "stage01_r03_props_atlas", "frame": "cable_crater_open", "x": 4760, "y": 615, "scale": 0.72 }
+      {
+        "id": "dec_z2_sign_estac",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "sign_estacionamento",
+        "x": 2160,
+        "y": 445,
+        "scale": 0.72
+      },
+      {
+        "id": "dec_z2_vaga_78",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "sign_vaga_78",
+        "x": 2480,
+        "y": 452,
+        "scale": 0.78
+      },
+      {
+        "id": "dec_z2_vaga_79",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "sign_vaga_79",
+        "x": 3260,
+        "y": 452,
+        "scale": 0.78
+      },
+      {
+        "id": "dec_z2_vaga_80",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "sign_vaga_80",
+        "x": 3760,
+        "y": 452,
+        "scale": 0.78
+      },
+      {
+        "id": "dec_z2_sign_carga",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "sign_carga_descarga",
+        "x": 3120,
+        "y": 445,
+        "scale": 0.78
+      },
+      {
+        "id": "dec_z2_speedbump_01",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "speed_bump_asphalt",
+        "x": 2120,
+        "y": 590,
+        "scale": 0.85
+      },
+      {
+        "id": "dec_z3_speedbump_02",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "speed_bump_asphalt",
+        "x": 4360,
+        "y": 590,
+        "scale": 0.85
+      }
+    ],
+    "groundHazards": [
+      {
+        "id": "haz_z1_manhole_closed_01",
+        "label": "Bueiro Fechado (Caminhável)",
+        "kind": "CLOSED_MANHOLE",
+        "category": "DECORATION",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "manhole_closed",
+        "x": 430,
+        "groundY": 590,
+        "scale": 1.02,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "openingRect": {
+          "x": 402,
+          "y": 574,
+          "w": 56,
+          "h": 32
+        },
+        "causesFall": false,
+        "damageHp": 0,
+        "safeRespawn": {
+          "x": 360,
+          "y": 590
+        }
+      },
+      {
+        "id": "haz_z1_manhole_open_01",
+        "label": "Bueiro de Fibra Óptica Aberto Z1",
+        "kind": "OPEN_MANHOLE",
+        "category": "GROUND_HAZARD",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "manhole_open",
+        "x": 690,
+        "groundY": 596,
+        "scale": 0.78,
+        "pivot": {
+          "x": 0.36,
+          "y": 0.55
+        },
+        "openingRect": {
+          "x": 658,
+          "y": 580,
+          "w": 60,
+          "h": 32
+        },
+        "causesFall": true,
+        "damageHp": 15,
+        "safeRespawn": {
+          "x": 585,
+          "y": 596
+        }
+      },
+      {
+        "id": "haz_z1_puddle_01",
+        "label": "Poça D'Água Decorativa",
+        "kind": "DECORATIVE_PUDDLE",
+        "category": "DECORATION",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "blue_glitch_puddle",
+        "x": 1160,
+        "groundY": 642,
+        "scale": 0.72,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "openingRect": {
+          "x": 1110,
+          "y": 626,
+          "w": 100,
+          "h": 32
+        },
+        "causesFall": false,
+        "damageHp": 0,
+        "safeRespawn": {
+          "x": 1060,
+          "y": 642
+        }
+      },
+      {
+        "id": "haz_z2_crater_open_01",
+        "label": "Cratera de Cabeamento Aberta Z2",
+        "kind": "OPEN_CRATER",
+        "category": "GROUND_HAZARD",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "cable_crater_open",
+        "x": 2890,
+        "groundY": 616,
+        "scale": 1.02,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.54
+        },
+        "openingRect": {
+          "x": 2836,
+          "y": 598,
+          "w": 108,
+          "h": 36
+        },
+        "causesFall": true,
+        "damageHp": 18,
+        "safeRespawn": {
+          "x": 2755,
+          "y": 616
+        }
+      },
+      {
+        "id": "haz_z2_oob_hole_01",
+        "label": "Abertura de Manutenção na Calçada Superior (Inacessível)",
+        "kind": "OUT_OF_BOUNDS_HOLE",
+        "category": "DECORATION",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "manhole_open",
+        "x": 3040,
+        "groundY": 438,
+        "scale": 0.68,
+        "pivot": {
+          "x": 0.36,
+          "y": 0.55
+        },
+        "openingRect": {
+          "x": 3012,
+          "y": 424,
+          "w": 52,
+          "h": 26
+        },
+        "causesFall": false,
+        "damageHp": 0,
+        "safeRespawn": {
+          "x": 3040,
+          "y": 510
+        }
+      },
+      {
+        "id": "haz_z2_manhole_open_02",
+        "label": "Bueiro de Fibra Óptica Aberto Z2 Leste",
+        "kind": "OPEN_MANHOLE",
+        "category": "GROUND_HAZARD",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "manhole_open",
+        "x": 3560,
+        "groundY": 546,
+        "scale": 0.78,
+        "pivot": {
+          "x": 0.36,
+          "y": 0.55
+        },
+        "openingRect": {
+          "x": 3528,
+          "y": 530,
+          "w": 60,
+          "h": 32
+        },
+        "causesFall": true,
+        "damageHp": 15,
+        "safeRespawn": {
+          "x": 3455,
+          "y": 546
+        }
+      },
+      {
+        "id": "haz_z3_manhole_closed_02",
+        "label": "Bueiro Fechado da Portaria (Caminhável)",
+        "kind": "CLOSED_MANHOLE",
+        "category": "DECORATION",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "manhole_closed",
+        "x": 5180,
+        "groundY": 595,
+        "scale": 1.02,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "openingRect": {
+          "x": 5152,
+          "y": 579,
+          "w": 56,
+          "h": 32
+        },
+        "causesFall": false,
+        "damageHp": 0,
+        "safeRespawn": {
+          "x": 5100,
+          "y": 595
+        }
+      }
     ],
     "foreground": [
-      { "id": "fg_hedge_z1", "atlasKey": "stage01_r03_props_atlas", "frame": "planter_hedge_long", "x": 380, "y": 732, "scale": 0.95 },
-      { "id": "fg_fence_z1", "atlasKey": "stage01_r03_props_atlas", "frame": "fence_iron_segment", "x": 1160, "y": 738, "scale": 0.90 },
-      { "id": "fg_hedge_z2", "atlasKey": "stage01_r03_props_atlas", "frame": "planter_hedge_long", "x": 2420, "y": 732, "scale": 0.95 },
-      { "id": "fg_fence_z2", "atlasKey": "stage01_r03_props_atlas", "frame": "fence_iron_segment", "x": 3340, "y": 738, "scale": 0.90 },
-      { "id": "fg_hedge_z3", "atlasKey": "stage01_r03_props_atlas", "frame": "planter_hedge_long", "x": 4560, "y": 732, "scale": 0.95 }
+      {
+        "id": "fg_hedge_z1",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "planter_hedge_long",
+        "x": 360,
+        "y": 718,
+        "scale": 0.82
+      },
+      {
+        "id": "fg_bollard_z2",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "security_bollard_tall",
+        "x": 2320,
+        "y": 718,
+        "scale": 0.54
+      },
+      {
+        "id": "fg_hedge_z3",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "planter_hedge_long",
+        "x": 4960,
+        "y": 718,
+        "scale": 0.82
+      }
     ],
     "walkableBands": [
-      { "minX": 0, "maxX": 285, "minY": 495, "maxY": 694, "description": "Calçada inicial (Estacionamento Zona 1)" },
-      { "minX": 285, "maxX": 405, "minY": 518, "maxY": 694, "description": "Recuo do Quiosque Digital Worker" },
-      { "minX": 405, "maxX": 575, "minY": 492, "maxY": 694, "description": "Calçada entre Quiosque e Cafeteria" },
-      { "minX": 575, "maxX": 925, "minY": 534, "maxY": 694, "description": "Calçada em frente às mesas da Cafeteria" },
-      { "minX": 925, "maxX": 1820, "minY": 494, "maxY": 694, "description": "Calçadão amplo em frente ao prédio da PLAC" },
-      { "minX": 1820, "maxX": 3680, "minY": 498, "maxY": 694, "description": "Pátio do Estacionamento e Corredores entre Veículos (Zona 2)" },
-      { "minX": 3680, "maxX": 4120, "minY": 524, "maxY": 694, "description": "Acesso à Portaria Principal e Catracas (Zona 3)" },
-      { "minX": 4120, "maxX": 5504, "minY": 506, "maxY": 694, "description": "Arena Principal do Capitão Timeout (Portaria PLAC)" }
+      {
+        "minX": 0,
+        "maxX": 2050,
+        "minY": 482,
+        "maxY": 692,
+        "description": "Zona 1: Calçadão e Via em frente à Cafeteria e Sede PLAC"
+      },
+      {
+        "minX": 2050,
+        "maxX": 4250,
+        "minY": 476,
+        "maxY": 696,
+        "description": "Zona 2: Pátio amplo do Estacionamento com corredores superior e inferior"
+      },
+      {
+        "minX": 4250,
+        "maxX": 6400,
+        "minY": 480,
+        "maxY": 694,
+        "description": "Zona 3: Portaria Principal e Arena do Capitão Timeout"
+      }
     ],
     "staticColliders": [
       {
-        "id": "wall_z1_start",
-        "label": "Muro Inicial Calçadão",
-        "type": "wall",
-        "rect": { "x": 0, "y": 200, "w": 285, "h": 292 },
-        "blocksJump": true
-      },
-      {
-        "id": "arch_digital_worker_kiosk",
-        "label": "Quiosque Digital Worker",
+        "id": "col_z1_upper_curb_wall",
+        "label": "Fachadas Corporativas e Meio-Fio Superior Z1",
         "type": "architecture",
-        "rect": { "x": 285, "y": 290, "w": 120, "h": 226 },
+        "category": "SOLID",
+        "rect": {
+          "x": 0,
+          "y": 360,
+          "w": 2050,
+          "h": 118
+        },
+        "physicalHeightZ": 240,
         "blocksJump": true
       },
       {
-        "id": "obs_cafe_tables",
-        "label": "Mesas Externas da Cafeteria",
-        "type": "obstacle",
-        "rect": { "x": 575, "y": 400, "w": 350, "h": 132 },
-        "blocksJump": true
-      },
-      {
-        "id": "wall_plac_building_z1",
-        "label": "Fachada de Vidro Prédio PLAC",
+        "id": "col_z2_upper_parking_wall",
+        "label": "Muros e Docas do Estacionamento Z2",
         "type": "wall",
-        "rect": { "x": 925, "y": 180, "w": 895, "h": 312 },
+        "category": "SOLID",
+        "rect": {
+          "x": 2050,
+          "y": 360,
+          "w": 2200,
+          "h": 112
+        },
+        "physicalHeightZ": 220,
         "blocksJump": true
       },
       {
-        "id": "wall_parking_back_z2",
-        "label": "Muro e Cobertura das Vagas 78-80",
-        "type": "wall",
-        "rect": { "x": 1820, "y": 180, "w": 1860, "h": 315 },
-        "blocksJump": true
-      },
-      {
-        "id": "fence_portaria_z3",
-        "label": "Grade Metálica e Catracas da Portaria Principal",
+        "id": "col_z3_upper_portaria_fence",
+        "label": "Gradil Alto e Guaritas da Portaria Principal Z3",
         "type": "fence",
-        "rect": { "x": 3680, "y": 220, "w": 440, "h": 302 },
-        "blocksJump": true
-      },
-      {
-        "id": "wall_arena_back_z3",
-        "label": "Muro Perimetral e Guarita da Arena Final",
-        "type": "wall",
-        "rect": { "x": 4120, "y": 190, "w": 1384, "h": 312 },
+        "category": "HIGH_OBSTACLE",
+        "rect": {
+          "x": 4250,
+          "y": 360,
+          "w": 2150,
+          "h": 116
+        },
+        "physicalHeightZ": 230,
         "blocksJump": true
       }
     ],
     "dynamicGates": [
       {
         "id": "gate_zone1_barrier",
-        "label": "Barreira Tática Calçadão -> Estacionamento",
+        "label": "Portão Deslizante de Acesso ao Estacionamento",
         "atlasKey": "stage01_gates_atlas",
-        "closedFrame": "boom_gate_closed",
-        "TransitionFrames": ["boom_gate_rising_01", "boom_gate_rising_02"],
-        "openFrame": "boom_gate_open",
-        "x": 1810,
-        "groundY": 620,
-        "scale": 0.92,
-        "closedRect": { "x": 1785, "y": 490, "w": 52, "h": 210 },
+        "closedFrame": "sliding_gate_closed",
+        "transitionFrames": [
+          "sliding_gate_half"
+        ],
+        "openFrame": "sliding_gate_open",
+        "x": 1990,
+        "groundY": 646,
+        "scale": 1.1,
+        "closedRect": {
+          "x": 1954,
+          "y": 512,
+          "w": 72,
+          "h": 136
+        },
+        "structureColliders": [
+          {
+            "x": 1948,
+            "y": 465,
+            "w": 84,
+            "h": 48,
+            "blocksJump": true
+          },
+          {
+            "x": 1948,
+            "y": 648,
+            "w": 84,
+            "h": 62,
+            "blocksJump": true
+          }
+        ],
+        "progressionBarrierRect": {
+          "x": 1958,
+          "y": 470,
+          "w": 64,
+          "h": 236
+        },
+        "interactionZoneRect": {
+          "x": 1880,
+          "y": 480,
+          "w": 220,
+          "h": 210
+        },
+        "blocksJump": true,
         "initialOpen": false
       },
       {
         "id": "gate_zone2_boom",
-        "label": "Cancela Automática do Estacionamento",
+        "label": "Cancela Automática da Saída do Estacionamento",
         "atlasKey": "stage01_gates_atlas",
         "closedFrame": "boom_gate_closed",
-        "TransitionFrames": ["boom_gate_rising_01", "boom_gate_rising_02"],
+        "transitionFrames": [
+          "boom_gate_rising_01",
+          "boom_gate_rising_02"
+        ],
         "openFrame": "boom_gate_open",
-        "x": 3640,
-        "groundY": 625,
-        "scale": 0.95,
-        "closedRect": { "x": 3612, "y": 490, "w": 56, "h": 210 },
+        "x": 4190,
+        "groundY": 644,
+        "scale": 0.96,
+        "closedRect": {
+          "x": 4154,
+          "y": 514,
+          "w": 72,
+          "h": 132
+        },
+        "structureColliders": [
+          {
+            "x": 4148,
+            "y": 465,
+            "w": 84,
+            "h": 50,
+            "blocksJump": true
+          },
+          {
+            "x": 4148,
+            "y": 646,
+            "w": 84,
+            "h": 64,
+            "blocksJump": true
+          }
+        ],
+        "progressionBarrierRect": {
+          "x": 4158,
+          "y": 470,
+          "w": 64,
+          "h": 236
+        },
+        "interactionZoneRect": {
+          "x": 4080,
+          "y": 480,
+          "w": 220,
+          "h": 210
+        },
+        "blocksJump": true,
         "initialOpen": false
       },
       {
         "id": "gate_zone3_arena",
-        "label": "Portão Deslizante da Portaria Principal",
+        "label": "Portão de Contenção da Arena da Portaria Principal",
         "atlasKey": "stage01_gates_atlas",
         "closedFrame": "sliding_gate_closed",
-        "TransitionFrames": ["sliding_gate_half"],
+        "transitionFrames": [
+          "sliding_gate_half"
+        ],
         "openFrame": "sliding_gate_open",
-        "x": 4115,
-        "groundY": 618,
-        "scale": 0.78,
-        "closedRect": { "x": 4088, "y": 490, "w": 58, "h": 210 },
+        "x": 4460,
+        "groundY": 646,
+        "scale": 1.1,
+        "closedRect": {
+          "x": 4424,
+          "y": 512,
+          "w": 72,
+          "h": 136
+        },
+        "structureColliders": [
+          {
+            "x": 4418,
+            "y": 465,
+            "w": 84,
+            "h": 48,
+            "blocksJump": true
+          },
+          {
+            "x": 4418,
+            "y": 648,
+            "w": 84,
+            "h": 62,
+            "blocksJump": true
+          }
+        ],
+        "progressionBarrierRect": {
+          "x": 4428,
+          "y": 470,
+          "w": 64,
+          "h": 236
+        },
+        "interactionZoneRect": {
+          "x": 4360,
+          "y": 480,
+          "w": 200,
+          "h": 210
+        },
+        "blocksJump": true,
         "initialOpen": true
       },
       {
         "id": "gate_stage01_exit",
-        "label": "Portão de Acesso ao Prédio PLAC (Saída Fase 1)",
+        "label": "Portão Principal de Acesso ao Lobby PLAC (Saída Fase 1)",
         "atlasKey": "stage01_gates_atlas",
         "closedFrame": "sliding_gate_closed",
-        "TransitionFrames": ["sliding_gate_half"],
+        "transitionFrames": [
+          "sliding_gate_half"
+        ],
         "openFrame": "sliding_gate_open",
-        "x": 5410,
-        "groundY": 620,
-        "scale": 0.80,
-        "closedRect": { "x": 5380, "y": 490, "w": 64, "h": 210 },
+        "x": 6090,
+        "groundY": 646,
+        "scale": 1.1,
+        "closedRect": {
+          "x": 6054,
+          "y": 512,
+          "w": 72,
+          "h": 136
+        },
+        "structureColliders": [
+          {
+            "x": 6048,
+            "y": 465,
+            "w": 84,
+            "h": 48,
+            "blocksJump": true
+          },
+          {
+            "x": 6048,
+            "y": 648,
+            "w": 84,
+            "h": 62,
+            "blocksJump": true
+          }
+        ],
+        "progressionBarrierRect": {
+          "x": 6058,
+          "y": 470,
+          "w": 64,
+          "h": 236
+        },
+        "interactionZoneRect": {
+          "x": 5980,
+          "y": 480,
+          "w": 220,
+          "h": 210
+        },
+        "blocksJump": true,
         "initialOpen": false
       }
     ],
     "props": [
       {
-        "id": "prop_hydrant_z1_a",
-        "atlasKey": "stage01_hydrant_atlas",
-        "frame": "hydrant_intact_01",
-        "destructibleFrames": ["hydrant_intact_01", "hydrant_dmg_01", "hydrant_leak_03", "hydrant_destroyed_01"],
-        "isHydrant": true,
-        "label": "Hidrante Quebrável #1 (Calçadão)",
-        "x": 465,
-        "groundY": 575,
-        "scale": 0.44,
-        "footprint": { "w": 44, "h": 20 },
-        "blocksJump": false,
-        "destructible": true
-      },
-      {
-        "id": "prop_bench_z1",
+        "id": "prop_z1_bench_01",
         "atlasKey": "stage01_r03_props_atlas",
         "frame": "bench_wood",
-        "label": "Banco do Calçadão",
-        "x": 720,
-        "groundY": 548,
-        "scale": 0.68,
-        "footprint": { "w": 64, "h": 22 },
+        "category": "LOW_OBSTACLE",
+        "label": "Banco de Madeira Calçadão Oeste",
+        "x": 340,
+        "groundY": 506,
+        "scale": 0.72,
+        "footprint": {
+          "w": 96,
+          "h": 24
+        },
+        "physicalHeightZ": 58,
         "blocksJump": false,
         "destructible": false
       },
       {
-        "id": "prop_crate_z1_a",
+        "id": "prop_z1_cafe_table_01",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "cafe_table_umbrella",
+        "category": "HIGH_OBSTACLE",
+        "label": "Empilhamento de Caixas da Cafeteria",
+        "x": 760,
+        "groundY": 512,
+        "scale": 0.68,
+        "footprint": {
+          "w": 78,
+          "h": 26
+        },
+        "physicalHeightZ": 82,
+        "blocksJump": false,
+        "destructible": false
+      },
+      {
+        "id": "prop_z1_trash_01",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "trash_bin_tall",
+        "category": "LOW_OBSTACLE",
+        "label": "Lixeira Seletiva Calçadão",
+        "x": 920,
+        "groundY": 504,
+        "scale": 0.64,
+        "footprint": {
+          "w": 42,
+          "h": 20
+        },
+        "physicalHeightZ": 62,
+        "blocksJump": false,
+        "destructible": false
+      },
+      {
+        "id": "prop_z1_crate_coffee",
         "atlasKey": "stage01_r03_props_atlas",
         "frame": "destruct_crate_01",
-        "destructibleFrames": ["destruct_crate_01", "destruct_crate_02", "destruct_crate_03", "destruct_crate_04"],
-        "dropItemType": "MOEDA_ALADA",
-        "label": "Caixa de Homologação Z1-A",
-        "x": 1140,
-        "groundY": 565,
-        "scale": 0.62,
-        "footprint": { "w": 58, "h": 24 },
+        "category": "DESTRUCTIBLE",
+        "destructibleFrames": [
+          "destruct_crate_01",
+          "destruct_crate_02",
+          "destruct_crate_03",
+          "destruct_crate_04"
+        ],
+        "dropItemType": "CAFE_EXPRESSO",
+        "label": "Caixa de Homologação (Café Expresso)",
+        "x": 1050,
+        "groundY": 546,
+        "scale": 0.64,
+        "footprint": {
+          "w": 66,
+          "h": 24
+        },
+        "physicalHeightZ": 62,
         "blocksJump": false,
         "destructible": true
       },
       {
-        "id": "prop_hydrant_z1_b",
+        "id": "prop_z1_hydrant_01",
         "atlasKey": "stage01_hydrant_atlas",
         "frame": "hydrant_intact_01",
-        "destructibleFrames": ["hydrant_intact_01", "hydrant_dmg_02", "hydrant_leak_04", "hydrant_destroyed_01"],
+        "category": "DESTRUCTIBLE",
+        "destructibleFrames": [
+          "hydrant_intact_01",
+          "hydrant_dmg_02",
+          "hydrant_burst_01"
+        ],
         "isHydrant": true,
-        "label": "Hidrante Quebrável #2 (PLAC)",
-        "x": 1350,
-        "groundY": 625,
-        "scale": 0.44,
-        "footprint": { "w": 44, "h": 20 },
+        "label": "Hidrante Urbano Vermelho Z1",
+        "x": 1310,
+        "groundY": 516,
+        "scale": 0.32,
+        "footprint": {
+          "w": 38,
+          "h": 20
+        },
+        "physicalHeightZ": 58,
         "blocksJump": false,
         "destructible": true
       },
       {
-        "id": "prop_crate_z1_b",
+        "id": "prop_z1_crate_coin",
         "atlasKey": "stage01_r03_props_atlas",
         "frame": "destruct_boxes_01",
-        "destructibleFrames": ["destruct_boxes_01", "destruct_boxes_02", "destruct_boxes_03", "destruct_boxes_04"],
-        "dropItemType": "CAFE_EXPRESSO",
-        "label": "Pilha de Processos Z1-B",
-        "x": 1620,
-        "groundY": 555,
-        "scale": 0.66,
-        "footprint": { "w": 58, "h": 22 },
-        "blocksJump": false,
-        "destructible": true
-      },
-      {
-        "id": "prop_car_suv_z2",
-        "atlasKey": "stage01_r03_props_atlas",
-        "frame": "car_suv_white",
-        "label": "SUV Branco Estacionado (Vaga 78)",
-        "x": 2160,
-        "groundY": 572,
-        "scale": 0.88,
-        "footprint": { "w": 168, "h": 34 },
-        "blocksJump": true,
-        "destructible": false
-      },
-      {
-        "id": "prop_barrel_red_z2",
-        "atlasKey": "stage01_r03_props_atlas",
-        "frame": "destruct_barrel_red_01",
-        "destructibleFrames": ["destruct_barrel_red_01", "destruct_barrel_red_02", "destruct_barrel_red_03", "destruct_barrel_red_04"],
+        "category": "DESTRUCTIBLE",
+        "destructibleFrames": [
+          "destruct_boxes_01",
+          "destruct_boxes_02",
+          "destruct_boxes_03",
+          "destruct_boxes_04"
+        ],
         "dropItemType": "MOEDA_ALADA",
-        "label": "Tambor de Óleo Estacionamento",
-        "x": 2350,
-        "groundY": 640,
-        "scale": 0.66,
-        "footprint": { "w": 48, "h": 20 },
+        "label": "Caixas de Servidor (Moeda Alada)",
+        "x": 1680,
+        "groundY": 636,
+        "scale": 0.68,
+        "footprint": {
+          "w": 72,
+          "h": 26
+        },
+        "physicalHeightZ": 60,
         "blocksJump": false,
         "destructible": true
       },
       {
-        "id": "prop_car_pickup_z2",
+        "id": "prop_z1_gate_fence_top",
         "atlasKey": "stage01_r03_props_atlas",
-        "frame": "car_pickup_red",
-        "label": "Pickup Vermelha Estacionada (Vaga 79)",
-        "x": 2550,
-        "groundY": 638,
-        "scale": 0.88,
-        "footprint": { "w": 170, "h": 34 },
+        "frame": "fence_iron_segment",
+        "category": "HIGH_OBSTACLE",
+        "label": "Grade Alta Superior da Barreira Z1",
+        "x": 1990,
+        "groundY": 512,
+        "scale": 0.85,
+        "footprint": {
+          "w": 82,
+          "h": 24
+        },
+        "physicalHeightZ": 165,
         "blocksJump": true,
         "destructible": false
       },
       {
-        "id": "prop_crate_rdm_z2",
+        "id": "prop_z1_gate_fence_bot",
         "atlasKey": "stage01_r03_props_atlas",
-        "frame": "destruct_case_01",
-        "destructibleFrames": ["destruct_case_01", "destruct_case_02", "destruct_case_03", "destruct_case_04"],
-        "dropItemType": "RADIO_RDM",
-        "label": "Case de Homologação RDM (Luciano)",
-        "x": 2740,
-        "groundY": 558,
-        "scale": 0.68,
-        "footprint": { "w": 64, "h": 24 },
-        "blocksJump": false,
-        "destructible": true
+        "frame": "fence_iron_segment",
+        "category": "HIGH_OBSTACLE",
+        "label": "Grade Alta Inferior da Barreira Z1",
+        "x": 1990,
+        "groundY": 698,
+        "scale": 0.85,
+        "footprint": {
+          "w": 82,
+          "h": 28
+        },
+        "physicalHeightZ": 165,
+        "blocksJump": true,
+        "destructible": false
       },
       {
-        "id": "prop_car_sedan_z2",
+        "id": "prop_z2_car_red",
         "atlasKey": "stage01_r03_props_atlas",
         "frame": "car_sedan_grey",
-        "label": "Sedan Cinza Estacionado (Vaga 80)",
-        "x": 2940,
-        "groundY": 572,
-        "scale": 0.88,
-        "footprint": { "w": 162, "h": 34 },
+        "category": "HIGH_OBSTACLE",
+        "label": "Automóvel Sedan Corporativo (Vaga 78)",
+        "x": 2480,
+        "groundY": 584,
+        "scale": 1.54,
+        "footprint": {
+          "w": 224,
+          "h": 52
+        },
+        "physicalHeightZ": 146,
         "blocksJump": true,
         "destructible": false
       },
       {
-        "id": "prop_crate_consent_z2",
+        "id": "prop_z2_crate_consent",
         "atlasKey": "stage01_r03_props_atlas",
-        "frame": "destruct_crate_01",
-        "destructibleFrames": ["destruct_crate_01", "destruct_crate_02", "destruct_crate_03", "destruct_crate_04"],
+        "frame": "destruct_case_01",
+        "category": "DESTRUCTIBLE",
+        "destructibleFrames": [
+          "destruct_case_01",
+          "destruct_case_02",
+          "destruct_case_03",
+          "destruct_case_04"
+        ],
         "dropItemType": "CHAVE_CONSENTIMENTO",
-        "label": "Caixa de Homologação (Chave de Consentimento)",
-        "x": 3220,
-        "groundY": 635,
-        "scale": 0.65,
-        "footprint": { "w": 58, "h": 24 },
+        "label": "Case de Segurança (Chave de Consentimento)",
+        "x": 2690,
+        "groundY": 520,
+        "scale": 0.66,
+        "footprint": {
+          "w": 72,
+          "h": 24
+        },
+        "physicalHeightZ": 62,
         "blocksJump": false,
         "destructible": true
       },
       {
-        "id": "prop_forklift_z2",
+        "id": "prop_z2_suv_blue",
         "atlasKey": "stage01_r03_props_atlas",
-        "frame": "forklift_yellow",
-        "label": "Empilhadeira de Serviços",
-        "x": 3450,
-        "groundY": 562,
-        "scale": 0.72,
-        "footprint": { "w": 118, "h": 32 },
+        "frame": "car_suv_white",
+        "category": "HIGH_OBSTACLE",
+        "label": "SUV Corporativo (Vaga 79)",
+        "x": 3260,
+        "groundY": 592,
+        "scale": 1.5,
+        "footprint": {
+          "w": 248,
+          "h": 56
+        },
+        "physicalHeightZ": 168,
         "blocksJump": true,
         "destructible": false
       },
       {
-        "id": "prop_turnstile_z3",
-        "atlasKey": "stage01_gates_atlas",
-        "frame": "turnstile_01",
-        "label": "Catraca Eletrônica Portaria",
-        "x": 3880,
-        "groundY": 552,
-        "scale": 0.72,
-        "footprint": { "w": 68, "h": 22 },
+        "id": "prop_z2_crate_rdm",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "destruct_barrel_blue_01",
+        "category": "DESTRUCTIBLE",
+        "destructibleFrames": [
+          "destruct_barrel_blue_01",
+          "destruct_barrel_blue_02",
+          "destruct_barrel_blue_03",
+          "destruct_barrel_blue_04"
+        ],
+        "dropItemType": "RADIO_RDM",
+        "label": "Container de Telecom (Rádio RDM do Luciano)",
+        "x": 3420,
+        "groundY": 654,
+        "scale": 0.68,
+        "footprint": {
+          "w": 54,
+          "h": 24
+        },
+        "physicalHeightZ": 64,
         "blocksJump": false,
+        "destructible": true
+      },
+      {
+        "id": "prop_z2_pickup_red",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "car_pickup_red",
+        "category": "HIGH_OBSTACLE",
+        "label": "Picape de Manutenção (Vaga 80)",
+        "x": 3780,
+        "groundY": 542,
+        "scale": 1.48,
+        "footprint": {
+          "w": 220,
+          "h": 48
+        },
+        "physicalHeightZ": 152,
+        "blocksJump": true,
         "destructible": false
       },
       {
-        "id": "prop_hydrant_z3_arena",
+        "id": "prop_z2_hydrant_02",
         "atlasKey": "stage01_hydrant_atlas",
         "frame": "hydrant_intact_01",
-        "destructibleFrames": ["hydrant_intact_01", "hydrant_dmg_01", "hydrant_leak_03", "hydrant_destroyed_01"],
+        "category": "DESTRUCTIBLE",
+        "destructibleFrames": [
+          "hydrant_intact_01",
+          "hydrant_dmg_02",
+          "hydrant_burst_01"
+        ],
         "isHydrant": true,
-        "label": "Hidrante da Arena Principal #3",
-        "x": 4480,
-        "groundY": 560,
-        "scale": 0.44,
-        "footprint": { "w": 44, "h": 20 },
+        "label": "Hidrante do Pátio Leste Z2",
+        "x": 3980,
+        "groundY": 642,
+        "scale": 0.32,
+        "footprint": {
+          "w": 38,
+          "h": 20
+        },
+        "physicalHeightZ": 58,
         "blocksJump": false,
         "destructible": true
       },
       {
-        "id": "prop_crate_z3_snack",
+        "id": "prop_z2_gate_fence_top",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "fence_iron_segment",
+        "category": "HIGH_OBSTACLE",
+        "label": "Grade Alta Superior da Cancela Z2",
+        "x": 4190,
+        "groundY": 514,
+        "scale": 0.85,
+        "footprint": {
+          "w": 82,
+          "h": 24
+        },
+        "physicalHeightZ": 165,
+        "blocksJump": true,
+        "destructible": false
+      },
+      {
+        "id": "prop_z2_gate_fence_bot",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "fence_iron_segment",
+        "category": "HIGH_OBSTACLE",
+        "label": "Grade Alta Inferior da Cancela Z2",
+        "x": 4190,
+        "groundY": 698,
+        "scale": 0.85,
+        "footprint": {
+          "w": 82,
+          "h": 28
+        },
+        "physicalHeightZ": 165,
+        "blocksJump": true,
+        "destructible": false
+      },
+      {
+        "id": "prop_z3_arena_fence_top",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "fence_iron_segment",
+        "category": "HIGH_OBSTACLE",
+        "label": "Grade Alta Superior da Portaria Z3",
+        "x": 4460,
+        "groundY": 512,
+        "scale": 0.85,
+        "footprint": {
+          "w": 82,
+          "h": 24
+        },
+        "physicalHeightZ": 165,
+        "blocksJump": true,
+        "destructible": false
+      },
+      {
+        "id": "prop_z3_arena_fence_bot",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "fence_iron_segment",
+        "category": "HIGH_OBSTACLE",
+        "label": "Grade Alta Inferior da Portaria Z3",
+        "x": 4460,
+        "groundY": 698,
+        "scale": 0.85,
+        "footprint": {
+          "w": 82,
+          "h": 28
+        },
+        "physicalHeightZ": 165,
+        "blocksJump": true,
+        "destructible": false
+      },
+      {
+        "id": "prop_z3_crate_snack",
         "atlasKey": "stage01_r03_props_atlas",
         "frame": "destruct_pallet_01",
-        "destructibleFrames": ["destruct_pallet_01", "destruct_pallet_02", "destruct_pallet_03", "destruct_pallet_04"],
+        "category": "DESTRUCTIBLE",
+        "destructibleFrames": [
+          "destruct_pallet_01",
+          "destruct_pallet_02",
+          "destruct_pallet_03",
+          "destruct_pallet_04"
+        ],
         "dropItemType": "LANCHE_MADRUGADA",
-        "label": "Suprimento da Sprint (Lanche da Madrugada)",
-        "x": 5060,
-        "groundY": 562,
-        "scale": 0.66,
-        "footprint": { "w": 64, "h": 24 },
+        "label": "Suprimento de Plantão (Lanche da Madrugada +80% HP)",
+        "x": 4760,
+        "groundY": 518,
+        "scale": 0.68,
+        "footprint": {
+          "w": 74,
+          "h": 24
+        },
+        "physicalHeightZ": 60,
         "blocksJump": false,
         "destructible": true
+      },
+      {
+        "id": "prop_z3_hydrant_arena",
+        "atlasKey": "stage01_hydrant_atlas",
+        "frame": "hydrant_intact_01",
+        "category": "DESTRUCTIBLE",
+        "destructibleFrames": [
+          "hydrant_intact_01",
+          "hydrant_dmg_02",
+          "hydrant_burst_01"
+        ],
+        "isHydrant": true,
+        "label": "Hidrante Tático da Arena Z3",
+        "x": 5320,
+        "groundY": 514,
+        "scale": 0.32,
+        "footprint": {
+          "w": 38,
+          "h": 20
+        },
+        "physicalHeightZ": 58,
+        "blocksJump": false,
+        "destructible": true
+      },
+      {
+        "id": "prop_z3_crate_coffee_arena",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "destruct_crate_01",
+        "category": "DESTRUCTIBLE",
+        "destructibleFrames": [
+          "destruct_crate_01",
+          "destruct_crate_02",
+          "destruct_crate_03",
+          "destruct_crate_04"
+        ],
+        "dropItemType": "CAFE_EXPRESSO",
+        "label": "Caixa de Café da Arena Z3",
+        "x": 5740,
+        "groundY": 654,
+        "scale": 0.64,
+        "footprint": {
+          "w": 66,
+          "h": 24
+        },
+        "physicalHeightZ": 62,
+        "blocksJump": false,
+        "destructible": true
+      },
+      {
+        "id": "prop_z3_exit_fence_top",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "fence_iron_segment",
+        "category": "HIGH_OBSTACLE",
+        "label": "Grade Alta Superior de Saída Z3",
+        "x": 6090,
+        "groundY": 512,
+        "scale": 0.85,
+        "footprint": {
+          "w": 82,
+          "h": 24
+        },
+        "physicalHeightZ": 165,
+        "blocksJump": true,
+        "destructible": false
+      },
+      {
+        "id": "prop_z3_exit_fence_bot",
+        "atlasKey": "stage01_r03_props_atlas",
+        "frame": "fence_iron_segment",
+        "category": "HIGH_OBSTACLE",
+        "label": "Grade Alta Inferior de Saída Z3",
+        "x": 6090,
+        "groundY": 698,
+        "scale": 0.85,
+        "footprint": {
+          "w": 82,
+          "h": 28
+        },
+        "physicalHeightZ": 165,
+        "blocksJump": true,
+        "destructible": false
       }
     ],
     "combatZones": [
       {
-        "id": "stage01_zone1",
-        "name": "Zona 1: Calçadão da PLAC",
+        "id": "zone_01_calcadao",
+        "name": "ZONA 1 — CALÇADÃO & CAFETERIA DA PLAC",
         "minX": 0,
-        "maxX": 1820,
-        "triggerX": 520,
-        "lockMinX": 220,
-        "lockMaxX": 1780,
-        "gddEvents": ["Bugs de Sintaxe e Erros 400 emergem dos bueiros de fibra óptica"]
-      },
-      {
-        "id": "stage01_zone2",
-        "name": "Zona 2: Estacionamento & Serviços",
-        "minX": 1820,
-        "maxX": 3680,
-        "triggerX": 2250,
-        "lockMinX": 1860,
-        "lockMaxX": 3610,
+        "maxX": 2050,
+        "triggerX": 440,
+        "lockMinX": 0,
+        "lockMaxX": 2050,
         "gddEvents": [
-          "João (Client) pede alterações de última hora + Balões de Escopo",
-          "Spammers de Requisição cercam os devs",
-          "Renata (AM) apresenta Quadro Kanban e entrega Cafés Expressos (+35% HP)"
+          "Surto inicial nos bueiros de fibra óptica",
+          "Hidrante destrutível com gêiser de água",
+          "Abertura do portão deslizante para o Estacionamento"
         ]
       },
       {
-        "id": "stage01_zone3",
-        "name": "Zona 3: Portaria Principal & Arena",
-        "minX": 3680,
-        "maxX": 5504,
-        "triggerX": 4320,
-        "lockMinX": 4130,
-        "lockMaxX": 5380,
-        "gddEvents": ["Chefão CAPITÃO TIMEOUT tenta congelar o relógio da sprint"]
+        "id": "zone_02_estacionamento",
+        "name": "ZONA 2 — ESTACIONAMENTO & PÁTIO DE SERVIÇOS",
+        "minX": 2050,
+        "maxX": 4250,
+        "triggerX": 2260,
+        "lockMinX": 2050,
+        "lockMaxX": 4250,
+        "gddEvents": [
+          "Corredores superior e inferior contornando veículos estacionados",
+          "Evento João (Client) com Balões de Escopo atordoantes",
+          "Cratera de cabeamento aberta e bueiro aberto com risco de queda",
+          "Suporte da Renata (AM) com Kanban e Café Expresso",
+          "Suporte do Luciano (PO) via Rádio RDM com Carro Blindado PLAC",
+          "Abertura da cancela automática para a Portaria Principal"
+        ]
+      },
+      {
+        "id": "zone_03_portaria_boss",
+        "name": "ZONA 3 — PORTARIA PRINCIPAL (ARENA CAPITÃO TIMEOUT)",
+        "minX": 4250,
+        "maxX": 6400,
+        "triggerX": 4620,
+        "lockMinX": 4460,
+        "lockMaxX": 6120,
+        "gddEvents": [
+          "Trancamento do portão da arena na Portaria Principal",
+          "Confronto contra o Chefão Capitão Timeout e poder de congelamento temporal",
+          "Desbloqueio do portão final de acesso ao Lobby da PLAC"
+        ]
       }
     ]
   }

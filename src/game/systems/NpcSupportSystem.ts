@@ -1,4 +1,8 @@
 import Phaser from 'phaser';
+import {
+  WORLD_CHARACTER_SCALES,
+  WORLD_OBJECT_SCALES
+} from '../config/worldScaleConfig';
 import { DepthSystem } from './DepthSystem';
 import { CollectibleItemType } from '../entities/StagePropEntity';
 import { ProjectileConfig } from '../entities/ProjectileEntity';
@@ -38,11 +42,11 @@ export class NpcSupportSystem {
     const sprite = this.scene.add
       .sprite(0, 0, 'npc_joao_atlas', 'phone_01')
       .setOrigin(0.5, 1.0)
-      .setScale(0.84)
+      .setScale(WORLD_CHARACTER_SCALES.npc_joao.renderScale)
       .setFlipX(true);
 
     const speech = this.scene.add
-      .text(0, -158, '📱 JOÃO (CLIENT): "Só mais um botãozinho hoje!"', {
+      .text(0, -176, '📱 JOÃO (CLIENT): "Só mais um botãozinho hoje!"', {
         fontFamily: 'monospace',
         fontSize: '12px',
         color: '#fef08a',
@@ -121,10 +125,10 @@ export class NpcSupportSystem {
     const sprite = this.scene.add
       .sprite(0, 0, 'npc_renata_atlas', 'kanban_01')
       .setOrigin(0.5, 1.0)
-      .setScale(0.84);
+      .setScale(WORLD_CHARACTER_SCALES.npc_renata.renderScale);
 
     const speech = this.scene.add
-      .text(0, -158, '📋 RENATA (AM): "Sprint protegida! Café Expresso pro time!"', {
+      .text(0, -176, '📋 RENATA (AM): "Sprint protegida! Café Expresso pro time!"', {
         fontFamily: 'monospace',
         fontSize: '12px',
         color: '#4ade80',
@@ -183,7 +187,7 @@ export class NpcSupportSystem {
     const lucianoSprite = this.scene.add
       .sprite(cameraScrollX + 90, laneGroundY - 22, 'npc_luciano_atlas', 'radio_01')
       .setOrigin(0.5, 1.0)
-      .setScale(0.84)
+      .setScale(WORLD_CHARACTER_SCALES.npc_luciano.renderScale)
       .setDepth(depth + 2);
     if (this.scene.anims.exists('npc_luciano:command')) {
       lucianoSprite.play('npc_luciano:command');
@@ -192,7 +196,7 @@ export class NpcSupportSystem {
     const rdmBanner = this.scene.add
       .text(
         cameraScrollX + 260,
-        laneGroundY - 170,
+        laneGroundY - 190,
         '🚓 LUCIANO (PO) — CHAMADA RDM AUTORIZADA! BLINDADO PLAC EM TRÂNSITO!',
         {
           fontFamily: 'monospace',
@@ -207,12 +211,12 @@ export class NpcSupportSystem {
       .setDepth(depth + 3);
 
     // Carro Blindado da PLAC atravessa a tela atropelando os bugs
-    const vanStartX = cameraScrollX - 180;
-    const vanEndX = cameraScrollX + 1480;
+    const vanStartX = cameraScrollX - 240;
+    const vanEndX = cameraScrollX + 1540;
     const vanSprite = this.scene.add
-      .sprite(vanStartX, laneGroundY + 12, 'vehicle_plac_armored_atlas', 'plac_van_drive_01')
+      .sprite(vanStartX, laneGroundY + 14, 'vehicle_plac_armored_atlas', 'plac_van_drive_01')
       .setOrigin(0.5, 1.0)
-      .setScale(0.95)
+      .setScale(WORLD_OBJECT_SCALES.plac_armored_van.renderScale)
       .setDepth(depth + 1);
 
     if (this.scene.anims.exists('vehicle:plac_drive')) {

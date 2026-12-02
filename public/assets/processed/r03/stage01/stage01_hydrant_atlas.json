@@ -22,6 +22,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 152,
+        "h": 224
       }
     },
     "hydrant_intact_02": {
@@ -46,6 +50,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 136,
+        "h": 222
       }
     },
     "hydrant_intact_03": {
@@ -70,6 +78,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 132,
+        "h": 225
       }
     },
     "hydrant_intact_04": {
@@ -94,6 +106,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 135,
+        "h": 222
       }
     },
     "hydrant_intact_05": {
@@ -118,6 +134,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 140,
+        "h": 224
       }
     },
     "hydrant_leak_01": {
@@ -142,6 +162,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 166,
+        "h": 222
       }
     },
     "hydrant_leak_02": {
@@ -166,6 +190,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 163,
+        "h": 222
       }
     },
     "hydrant_leak_03": {
@@ -190,6 +218,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 188,
+        "h": 223
       }
     },
     "hydrant_leak_04": {
@@ -214,6 +246,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 334,
+        "h": 232
       }
     },
     "hydrant_dmg_01": {
@@ -238,6 +274,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 153,
+        "h": 232
       }
     },
     "hydrant_dmg_02": {
@@ -262,6 +302,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 157,
+        "h": 232
       }
     },
     "hydrant_dmg_03": {
@@ -286,6 +330,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 158,
+        "h": 225
       }
     },
     "hydrant_burst_01": {
@@ -310,6 +358,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 215,
+        "h": 208
       }
     },
     "hydrant_collapse_01": {
@@ -334,6 +386,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 289,
+        "h": 143
       }
     },
     "hydrant_collapse_02": {
@@ -358,6 +414,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 275,
+        "h": 124
       }
     },
     "hydrant_destroyed_01": {
@@ -382,6 +442,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 309,
+        "h": 85
       }
     },
     "hydrant_geyser_01": {
@@ -406,6 +470,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 145,
+        "h": 95
       }
     },
     "hydrant_geyser_02": {
@@ -430,6 +498,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 148,
+        "h": 153
       }
     },
     "hydrant_geyser_03": {
@@ -454,6 +526,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 150,
+        "h": 197
       }
     },
     "hydrant_geyser_04": {
@@ -478,6 +554,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 148,
+        "h": 236
       }
     },
     "hydrant_geyser_05": {
@@ -502,6 +582,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 164,
+        "h": 269
       }
     },
     "hydrant_geyser_06": {
@@ -526,6 +610,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 159,
+        "h": 275
       }
     },
     "hydrant_geyser_07": {
@@ -550,6 +638,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 159,
+        "h": 236
       }
     },
     "hydrant_geyser_08": {
@@ -574,6 +666,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 154,
+        "h": 194
       }
     },
     "hydrant_geyser_09": {
@@ -598,6 +694,10 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 156,
+        "h": 139
       }
     },
     "hydrant_geyser_10": {
@@ -622,12 +722,16 @@
       "pivot": {
         "x": 0.5,
         "y": 1.0
+      },
+      "visibleSize": {
+        "w": 158,
+        "h": 91
       }
     }
   },
   "meta": {
-    "app": "BUGBUSTERS-R03-Pipeline",
-    "version": "3.0.0",
+    "app": "BUGBUSTERS-R03-C1-Pipeline",
+    "version": "3.1.0",
     "image": "stage01_hydrant_atlas.png",
     "format": "RGBA8888",
     "size": {

@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { AssetPhysicsCategory } from '../config/worldScaleConfig';
 import { DepthSystem } from '../systems/DepthSystem';
 
 export type CollectibleItemType =
@@ -12,6 +13,7 @@ export interface StagePropConfig {
   id: string;
   atlasKey?: string;
   frame: string;
+  category?: AssetPhysicsCategory;
   destructibleFrames?: string[];
   isHydrant?: boolean;
   dropItemType?: CollectibleItemType;
@@ -19,20 +21,26 @@ export interface StagePropConfig {
   x: number;
   groundY: number;
   scale: number;
+  pivot?: { x: number; y: number };
   footprint: { w: number; h: number };
+  physicalHeightZ?: number;
   blocksJump: boolean;
+  causesDamage?: boolean;
   destructible: boolean;
 }
 
 /**
- * Entidade de objeto de cenário (Hidrante Animado, Veículo Estacionado, Caixa de Homologação, Barril, etc.)
- * com sombra projetada no solo, profundidade visual dinâmica (depth = groundY), footprint físico
- * nos pés separado da altura visual, estados destrutíveis e gêiser de água para hidrantes.
+ * Entidade física e visual de objeto de cenário (Classificação Física Seção 8):
+ * - DECORATION | SOLID | LOW_OBSTACLE | HIGH_OBSTACLE | DESTRUCTIBLE | INTERACTIVE | OCCLUDER
+ * - Separa explicitamente o bounding box visual do sprite e o footprint físico no solo.
  */
 export class StagePropEntity {
   public readonly config: StagePropConfig;
+  public readonly category: AssetPhysicsCategory;
   public readonly x: number;
   public readonly groundY: number;
+  public readonly physicalHeightZ: number;
+  public readonly causesDamage: boolean;
   public isBroken = false;
   public geyserActive = false;
 
@@ -49,25 +57,53 @@ export class StagePropEntity {
     this.x = config.x;
     this.groundY = config.groundY;
 
-    const atlasKey = config.atlasKey ?? defaultAtlasKey;
-    const depth = DepthSystem.computeDepthFromGroundY(this.groundY, 10);
+    this.category =
+      config.category ??
+      (config.destructible
+        ? 'DESTRUCTIBLE'
+        : config.blocksJump
+        ? 'HIGH_OBSTACLE'
+        : config.footprint.w > 0
+        ? 'LOW_OBSTACLE'
+        : 'DECORATION');
 
+    this.physicalHeightZ =
+      config.physicalHeightZ ?? (config.blocksJump ? 155 : config.footprint.w > 0 ? 62 : 0);
+    this.causesDamage = Boolean(config.causesDamage);
+
+    const atlasKey = config.atlasKey ?? defaultAtlasKey;
+    const isArchitecture = this.category === 'SOLID' && this.groundY <= 468;
+    const depth = isArchitecture
+      ? -25 + Math.round(this.groundY * 0.02)
+      : DepthSystem.computeDepthFromGroundY(this.groundY, 10);
+
+    const hasFootprint = config.footprint.w > 0 && config.footprint.h > 0;
     this.shadow = scene.add
       .ellipse(
         this.x,
         this.groundY,
-        config.footprint.w * 1.12,
-        Math.max(14, config.footprint.h * 0.92),
+        hasFootprint ? config.footprint.w * 1.08 : 10,
+        hasFootprint ? Math.max(12, config.footprint.h * 0.88) : 4,
         0x000000,
-        0.42
+        hasFootprint && !isArchitecture ? 0.4 : 0
       )
       .setDepth(depth - 1);
 
+    const pivotX = config.pivot?.x ?? 0.5;
+    const pivotY = config.pivot?.y ?? 1.0;
+
     this.sprite = scene.add
       .sprite(this.x, this.groundY, atlasKey, config.frame)
-      .setOrigin(0.5, 1.0)
+      .setOrigin(pivotX, pivotY)
       .setScale(config.scale)
       .setDepth(depth);
+  }
+
+  public getVisualDimensions(): { width: number; height: number } {
+    return {
+      width: Math.round(this.sprite.displayWidth),
+      height: Math.round(this.sprite.displayHeight)
+    };
   }
 
   public getFootprintRect(): Phaser.Geom.Rectangle {
@@ -82,19 +118,21 @@ export class StagePropEntity {
   }
 
   public isSolidForHero(jumpHeightZ: number): boolean {
+    if (this.category === 'DECORATION' || this.category === 'OCCLUDER') {
+      return false;
+    }
+    if (this.config.footprint.w <= 0 || this.config.footprint.h <= 0) {
+      return false;
+    }
     if (this.isBroken && !this.config.blocksJump) {
       return false;
     }
-    if (this.config.blocksJump) {
+    if (this.config.blocksJump || this.category === 'HIGH_OBSTACLE' || this.category === 'SOLID') {
       return true;
     }
-    return jumpHeightZ < 55;
+    return jumpHeightZ < this.physicalHeightZ;
   }
 
-  /**
-   * Processa impacto de um golpe (identificado por swingId único para evitar múltiplos hits no mesmo ataque).
-   * Retorna o tipo de item dropado caso o objeto acabe de ser totalmente quebrado.
-   */
   public onHitByAttack(swingId?: number): CollectibleItemType | null {
     if (!this.config.destructible || this.isBroken) return null;
     if (swingId !== undefined && swingId === this.lastHitSwingId) {
@@ -122,6 +160,7 @@ export class StagePropEntity {
 
       if (this.damageStage === frames.length - 1) {
         this.isBroken = true;
+        this.shadow.setAlpha(0.18);
         if (this.config.isHydrant) {
           this.triggerHydrantGeyser();
         }
@@ -136,7 +175,7 @@ export class StagePropEntity {
     this.geyserActive = true;
     const depth = DepthSystem.computeDepthFromGroundY(this.groundY, 12);
     this.geyserSprite = this.scene.add
-      .sprite(this.x, this.groundY - 4, 'stage01_hydrant_atlas', 'hydrant_geyser_01')
+      .sprite(this.x, this.groundY - 4, 'stage01_hydrant_atlas', 'hydrant_geyser_03')
       .setOrigin(0.5, 1.0)
       .setScale(this.config.scale * 1.15)
       .setDepth(depth);

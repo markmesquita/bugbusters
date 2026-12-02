@@ -1,106 +1,73 @@
-# Arquitetura Técnica — BUGBUSTERS (R01 Foundation)
+# Arquitetura Técnica — BUGBUSTERS (`R01` ➔ `R02` ➔ `R02-CORRECTION` ➔ `R03-STAGE01-PLAYABLE`)
 
-## 1. Visão Geral
-
-**BUGBUSTERS – A Batalha pela Antecipação** é um jogo *arcade beat 'em up 2.5D* (inspirado em *Cadillacs and Dinosaurs* e *Streets of Rage*) ambientado no universo do time **PLAC / FATe / PRODEB / SEFAZ-BA / Registradoras**.
-
-Esta fundação técnica (R01) foi implementada com:
-- **Engine:** Phaser 3 (`v3.90.0`)
-- **Linguagem:** TypeScript (`strict: true`)
-- **Bundler / Dev Server:** Vite (`v6.x`)
-- **Gerenciador de Pacotes:** `pnpm`
-- **Resolução Lógica:** `1280 × 720` (Landscape, 16:9) com `Phaser.Scale.FIT` e `CENTER_BOTH`
-- **Taxa de Quadros Alvo:** `60 FPS`
+## 1. Visão Geral da Stack
+- **Motor Gráfico:** Phaser `3.90.0` (HTML5 Canvas / WebGL, `pixelArt: true`, `roundPixels: true`).
+- **Linguagem:** TypeScript `5.8.2` (`strict: true`, `noUnusedLocals: true`, `noUnusedParameters: true`).
+- **Bundler / Dev Server:** Vite `6.2.0` + `pnpm`.
+- **Resolução Lógica:** `1280 × 720` (16:9 HD, `Phaser.Scale.FIT` + `CENTER_BOTH`).
 
 ---
 
 ## 2. Estrutura de Diretórios
 
 ```text
-docs/
-  GDD.md                # Cópia integral e inalterada do GDD oficial
-  ARCHITECTURE.md       # Arquitetura técnica da engine, cenas e sistemas
-  ASSET_CATALOG.md      # Catálogo técnico completo dos 26 assets originais
-  ROADMAP.md            # Planejamento evolutivo (R01 -> R06)
-  DECISIONS.md          # Registro de decisões técnicas (ADRs)
-  HANDOFF.md            # Relatório de entrega, status e próximos passos
-assets/
-  originals/            # 26 recursos gráficos originais preservados byte a byte
-public/
-  assets/
-    processed/          # Cópias normalizadas em nomes ASCII para distribuição via Vite
-src/
-  game/
-    scenes/             # Ciclo de cenas do Phaser 3
-      BootScene.ts
-      PreloadScene.ts
-      MainMenuScene.ts
-      CharacterSelectScene.ts
-      Stage01Scene.ts
-    entities/           # Entidades de jogo 2.5D
-      HeroEntity.ts
-    systems/            # Sistemas transversais
-      DepthSystem.ts
-      SessionStateSystem.ts
-      ChromaPreviewSystem.ts
-    config/             # Configurações estáticas e catálogos tipados
-      constants.ts
-      heroesConfig.ts
-      assetManifest.ts
-      gameConfig.ts
-    input/              # Abstração de comandos agnóstica de plataforma
-      CommandTypes.ts
-      InputAdapter.ts
-      KeyboardInputSource.ts
-      GamepadInputSource.ts
-      TouchInputSource.ts
-    animations/         # Contratos e registro de animações dos heróis
-      HeroAnimationRegistry.ts
-    ui/                 # Componentes de interface e HUD
-      TopBarUI.ts
-      VirtualPadOverlay.ts
-  main.ts               # Ponto de entrada da aplicação
-scripts/
-  stage-assets.mjs      # Script não destrutivo de preparação em public/assets/processed/
+bugbusters_game/
+├── assets/
+│   └── originals/                  # Assets brutos originais (R01/R02 + 43 PNGs em art-r03/ INTOCADOS)
+├── public/
+│   └── assets/
+│       ├── ui/                     # Arte de abertura (splash.png)
+│       ├── maps/                   # stage01_map.json (Definição declarativa de camadas, colisões, portões e zonas)
+│       └── processed/              # Atlas RGBA + JSON (R02 preservados + novos atlas em r03/)
+│           ├── heroes/             # Atlas R02 preservados (16f)
+│           ├── stage01/            # Panorama, piso e props R02 preservados
+│           └── r03/                # Novos Atlas RGBA + JSON da R03 (heróis 52f, NPCs 48f, inimigos 48f, boss 48f, hidrante, portões, props, itens, vfx, blindado PLAC)
+├── scripts/
+│   ├── stage-assets.mjs            # Staging não destrutivo R01
+│   ├── process-heroes-r02.py       # Pipeline RGBA dos heróis R02
+│   ├── process-stage01-r02c.py     # Pipeline de decomposição de cenário R02-CORRECTION
+│   └── process-assets-r03.py       # Pipeline determinístico e não destrutivo da R03 (43 PNGs -> Atlas RGBA + JSON + Contact Sheets + GIFs)
+├── artifacts/
+│   ├── R02/                        # Evidências R02
+│   ├── R02-CORRECTION/             # Evidências R02-CORRECTION
+│   └── R03-STAGE01-PLAYABLE/       # Evidências, relatórios, contact sheets, GIFs e screenshots reais da R03
+├── docs/                           # GDD, Architecture, Asset Catalog, Decisions, Handoff, Roadmap
+└── src/
+    ├── main.ts                     # Bootstrap Phaser 3
+    └── game/
+        ├── animations/
+        │   └── HeroAnimationRegistry.ts # Registro de animações dos 3 heróis (52 frames) e helper para NPCs/Inimigos/Chefão (48 frames)
+        ├── config/
+        │   ├── constants.ts        # Resolução, limites 2.5D e chaves de cena
+        │   ├── gameConfig.ts       # Configuração Phaser 3
+        │   ├── assetManifest.ts    # Manifesto tipado de assets
+        │   └── heroesConfig.ts     # Perfis e atributos diferenciados de combate/movimento dos 3 heróis
+        ├── entities/
+        │   ├── HeroEntity.ts       # Entidade jogável 2.5D com corrida, salto Z, footBox, hurtBox, activeAttack e buffs/debuffs
+        │   ├── EnemyEntity.ts      # Entidade reutilizável dos 3 inimigos da Fase 1 (SYNTAX_BUG, HTTP_400, REQ_SPAMMER)
+        │   ├── CapitaoTimeoutBossEntity.ts # Chefão Capitão Timeout com IA tática e Poder Temporal de congelamento da Sprint
+        │   ├── ProjectileEntity.ts # Projéteis independentes 2.5D (REQ_ENVELOPE, SCOPE_BALLOON, TIME_PULSE)
+        │   ├── CollectibleEntity.ts # Itens coletáveis do GDD (Café Expresso, Lanche, Moeda Alada, Chave de Consentimento, Rádio RDM)
+        │   └── StagePropEntity.ts  # Objetos reais de cenário com footprint nos pés, 4 estágios de dano e gêiser de hidrante
+        ├── input/
+        │   ├── CommandTypes.ts     # Comandos semânticos (incluindo RUN)
+        │   ├── InputAdapter.ts     # Agregador unificado de entrada + normalização diagonal
+        │   ├── KeyboardInputSource.ts # WASD/Setas + SHIFT/C ou duplo toque para correr + J/K/L
+        │   ├── GamepadInputSource.ts
+        │   └── TouchInputSource.ts
+        ├── scenes/
+        │   ├── BootScene.ts
+        │   ├── PreloadScene.ts     # Carregamento de todos os atlas R02/R03 e registro global de animações
+        │   ├── MainMenuScene.ts    # Tela inicial com splash.png
+        │   ├── CharacterSelectScene.ts # Seleção dos 3 heróis com sprites RGBA R03
+        │   └── Stage01Scene.ts     # Fase 1 completa com máquina de 15 estados, combate 2.5D, eventos e modais
+        ├── systems/
+        │   ├── DepthSystem.ts      # Ordenação Y-sort (depth = groundY)
+        │   ├── StageMapSystem.ts   # Carregador de mapa JSON, portões dinâmicos, colisões 2.5D e objetos destrutíveis
+        │   ├── NpcSupportSystem.ts # Eventos de João (Balões de Escopo), Renata (Kanban + Café) e Luciano (RDM Blindado PLAC)
+        │   ├── ChromaPreviewSystem.ts
+        │   └── SessionStateSystem.ts
+        └── ui/
+            ├── TopBarUI.ts         # HUD Arcade completo (Retrato, HP real, Score, Combo, Cronômetro c/ freeze, GO!, Barra de Boss, Pausa)
+            └── VirtualPadOverlay.ts # Controles touch mobile (D-Pad + PULO, ATAQUE, ESPECIAL, CORRER)
 ```
-
----
-
-## 3. Fluxo de Cenas (`src/game/scenes/`)
-
-1. **`BootScene`**:
-   - Inicializa parâmetros base da engine (`1280×720`, `60 FPS`), desativa menu de contexto do mouse e encaminha imediatamente para `PreloadScene`.
-2. **`PreloadScene`**:
-   - Exibe barra de progresso em tempo real e carrega os assets catalogados em `R01_PRELOAD_ASSETS` a partir de `public/assets/processed/`.
-   - Pré-processa em memória (`CanvasTexture`) a remoção não destrutiva de fundo verde (*chroma-key*) das artes conceituais dos 3 heróis (`roberio.jpeg`, `carlos.jpeg`, `Mark.jpeg`) para exibição limpa na UI.
-3. **`MainMenuScene`**:
-   - Apresenta a identidade visual do GDD, vitrine dos 3 Super-Devs (**Róberio**, **Carlos**, **Mark**), informações da sessão local e navegação para `CharacterSelectScene`, `Stage01Scene` e alternância de **Tela Cheia (`Fullscreen API`)**.
-4. **`CharacterSelectScene`**:
-   - Permite selecionar entre os 3 heróis do GDD com exibição de atributos (Força, Velocidade, Alcance), Combo Básico, Golpe Especial (*Stack Overflow*, *Hotfix Relâmpago*, *Onda Sonora Bass*) e Arma Favorita.
-   - Inclui modo de inspeção (`TAB` / botão `🔍 Sheet`) para alternar entre a arte conceitual e a visualização integral do spritesheet `2048×2048`.
-5. **`Stage01Scene`**:
-   - Cena de desenvolvimento utilizando o cenário real da Fase 1 (`stage1_bg.png.jpeg` — *A Rua do Escritório & A Paz do Lado de Fora*, `2752px` de extensão horizontal dividida nas 3 zonas do GDD: *Calçadão*, *Estacionamento* e *Portaria Principal*).
-   - Implementa movimentação 2.5D real com separação entre plano de chão (`groundX`, `groundY`) e eixo vertical de salto (`jumpHeightZ`), ordenação de profundidade dinâmica (`depth = groundY`), câmera com *follow* horizontal, troca rápida entre os 3 heróis (`1`, `2`, `3`), **Botão de Pausa / Sair Sempre Visível (`⏸ Menu / Sair`)**, HUD Touch opcional e **Inspetor Técnico de Assets (`TAB`)**.
-
----
-
-## 4. Sistema de Entrada Agnóstico de Plataforma (`src/game/input/`)
-
-As cenas e entidades não consultam teclas físicas diretamente; elas consomem um `CommandSnapshot` emitido a cada quadro por `InputAdapter`:
-
-- **Comandos Lógicos (`GameCommand`)**:
-  `MOVE_LEFT`, `MOVE_RIGHT`, `MOVE_UP`, `MOVE_DOWN`, `JUMP`, `ATTACK`, `SPECIAL`, `PAUSE`, `CONFIRM`, `CANCEL`, `INSPECT_ASSETS`.
-- **Provedores (`InputSourceProvider`)**:
-  - `KeyboardInputSource`: Setas / `WASD`, `J`/`Z` (Ataque), `K`/`Espaço` (Pulo), `L`/`X` (Especial), `ESC`/`P` (Pausa), `TAB`/`I` (Inspetor).
-  - `GamepadInputSource`: Leitura via HTML5 Gamepad API com *deadzone* (`0.25`), D-Pad/Analógico esquerdo e botões frontais.
-  - `TouchInputSource`: Alimentado pelo `VirtualPadOverlay` para dispositivos móveis / PWA.
-
----
-
-## 5. Espaço 2.5D e Ordenação de Profundidade (`DepthSystem` + `HeroEntity`)
-
-Em um *beat 'em up 2.5D*:
-- O deslocamento em `X` (`0..2752`) percorre a rua horizontalmente.
-- O deslocamento em `Y` (`430..675`) representa a profundidade sobre a calçada.
-- O salto ocorre no eixo `Z` (`jumpHeightZ >= 0`): a sombra permanece projetada em `(groundX, groundY)`, enquanto o corpo visual do personagem é renderizado em `(groundX, groundY - jumpHeightZ)`.
-- O `depth` de renderização é calculado exclusivamente a partir de `groundY`, garantindo que um personagem no ar não mude indevidamente de camada em relação a objetos do cenário.

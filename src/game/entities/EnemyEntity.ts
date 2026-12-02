@@ -1,10 +1,12 @@
 import Phaser from 'phaser';
+import { WORLD_CHARACTER_SCALES } from '../config/worldScaleConfig';
 import { DepthSystem } from '../systems/DepthSystem';
-import { StageMapSystem } from '../systems/StageMapSystem';
+import { GroundHazardSpec, StageMapSystem } from '../systems/StageMapSystem';
 import { ActiveHeroAttack, HeroEntity } from './HeroEntity';
 import { ProjectileConfig } from './ProjectileEntity';
 
 export type Stage01EnemyKind = 'SYNTAX_BUG' | 'HTTP_400' | 'REQ_SPAMMER';
+export type EnemyMovementDomain = 'GROUND' | 'FLYING';
 
 export type EnemyState =
   | 'SPAWN'
@@ -15,17 +17,20 @@ export type EnemyState =
   | 'ATTACK_RECOVERY'
   | 'HURT'
   | 'STUNNED'
+  | 'FALLING_HAZARD'
   | 'DEFEAT';
 
 interface EnemyKindProfile {
   kind: Stage01EnemyKind;
   displayName: string;
+  movementDomain: EnemyMovementDomain;
   atlasKey: string;
   animPrefix: string;
   maxHp: number;
   moveSpeedX: number;
   moveSpeedY: number;
   scale: number;
+  hurtHeightPx: number;
   scoreValue: number;
   preferredRangeX: number;
   attackReachX: number;
@@ -40,15 +45,17 @@ const ENEMY_PROFILES: Record<Stage01EnemyKind, EnemyKindProfile> = {
   SYNTAX_BUG: {
     kind: 'SYNTAX_BUG',
     displayName: 'Bug de Sintaxe',
+    movementDomain: 'GROUND',
     atlasKey: 'enemy_green_beetle_atlas',
     animPrefix: 'enemy_beetle',
     maxHp: 38,
-    moveSpeedX: 148,
-    moveSpeedY: 112,
-    scale: 0.72,
+    moveSpeedX: 152,
+    moveSpeedY: 114,
+    scale: WORLD_CHARACTER_SCALES.enemy_syntax_bug.renderScale,
+    hurtHeightPx: 84,
     scoreValue: 150,
-    preferredRangeX: 56,
-    attackReachX: 66,
+    preferredRangeX: 62,
+    attackReachX: 74,
     attackDamage: 8,
     prepDurationMs: 280,
     activeDurationMs: 220,
@@ -58,15 +65,17 @@ const ENEMY_PROFILES: Record<Stage01EnemyKind, EnemyKindProfile> = {
   HTTP_400: {
     kind: 'HTTP_400',
     displayName: 'Erro 400 (Bad Request)',
+    movementDomain: 'GROUND',
     atlasKey: 'enemy_http_400_atlas',
     animPrefix: 'enemy_http400',
     maxHp: 64,
-    moveSpeedX: 112,
-    moveSpeedY: 86,
-    scale: 0.80,
+    moveSpeedX: 118,
+    moveSpeedY: 90,
+    scale: WORLD_CHARACTER_SCALES.enemy_http_400.renderScale,
+    hurtHeightPx: 156,
     scoreValue: 250,
-    preferredRangeX: 68,
-    attackReachX: 78,
+    preferredRangeX: 76,
+    attackReachX: 88,
     attackDamage: 13,
     prepDurationMs: 360,
     activeDurationMs: 260,
@@ -76,15 +85,17 @@ const ENEMY_PROFILES: Record<Stage01EnemyKind, EnemyKindProfile> = {
   REQ_SPAMMER: {
     kind: 'REQ_SPAMMER',
     displayName: 'Spammer de Requisição <REQ>',
+    movementDomain: 'GROUND',
     atlasKey: 'enemy_purple_goblin_atlas',
     animPrefix: 'enemy_goblin',
     maxHp: 52,
-    moveSpeedX: 128,
-    moveSpeedY: 98,
-    scale: 0.78,
+    moveSpeedX: 132,
+    moveSpeedY: 100,
+    scale: WORLD_CHARACTER_SCALES.enemy_req_spammer.renderScale,
+    hurtHeightPx: 144,
     scoreValue: 300,
-    preferredRangeX: 235,
-    attackReachX: 280,
+    preferredRangeX: 245,
+    attackReachX: 290,
     attackDamage: 11,
     prepDurationMs: 440,
     activeDurationMs: 240,
@@ -116,6 +127,9 @@ export class EnemyEntity {
 
   private stateTimerMs = 480;
   private attackCooldownMs = 700;
+  private hazardImmunityMs = 900;
+  private pendingFallHazard: GroundHazardSpec | null = null;
+  private sinkOffsetY = 0;
   private hasDealtDamageInCurrentAttack = false;
   private lastHitByHeroSwingId = -1;
   private flankSlotIndex: number;
@@ -143,7 +157,7 @@ export class EnemyEntity {
 
     const depth = DepthSystem.computeDepthFromGroundY(this.groundY, 10);
     this.shadow = scene.add
-      .ellipse(this.groundX, this.groundY, 48, 14, 0x000000, 0.42)
+      .ellipse(this.groundX, this.groundY, 54, 16, 0x000000, 0.42)
       .setDepth(depth - 1);
 
     this.container = scene.add
@@ -155,12 +169,12 @@ export class EnemyEntity {
       .setOrigin(0.5, 1.0)
       .setScale(this.profile.scale);
 
-    const barY = kind === 'SYNTAX_BUG' ? -92 : -138;
+    const barY = -(this.profile.hurtHeightPx + 14);
     this.hpBarBg = scene.add
-      .rectangle(0, barY, 54, 7, 0x090d16, 0.85)
+      .rectangle(0, barY, 56, 7, 0x090d16, 0.85)
       .setStrokeStyle(1, 0x475569, 0.9);
     this.hpBarFill = scene.add
-      .rectangle(-26, barY, 52, 5, 0xef4444, 1)
+      .rectangle(-27, barY, 54, 5, 0xef4444, 1)
       .setOrigin(0, 0.5);
 
     this.nameLabel = scene.add
@@ -216,17 +230,20 @@ export class EnemyEntity {
   }
 
   public getHurtBoxRect(): Phaser.Geom.Rectangle {
-    const h = this.profile.kind === 'SYNTAX_BUG' ? 68 : 112;
+    const h = this.profile.hurtHeightPx;
     return new Phaser.Geom.Rectangle(
-      this.groundX - 24,
+      this.groundX - 28,
       this.groundY - h,
-      48,
+      56,
       h
     );
   }
 
-  public tryReceiveHeroAttack(attack: ActiveHeroAttack): boolean {
-    if (this.isDead || this.state === 'DEFEAT') return false;
+  public tryReceiveHeroAttack(
+    attack: ActiveHeroAttack,
+    mapSystem?: StageMapSystem
+  ): boolean {
+    if (this.isDead || this.state === 'DEFEAT' || this.state === 'FALLING_HAZARD') return false;
     if (attack.swingId === this.lastHitByHeroSwingId) return false;
 
     if (Math.abs(this.groundY - attack.centerGroundY) > attack.depthToleranceY) {
@@ -238,28 +255,47 @@ export class EnemyEntity {
     }
 
     this.lastHitByHeroSwingId = attack.swingId;
-    this.applyDamage(attack.damage, attack.knockbackX, attack.isStun);
+    this.applyDamage(attack.damage, attack.knockbackX, attack.isStun, mapSystem);
     return true;
   }
 
-  public applyDamage(damage: number, knockbackX: number, stun = false): void {
+  public applyDamage(
+    damage: number,
+    knockbackX: number,
+    stun = false,
+    mapSystem?: StageMapSystem
+  ): void {
     if (this.isDead) return;
 
     this.hp = Math.max(0, this.hp - damage);
-    this.hpBarFill.width = Math.max(0, Math.round(52 * (this.hp / this.maxHp)));
+    this.hpBarFill.width = Math.max(0, Math.round(54 * (this.hp / this.maxHp)));
 
-    this.groundX = Phaser.Math.Clamp(this.groundX + knockbackX, 40, 5460);
+    const desiredX = this.groundX + knockbackX;
+    if (mapSystem) {
+      const res = mapSystem.resolveHeroMovement(
+        this.groundX,
+        this.groundY,
+        desiredX,
+        this.groundY,
+        36,
+        14,
+        0
+      );
+      this.groundX = res.x;
+      this.groundY = res.y;
+    } else {
+      this.groundX = Phaser.Math.Clamp(desiredX, 40, 6360);
+    }
 
-    // Efeito visual de impacto (Hit Spark)
     if (this.scene.textures.exists('shared_vfx_atlas')) {
       const spark = this.scene.add
-        .sprite(this.groundX, this.groundY - 58, 'shared_vfx_atlas', 'hit_spark_04')
-        .setScale(0.55)
+        .sprite(this.groundX, this.groundY - 68, 'shared_vfx_atlas', 'hit_spark_04')
+        .setScale(0.65)
         .setDepth(this.container.depth + 2);
       this.scene.tweens.add({
         targets: spark,
         alpha: 0,
-        scale: 0.85,
+        scale: 0.95,
         duration: 180,
         onComplete: () => spark.destroy()
       });
@@ -293,6 +329,52 @@ export class EnemyEntity {
     if (this.attackCooldownMs > 0) {
       this.attackCooldownMs = Math.max(0, this.attackCooldownMs - dtMs);
     }
+    if (this.hazardImmunityMs > 0) {
+      this.hazardImmunityMs = Math.max(0, this.hazardImmunityMs - dtMs);
+    }
+
+    if (this.state === 'FALLING_HAZARD') {
+      this.stateTimerMs -= dtMs;
+      const progress = 1 - Math.max(0, this.stateTimerMs) / 560;
+      this.sinkOffsetY = Math.round(progress * 74);
+      this.sprite.setScale(this.profile.scale * Phaser.Math.Linear(1, 0.35, progress));
+      if (this.stateTimerMs <= 0) {
+        this.sinkOffsetY = 0;
+        this.sprite.setScale(this.profile.scale);
+        const haz = this.pendingFallHazard;
+        this.pendingFallHazard = null;
+        this.hazardImmunityMs = 1500;
+        this.applyDamage(haz ? haz.damageHp : 18, 0, false, mapSystem);
+        if (!this.isDead && haz) {
+          this.groundX = haz.safeRespawn.x;
+          this.groundY = haz.safeRespawn.y;
+          this.state = 'IDLE';
+          this.playAnim('idle');
+        }
+      }
+      this.syncTransforms();
+      return;
+    }
+
+    // Inimigos terrestres (GROUND) caem quando empurrados para dentro de bueiros/crateras abertas;
+    // Inimigos voadores (FLYING) ignoram buracos no solo (Seção 9).
+    if (
+      !this.isDead &&
+      this.profile.movementDomain === 'GROUND' &&
+      this.hazardImmunityMs <= 0
+    ) {
+      const haz = mapSystem.checkGroundHazardAt(this.groundX, this.groundY, 36, 14, 0);
+      if (haz) {
+        this.state = 'FALLING_HAZARD';
+        this.stateTimerMs = 560;
+        this.pendingFallHazard = haz;
+        this.groundX = haz.openingRect.x + haz.openingRect.w * 0.5;
+        this.groundY = haz.openingRect.y + haz.openingRect.h * 0.5;
+        this.playAnim('hurt', true);
+        this.syncTransforms();
+        return;
+      }
+    }
 
     if (this.state === 'DEFEAT') {
       this.stateTimerMs -= dtMs;
@@ -324,10 +406,10 @@ export class EnemyEntity {
           if (this.onSpawnProjectile) {
             this.onSpawnProjectile({
               kind: 'REQ_ENVELOPE',
-              x: this.groundX + this.facing * 26,
+              x: this.groundX + this.facing * 28,
               groundY: this.groundY,
-              heightZ: 54,
-              velocityX: this.facing * 310,
+              heightZ: 62,
+              velocityX: this.facing * 320,
               velocityY: 0,
               damage: this.profile.attackDamage,
               stunsHero: false
@@ -344,9 +426,9 @@ export class EnemyEntity {
       if (!this.hasDealtDamageInCurrentAttack && this.profile.kind !== 'REQ_SPAMMER') {
         const distX = Math.abs(hero.groundX - this.groundX);
         const distY = Math.abs(hero.groundY - this.groundY);
-        if (distX <= this.profile.attackReachX && distY <= 28 && hero.jumpHeightZ < 45) {
+        if (distX <= this.profile.attackReachX && distY <= 30 && hero.jumpHeightZ < 48) {
           this.hasDealtDamageInCurrentAttack = true;
-          hero.receiveDamage(this.profile.attackDamage, this.groundX, false);
+          hero.receiveDamage(this.profile.attackDamage, this.groundX, false, mapSystem);
         }
       }
       if (this.stateTimerMs <= 0) {
@@ -368,16 +450,14 @@ export class EnemyEntity {
       return;
     }
 
-    // IA de Posicionamento, Anti-Agrupamento (Slot Flank) e Decisão de Ataque
     const dxToHero = hero.groundX - this.groundX;
     const dyToHero = hero.groundY - this.groundY;
     this.facing = dxToHero >= 0 ? 1 : -1;
 
-    // Verifica se está ao alcance de ataque
     if (
       this.attackCooldownMs === 0 &&
       Math.abs(dxToHero) <= this.profile.attackReachX + 8 &&
-      Math.abs(dyToHero) <= 24
+      Math.abs(dyToHero) <= 26
     ) {
       this.state = 'ATTACK_PREP';
       this.stateTimerMs = this.profile.prepDurationMs;
@@ -390,24 +470,38 @@ export class EnemyEntity {
       return;
     }
 
-    // Calcula ponto alvo distribuído ao redor do herói para evitar empilhamento de inimigos
     const sideSign = this.flankSlotIndex % 2 === 0 ? -1 : 1;
-    const yOffset = ((this.flankSlotIndex % 3) - 1) * 14;
+    const yOffset = ((this.flankSlotIndex % 3) - 1) * 16;
     const targetX = hero.groundX + sideSign * this.profile.preferredRangeX;
-    const targetY = Phaser.Math.Clamp(hero.groundY + yOffset, 505, 684);
+    const band = mapSystem.getWalkableYRangeAtX(this.groundX);
+    const targetY = Phaser.Math.Clamp(hero.groundY + yOffset, band.minY + 12, band.maxY - 12);
 
     let moveVecX = targetX - this.groundX;
     let moveVecY = targetY - this.groundY;
 
-    // Força de repulsão suave entre inimigos próximos
     for (const other of allEnemies) {
       if (other === this || other.isDead) continue;
       const sx = this.groundX - other.groundX;
       const sy = this.groundY - other.groundY;
       const dist = Math.hypot(sx, sy);
-      if (dist > 0.1 && dist < 48) {
-        moveVecX += (sx / dist) * 42;
-        moveVecY += (sy / dist) * 28;
+      if (dist > 0.1 && dist < 54) {
+        moveVecX += (sx / dist) * 46;
+        moveVecY += (sy / dist) * 32;
+      }
+    }
+
+    // Desvio leve de buracos durante patrulha terrestre normal
+    if (this.profile.movementDomain === 'GROUND') {
+      for (const haz of mapSystem.groundHazards) {
+        if (!haz.causesFall) continue;
+        const hx = haz.openingRect.x + haz.openingRect.w * 0.5;
+        const hy = haz.openingRect.y + haz.openingRect.h * 0.5;
+        const dxH = this.groundX - hx;
+        const dyH = this.groundY - hy;
+        const distH = Math.hypot(dxH, dyH);
+        if (distH > 1 && distH < 68) {
+          moveVecY += (dyH >= 0 ? 1 : -1) * 45;
+        }
       }
     }
 
@@ -423,8 +517,8 @@ export class EnemyEntity {
         this.groundY,
         desiredX,
         desiredY,
-        32,
-        12,
+        36,
+        14,
         0
       );
       this.groundX = resolved.x;
@@ -442,12 +536,12 @@ export class EnemyEntity {
   private syncTransforms(): void {
     const depth = DepthSystem.computeDepthFromGroundY(this.groundY, 10);
     this.shadow.setPosition(this.groundX, this.groundY).setDepth(depth - 1);
-    this.container.setPosition(this.groundX, this.groundY).setDepth(depth);
+    this.container.setPosition(this.groundX, this.groundY + this.sinkOffsetY).setDepth(depth);
     this.sprite.setFlipX(this.facing === -1);
 
     if (this.state === 'STUNNED') {
       this.sprite.setTint(0x38bdf8);
-    } else if (this.state === 'HURT') {
+    } else if (this.state === 'HURT' || this.state === 'FALLING_HAZARD') {
       this.sprite.setTint(0xfca5a5);
     } else {
       this.sprite.clearTint();
@@ -461,11 +555,11 @@ export class EnemyEntity {
   private drawDebug(): void {
     this.debugGraphics.clear();
     if (!this.debugEnabled || this.isDead) return;
-    const h = this.profile.kind === 'SYNTAX_BUG' ? 68 : 112;
+    const h = this.profile.hurtHeightPx;
     this.debugGraphics.lineStyle(1.5, 0xfacc15, 0.85);
-    this.debugGraphics.strokeRect(-24, -h, 48, h);
+    this.debugGraphics.strokeRect(-28, -h, 56, h);
     this.debugGraphics.lineStyle(2, 0x22c55e, 0.9);
-    this.debugGraphics.strokeRect(-16, -6, 32, 12);
+    this.debugGraphics.strokeRect(-18, -7, 36, 14);
   }
 
   public destroy(): void {

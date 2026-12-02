@@ -176,7 +176,8 @@ export class NpcSupportSystem {
   public triggerLucianoRdmArmoredStrike(
     cameraScrollX: number,
     laneGroundY: number,
-    activeEnemies: readonly EnemyEntity[]
+    activeEnemies: readonly EnemyEntity[],
+    mapSystem?: import('./StageMapSystem').StageMapSystem
   ): void {
     if (this.rdmStrikeActive) return;
     this.rdmStrikeActive = true;
@@ -232,9 +233,9 @@ export class NpcSupportSystem {
       onUpdate: () => {
         for (const enemy of activeEnemies) {
           if (enemy.isDead || hitEnemies.has(enemy.id)) continue;
-          if (Math.abs(enemy.groundX - vanSprite.x) <= 130 && Math.abs(enemy.groundY - laneGroundY) <= 95) {
+          if (Math.abs(enemy.groundX - vanSprite.x) <= 135 && Math.abs(enemy.groundY - laneGroundY) <= 105) {
             hitEnemies.add(enemy.id);
-            enemy.applyDamage(95, 140, true);
+            enemy.applyDamage(120, 95, true, mapSystem);
           }
         }
       },

@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { JUMP_PHYSICS_CONFIG } from '../config/jumpConfig';
 import { AssetPhysicsCategory } from '../config/worldScaleConfig';
 import {
   CollectibleItemType,
@@ -26,10 +27,22 @@ export interface StaticColliderSpec {
 }
 
 export type DynamicGateState = 'CLOSED' | 'OPENING' | 'OPEN' | 'CLOSING';
+export type DynamicGateKind = 'BOOM_GATE' | 'SLIDING_GATE' | 'LEGACY_SPRITE';
+
+export interface GatePartSpriteSpec {
+  frame: string;
+  x: number;
+  groundY: number;
+  scale: number;
+  originX?: number;
+  originY?: number;
+  depthOffset?: number;
+}
 
 export interface DynamicGateSpec {
   id: string;
   label: string;
+  kind?: DynamicGateKind;
   atlasKey: string;
   closedFrame: string;
   TransitionFrames?: string[];
@@ -37,9 +50,26 @@ export interface DynamicGateSpec {
   x: number;
   groundY: number;
   scale: number;
+  /** Partes estruturais fixas (pedestal, pilares norte/sul, batente) sempre visíveis e sólidas */
+  fixedParts?: GatePartSpriteSpec[];
+  /** Parte móvel única animada por rotação ou deslizamento sem troca de textura nem âncora */
+  movingPart?: {
+    frame: string;
+    x: number;
+    y: number;
+    scaleX: number;
+    scaleY: number;
+    originX: number;
+    originY: number;
+    depthY: number;
+    closedAngleDeg?: number;
+    openAngleDeg?: number;
+    closedScaleY?: number;
+    openScaleY?: number;
+  };
   /** Colisor físico da parte móvel (braço da cancela / folha do portão) */
   closedRect: { x: number; y: number; w: number; h: number };
-  /** Colisores físicos fixos da estrutura/pilares/grades laterais (impedem contorno pelas extremidades) */
+  /** Colisores físicos fixos da estrutura/pilares/grades laterais (sempre ativos, inclusive em OPEN) */
   structureColliders?: Array<{ x: number; y: number; w: number; h: number; blocksJump: boolean }>;
   /** Bloqueio lógico de progressão horizontal na faixa caminhável */
   progressionBarrierRect?: { x: number; y: number; w: number; h: number };
@@ -54,6 +84,10 @@ export interface DynamicGateInstance {
   state: DynamicGateState;
   isOpen: boolean;
   sprite: Phaser.GameObjects.Sprite;
+  fixedSprites: Phaser.GameObjects.Image[];
+  shadowBar?: Phaser.GameObjects.Rectangle;
+  debugLabel?: Phaser.GameObjects.Text;
+  transitionTween?: Phaser.Tweens.Tween;
   transitionTimer?: Phaser.Time.TimerEvent;
 }
 
@@ -75,11 +109,9 @@ export interface GroundHazardSpec {
   groundY: number;
   scale: number;
   pivot?: { x: number; y: number };
-  /** Geometria efetiva da abertura real onde ocorre a queda (separada do sprite completo) */
   openingRect: { x: number; y: number; w: number; h: number };
   causesFall: boolean;
   damageHp: number;
-  /** Ponto seguro de retorno após queda (garantido fora de qualquer abertura) */
   safeRespawn: { x: number; y: number };
 }
 
@@ -93,6 +125,16 @@ export interface ArchitectureModuleSpec {
   scale: number;
   flipX?: boolean;
   depthOffset?: number;
+}
+
+export interface FloorZoneTileSpec {
+  id: string;
+  textureKey: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  depth: number;
 }
 
 export interface CombatZoneSpec {
@@ -152,6 +194,7 @@ export interface StageMapData {
       height: number;
       depth: number;
     };
+    floorZones?: FloorZoneTileSpec[];
     groundDecals?: Array<{
       id: string;
       atlasKey: string;
@@ -222,12 +265,12 @@ export class StageMapSystem {
         worldHeight / 2,
         authoredWorldWidth,
         worldHeight,
-        0x0b1324,
+        0x19122b,
         1
       )
       .setDepth(-100);
 
-    // 2. Camadas de Parallax (Horizonte Urbano + Vegetação Distante)
+    // 2. Camadas de Parallax Contínuas (Céu entardecer + Horizonte urbano arborizado)
     for (const par of this.mapData.layers.parallax ?? []) {
       if (this.scene.textures.exists(par.textureKey)) {
         this.scene.add
@@ -238,22 +281,35 @@ export class StageMapSystem {
       }
     }
 
-    // 3. Piso modular repetível (Calçada superior + Meio-fio + Via asfaltada)
-    const floorSpec = this.mapData.layers.floor;
-    if (this.scene.textures.exists(floorSpec.textureKey)) {
-      this.scene.add
-        .tileSprite(
-          floorSpec.x,
-          floorSpec.y,
-          floorSpec.width,
-          floorSpec.height,
-          floorSpec.textureKey
-        )
-        .setOrigin(0, 0)
-        .setDepth(floorSpec.depth);
+    // 3. Piso Contextualizado por Zona (ou fallback único)
+    const floorZones = this.mapData.layers.floorZones;
+    if (floorZones && floorZones.length > 0) {
+      for (const fz of floorZones) {
+        if (this.scene.textures.exists(fz.textureKey)) {
+          this.scene.add
+            .image(fz.x, fz.y, fz.textureKey)
+            .setOrigin(0, 0)
+            .setDisplaySize(fz.width, fz.height)
+            .setDepth(fz.depth);
+        }
+      }
+    } else {
+      const floorSpec = this.mapData.layers.floor;
+      if (this.scene.textures.exists(floorSpec.textureKey)) {
+        this.scene.add
+          .tileSprite(
+            floorSpec.x,
+            floorSpec.y,
+            floorSpec.width,
+            floorSpec.height,
+            floorSpec.textureKey
+          )
+          .setOrigin(0, 0)
+          .setDepth(floorSpec.depth);
+      }
     }
 
-    // 4. Camadas de background adicionais (se presentes)
+    // 4. Camadas de background adicionais
     for (const bg of this.mapData.layers.background) {
       if (this.scene.textures.exists(bg.textureKey)) {
         this.scene.add
@@ -264,7 +320,7 @@ export class StageMapSystem {
       }
     }
 
-    // 5. Módulos Arquitetônicos Limpos (Fachadas PLAC, Cafeteria, Muros, Docas, Guaritas — sem objetos duplicados!)
+    // 5. Módulos Arquitetônicos Limpos (Sede PRODEB única, Cafeteria, Muros contínuos, Doca, Guarita única)
     for (const arch of this.mapData.layers.architectureModules ?? []) {
       if (this.scene.textures.exists(arch.atlasKey)) {
         this.scene.add
@@ -276,10 +332,10 @@ export class StageMapSystem {
       }
     }
 
-    // 6. Decorações de solo e sinalização (Placas de vagas, lombadas, poças decorativas, bueiros fechados)
+    // 6. Decorações de solo e placas de muro/vagas
     for (const dec of this.mapData.layers.groundDecals ?? []) {
       if (this.scene.textures.exists(dec.atlasKey)) {
-        const isWallSign = dec.y < 475;
+        const isWallSign = dec.y < 462;
         this.scene.add
           .image(dec.x, dec.y, dec.atlasKey, dec.frame)
           .setOrigin(0.5, isWallSign ? 1.0 : 0.5)
@@ -288,7 +344,7 @@ export class StageMapSystem {
       }
     }
 
-    // 7. Riscos Ambientais de Solo (Ground Hazards — Bueiros abertos e Crateras de cabeamento)
+    // 7. Riscos Ambientais de Solo (Ground Hazards)
     for (const haz of this.groundHazards) {
       if (this.scene.textures.exists(haz.atlasKey)) {
         const px = haz.pivot?.x ?? 0.5;
@@ -301,48 +357,96 @@ export class StageMapSystem {
       }
     }
 
-    // 8. Portões e Cancelas Dinâmicos (CLOSED | OPENING | OPEN | CLOSING)
+    // 8. Portões e Cancelas Transversais Compostas (Pilares/Pedestais Fixos + Parte Móvel Única)
     for (const gateSpec of this.mapData.layers.dynamicGates ?? []) {
       const initialState: DynamicGateState = gateSpec.initialOpen ? 'OPEN' : 'CLOSED';
-      const frame = gateSpec.initialOpen ? gateSpec.openFrame : gateSpec.closedFrame;
-      const depth = DepthSystem.computeDepthFromGroundY(gateSpec.groundY, 12);
-      const sprite = this.scene.add
-        .sprite(gateSpec.x, gateSpec.groundY, gateSpec.atlasKey, frame)
-        .setOrigin(0.5, 1.0)
-        .setScale(gateSpec.scale)
-        .setDepth(depth);
+      const fixedSprites: Phaser.GameObjects.Image[] = [];
+
+      for (const fp of gateSpec.fixedParts ?? []) {
+        const img = this.scene.add
+          .image(fp.x, fp.groundY, gateSpec.atlasKey, fp.frame)
+          .setOrigin(fp.originX ?? 0.5, fp.originY ?? 1.0)
+          .setScale(fp.scale)
+          .setDepth(DepthSystem.computeDepthFromGroundY(fp.groundY, fp.depthOffset ?? 10));
+        fixedSprites.push(img);
+      }
+
+      let movingSprite: Phaser.GameObjects.Sprite;
+      let shadowBar: Phaser.GameObjects.Rectangle | undefined;
+
+      if (gateSpec.movingPart) {
+        const mp = gateSpec.movingPart;
+        const depth = DepthSystem.computeDepthFromGroundY(mp.depthY, 11);
+        movingSprite = this.scene.add
+          .sprite(mp.x, mp.y, gateSpec.atlasKey, mp.frame)
+          .setOrigin(mp.originX, mp.originY)
+          .setScale(mp.scaleX, mp.scaleY)
+          .setDepth(depth);
+
+        if (gateSpec.kind === 'BOOM_GATE') {
+          const closedAng = mp.closedAngleDeg ?? 84;
+          const openAng = mp.openAngleDeg ?? -78;
+          movingSprite.setAngle(gateSpec.initialOpen ? openAng : closedAng);
+          shadowBar = this.scene.add
+            .rectangle(
+              gateSpec.closedRect.x + gateSpec.closedRect.w / 2,
+              gateSpec.closedRect.y + gateSpec.closedRect.h / 2,
+              12,
+              gateSpec.closedRect.h,
+              0x000000,
+              gateSpec.initialOpen ? 0.04 : 0.28
+            )
+            .setDepth(-38);
+        } else if (gateSpec.kind === 'SLIDING_GATE') {
+          const cSy = mp.closedScaleY ?? 1.0;
+          const oSy = mp.openScaleY ?? 0.02;
+          movingSprite.setScale(mp.scaleX, gateSpec.initialOpen ? oSy : cSy);
+          movingSprite.setAlpha(gateSpec.initialOpen ? 0.0 : 1.0);
+        }
+      } else {
+        const frame = gateSpec.initialOpen ? gateSpec.openFrame : gateSpec.closedFrame;
+        const depth = DepthSystem.computeDepthFromGroundY(gateSpec.groundY, 12);
+        movingSprite = this.scene.add
+          .sprite(gateSpec.x, gateSpec.groundY, gateSpec.atlasKey, frame)
+          .setOrigin(0.5, 1.0)
+          .setScale(gateSpec.scale)
+          .setDepth(depth);
+      }
 
       this.gates.set(gateSpec.id, {
         spec: gateSpec,
         state: initialState,
         isOpen: gateSpec.initialOpen,
-        sprite
+        sprite: movingSprite,
+        fixedSprites,
+        shadowBar
       });
     }
 
-    // 9. Objetos Físicos e Interativos do Cenário (Hidrantes, Carros, Caixas, Bancos, Lixeiras, etc.)
+    // 9. Objetos Físicos e Interativos
     for (const propCfg of this.mapData.layers.props) {
       const propEntity = new StagePropEntity(this.scene, defaultPropsAtlasKey, propCfg);
       this.props.push(propEntity);
     }
 
-    // 10. Camada de Foreground (OCCLUDER — oculta parcialmente os pés quando próximo à borda inferior)
+    // 10. Camada de Foreground (OCCLUDER contínuo inferior)
     for (const fg of this.mapData.layers.foreground ?? []) {
       if (this.scene.textures.exists(fg.atlasKey)) {
         this.scene.add
           .image(fg.x, fg.y, fg.atlasKey, fg.frame)
           .setOrigin(0.5, 1.0)
           .setScale(fg.scale)
-          .setAlpha(0.92)
+          .setAlpha(0.95)
           .setDepth(950);
       }
     }
   }
 
   /**
-   * Altera o estado do portão/cancela com transição sincronizada:
-   * - CLOSED -> OPENING -> OPEN (a passagem física somente é liberada em OPEN!)
-   * - OPEN -> CLOSING -> CLOSED (bloqueia imediatamente em CLOSING para impedir atravessamento indevido)
+   * Altera o estado do portão/cancela com transição contínua do MESMO elemento móvel
+   * (sem substituir a imagem por outro sprite com dimensões ou âncoras diferentes):
+   * - CLOSED -> OPENING -> OPEN (bloqueado durante todo OPENING até completar abertura visual)
+   * - OPEN -> CLOSING -> CLOSED (bloqueado imediatamente em CLOSING)
    */
   public setGateOpen(gateId: string, open: boolean, immediate = false): void {
     const gate = this.gates.get(gateId);
@@ -352,50 +456,125 @@ export class StageMapSystem {
       gate.transitionTimer.remove(false);
       gate.transitionTimer = undefined;
     }
+    if (gate.transitionTween) {
+      gate.transitionTween.stop();
+      gate.transitionTween = undefined;
+    }
 
+    const updateDebugLabel = () => {
+      if (gate.debugLabel) {
+        gate.debugLabel.setText(`[DYNAMIC_GATE:${gate.state}] ${gate.spec.id}`);
+      }
+      if (this.debugVisible) this.redrawDebugOverlay();
+    };
+
+    const mp = gate.spec.movingPart;
+    if (mp) {
+      if (gate.spec.kind === 'BOOM_GATE') {
+        const closedAng = mp.closedAngleDeg ?? 84;
+        const openAng = mp.openAngleDeg ?? -78;
+        const targetAng = open ? openAng : closedAng;
+
+        if (immediate) {
+          gate.state = open ? 'OPEN' : 'CLOSED';
+          gate.isOpen = open;
+          gate.sprite.setAngle(targetAng);
+          gate.shadowBar?.setAlpha(open ? 0.04 : 0.28);
+          updateDebugLabel();
+          return;
+        }
+
+        if ((open && gate.state === 'OPEN') || (!open && gate.state === 'CLOSED')) return;
+
+        gate.state = open ? 'OPENING' : 'CLOSING';
+        gate.isOpen = false;
+        updateDebugLabel();
+
+        gate.transitionTween = this.scene.tweens.add({
+          targets: gate.sprite,
+          angle: targetAng,
+          duration: open ? 360 : 280,
+          ease: 'Sine.easeInOut',
+          onComplete: () => {
+            gate.state = open ? 'OPEN' : 'CLOSED';
+            gate.isOpen = open;
+            gate.shadowBar?.setAlpha(open ? 0.04 : 0.28);
+            updateDebugLabel();
+          }
+        });
+        return;
+      }
+
+      if (gate.spec.kind === 'SLIDING_GATE') {
+        const cSy = mp.closedScaleY ?? 1.0;
+        const oSy = mp.openScaleY ?? 0.02;
+        const targetSy = open ? oSy : cSy;
+
+        if (immediate) {
+          gate.state = open ? 'OPEN' : 'CLOSED';
+          gate.isOpen = open;
+          gate.sprite.setScale(mp.scaleX, targetSy);
+          gate.sprite.setAlpha(open ? 0.0 : 1.0);
+          updateDebugLabel();
+          return;
+        }
+
+        if ((open && gate.state === 'OPEN') || (!open && gate.state === 'CLOSED')) return;
+
+        gate.state = open ? 'OPENING' : 'CLOSING';
+        gate.isOpen = false;
+        gate.sprite.setAlpha(1.0);
+        updateDebugLabel();
+
+        gate.transitionTween = this.scene.tweens.add({
+          targets: gate.sprite,
+          scaleY: targetSy,
+          duration: open ? 360 : 280,
+          ease: 'Sine.easeInOut',
+          onComplete: () => {
+            gate.state = open ? 'OPEN' : 'CLOSED';
+            gate.isOpen = open;
+            gate.sprite.setAlpha(open ? 0.0 : 1.0);
+            updateDebugLabel();
+          }
+        });
+        return;
+      }
+    }
+
+    // Fallback legado
     const frames = gate.spec.TransitionFrames ?? [];
-
     if (immediate || frames.length === 0) {
       gate.state = open ? 'OPEN' : 'CLOSED';
       gate.isOpen = open;
       gate.sprite.setFrame(open ? gate.spec.openFrame : gate.spec.closedFrame);
-      if (this.debugVisible) this.redrawDebugOverlay();
+      updateDebugLabel();
       return;
     }
 
     if (open) {
       if (gate.state === 'OPEN') return;
       gate.state = 'OPENING';
-      gate.isOpen = false; // Permanece bloqueado durante OPENING até completar abertura visual!
+      gate.isOpen = false;
       gate.sprite.setFrame(frames[0]);
-      if (this.debugVisible) this.redrawDebugOverlay();
-
-      if (frames.length > 1) {
-        this.scene.time.delayedCall(150, () => {
-          if (gate.state === 'OPENING') {
-            gate.sprite.setFrame(frames[1]);
-          }
-        });
-      }
-
+      updateDebugLabel();
       gate.transitionTimer = this.scene.time.delayedCall(320, () => {
         gate.state = 'OPEN';
         gate.isOpen = true;
         gate.sprite.setFrame(gate.spec.openFrame);
-        if (this.debugVisible) this.redrawDebugOverlay();
+        updateDebugLabel();
       });
     } else {
       if (gate.state === 'CLOSED') return;
       gate.state = 'CLOSING';
-      gate.isOpen = false; // Bloqueia passagem já no início do fechamento!
+      gate.isOpen = false;
       gate.sprite.setFrame(frames[frames.length - 1]);
-      if (this.debugVisible) this.redrawDebugOverlay();
-
+      updateDebugLabel();
       gate.transitionTimer = this.scene.time.delayedCall(260, () => {
         gate.state = 'CLOSED';
         gate.isOpen = false;
         gate.sprite.setFrame(gate.spec.closedFrame);
-        if (this.debugVisible) this.redrawDebugOverlay();
+        updateDebugLabel();
       });
     }
   }
@@ -409,9 +588,6 @@ export class StageMapSystem {
     return gate ? gate.state === 'OPEN' : true;
   }
 
-  /**
-   * Evita que uma entidade fique presa dentro da estrutura caso o portão feche sobre ela.
-   */
   public ejectFromClosingGateIfOverlapping(
     gateId: string,
     entityX: number,
@@ -428,17 +604,12 @@ export class StageMapSystem {
     const eRect = new Phaser.Geom.Rectangle(entityX - halfW, entityY - 8, footW, 16);
     const gRect = new Phaser.Geom.Rectangle(r.x, r.y, r.w, r.h);
     if (Phaser.Geom.Intersects.RectangleToRectangle(eRect, gRect)) {
-      const safeX = pushDirection === 1 ? r.x + r.w + halfW + 10 : r.x - halfW - 10;
+      const safeX = pushDirection === 1 ? r.x + r.w + halfW + 12 : r.x - halfW - 12;
       return { x: safeX, y: entityY, ejected: true };
     }
     return { x: entityX, y: entityY, ejected: false };
   }
 
-  /**
-   * Detecta se os pés da entidade entraram ou aterrissaram na abertura efetiva de um Ground Hazard (Seção 9).
-   * - Permite ultrapassar o buraco mediante salto suficiente (jumpHeightZ > 12).
-   * - Bueiro fechado e poça comum possuem causesFall = false (superfície caminhável).
-   */
   public checkGroundHazardAt(
     centerX: number,
     groundY: number,
@@ -446,11 +617,10 @@ export class StageMapSystem {
     footH: number,
     jumpHeightZ: number
   ): GroundHazardSpec | null {
-    if (jumpHeightZ > 12) {
+    if (jumpHeightZ > JUMP_PHYSICS_CONFIG.hazardClearanceZ) {
       return null;
     }
 
-    // Core footprint dos pés (65% central) para exigir que o pé realmente pise dentro da abertura
     const coreW = Math.max(14, footW * 0.62);
     const coreH = Math.max(8, footH * 0.65);
     const footCoreRect = new Phaser.Geom.Rectangle(
@@ -516,6 +686,7 @@ export class StageMapSystem {
         })
         .setDepth(1701)
         .setVisible(false);
+      gate.debugLabel = lbl;
       this.debugLabels.push(lbl);
     }
 
@@ -609,14 +780,18 @@ export class StageMapSystem {
 
       const r = gate.spec.closedRect;
       const isPassable = gate.state === 'OPEN';
-      const color = isPassable ? 0x22d3ee : gate.state === 'OPENING' || gate.state === 'CLOSING' ? 0xfacc15 : 0xd946ef;
+      const color = isPassable
+        ? 0x22d3ee
+        : gate.state === 'OPENING' || gate.state === 'CLOSING'
+        ? 0xfacc15
+        : 0xd946ef;
       this.debugGraphics.lineStyle(2.5, color, 0.98);
       this.debugGraphics.fillStyle(color, isPassable ? 0.08 : 0.34);
       this.debugGraphics.fillRect(r.x, r.y, r.w, r.h);
       this.debugGraphics.strokeRect(r.x, r.y, r.w, r.h);
     }
 
-    // 4. Riscos Ambientais de Solo — Bueiros Abertos e Crateras (Vermelho Vivo + Ponto Seguro em Ciano)
+    // 4. Riscos Ambientais de Solo
     for (const haz of this.groundHazards) {
       const o = haz.openingRect;
       const hColor = haz.causesFall ? 0xf43f5e : 0x38bdf8;
@@ -647,7 +822,7 @@ export class StageMapSystem {
     if (band) {
       return { minY: band.minY, maxY: band.maxY };
     }
-    return { minY: 476, maxY: 696 };
+    return { minY: 472, maxY: 690 };
   }
 
   public isFootFootprintBlocked(
@@ -662,7 +837,8 @@ export class StageMapSystem {
 
     if (
       centerX - halfW < Math.max(16, this.activeCameraLockMinX + 12) ||
-      centerX + halfW > Math.min(this.mapData.dimensions.authoredWorldWidth - 16, this.activeCameraLockMaxX - 12)
+      centerX + halfW >
+        Math.min(this.mapData.dimensions.authoredWorldWidth - 16, this.activeCameraLockMaxX - 12)
     ) {
       return true;
     }
@@ -683,7 +859,7 @@ export class StageMapSystem {
       footH
     );
 
-    // 1. Colisores arquitetônicos estáticos e grades altas
+    // 1. Colisores estáticos e grades
     for (const col of this.mapData.layers.staticColliders) {
       const reqHeight = col.physicalHeightZ ?? 72;
       if (!col.blocksJump && jumpHeightZ > reqHeight) continue;
@@ -693,7 +869,7 @@ export class StageMapSystem {
       }
     }
 
-    // 2. Portões e Cancelas Dinâmicos (Estrutura fixa SEMPRE bloqueia; parte móvel bloqueia até state === 'OPEN')
+    // 2. Portões e Cancelas Dinâmicos (Estrutura fixa SEMPRE bloqueia; parte móvel bloqueia até OPEN)
     for (const gate of this.gates.values()) {
       for (const sc of gate.spec.structureColliders ?? []) {
         if (!sc.blocksJump && jumpHeightZ > 80) continue;
@@ -720,7 +896,7 @@ export class StageMapSystem {
       }
     }
 
-    // 3. Colisores físicos da base (footprint) dos objetos reais do cenário
+    // 3. Footprints dos objetos de cenário
     for (const prop of this.props) {
       if (!prop.isSolidForHero(jumpHeightZ)) continue;
       const pRect = prop.getFootprintRect();
@@ -732,11 +908,6 @@ export class StageMapSystem {
     return false;
   }
 
-  /**
-   * Resolve movimentação 2.5D com Substeps Anti-Tunneling (Seção 11):
-   * - Divide deslocamentos grandes (corrida, dash especial, knockback) em substeps de no máximo 6px.
-   * - Impede atravessamento de cancelas fechadas, grades ou veículos em qualquer velocidade.
-   */
   public resolveHeroMovement(
     oldX: number,
     oldY: number,
@@ -761,7 +932,6 @@ export class StageMapSystem {
       const stepTargetX = oldX + (totalDx * s) / steps;
       const stepTargetY = oldY + (totalDy * s) / steps;
 
-      // Eixo X
       if (!this.isFootFootprintBlocked(stepTargetX, curY, footW, footH, jumpHeightZ)) {
         curX = stepTargetX;
       } else {
@@ -779,7 +949,6 @@ export class StageMapSystem {
         curX = lo;
       }
 
-      // Eixo Y
       if (!this.isFootFootprintBlocked(curX, stepTargetY, footW, footH, jumpHeightZ)) {
         curY = stepTargetY;
       } else {
@@ -828,7 +997,10 @@ export class StageMapSystem {
     }
     for (const g of this.gates.values()) {
       if (g.transitionTimer) g.transitionTimer.remove(false);
+      if (g.transitionTween) g.transitionTween.stop();
       g.sprite.destroy();
+      g.fixedSprites.forEach((fs) => fs.destroy());
+      g.shadowBar?.destroy();
     }
     for (const l of this.debugLabels) {
       l.destroy();

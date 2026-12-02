@@ -1,0 +1,175 @@
+{
+  "frames": {
+    "boom_pedestal_base": {
+      "frame": {
+        "x": 430,
+        "y": 4,
+        "w": 81,
+        "h": 163
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 81,
+        "h": 163
+      },
+      "sourceSize": {
+        "w": 81,
+        "h": 163
+      }
+    },
+    "boom_arm_bar": {
+      "frame": {
+        "x": 4,
+        "y": 186,
+        "w": 228,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 228,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 228,
+        "h": 30
+      }
+    },
+    "boom_receiver_post": {
+      "frame": {
+        "x": 885,
+        "y": 4,
+        "w": 38,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 38,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 38,
+        "h": 42
+      }
+    },
+    "gate_pillar_post": {
+      "frame": {
+        "x": 36,
+        "y": 4,
+        "w": 44,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 44,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 44,
+        "h": 176
+      }
+    },
+    "gate_south_receiver": {
+      "frame": {
+        "x": 837,
+        "y": 4,
+        "w": 44,
+        "h": 48
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 44,
+        "h": 48
+      },
+      "sourceSize": {
+        "w": 44,
+        "h": 48
+      }
+    },
+    "gate_sliding_leaf_transversal": {
+      "frame": {
+        "x": 4,
+        "y": 4,
+        "w": 28,
+        "h": 178
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 28,
+        "h": 178
+      },
+      "sourceSize": {
+        "w": 28,
+        "h": 178
+      }
+    },
+    "boom_gate_closed": {
+      "frame": {
+        "x": 515,
+        "y": 4,
+        "w": 318,
+        "h": 163
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 318,
+        "h": 163
+      },
+      "sourceSize": {
+        "w": 318,
+        "h": 163
+      }
+    },
+    "sliding_gate_closed": {
+      "frame": {
+        "x": 84,
+        "y": 4,
+        "w": 342,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 342,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 342,
+        "h": 176
+      }
+    }
+  },
+  "meta": {
+    "app": "BUGBUSTERS-R03-C2-Pipeline",
+    "version": "1.0",
+    "image": "stage01_c2_gates_atlas.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 927,
+      "h": 220
+    },
+    "scale": "1"
+  }
+}

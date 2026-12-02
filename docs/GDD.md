@@ -52,11 +52,12 @@ Quebrando **Racks de Servidores, Pilhas de Processos e Caixas de Homologação**
 
 Cada fase é dividida em **3 Zonas de Combate** (com progressão de tela estilo *GO! ➔*), eventos de cenário e um **Chefão Final**:
 
-### FASE 1: A Rua do Escritório & A Paz do Lado de Fora (~3 min)
-* **Cenário:** Calçadão moderno em frente ao prédio da PLAC, cafeteria ao fundo, carros estacionados e hidrantes quebráveis.
-* **Zona 1 (Calçadão):** Pequenos *Bugs de Sintaxe* e *Erros 400* emergem dos bueiros de fibra óptica.
-* **Zona 2 (Estacionamento):** Primeira aparição do **João (Client)** pedindo alterações de última hora enquanto *Spammers de Requisição* cercam os devs. **Renata (AM)** entrega cafés.
-* **Zona 3 (Portaria Principal):** Surge o chefão **CAPITÃO TIMEOUT** com ampulhetas nos braços tentando congelar o relógio da sprint.
+### FASE 1: A Rua do Escritório & A Paz do Lado de Fora (~3–4 min)
+* **Identidade Institucional Oficial (R03-C2):** **PRODEB** é a instituição (sede/fachada principal na Zona 3); **PLAC** é o sistema protegido (também presente no *Carro Blindado da PLAC* e *Notebook PLAC*); **CSOL-4** é a coordenação.
+* **Cenário:** Rua comercial e calçadão contínuos rumo à **Sede Oficial da PRODEB**, passando pela cafeteria *Café & Código*, estacionamento delimitado com vagas `78/79/80` e doca de serviços, portaria/guarita única com cancela e esplanada da sede.
+* **Zona 1 (Rua Comercial & Calçadão):** Pequenos *Bugs de Sintaxe* e *Erros 400* emergem dos bueiros de fibra óptica junto aos hidrantes quebráveis.
+* **Zona 2 (Estacionamento & Doca de Serviços):** Primeira aparição do **João (Client)** pedindo alterações de última hora enquanto *Spammers de Requisição* cercam os devs. **Renata (AM)** entrega cafés e **Luciano (PO)** pode ser acionado com o *Carro Blindado da PLAC*.
+* **Zona 3 (Portaria Principal & Sede PRODEB):** Em frente à fachada única da **PRODEB**, surge o chefão **CAPITÃO TIMEOUT** com ampulhetas nos braços tentando congelar o relógio da sprint.
 
 ### FASE 2: Invasão na Sala de Justiça – Time PLAC (~3,5 min)
 * **Cenário:** Interior do escritório, baias com monitores piscando `BUG / ERRO`, estantes de livros e quadros Kanban.
@@ -87,3 +88,19 @@ Cada fase é dividida em **3 Zonas de Combate** (com progressão de tela estilo 
 * **Zona 1 (Acesso à Alavanca):** Horda intensa de bugs de elite tentando impedir o time de alcançar o painel.
 * **Zona 2 (Último Bloqueio de RTM):** **Zé da Infra** tenta segurar a janela de deploy pela última vez ao lado de sub-chefes cibernéticos.
 * **Zona 3 (Batalha Final – RDM Atendida!):** O chefão supremo **APOCALIPSE ZERO-DAY** tenta derrubar a produção. Ao vencê-lo, os heróis puxam juntos a **Alavanca Vermelha**, a **Moeda Alada** voa até o celular do cliente e o crédito cai na conta!
+
+
+---
+
+## 7. Experiência de Inicialização Arcade (R04.03-V3)
+
+**Fluxo obrigatório:** Boot → Preload → **Abertura institucional** → **Title Screen** → **Menu Principal** → **Identificação do Jogador** → Seleção de Herói → Fase 1. A abertura ocorre somente na inicialização (não reinicia ao voltar de menus, seleção ou fase) e pode ser repetida apenas por opção explícita (*Opções → Repetir abertura*).
+
+* **Abertura (~12 s, 4 × 3000 ms, pulável por teclado/mouse/toque/gamepad → Title):** CSOL-4 (materialização digital) → PLAC (formação por pixels) → "Design by Mark Mesquita" (revelação progressiva dourada) → PRODEB (fade + passagem de luz). Logotipos oficiais íntegros sobre placa de contraste.
+* **Title Screen:** arte oficial `splash` (composição única 16:9), "PRESS START" pulsante, partículas discretas, brilho no logotipo e leve movimento de câmera. Enter / Espaço / Start / toque abrem o menu.
+* **Menu Principal:** logotipo BUGBUSTERS + "A Batalha pela Antecipação", os 3 heróis em IDLE (Róberio ao centro e maior) e menu vertical: **Iniciar Partida, Jogar Fase 1 (rápido), Multiplayer, Ranking, Opções, Créditos, Voltar ao Título**. Multiplayer e Ranking exibem o status **"Ainda não implementado"** (previstos na R06); não há dados falsos.
+* **Identificação:** nome/apelido de até 16 caracteres (em branco = `DEV-01`), armazenado no `SessionStateSystem` e salvo localmente.
+* **Opções:** volume geral, música, efeitos, mudo, tela cheia, CRT/scanlines, movimento reduzido (respeita `prefers-reduced-motion`) e visualização de controles; persistência local sem coleta externa.
+* **Créditos (texto oficial):** "BUGBUSTERS — A Batalha pela Antecipação", "Design by Mark Mesquita", "CSOL-4 — Coordenação de Soluções 4", "PLAC — Sistema", "PRODEB — Tecnologia, Informação e Segurança".
+* **Identidade:** PRODEB = instituição; CSOL-4 = Coordenação de Soluções 4; PLAC = sistema; BUGBUSTERS = o jogo.
+* **Áudio:** efeitos e música provisória sintetizados em runtime (sem arquivos comerciais); a identidade musical definitiva ainda não foi decidida.

@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { HeroProfile } from '../config/heroesConfig';
+import { JUMP_PHYSICS_CONFIG } from '../config/jumpConfig';
 import { HeroAnimationState, HERO_ANIMATION_REGISTRY } from '../animations/HeroAnimationRegistry';
 import { CommandSnapshot } from '../input/CommandTypes';
 import { DepthSystem } from '../systems/DepthSystem';
@@ -224,7 +225,10 @@ export class HeroEntity {
     }
 
     const elapsedRatio = 1 - this.actionLockTimerMs / this.actionTotalDurationMs;
-    if (elapsedRatio < 0.2 || elapsedRatio > 0.82) {
+    const isJumpAtk = this.currentAttackType === 'JUMP_ATTACK';
+    const minRatio = isJumpAtk ? JUMP_PHYSICS_CONFIG.jumpAttackActiveStartRatio : 0.2;
+    const maxRatio = isJumpAtk ? JUMP_PHYSICS_CONFIG.jumpAttackActiveEndRatio : 0.82;
+    if (elapsedRatio < minRatio || elapsedRatio > maxRatio) {
       return null;
     }
 
@@ -571,10 +575,13 @@ export class HeroEntity {
     const wasInAir = this.jumpHeightZ > 0;
 
     if (this.stunTimerMs === 0) {
-      if (commands.justPressed.has('JUMP') && this.jumpHeightZ === 0 && this.actionLockTimerMs === 0) {
+      if (commands.justPressed.has('JUMP') && this.jumpHeightZ === 0 && (this.actionLockTimerMs === 0 || this.currentState === 'LAND')) {
         this.velocityZ = this.profile.jumpVelocity;
+        this.actionLockTimerMs = 0;
+        this.currentAttackType = null;
         this.currentState = 'JUMP';
-        this.playStateAnimation('JUMP', true);
+        this.sprite.stop();
+        this.sprite.setFrame('jump_01');
       } else if (
         commands.justPressed.has('SPECIAL') &&
         this.actionLockTimerMs === 0 &&
@@ -609,10 +616,10 @@ export class HeroEntity {
           this.currentSwingId = this.swingCounter;
           this.currentState = 'JUMP_ATTACK';
           this.currentAttackType = 'JUMP_ATTACK';
-          this.actionLockTimerMs = 310;
-          this.actionTotalDurationMs = 310;
+          this.actionLockTimerMs = JUMP_PHYSICS_CONFIG.jumpAttackDurationMs;
+          this.actionTotalDurationMs = JUMP_PHYSICS_CONFIG.jumpAttackDurationMs;
           this.playStateAnimation('JUMP_ATTACK', true);
-        } else if (this.actionLockTimerMs <= 90) {
+        } else if (this.actionLockTimerMs <= 90 && this.jumpHeightZ === 0) {
           const sequence: HeroAnimationState[] = ['ATTACK_1', 'ATTACK_2', 'ATTACK_3'];
           const nextState = sequence[this.comboStep % sequence.length];
           this.comboStep = (this.comboStep + 1) % sequence.length;
@@ -655,7 +662,8 @@ export class HeroEntity {
     this.isRunning = commands.held.has('RUN');
 
     if (canMove && (Math.abs(commands.moveX) > 0.001 || Math.abs(commands.moveY) > 0.001)) {
-      const baseSpdX = this.isRunning ? this.profile.runSpeedX : this.profile.moveSpeedX;
+      const airMult = this.jumpHeightZ > 0 ? JUMP_PHYSICS_CONFIG.airHorizontalMultiplier : 1.0;
+      const baseSpdX = (this.isRunning ? this.profile.runSpeedX : this.profile.moveSpeedX) * airMult;
       const baseSpdY = this.isRunning ? this.profile.runSpeedY : this.profile.moveSpeedY;
 
       const desiredX = this.groundX + commands.moveX * baseSpdX * speedFactor * dtSeconds;
@@ -682,9 +690,9 @@ export class HeroEntity {
       if (commands.moveX > 0.05) this.facing = 1;
     }
 
-    // Física vertical do salto (eixo Z isolado da profundidade Y)
+    // Física vertical do salto centralizada (eixo Z isolado da profundidade Y)
     if (this.jumpHeightZ > 0 || this.velocityZ !== 0) {
-      const gravity = 1350;
+      const gravity = JUMP_PHYSICS_CONFIG.gravity;
       this.jumpHeightZ += this.velocityZ * dtSeconds;
       this.velocityZ -= gravity * dtSeconds;
 
@@ -693,18 +701,25 @@ export class HeroEntity {
         this.velocityZ = 0;
         if (wasInAir) {
           this.currentState = 'LAND';
-          this.actionLockTimerMs = 120;
-          this.actionTotalDurationMs = 120;
+          this.actionLockTimerMs = JUMP_PHYSICS_CONFIG.landingLockMs;
+          this.actionTotalDurationMs = JUMP_PHYSICS_CONFIG.landingLockMs;
           this.currentAttackType = null;
           this.playStateAnimation('LAND', true);
         }
       } else if (this.currentState === 'JUMP') {
-        if (this.velocityZ > 180) {
+        const th = JUMP_PHYSICS_CONFIG.frameVelocityThresholds;
+        if (this.velocityZ > th.takeoffMinVz) {
+          this.sprite.setFrame('jump_01');
+        } else if (this.velocityZ > th.risingMinVz) {
           this.sprite.setFrame('jump_02');
-        } else if (Math.abs(this.velocityZ) <= 180) {
+        } else if (this.velocityZ > th.apexBandVz) {
           this.sprite.setFrame('jump_03');
-        } else {
+        } else if (Math.abs(this.velocityZ) <= th.apexBandVz) {
+          this.sprite.setFrame('jump_04');
+        } else if (this.velocityZ >= th.descendingMinVz) {
           this.sprite.setFrame('jump_05');
+        } else {
+          this.sprite.setFrame('jump_06');
         }
       }
     }
@@ -757,8 +772,16 @@ export class HeroEntity {
     this.shadowEllipse.setPosition(this.groundX, this.groundY);
     const shadowScale = this.isFallingInHazard
       ? 0.2
-      : Phaser.Math.Clamp(1 - this.jumpHeightZ / 320, 0.45, 1);
+      : Phaser.Math.Clamp(
+          1 - this.jumpHeightZ / JUMP_PHYSICS_CONFIG.shadowMaxHeightRefPx,
+          JUMP_PHYSICS_CONFIG.shadowMinScale,
+          1
+        );
+    const shadowAlpha = this.isFallingInHazard
+      ? 0.2
+      : Phaser.Math.Clamp(0.48 - this.jumpHeightZ / 800, 0.26, 0.48);
     this.shadowEllipse.setScale(shadowScale);
+    this.shadowEllipse.setAlpha(shadowAlpha);
     this.shadowEllipse.setDepth(depth - 1);
 
     this.bodyContainer.setPosition(

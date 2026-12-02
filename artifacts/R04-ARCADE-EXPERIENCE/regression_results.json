@@ -1,0 +1,154 @@
+[
+  {
+    "heroId": "roberio",
+    "attempt": 1,
+    "attemptsUsed": 1,
+    "selectedHero": "roberio",
+    "statesVisited": [
+      "ZONE1_EXPLORE",
+      "ZONE1_COMBAT",
+      "ZONE1_CLEARED",
+      "ZONE2_ENTRY",
+      "ZONE2_JOAO_EVENT",
+      "ZONE2_COMBAT",
+      "ZONE2_RENATA_SUPPORT",
+      "ZONE3_UNLOCKED",
+      "ZONE3_ARENA_ENTRY",
+      "BOSS_INTRO",
+      "BOSS_FIGHT",
+      "BOSS_DEFEATED",
+      "STAGE_VICTORY",
+      "STAGE_COMPLETED"
+    ],
+    "zonesVisited": [
+      "Zona 1: Rua Pública & Calçadão Comercial",
+      "Zona 2: Estacionamento & Doca de Serviços",
+      "Zona 3: Portaria Principal, Sede PRODEB & Arena"
+    ],
+    "maxHeroX": 6464,
+    "joaoSeen": true,
+    "renataSeen": true,
+    "bossSeen": true,
+    "bossTimeFreezeObserved": true,
+    "bossDefeated": true,
+    "victoryReached": true,
+    "gameOver": false,
+    "fallCount": 0,
+    "finalScore": 10679,
+    "finalHp": 117,
+    "sprintRemainingSec": 173.9,
+    "elapsedWallSec": 50.8,
+    "videoFrames": 798,
+    "consoleErrors": [],
+    "attemptLog": [
+      {
+        "attempt": 1,
+        "victory": true,
+        "gameOver": false,
+        "maxHeroX": 6464,
+        "finalHp": 117,
+        "elapsedWallSec": 50.8
+      }
+    ]
+  },
+  {
+    "heroId": "carlos",
+    "attempt": 1,
+    "attemptsUsed": 1,
+    "selectedHero": "carlos",
+    "statesVisited": [
+      "ZONE1_EXPLORE",
+      "ZONE1_COMBAT",
+      "ZONE1_CLEARED",
+      "ZONE2_ENTRY",
+      "ZONE2_JOAO_EVENT",
+      "ZONE2_RENATA_SUPPORT",
+      "ZONE3_UNLOCKED",
+      "ZONE3_ARENA_ENTRY",
+      "BOSS_INTRO",
+      "BOSS_FIGHT",
+      "BOSS_DEFEATED",
+      "STAGE_VICTORY",
+      "STAGE_COMPLETED"
+    ],
+    "zonesVisited": [
+      "Zona 1: Rua Pública & Calçadão Comercial",
+      "Zona 2: Estacionamento & Doca de Serviços",
+      "Zona 3: Portaria Principal, Sede PRODEB & Arena"
+    ],
+    "maxHeroX": 6469,
+    "joaoSeen": true,
+    "renataSeen": true,
+    "bossSeen": true,
+    "bossTimeFreezeObserved": true,
+    "bossDefeated": true,
+    "victoryReached": true,
+    "gameOver": false,
+    "fallCount": 0,
+    "finalScore": 12425,
+    "finalHp": 42,
+    "sprintRemainingSec": 173.5,
+    "elapsedWallSec": 52.1,
+    "consoleErrors": [],
+    "attemptLog": [
+      {
+        "attempt": 1,
+        "victory": true,
+        "gameOver": false,
+        "maxHeroX": 6469,
+        "finalHp": 42,
+        "elapsedWallSec": 52.1
+      }
+    ]
+  },
+  {
+    "heroId": "mark",
+    "attempt": 1,
+    "attemptsUsed": 1,
+    "selectedHero": "mark",
+    "statesVisited": [
+      "ZONE1_EXPLORE",
+      "ZONE1_COMBAT",
+      "ZONE1_CLEARED",
+      "ZONE2_ENTRY",
+      "ZONE2_JOAO_EVENT",
+      "ZONE2_RENATA_SUPPORT",
+      "ZONE3_UNLOCKED",
+      "ZONE3_ARENA_ENTRY",
+      "BOSS_INTRO",
+      "BOSS_FIGHT",
+      "BOSS_DEFEATED",
+      "STAGE_VICTORY",
+      "STAGE_COMPLETED"
+    ],
+    "zonesVisited": [
+      "Zona 1: Rua Pública & Calçadão Comercial",
+      "Zona 2: Estacionamento & Doca de Serviços",
+      "Zona 3: Portaria Principal, Sede PRODEB & Arena"
+    ],
+    "maxHeroX": 6466,
+    "joaoSeen": true,
+    "renataSeen": true,
+    "bossSeen": true,
+    "bossTimeFreezeObserved": true,
+    "bossDefeated": true,
+    "victoryReached": true,
+    "gameOver": false,
+    "fallCount": 0,
+    "finalScore": 11729,
+    "finalHp": 80,
+    "sprintRemainingSec": 180.3,
+    "elapsedWallSec": 44.2,
+    "consoleErrors": [],
+    "attemptLog": [
+      {
+        "attempt": 1,
+        "victory": true,
+        "gameOver": false,
+        "maxHeroX": 6466,
+        "finalHp": 80,
+        "elapsedWallSec": 44.2
+      }
+    ]
+  }
+]

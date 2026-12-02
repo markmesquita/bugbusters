@@ -1,4 +1,4 @@
-# Arquitetura Técnica — BUGBUSTERS (`R01` ➔ `R02` ➔ `R02-CORRECTION` ➔ `R03-STAGE01-PLAYABLE`)
+# Arquitetura Técnica — BUGBUSTERS (`R01` ➔ … ➔ `R03-C2` ➔ `R04.03-V3-ARCADE-EXPERIENCE`)
 
 ## 1. Visão Geral da Stack
 - **Motor Gráfico:** Phaser `3.90.0` (HTML5 Canvas / WebGL, `pixelArt: true`, `roundPixels: true`).
@@ -16,7 +16,7 @@ bugbusters_game/
 │   └── originals/                  # Assets brutos originais (R01/R02 + 43 PNGs em art-r03/ INTOCADOS)
 ├── public/
 │   └── assets/
-│       ├── ui/                     # Arte de abertura (splash.png)
+│       ├── ui/                     # splash.png (Title), intro/ (logos CSOL-4, PLAC, PRODEB), menu/ (logo BUGBUSTERS, fundo do menu)
 │       ├── maps/                   # stage01_map.json (Definição declarativa de camadas, colisões, portões e zonas)
 │       └── processed/              # Atlas RGBA + JSON (R02 preservados + novos atlas em r03/)
 │           ├── heroes/             # Atlas R02 preservados (16f)
@@ -41,7 +41,8 @@ bugbusters_game/
         │   ├── constants.ts        # Resolução, limites 2.5D e chaves de cena
         │   ├── gameConfig.ts       # Configuração Phaser 3
         │   ├── assetManifest.ts    # Manifesto tipado de assets
-        │   └── heroesConfig.ts     # Perfis e atributos diferenciados de combate/movimento dos 3 heróis
+        │   ├── heroesConfig.ts     # Perfis e atributos diferenciados de combate/movimento dos 3 heróis
+        │   └── uiConfig.ts         # Tempos, layout, cores e chaves de textura da experiência arcade (R04)
         ├── entities/
         │   ├── HeroEntity.ts       # Entidade jogável 2.5D com corrida, salto Z, footBox, hurtBox, activeAttack e buffs/debuffs
         │   ├── EnemyEntity.ts      # Entidade reutilizável dos 3 inimigos da Fase 1 (SYNTAX_BUG, HTTP_400, REQ_SPAMMER)
@@ -58,7 +59,9 @@ bugbusters_game/
         ├── scenes/
         │   ├── BootScene.ts
         │   ├── PreloadScene.ts     # Carregamento de todos os atlas R02/R03 e registro global de animações
-        │   ├── MainMenuScene.ts    # Tela inicial com splash.png
+        │   ├── IntroScene.ts       # Abertura institucional (4 slots × 3000 ms, relógio de parede, skip multi-dispositivo)
+        │   ├── TitleScene.ts       # Title Screen com splash oficial, PRESS START e partículas
+        │   ├── MainMenuScene.ts    # Menu V3 + páginas internas (identificação, multi, ranking, opções, controles, créditos)
         │   ├── CharacterSelectScene.ts # Seleção dos 3 heróis com sprites RGBA R03
         │   └── Stage01Scene.ts     # Fase 1 completa com máquina de 15 estados, combate 2.5D, eventos e modais
         ├── systems/
@@ -66,8 +69,25 @@ bugbusters_game/
         │   ├── StageMapSystem.ts   # Carregador de mapa JSON, portões dinâmicos, colisões 2.5D e objetos destrutíveis
         │   ├── NpcSupportSystem.ts # Eventos de João (Balões de Escopo), Renata (Kanban + Café) e Luciano (RDM Blindado PLAC)
         │   ├── ChromaPreviewSystem.ts
-        │   └── SessionStateSystem.ts
+        │   ├── SessionStateSystem.ts
+        │   ├── SettingsStore.ts    # Preferências locais (localStorage `bugbusters.ui.settings.v1`) e movimento reduzido
+        │   └── ArcadeAudio.ts      # Efeitos e música provisória sintetizados via Web Audio (barramentos master/sfx/music)
         └── ui/
+            ├── arcade/             # ArcadeUiScene (base: input/limpeza/transição), MenuRow, ClippedShine (brilho sem máscara WebGL), UiTextures
             ├── TopBarUI.ts         # HUD Arcade completo (Retrato, HP real, Score, Combo, Cronômetro c/ freeze, GO!, Barra de Boss, Pausa)
             └── VirtualPadOverlay.ts # Controles touch mobile (D-Pad + PULO, ATAQUE, ESPECIAL, CORRER)
 ```
+
+---
+
+## 3. Fluxo de cenas e arquitetura de UI (R04)
+
+```text
+Boot → Preload → Intro → Title → MainMenu (páginas) → CharacterSelect → Stage01
+```
+- `ArcadeUiScene` (base abstrata) centraliza: `InputAdapter` (único ponto de entrada), `pollInput()`, `addCleanup()` (listeners/timers removidos no `SHUTDOWN`), bloqueio de entrada herdada (`inputLockMs`), `transitionTo()` com guarda `leaving` (sem confirmação dupla) e overlay CRT.
+- `MainMenuScene` é uma única cena com páginas (`main`, `start`, `multi`, `ranking`, `options`, `controls`, `credits`); a identificação usa `<input>` DOM (`dom.createContainer: true`) — `keydown` interrompe a propagação, `keyup` não.
+- `SettingsStore` (singleton) → persistência local; `SessionStateSystem` continua sendo a fonte do nome do jogador na sessão.
+- `ArcadeAudio` (singleton) reaproveita o `AudioContext` do Phaser; efeitos são descartados enquanto o contexto está suspenso; apenas uma instância de música.
+- Telemetria de testes: `getDebugState()` somente leitura em `IntroScene`, `TitleScene` e `MainMenuScene`; `window.__BUGBUSTERS_GAME__` já existente.
+- Resolução lógica 1280×720 inalterada; nenhuma escala de mundo da Fase 1 foi alterada (os heróis do menu usam escala de apresentação própria).

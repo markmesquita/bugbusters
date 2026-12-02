@@ -1,0 +1,29 @@
+D  artifacts/R03-C1-STAGE01-SCALE-PHYSICS_100mb.zip
+ M docs/ASSET_CATALOG.md
+ M docs/DECISIONS.md
+ M docs/GDD.md
+ M public/assets/maps/stage01_map.json
+ M src/game/config/constants.ts
+ M src/game/config/heroesConfig.ts
+ M src/game/config/worldScaleConfig.ts
+ M src/game/entities/CapitaoTimeoutBossEntity.ts
+ M src/game/entities/EnemyEntity.ts
+ M src/game/entities/HeroEntity.ts
+ M src/game/entities/StagePropEntity.ts
+ M src/game/scenes/PreloadScene.ts
+ M src/game/scenes/Stage01Scene.ts
+ M src/game/systems/NpcSupportSystem.ts
+ M src/game/systems/StageMapSystem.ts
+?? artifacts/R03-C2-STAGE01-LEVEL-DESIGN/
+?? assets/originals/art-r03-c2/
+?? docs/ART_R03_C2_INTEGRATION.md
+?? public/assets/processed/r03_c2/
+?? scripts/build-panoramas-r03-c2.py
+?? scripts/generate-stage01-map-r03-c2.py
+?? scripts/generate-stage01-plan-r03-c2.py
+?? scripts/inspect-r03-c2-zones.mjs
+?? scripts/process-assets-r03-c2.py
+?? scripts/validate-r03-c2-full-gameplay.mjs
+?? scripts/validate-r03-c2-regressions.mjs
+?? src/game/config/bossBalanceConfig.ts
+?? src/game/config/jumpConfig.ts

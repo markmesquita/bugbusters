@@ -1,0 +1,26 @@
+{
+  "sceneSeq": [
+    "IntroScene",
+    "TitleScene"
+  ],
+  "ops": [
+    "TitleScene",
+    "MainMenuScene",
+    "CharacterSelectScene",
+    "MainMenuScene",
+    "CharacterSelectScene",
+    "Stage01Scene"
+  ],
+  "slotOrder": [
+    "CSOL4",
+    "PLAC",
+    "AUTHOR",
+    "PRODEB"
+  ],
+  "slotDurationsMs": [
+    3070,
+    3008,
+    3048,
+    3120
+  ]
+}

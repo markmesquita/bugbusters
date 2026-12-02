@@ -23,6 +23,7 @@ export interface StagePropConfig {
   scale: number;
   pivot?: { x: number; y: number };
   footprint: { w: number; h: number };
+  footprintOffset?: { x: number; y: number };
   physicalHeightZ?: number;
   blocksJump: boolean;
   causesDamage?: boolean;
@@ -78,14 +79,16 @@ export class StagePropEntity {
       : DepthSystem.computeDepthFromGroundY(this.groundY, 10);
 
     const hasFootprint = config.footprint.w > 0 && config.footprint.h > 0;
+    const fpOffX = config.footprintOffset?.x ?? 0;
+    const fpOffY = config.footprintOffset?.y ?? 0;
     this.shadow = scene.add
       .ellipse(
-        this.x,
-        this.groundY,
+        this.x + fpOffX,
+        this.groundY + fpOffY,
         hasFootprint ? config.footprint.w * 1.08 : 10,
-        hasFootprint ? Math.max(12, config.footprint.h * 0.88) : 4,
+        hasFootprint ? Math.max(12, config.footprint.h * 0.92) : 4,
         0x000000,
-        hasFootprint && !isArchitecture ? 0.4 : 0
+        hasFootprint && !isArchitecture ? 0.42 : 0
       )
       .setDepth(depth - 1);
 
@@ -109,9 +112,11 @@ export class StagePropEntity {
   public getFootprintRect(): Phaser.Geom.Rectangle {
     const fw = this.config.footprint.w;
     const fh = this.config.footprint.h;
+    const fpOffX = this.config.footprintOffset?.x ?? 0;
+    const fpOffY = this.config.footprintOffset?.y ?? 0;
     return new Phaser.Geom.Rectangle(
-      this.x - fw / 2,
-      this.groundY - fh / 2,
+      this.x + fpOffX - fw / 2,
+      this.groundY + fpOffY - fh / 2,
       fw,
       fh
     );

@@ -1,4 +1,4 @@
-# BUGBUSTERS — Handoff Técnico (`R01` ➔ `R02` ➔ `R02-CORRECTION` ➔ `R03-STAGE01-PLAYABLE`)
+# BUGBUSTERS — Handoff Técnico (`R01` ➔ … ➔ `R03-C2-STAGE01-LEVEL-DESIGN` ➔ `R04.03-V3-ARCADE-EXPERIENCE`)
 
 ## 1. Status Atual do Projeto
 - **Rodada 01 (`R01`):** Concluída (Fundação Phaser 3 + TypeScript + Vite + InputAdapter + GDD + Preservação de originais).
@@ -9,6 +9,10 @@
   - Novos atlas RGBA de **52 frames** para cada um dos 3 heróis (`hero_{roberio,carlos,mark}_r03_atlas`), com remoção seletiva do halo verde de borda em Róberio preservando o emblema amarelo Java.
   - Novos atlas RGBA de **48 frames** para os NPCs (`npc_{renata,joao,luciano}_atlas`), inimigos da Fase 1 (`enemy_{green_beetle,http_400,purple_goblin}_atlas`) e chefão **Capitão Timeout** (`boss_capitao_timeout_atlas`), além dos atlas de hidrante animado (`26f`), portões/cancelas (`17f`), props urbanos R03 (`64f`), itens coletáveis (`27f`), VFX (`32f`) e blindado PLAC (`7f`).
   - Implementação completa da Fase 1 jogável do início ao fim: 3 zonas (*Calçadão*, *Estacionamento*, *Portaria Principal*), máquina de progressão de 15 estados, sistema de combate 2.5D com janelas ativas e `swingId`, eventos obrigatórios de **João**, **Renata** e **Luciano (RDM)**, confronto e derrota do **Capitão Timeout** (com congelamento funcional do relógio da Sprint), HUD arcade completo e modais de Pausa, Vitória e Game Over com reinício limpo.
+
+- **Rodada `R03-C2-STAGE01-LEVEL-DESIGN`:** ENTREGUE (`READY` | `BUILD_OK` | `PO_VALIDATION_PENDING`) — evidências em `artifacts/R03-C2-STAGE01-LEVEL-DESIGN/`.
+- **Rodada `R04.03-V3-ARCADE-EXPERIENCE`:** **ENTREGUE (`READY` | `BUILD_OK` | `PO_VALIDATION_PENDING`)** — abertura institucional (CSOL-4 → PLAC → Design by Mark Mesquita → PRODEB), Title Screen com `splash`, Menu V3 com IDLE real dos 3 heróis, identificação do jogador, opções persistentes, créditos oficiais, Multiplayer/Ranking como "ainda não implementado", áudio arcade procedural. Evidências em `artifacts/R04-ARCADE-EXPERIENCE/` (35/35 verificações E2E em Chrome real, regressão da Fase 1 com 3 heróis).
+  - Pendências conhecidas: música é **provisória**; áudio não foi audível em headless (PO deve ouvir); gamepad físico/dispositivo móvel físico não testados (emulados); `scripts/validate-r03-c2-*.mjs` e `inspect-r03-c2-zones.mjs` assumem o fluxo antigo de menu (usar `scripts/validate-r04-arcade.mjs --regression` ou migrar); errata: **HP do Mark = 125** (docs R03-C2 dizem "120").
 
 ---
 
@@ -27,6 +31,16 @@ pnpm build
 # Servidor de desenvolvimento (http://127.0.0.1:5173/)
 pnpm dev
 ```
+
+### Experiência de inicialização (R04) — comandos úteis
+
+```bash
+pnpm build && node scripts/validate-r04-arcade.mjs              # suíte E2E (Chrome headless + CDP)
+node scripts/validate-r04-arcade.mjs --only=S8 --hero=roberio   # regressão integral da Fase 1 por herói (também --regression)
+python3 scripts/process-assets-r04.py                           # regenera assets/ui/{intro,menu} a partir de assets/originals/art-r04
+```
+- `?skipIntro=1` (somente dev/testes) pula direto para a Title. Navegação: setas/WASD, Enter/Espaço, ESC, mouse, toque e gamepad.
+- Configurações do jogador: `localStorage` chave `bugbusters.ui.settings.v1` (volumes, mudo, CRT, movimento reduzido, nome).
 
 ### Controles e Atalhos em `Stage01Scene`
 - **Movimentação 2.5D:** `WASD` ou `Setas`
@@ -50,3 +64,4 @@ pnpm dev
 - `STAGE01_LEVEL_DESIGN.md` e `COLLISION_MAP.md`: Arquitetura das 10 camadas modulares, 3 zonas, portões dinâmicos e footprints.
 - `TEST_REPORT.md`, `typecheck.log` e `build.log`: Relatório de testes E2E em navegador real.
 - `screenshots/` e `gifs/`: Screenshots reais das 3 zonas, dos 3 heróis, combate, eventos de João/Renata/Luciano, Capitão Timeout com relógio congelado, Vitória, Game Over e GIF de contorno 2.5D de veículos (`vehicle_obstacle_contour.gif`).
+- `artifacts/R04-ARCADE-EXPERIENCE/`: `RELATORIO_EXECUTIVO_R04.md`, `UI_LAYOUT_SPEC.md`, `INTRO_TIMELINE.md`, `ANIMATION_SPEC.md`, `SCENE_FLOW.md`, `AUDIO_MANIFEST.md`, `ASSET_MANIFEST.json`, `TEST_REPORT.md`, `REGRESSION_REPORT.md`, `ARQUIVOS_ALTERADOS.txt`, logs de typecheck/build, `screenshots/`, `VIDEO_INICIALIZACAO_ATE_GAMEPLAY.mp4`, `MENU_ANIMACOES.{mp4,gif}`, `REGRESSAO_FASE1_ROBERIO.mp4`.

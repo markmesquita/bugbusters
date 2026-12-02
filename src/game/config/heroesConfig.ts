@@ -1,4 +1,5 @@
 import { WORLD_CHARACTER_SCALES } from './worldScaleConfig';
+import { JUMP_PHYSICS_CONFIG } from './jumpConfig';
 
 export type HeroId = 'roberio' | 'carlos' | 'mark';
 
@@ -69,7 +70,7 @@ export const HEROES_CONFIG: readonly HeroProfile[] = [
     moveSpeedY: 168,
     runSpeedX: 348,
     runSpeedY: 242,
-    jumpVelocity: 500,
+    jumpVelocity: JUMP_PHYSICS_CONFIG.profiles.roberio.initialVelocityZ,
     combat: {
       maxHp: 140,
       attack1Damage: 18,
@@ -113,7 +114,7 @@ export const HEROES_CONFIG: readonly HeroProfile[] = [
     moveSpeedY: 228,
     runSpeedX: 478,
     runSpeedY: 326,
-    jumpVelocity: 565,
+    jumpVelocity: JUMP_PHYSICS_CONFIG.profiles.carlos.initialVelocityZ,
     combat: {
       maxHp: 110,
       attack1Damage: 13,
@@ -157,7 +158,7 @@ export const HEROES_CONFIG: readonly HeroProfile[] = [
     moveSpeedY: 202,
     runSpeedX: 418,
     runSpeedY: 290,
-    jumpVelocity: 540,
+    jumpVelocity: JUMP_PHYSICS_CONFIG.profiles.mark.initialVelocityZ,
     combat: {
       maxHp: 125,
       attack1Damage: 15,

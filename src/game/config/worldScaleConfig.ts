@@ -37,6 +37,8 @@ export interface EntityScaleSpec {
   pivot: { x: number; y: number };
   /** Área física ocupada no solo (footprint 2.5D separado do bounding box visual) */
   footprint: { w: number; h: number };
+  /** Deslocamento opcional do centro do footprint relativo ao pivô visual (ex.: alinhar base dos pneus em veículos 3/4) */
+  footprintOffset?: { x: number; y: number };
   /** Altura física em Z para avaliação de transposição por salto */
   physicalHeightZ: number;
   blocksJump: boolean;
@@ -275,29 +277,46 @@ export const WORLD_OBJECT_SCALES: Record<string, EntityScaleSpec> = {
   },
   car_sedan: {
     id: 'car_sedan',
-    label: 'Automóvel Sedan Estacionado',
+    label: 'Automóvel Sedan Estacionado (Vaga 78)',
     category: 'HIGH_OBSTACLE',
-    proportionToRoberio: 0.85,
-    rawVisiblePx: { w: 487, h: 287 },
-    renderScale: 0.5087,
-    targetVisiblePx: { w: 248, h: 146 },
+    proportionToRoberio: 0.78,
+    rawVisiblePx: { w: 171, h: 83 },
+    renderScale: 1.56,
+    targetVisiblePx: { w: 267, h: 129 },
     pivot: { x: 0.5, y: 1.0 },
-    footprint: { w: 224, h: 52 },
-    physicalHeightZ: 146,
+    footprint: { w: 236, h: 34 },
+    footprintOffset: { x: 4, y: -15 },
+    physicalHeightZ: 185,
     blocksJump: true,
     causesDamage: false
   },
   car_suv: {
     id: 'car_suv',
-    label: 'SUV Corporativo Estacionado',
+    label: 'SUV Corporativo Estacionado (Vaga 79)',
     category: 'HIGH_OBSTACLE',
-    proportionToRoberio: 0.98,
-    rawVisiblePx: { w: 500, h: 299 },
-    renderScale: 0.5619,
-    targetVisiblePx: { w: 281, h: 168 },
+    proportionToRoberio: 0.94,
+    rawVisiblePx: { w: 215, h: 106 },
+    renderScale: 1.52,
+    targetVisiblePx: { w: 327, h: 161 },
     pivot: { x: 0.5, y: 1.0 },
-    footprint: { w: 248, h: 56 },
-    physicalHeightZ: 168,
+    footprint: { w: 282, h: 36 },
+    footprintOffset: { x: 2, y: -16 },
+    physicalHeightZ: 190,
+    blocksJump: true,
+    causesDamage: false
+  },
+  car_pickup: {
+    id: 'car_pickup',
+    label: 'Picape Utilitária Estacionada (Vaga 80)',
+    category: 'HIGH_OBSTACLE',
+    proportionToRoberio: 0.86,
+    rawVisiblePx: { w: 214, h: 95 },
+    renderScale: 1.54,
+    targetVisiblePx: { w: 330, h: 146 },
+    pivot: { x: 0.5, y: 1.0 },
+    footprint: { w: 276, h: 36 },
+    footprintOffset: { x: 8, y: -16 },
+    physicalHeightZ: 190,
     blocksJump: true,
     causesDamage: false
   },
@@ -317,15 +336,15 @@ export const WORLD_OBJECT_SCALES: Record<string, EntityScaleSpec> = {
   },
   guardhouse_portaria: {
     id: 'guardhouse_portaria',
-    label: 'Guarita da Portaria Principal',
+    label: 'Guarita Única da Portaria Principal',
     category: 'HIGH_OBSTACLE',
     proportionToRoberio: 1.38,
-    rawVisiblePx: { w: 228, h: 204 },
-    renderScale: 1.1618,
-    targetVisiblePx: { w: 265, h: 237 },
+    rawVisiblePx: { w: 195, h: 180 },
+    renderScale: 1.32,
+    targetVisiblePx: { w: 257, h: 238 },
     pivot: { x: 0.5, y: 1.0 },
-    footprint: { w: 236, h: 68 },
-    physicalHeightZ: 237,
+    footprint: { w: 236, h: 52 },
+    physicalHeightZ: 238,
     blocksJump: true,
     causesDamage: false
   },

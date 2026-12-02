@@ -1,0 +1,49 @@
+R04.03-V3-ARCADE-EXPERIENCE — arquivos criados/alterados NESTA rodada
+(O repositório também contém alterações não commitadas da R03-C2; elas NÃO fazem parte desta lista.)
+
+== Criados (código) ==
+src/game/scenes/IntroScene.ts
+src/game/scenes/TitleScene.ts
+src/game/config/uiConfig.ts
+src/game/systems/SettingsStore.ts
+src/game/systems/ArcadeAudio.ts
+src/game/ui/arcade/ArcadeUiScene.ts
+src/game/ui/arcade/ClippedShine.ts
+src/game/ui/arcade/MenuRow.ts
+src/game/ui/arcade/UiTextures.ts
+
+== Reescrito ==
+src/game/scenes/MainMenuScene.ts   (menu V3, identificação, opções, controles, créditos, multiplayer/ranking)
+
+== Alterados (mínimo necessário) ==
+src/game/config/constants.ts       (SCENE_KEYS.INTRO / TITLE)
+src/game/config/gameConfig.ts      (cenas Intro/Title, dom.createContainer)
+src/game/scenes/PreloadScene.ts    (carga de logos/splash/fundo; segue para Intro ou Title com ?skipIntro=1)
+src/game/scenes/BootScene.ts       (restaura nome salvo no SessionStateSystem)
+src/game/scenes/CharacterSelectScene.ts (bloqueio de entrada herdada, fade-in, guarda de confirmação dupla, SFX/parada da música — sem redesenho)
+index.html                         (<link rel="icon" href="data:,">)
+
+== Assets (runtime) ==
+public/assets/ui/intro/logo_csol4.png
+public/assets/ui/intro/logo_plac.png
+public/assets/ui/intro/logo_prodeb.png
+public/assets/ui/menu/logo_bugbusters.png
+public/assets/ui/menu/menu_background.png
+(public/assets/ui/splash.png: mantido sem alteração)
+
+== Originais preservados (art-r04, fornecidos pelo PO; não alterados) ==
+assets/originals/art-r04/*
+docs/r04/*   (cópia das referências HTML + title_background.png)
+
+== Scripts ==
+scripts/process-assets-r04.py
+scripts/validate-r04-arcade.mjs
+scripts/lib/cdp.mjs
+scripts/lib/autoplay.mjs
+scripts/r04-smoke.mjs
+
+== Documentação ==
+docs/GDD.md, docs/HANDOFF.md, docs/ARCHITECTURE.md, docs/DECISIONS.md (ADR-013..ADR-016), docs/ROADMAP.md, docs/ASSET_CATALOG.md
+
+== Evidências ==
+artifacts/R04-ARCADE-EXPERIENCE/**

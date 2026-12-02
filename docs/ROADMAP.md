@@ -17,7 +17,14 @@
 - Eventos obrigatórios da Fase 1: **João (Client)** com Balões de Escopo atordoantes, **Renata (AM)** com Kanban e Cafés Expressos (`+35% HP`), e **Luciano (PO)** acionado via Rádio RDM com o **Carro Blindado da PLAC**.
 - Confronto completo e conclusão da Fase 1 contra o chefão **Capitão Timeout** com mecânica funcional de congelamento do relógio da Sprint.
 
-## R04 — Fases 2 e 3 + Novos Inimigos e Chefões *(Próxima Rodada)*
+## R03-C2-STAGE01-LEVEL-DESIGN — Level Design, Escala e Salto da Fase 1 *(Concluída)*
+- Planta arquitetônica contínua `6720 × 720`, portões/cancelas compostos, salto recalibrado e Capitão Timeout rebalanceado (ADR-010..ADR-012).
+
+## R04.03-V3-ARCADE-EXPERIENCE — Abertura, Title, Menu e Identificação *(Concluída)*
+- Abertura institucional CSOL-4 → PLAC → Design by Mark Mesquita → PRODEB, Title Screen com `splash`, Menu V3 com IDLE real dos 3 heróis, identificação, opções persistentes, créditos oficiais, áudio procedural provisório (ADR-013..ADR-016).
+- Pendências para rodadas futuras: trilha/identidade musical definitiva, Attract Mode, migração/aposentadoria dos scripts E2E R03-C2 ao novo fluxo, validação em gamepad e dispositivos móveis físicos.
+
+## Fases 2 e 3 + Novos Inimigos e Chefões *(Próxima Rodada de Conteúdo — antes citada como "R04")*
 - Implementação da **Fase 2 (Sala de Justiça – Time PLAC)** com o chefão **Golem do Escopo Inchado** (`boss_02_golem_escopo_sheet.png`) e da **Fase 3 (Corredor da SEFAZ-BA)** com a chefona **Dona Fisco** (`boss_03_dona_fisco_sheet.png`).
 - Integração de **Zé da Infra** (`npc_ze_da_infra_sheet.png`) e dos inimigos das Fases 2 e 3.
 

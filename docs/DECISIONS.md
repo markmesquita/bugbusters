@@ -1,4 +1,4 @@
-# Registro de Decisões Técnicas (ADRs) — BUGBUSTERS (`R01` ➔ `R03-STAGE01-PLAYABLE`)
+# Registro de Decisões Técnicas (ADRs) — BUGBUSTERS (`R01` ➔ `R04.03-V3-ARCADE-EXPERIENCE`)
 
 ## ADR-001: Preservação Intacta de `assets/originals/` e Staging em `public/assets/processed/`
 - **Decisão:** Manter todos os arquivos originais intocados em `assets/originals/` (incluindo os 43 novos PNGs em `assets/originals/art-r03/`) e publicar os artefatos processados em `public/assets/processed/` sem sobrescrever entregas anteriores (`r03/` separado de `heroes/` e `stage01/` da R02).
@@ -28,3 +28,40 @@
   - **Efeito Funcional (`ACTIVE_TIME_FREEZE`):** Congela o cronômetro da Sprint (`sprintFreezeRemainingMs = 4000 ms`, exibido como `❄️ [CONGELADO]` no HUD) e reduz a velocidade de locomoção/ataque do herói em `45%` durante `4.0 segundos` (exceto se protegido pela Chave de Consentimento).
   - **Janela de Contra-Ataque (`VULNERABLE`):** Imediatamente após o disparo temporal, o Capitão Timeout entra em estado `VULNERABLE` por `2.4 segundos`, recebendo **`1.5x` de dano**.
   - **Cooldown:** `12.0 segundos` após o término da janela de vulnerabilidade.
+
+## ADR-010: Correção Institucional Obrigatória (`PRODEB` / `PLAC` / `CSOL-4`) e Reconstrução Arquitetônica da Fase 1 (`R03-C2`)
+- **Contexto:** O Playtest 01 identificou mistura de sinalização institucional nas fachadas (`"PLAC"` e `"BUGBUSTERS IT SOLUTIONS"` colados sobre prédios repetidos), uso incorreto de frames (`security_bollard_tall` era uma porta 401 isolada na pista; `cafe_table_umbrella` era uma pilha de caixas; `wall_fence_pillar_segment` continha cancela colada no muro), portões/cancelas rotacionados 90° fora do eixo transversal da via, e veículos sobre faixas de rua.
+- **Decisão:**
+  - Formalizar na arquitetura, código e documentos: **PRODEB** é a instituição (sede única na Zona 3 com logotipo oficial `logo_prodeb.png`); **PLAC** é o sistema protegido (preservado no *Carro Blindado da PLAC*, *Notebook PLAC* e contexto sistêmico); **CSOL-4** é a coordenação.
+  - Reconstruir o mapa `public/assets/maps/stage01_map.json` a partir da planta arquitetônica contínua `6720 × 720 px` (`STAGE01_ARCHITECTURAL_PLAN.png`), com piso contextualizado por zona (`stage01_floor_z1/z2/z3`), parallax contínuo sem prédios repetidos, 1 guarita única ligada à cancela `4480`, 1 sede única PRODEB (`5660`), baias pintadas largas com corredores livres nos 4 lados dos carros (`> 85 px` norte/sul e `147–159 px` laterais), e portões/cancelas compostos (estrutura fixa sempre sólida + parte móvel única animada sem troca de textura ou âncora).
+
+## ADR-011: Recalibração Centralizada da Física de Salto (`JUMP_PHYSICS_CONFIG`, `R03-C2`)
+- **Contexto:** No Playtest 01, o salto base (`gravity = 1350`, `v0 = 500`, altura ~93–97 px, duração ~0.74 s) foi reprovado pelo PO por ser curto e rápido demais, mantendo porém a exigência de continuar transpondo buracos e continuar bloqueado por grades/portões altos.
+- **Decisão:** Criar `src/game/config/jumpConfig.ts` centralizando `gravity = 1220 px/s²`, `airHorizontalMultiplier = 1.06`, `landingLockMs = 90`, `hazardClearanceZ = 12` e perfis por herói:
+  - **Róberio:** `v0 = 590` (`~142.7 px` teórico / `~149 px` medido em janela real, `~1.0–1.2 s`).
+  - **Carlos:** `v0 = 626` (`~160.6 px` teórico / `~171 px` medido, `~1.01 s`).
+  - **Mark:** `v0 = 606` (`~150.5 px` teórico / `~161 px` medido, `~1.00 s`).
+- **Consequência:** Saltos mais expressivos e responsivos com 6 frames completos (`jump_01..06`), sombra dinâmica no solo e preservação total do bloqueio contra grades/portões fechados.
+
+## ADR-012: Rebalanceamento do Capitão Timeout e Blindagem da Máquina de Progressão (`R03-C2`)
+- **Contexto:** O combate contra Capitão Timeout e a conclusão sem falhas da Fase 1 foram reprovados no Playtest 01. A investigação identificou falta de telegrafia visual clara no solo, onda temporal inevitável em corpo-a-corpo, mortes por buraco/Blindado PLAC não contabilizadas em `defeatedEnemiesCount`, e dependência frágil de `defeatedEnemiesCount >= 9` na Zona 2.
+- **Decisão:**
+  - Centralizar o balanceamento em `src/game/config/bossBalanceConfig.ts` (`maxHp = 340`, telegráficos visuais no piso antes de soco, impacto sísmico, rajada dupla e onda temporal, possibilidade real de esquivar da onda temporal saindo do raio `230 px` OU saltando `Z >= 78`, alternância inteligente de padrões, proteção anti-stunlock de 3 golpes e janela `VULNERABLE` de `2.7 s` com `1.5x` dano).
+  - Unificar `syncDefeatedEnemiesMetrics()` em `Stage01Scene.ts` usando `EnemyEntity.countedAsDefeated` (cobrindo golpes, gêiser de hidrante, quedas em buraco e Blindado PLAC da RDM com `mapSystem`), remover o número mágico `>= 9` na Zona 2 e blindar `setArenaBounds` contra inimigos presos fora da arena ativa.
+
+## ADR-013: Fluxo Arcade de Inicialização Implementado Diretamente no Phaser (`R04.03-V3`)
+- **Contexto:** O PO forneceu protótipos HTML (`BUGBUSTERS_R04_*.html`) como referência visual da abertura/menu.
+- **Decisão:** Implementar tudo nas cenas Phaser (`IntroScene`, `TitleScene`, `MainMenuScene`); os HTMLs **não** são carregados como interface (apenas arquivados em `assets/originals/art-r04/` e `docs/r04/`). Fluxo: Boot → Preload → Intro → Title → Menu → Identificação → CharacterSelect → Stage01. A abertura não reinicia ao voltar de menus/seleção/fase e só se repete por opção explícita.
+- **Consequência:** Uma base única (`ArcadeUiScene`) trata entrada, limpeza e transição com guarda anti-duplo-confirm; `?skipIntro=1` existe apenas para dev/testes.
+
+## ADR-014: Relógio de Slot por Parede, Sem Máscaras WebGL e Texturas Procedurais Compartilhadas (`R04.03-V3`)
+- **Contexto:** No Chrome headless (software) os slots da abertura duravam 3,8–4,2 s porque o Phaser limita o delta em frames longos; o `getPixelAlpha` do Phaser retornou valores inconsistentes; máscaras WebGL arriscam stencil.
+- **Decisão:** Avançar slots e fade-out por `performance.now()`; ler alfa via `getImageData`; implementar o "brilho que passa" por polígonos recortados (`ClippedShine`) em `Graphics` com blend `ADD`; gerar texturas de FX uma única vez (`ensureUiTextures`).
+- **Consequência:** Slots medidos em 2997–3140 ms; nenhum vazamento em 10 ciclos de navegação.
+
+## ADR-015: Identificação via `<input>` DOM, Preferências Locais e Sem Coleta Externa (`R04.03-V3`)
+- **Decisão:** Usar `DOMElement` do Phaser para digitação real (`keydown` com `stopPropagation`, `keyup` livre), foco automático (repetido após 1 frame), nome sanitizado (≤ 16) enviado ao `SessionStateSystem` existente (sem duplicá-lo) e salvo em `localStorage` junto com volumes/mudo/CRT/movimento reduzido (`bugbusters.ui.settings.v1`). Nenhum dado é enviado a serviços externos. Movimento reduzido: override explícito > `prefers-reduced-motion`.
+
+## ADR-016: Áudio Procedural Provisório e Escopo de Multiplayer/Ranking (`R04.03-V3`)
+- **Decisão:** Efeitos e música provisória são sintetizados via Web Audio (nenhum arquivo, nenhuma música comercial, sem questões de licença); respeita autoplay (efeitos descartados com contexto suspenso; sem filas); uma única instância de música. **Multiplayer** e **Ranking** mostram "AINDA NÃO IMPLEMENTADO" sem dados simulados (planejados para a R06). Não adicionar **SAIR** ao menu web.
+- **Errata registrada (sem alteração de balanceamento):** HP do Mark = **125** no código/R03; os documentos da R03-C2 citam "120" por erro de transcrição.

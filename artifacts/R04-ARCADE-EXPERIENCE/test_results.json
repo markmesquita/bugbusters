@@ -1,0 +1,218 @@
+{
+  "generatedAt": "2026-12-02T20:18:53.746Z",
+  "mode": "preview(build)",
+  "passed": 35,
+  "failed": 0,
+  "results": [
+    {
+      "id": "T01b",
+      "name": "Cada slot dura ~3000 ms (±450 ms em relógio de parede) e a abertura completa ~12 s",
+      "pass": true,
+      "detail": "durações=3008,3004,2997,3140ms total=12149ms"
+    },
+    {
+      "id": "T01",
+      "name": "Abertura na ordem CSOL4 → PLAC → AUTHOR → PRODEB",
+      "pass": true,
+      "detail": "ordem=CSOL4>PLAC>AUTHOR>PRODEB"
+    },
+    {
+      "id": "T03",
+      "name": "Title usa a arte splash oficial (imagem única 16:9 em 1280×720)",
+      "pass": true,
+      "detail": "texture=ui_splash display=1281,721"
+    },
+    {
+      "id": "T04",
+      "name": "PRESS START pulsante + partículas animadas (quadros diferentes)",
+      "pass": true,
+      "detail": "embers=5 tweens=3"
+    },
+    {
+      "id": "T05",
+      "name": "Entrada animada do menu (tweens ativos no início; quadros diferem)",
+      "pass": true,
+      "detail": "tweensInicio=24"
+    },
+    {
+      "id": "T05b",
+      "name": "Itens do menu corretos (sem SAIR; JOGAR FASE 1 e demais preservados)",
+      "pass": true,
+      "detail": "INICIAR PARTIDA | JOGAR FASE 1 (RÁPIDO) | MULTIPLAYER | RANKING | OPÇÕES | CRÉDITOS | VOLTAR AO TÍTULO"
+    },
+    {
+      "id": "T06",
+      "name": "IDLE real dos 3 heróis (animação de atlas ativa e quadros mudando)",
+      "pass": true,
+      "detail": "anims=mark:idle,roberio:idle,carlos:idle frames=[[\"idle_05\",\"idle_03\",\"idle_01\"],[\"idle_06\",\"idle_04\",\"idle_02\"],[\"idle_01\",\"idle_05\",\"idle_03\"]]"
+    },
+    {
+      "id": "T07",
+      "name": "Navegação por teclado (setas e WASD)",
+      "pass": true,
+      "detail": "sequência=1,2,1,0"
+    },
+    {
+      "id": "T09b",
+      "name": "Submenus Multiplayer/Ranking indicam \"não implementado\" e preservam a seleção ao voltar",
+      "pass": true,
+      "detail": "multi.idx=2 ranking.idx=3"
+    },
+    {
+      "id": "T08",
+      "name": "Mouse: hover seleciona, clique confirma, VOLTAR retorna",
+      "pass": true,
+      "detail": "hover=5"
+    },
+    {
+      "id": "T18",
+      "name": "Créditos exatos e sem \"BUGBUSTERS STUDIOS\"",
+      "pass": true,
+      "detail": "BUGBUSTERS — A Batalha pela Antecipação / Design by Mark Mesquita / CSOL-4 — Coordenação de Soluções 4 / PLAC — Sistema / PRODEB — Tecnologia, Informação e Segurança / VOLTAR / ▶"
+    },
+    {
+      "id": "T12c",
+      "name": "Identificação: campo recebe foco automático ao abrir a página",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "T12a",
+      "name": "Identificação: WASD/Espaço digitados no campo sem acionar o menu",
+      "pass": true,
+      "detail": "valor=\"Ana W S 1\" page=start typing=true"
+    },
+    {
+      "id": "T12b",
+      "name": "Identificação encaminha ao CharacterSelect existente e persiste o nome",
+      "pass": true,
+      "detail": "playerName=\"Ana W S 1\""
+    },
+    {
+      "id": "T11a",
+      "name": "Confirmação dupla (Enter ×2 em 45 ms) gera 1 única transição para o CharacterSelect",
+      "pass": true,
+      "detail": "ops=TitleScene,MainMenuScene,CharacterSelectScene"
+    },
+    {
+      "id": "T13",
+      "name": "CharacterSelect existente ativo e funcional",
+      "pass": true,
+      "detail": "scenes=CharacterSelectScene"
+    },
+    {
+      "id": "T15",
+      "name": "Retorno CharacterSelect → Menu sem reiniciar a abertura",
+      "pass": true,
+      "detail": "ops=TitleScene,MainMenuScene,CharacterSelectScene,MainMenuScene"
+    },
+    {
+      "id": "T14",
+      "name": "Início real da Fase 1 (Stage01Scene ativa, herói em jogo)",
+      "pass": true,
+      "detail": "hero=roberio hp=140 x=180"
+    },
+    {
+      "id": "T11b",
+      "name": "Confirmação dupla no CharacterSelect inicia a Fase 1 uma única vez",
+      "pass": true,
+      "detail": "ops=TitleScene,MainMenuScene,CharacterSelectScene,MainMenuScene,CharacterSelectScene,Stage01Scene"
+    },
+    {
+      "id": "T15b",
+      "name": "Abertura (IntroScene) nunca reiniciada durante todo o fluxo",
+      "pass": true,
+      "detail": "ops=TitleScene,MainMenuScene,CharacterSelectScene,MainMenuScene,CharacterSelectScene,Stage01Scene"
+    },
+    {
+      "id": "T24",
+      "name": "Vídeo contínuo da inicialização até o gameplay gravado",
+      "pass": true,
+      "detail": "frames=1797 duração=66.3s"
+    },
+    {
+      "id": "T02",
+      "name": "Skip em cada slot (teclado/mouse/toque/gamepad) leva à Title, sem iniciar partida, sem transição duplicada nem timer residual",
+      "pass": true,
+      "detail": "CSOL4/teclado (Enter):ok; PLAC/mouse (clique):ok; AUTHOR/toque:ok; PRODEB/gamepad (A):ok"
+    },
+    {
+      "id": "T21a",
+      "name": "Mobile paisagem: layout íntegro (linhas dentro do quadro, sem sobreposição com rodapé/linhas)",
+      "pass": true,
+      "detail": "lastBottom=560 menorGap=9"
+    },
+    {
+      "id": "T09",
+      "name": "Toque: Title → Menu → Opções → Voltar → Identificação",
+      "pass": true,
+      "detail": "opcoes=true voltar=true start=true hint=touch"
+    },
+    {
+      "id": "T21b",
+      "name": "Desktop 1920×1080: menu renderizado e escalonado (FIT)",
+      "pass": true,
+      "detail": "canvas={\"l\":0,\"t\":0,\"w\":1920,\"h\":1080}"
+    },
+    {
+      "id": "T10",
+      "name": "Gamepad: A confirma, D-pad navega, B volta; dica de rodapé do gamepad",
+      "pass": true,
+      "detail": "idx=2 multi=true back=true hint=gamepad"
+    },
+    {
+      "id": "T16",
+      "name": "Opções: volume geral/música/efeitos, mudo, CRT, movimento reduzido e tela cheia respondem",
+      "pass": true,
+      "detail": "settings={\"masterVolume\":0.65,\"musicVolume\":0.55,\"sfxVolume\":0.9,\"muted\":true,\"crt\":false,\"reducedMotionOverride\":true,\"playerName\":\"\"}"
+    },
+    {
+      "id": "T17",
+      "name": "Persistência local após recarregar (valores idênticos e aplicados)",
+      "pass": true,
+      "detail": "reducedMotion(Title)=true"
+    },
+    {
+      "id": "T19a",
+      "name": "Movimento reduzido (opção): partículas e tweens de ambiente desativados na Title",
+      "pass": true,
+      "detail": "embers=0 tweens=0 (normal tinha menu)"
+    },
+    {
+      "id": "T15c",
+      "name": "Abertura pode ser repetida por opção explícita",
+      "pass": true,
+      "detail": "scenes=IntroScene"
+    },
+    {
+      "id": "T19b",
+      "name": "prefers-reduced-motion do sistema respeitado (Title e Menu)",
+      "pass": true,
+      "detail": "title=true menu=true"
+    },
+    {
+      "id": "T23",
+      "name": "Navegação repetida (10 ciclos) sem vazamento de objetos, tweens, listeners ou nós DOM",
+      "pass": true,
+      "detail": "filhos=34→34 tweens(menu)=5→5 listeners=134→134 nós=93→93 heap=16.3→16.9MB"
+    },
+    {
+      "id": "T25",
+      "name": "Vídeo e GIF das animações do menu gravados",
+      "pass": true,
+      "detail": "frames=319 duração=15.2s"
+    },
+    {
+      "id": "T22",
+      "name": "Regressão de entrada/combate/conclusão da Fase 1 com os 3 heróis pelo novo fluxo (resultado da execução --only=S8 por herói, regression_results.json)",
+      "pass": true,
+      "detail": "roberio:vitória(tentativa 1, hp=117, score=10679) carlos:vitória(tentativa 1, hp=42, score=12425) mark:vitória(tentativa 1, hp=80, score=11729)"
+    },
+    {
+      "id": "T20",
+      "name": "Console sem erros/exceções em todas as sessões e sem requisições falhas",
+      "pass": true,
+      "detail": "nenhum erro"
+    }
+  ]
+}

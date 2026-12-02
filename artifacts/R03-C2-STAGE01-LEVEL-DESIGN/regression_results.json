@@ -1,0 +1,29 @@
+{
+  "manholeFall": {
+    "beforeHp": 140,
+    "afterHp": 120,
+    "fallCountDelta": 1,
+    "respawnX": 640,
+    "passed": true
+  },
+  "manholeJumpOver": {
+    "endX": 936,
+    "fallCountDelta": 0,
+    "passed": true
+  },
+  "closedGateJumpBlock": {
+    "endX": 2081,
+    "gateState": "CLOSED",
+    "passed": true
+  },
+  "openGatePillarSolid": {
+    "pillarAttemptX": 2077,
+    "centerPassX": 2222,
+    "passed": true
+  },
+  "placRdmSupport": {
+    "triggered": true,
+    "scoreBefore": 0,
+    "scoreAfter": 0
+  }
+}

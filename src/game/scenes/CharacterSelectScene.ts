@@ -4,11 +4,14 @@ import { HEROES_CONFIG, HeroProfile } from '../config/heroesConfig';
 import { InputAdapter } from '../input/InputAdapter';
 import { sessionState } from '../systems/SessionStateSystem';
 import { TopBarUI } from '../ui/TopBarUI';
+import { arcadeAudio } from '../systems/ArcadeAudio';
 
 export class CharacterSelectScene extends Phaser.Scene {
   private inputAdapter!: InputAdapter;
   private topBar!: TopBarUI;
   private selectedIndex = 0;
+  private inputUnlockAt = 0;
+  private starting = false;
 
   private cardBackgrounds: Phaser.GameObjects.Rectangle[] = [];
   private cardAtlasSprites: Phaser.GameObjects.Sprite[] = [];
@@ -21,6 +24,10 @@ export class CharacterSelectScene extends Phaser.Scene {
 
   public create(): void {
     this.inputAdapter = new InputAdapter(this);
+    // Evita que o ENTER que confirmou o nome/menu confirme o herói imediatamente (key repeat)
+    this.inputUnlockAt = this.time.now + 420;
+    this.starting = false;
+    this.cameras.main.fadeIn(260, 0, 0, 0);
     this.cardBackgrounds = [];
     this.cardAtlasSprites = [];
 
@@ -184,12 +191,17 @@ export class CharacterSelectScene extends Phaser.Scene {
 
   private confirmHeroAndStart(): void {
     const hero = HEROES_CONFIG[this.selectedIndex];
+    if (this.starting) return;
+    this.starting = true;
     sessionState.setSelectedHero(hero.id);
+    arcadeAudio.play('startGame');
+    arcadeAudio.stopMusic();
     this.scene.start(SCENE_KEYS.STAGE_01);
   }
 
   public update(): void {
     const snap = this.inputAdapter.update();
+    if (this.time.now < this.inputUnlockAt || this.starting) return;
 
     if (snap.justPressed.has('MOVE_LEFT')) {
       this.selectedIndex = (this.selectedIndex - 1 + HEROES_CONFIG.length) % HEROES_CONFIG.length;

@@ -2,6 +2,8 @@ import Phaser from 'phaser';
 import { GAME_RESOLUTION } from './constants';
 import { BootScene } from '../scenes/BootScene';
 import { PreloadScene } from '../scenes/PreloadScene';
+import { IntroScene } from '../scenes/IntroScene';
+import { TitleScene } from '../scenes/TitleScene';
 import { MainMenuScene } from '../scenes/MainMenuScene';
 import { CharacterSelectScene } from '../scenes/CharacterSelectScene';
 import { Stage01Scene } from '../scenes/Stage01Scene';
@@ -34,5 +36,16 @@ export const phaserGameConfig: Phaser.Types.Core.GameConfig = {
     touch: true,
     gamepad: true
   },
-  scene: [BootScene, PreloadScene, MainMenuScene, CharacterSelectScene, Stage01Scene]
+  dom: {
+    createContainer: true
+  },
+  scene: [
+    BootScene,
+    PreloadScene,
+    IntroScene,
+    TitleScene,
+    MainMenuScene,
+    CharacterSelectScene,
+    Stage01Scene
+  ]
 };

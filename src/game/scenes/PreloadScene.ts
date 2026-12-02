@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { GAME_RESOLUTION, SCENE_KEYS } from '../config/constants';
 import { HEROES_CONFIG } from '../config/heroesConfig';
+import { UI_ASSET_PATHS, UI_TEXTURE_KEYS } from '../config/uiConfig';
 import {
   registerAllHeroAnimations,
   registerCharacterAnimations
@@ -53,19 +54,36 @@ export class PreloadScene extends Phaser.Scene {
       this.statusText.setText(`Carregando... ${Math.round(value * 100)}%`);
     });
 
-    // Arte de abertura oficial (splash.png)
-    this.load.image('ui_splash', 'assets/ui/splash.png');
+    // Experiência arcade R04.03-V3: arte splash oficial, marcas institucionais e fundo do menu
+    this.load.image(UI_TEXTURE_KEYS.SPLASH, UI_ASSET_PATHS.SPLASH);
+    this.load.image(UI_TEXTURE_KEYS.LOGO_CSOL4, UI_ASSET_PATHS.LOGO_CSOL4);
+    this.load.image(UI_TEXTURE_KEYS.LOGO_PLAC, UI_ASSET_PATHS.LOGO_PLAC);
+    this.load.image(UI_TEXTURE_KEYS.LOGO_PRODEB, UI_ASSET_PATHS.LOGO_PRODEB);
+    this.load.image(UI_TEXTURE_KEYS.LOGO_BUGBUSTERS, UI_ASSET_PATHS.LOGO_BUGBUSTERS);
+    this.load.image(UI_TEXTURE_KEYS.MENU_BG, UI_ASSET_PATHS.MENU_BG);
 
-    // Recursos reconstruídos da Fase 1 (R02 + R03)
+    // Recursos reconstruídos da Fase 1 (R02 + R03 + R03-C2)
     this.load.image('stage01_panorama', 'assets/processed/stage01/stage01_panorama.png');
     this.load.image('stage01_floor_tile', 'assets/processed/stage01/stage01_floor_tile.png');
     this.load.image(
-      'stage01_parallax_sky',
-      'assets/processed/r03/stage01/stage01_parallax_sky.png'
+      'stage01_c2_parallax_sky',
+      'assets/processed/r03_c2/stage01/stage01_parallax_sky.png'
     );
     this.load.image(
-      'stage01_parallax_trees',
-      'assets/processed/r03/stage01/stage01_parallax_trees.png'
+      'stage01_c2_parallax_horizon',
+      'assets/processed/r03_c2/stage01/stage01_parallax_horizon.png'
+    );
+    this.load.image(
+      'stage01_c2_floor_z1',
+      'assets/processed/r03_c2/stage01/stage01_floor_z1.png'
+    );
+    this.load.image(
+      'stage01_c2_floor_z2',
+      'assets/processed/r03_c2/stage01/stage01_floor_z2.png'
+    );
+    this.load.image(
+      'stage01_c2_floor_z3',
+      'assets/processed/r03_c2/stage01/stage01_floor_z3.png'
     );
 
     this.load.atlas(
@@ -74,9 +92,9 @@ export class PreloadScene extends Phaser.Scene {
       'assets/processed/stage01/stage01_props_atlas.json'
     );
     this.load.atlas(
-      'stage01_r03_props_atlas',
-      'assets/processed/r03/stage01/stage01_r03_props_atlas.png',
-      'assets/processed/r03/stage01/stage01_r03_props_atlas.json'
+      'stage01_c2_arch_atlas',
+      'assets/processed/r03_c2/stage01/stage01_c2_arch_atlas.png',
+      'assets/processed/r03_c2/stage01/stage01_c2_arch_atlas.json'
     );
     this.load.atlas(
       'stage01_hydrant_atlas',
@@ -84,9 +102,9 @@ export class PreloadScene extends Phaser.Scene {
       'assets/processed/r03/stage01/stage01_hydrant_atlas.json'
     );
     this.load.atlas(
-      'stage01_gates_atlas',
-      'assets/processed/r03/stage01/stage01_gates_atlas.png',
-      'assets/processed/r03/stage01/stage01_gates_atlas.json'
+      'stage01_c2_gates_atlas',
+      'assets/processed/r03_c2/stage01/stage01_c2_gates_atlas.png',
+      'assets/processed/r03_c2/stage01/stage01_c2_gates_atlas.json'
     );
     this.load.atlas(
       'shared_items_atlas',
@@ -272,7 +290,12 @@ export class PreloadScene extends Phaser.Scene {
     );
 
     this.registry.set('loadedAssetsCount', 18);
-    this.scene.start(SCENE_KEYS.MAIN_MENU);
+
+    // Fluxo oficial: Boot → Preload → Intro → Title → Menu. A abertura ocorre na inicialização;
+    // `?skipIntro=1` (somente desenvolvimento/testes) leva direto à Title Screen.
+    const skipIntro =
+      typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('skipIntro') === '1';
+    this.scene.start(skipIntro ? SCENE_KEYS.TITLE : SCENE_KEYS.INTRO);
   }
 
   private registerCustomAnim(

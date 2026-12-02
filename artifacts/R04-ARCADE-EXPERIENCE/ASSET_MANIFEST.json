@@ -1,0 +1,148 @@
+{
+  "round": "R04.03-V3-ARCADE-EXPERIENCE",
+  "pipeline": "scripts/process-assets-r04.py (equivalência pixel a pixel verificada: diferença média 0,0)",
+  "assets": [
+    {
+      "name": "CSOL-4 (logo oficial, abertura)",
+      "original": "assets/originals/art-r04/logo_csol4.jpg",
+      "original_sha256": "c708f411b2011acd7520d9c4f9046d4399a462dbd150b18902f19e62848289eb",
+      "original_info": {
+        "width": 2200,
+        "height": 640,
+        "mode": "RGB"
+      },
+      "runtime": "public/assets/ui/intro/logo_csol4.png",
+      "runtime_sha256": "a233a740ee9fcb363ac8d33301b211d7cf81b00aadaec14df666bfcd70873f6a",
+      "runtime_info": {
+        "width": 1100,
+        "height": 320,
+        "mode": "RGB"
+      },
+      "textureKey": "ui_logo_csol4",
+      "processing": "Reamostrado 2200×640 → 1100×320 (LANCZOS); sem recolorir. Origem fornecida pelo PO."
+    },
+    {
+      "name": "PLAC (logo oficial, abertura)",
+      "original": "assets/originals/art-r04/logo_plac.png",
+      "original_sha256": "5ae40306deceac47e57a70394593ecafce9202a5da18a9aa428261482a83a1d5",
+      "original_info": {
+        "width": 200,
+        "height": 130,
+        "mode": "RGBA"
+      },
+      "runtime": "public/assets/ui/intro/logo_plac.png",
+      "runtime_sha256": "95ef82b3af32ad7789c4dae8c7b2f4473125f8aca648c50d22a0cc5bf4a428e7",
+      "runtime_info": {
+        "width": 200,
+        "height": 130,
+        "mode": "RGBA"
+      },
+      "textureKey": "ui_logo_plac",
+      "processing": "Convertido para RGBA 8 bits; resolução oficial de 200×130 preservada (sem ampliar). A amostra oficial é de baixa resolução e termina cortada à direita no próprio arquivo."
+    },
+    {
+      "name": "PRODEB (logo oficial hires, abertura e créditos)",
+      "original": "assets/originals/art-r04/logo_prodeb_hires.png",
+      "original_sha256": "71ff97c4676f5f6884e77db02e8eb298c562eb9597b0b936e330b3af6279b680",
+      "original_info": {
+        "width": 631,
+        "height": 255,
+        "mode": "RGBA"
+      },
+      "runtime": "public/assets/ui/intro/logo_prodeb.png",
+      "runtime_sha256": "fdfdb8316c58c3fed8374283dc35a0f100e3c737e0e26435e6674e04ae986926",
+      "runtime_info": {
+        "width": 631,
+        "height": 255,
+        "mode": "RGBA"
+      },
+      "textureKey": "ui_logo_prodeb",
+      "processing": "Versão 631×255 RGBA (a versão 381×132 `logo_prodeb.png` foi preservada em originais, mas não usada)."
+    },
+    {
+      "name": "BUGBUSTERS (logo oficial, menu)",
+      "original": "assets/originals/art-r04/logo_bugbusters.png",
+      "original_sha256": "6aff6d32d8e7a6aa948b92cd85d55530bed383c01447bdde57db92347386fb87",
+      "original_info": {
+        "width": 342,
+        "height": 101,
+        "mode": "RGBA"
+      },
+      "runtime": "public/assets/ui/menu/logo_bugbusters.png",
+      "runtime_sha256": "1380c1c181647d3cfb7d10dee543880e2fb56cdda03e4937e07ba1a468ee80a3",
+      "runtime_info": {
+        "width": 342,
+        "height": 101,
+        "mode": "RGBA"
+      },
+      "textureKey": "ui_logo_bugbusters",
+      "processing": "RGBA 342×101; sem alteração visual."
+    },
+    {
+      "name": "Fundo do menu",
+      "original": "assets/originals/art-r04/title_background.png",
+      "original_sha256": "6d22c143afb04f9990aedecd802c1eaad28756579b2e3d3c306687fdec4aa107",
+      "original_info": {
+        "width": 1672,
+        "height": 941,
+        "mode": "RGB"
+      },
+      "runtime": "public/assets/ui/menu/menu_background.png",
+      "runtime_sha256": "8742cf9585208311f0bb5c734fa5db4cddac3840632ef5948fd43978fd7dbc22",
+      "runtime_info": {
+        "width": 1280,
+        "height": 720,
+        "mode": "RGB"
+      },
+      "textureKey": "ui_menu_bg",
+      "processing": "Cover 1672×941 → 1280×720 (LANCZOS); usado somente como fundo do menu."
+    },
+    {
+      "name": "Title Screen (splash oficial)",
+      "original": "assets/originals/art-r04/splash.png",
+      "original_sha256": "8bc1e21e41e50b166ba3622f04274b9f10e3a3e9f875611fe0ad267ab93191c8",
+      "original_info": {
+        "width": 1672,
+        "height": 941,
+        "mode": "RGB"
+      },
+      "runtime": "public/assets/ui/splash.png",
+      "runtime_sha256": "8bc1e21e41e50b166ba3622f04274b9f10e3a3e9f875611fe0ad267ab93191c8",
+      "runtime_info": {
+        "width": 1672,
+        "height": 941,
+        "mode": "RGB"
+      },
+      "textureKey": "ui_splash",
+      "processing": "Carregado sem alteração (1672×941); composição única, sem segundo logotipo."
+    }
+  ],
+  "referencias_html_nao_usadas_em_runtime": [
+    {
+      "path": "assets/originals/art-r04/BUGBUSTERS_R04_abertura.html",
+      "copia_docs": "docs/r04/BUGBUSTERS_R04_abertura.html",
+      "uso": "referência visual do PO; não carregado como interface"
+    },
+    {
+      "path": "assets/originals/art-r04/BUGBUSTERS_R04_menu.html",
+      "copia_docs": "docs/r04/BUGBUSTERS_R04_menu.html",
+      "uso": "referência visual; não carregado"
+    },
+    {
+      "path": "assets/originals/art-r04/BUGBUSTERS_R04_menu_integrado_visual.html",
+      "copia_docs": "docs/r04/BUGBUSTERS_R04_menu_integrado_visual.html",
+      "uso": "referência visual; não carregado"
+    }
+  ],
+  "procedurais_em_runtime": [
+    "ui_fx_spark",
+    "ui_fx_glow",
+    "ui_fx_shine",
+    "ui_fx_scanlines",
+    "ui_fx_gradient_side",
+    "ui_fx_gradient_bottom (gerados por ensureUiTextures, sem arquivos)"
+  ],
+  "audio": "Nenhum arquivo de áudio; síntese Web Audio em runtime (ver AUDIO_MANIFEST.md)",
+  "herois_menu": "Atlas R03 existentes (hero_*_r03_atlas), animação IDLE do HERO_ANIMATION_REGISTRY; nenhum sprite novo/redesenhado",
+  "dependencias_externas_runtime": "Nenhuma: todos os assets residem no repositório"
+}

@@ -30,6 +30,25 @@ Gerados deterministicamente por `scripts/process-assets-r03.py` com limpeza de r
 
 ---
 
+## 1B. Recursos Reconstruídos da Fase 1 — `R03-C2-STAGE01-LEVEL-DESIGN` (`public/assets/processed/r03_c2/stage01/`)
+
+> **Correção Institucional Obrigatória (R03-C2):** **PRODEB** é a instituição (identificada com seu logotipo oficial na fachada única da sede na Zona 3); **PLAC** é o sistema protegido (preservado no *Carro Blindado da PLAC* e contexto sistêmico); **CSOL-4** é a coordenação. Nenhum edifício institucional usa `"PLAC"` como letreiro de fachada nem se repete como textura de fundo.
+
+Gerados deterministicamente por `scripts/process-assets-r03-c2.py`:
+
+| Categoria | Chave Phaser | Caminho em `public/assets/processed/r03_c2/stage01/` | Frames | Descrição Técnica |
+|---|---|---|---:|---|
+| **Logo Institucional** | — (composto na fachada) | `logo_prodeb.png` | 1 | Logotipo oficial encaminhado pelo PO (`/home/markmesquita/Pictures/logo_prodeb.png`, RGBA transparente `631×255`) aplicado à fachada da **Sede PRODEB** |
+| **Parallax F1 (Céu)** | `stage01_c2_parallax_sky` | `stage01_parallax_sky.png` | 1 | Céu contínuo seamless sem corte horizontal nem prédios duplicados (`1360×390`) |
+| **Parallax F1 (Horizonte)** | `stage01_c2_parallax_horizon` | `stage01_parallax_horizon.png` | 1 | Horizonte distante arborizado contínuo de `v02` (`2136×206`) sem faixa rosa/transparente |
+| **Piso Zona 1** | `stage01_c2_floor_z1` | `stage01_floor_z1.png` | 1 | Rua pública (`2220×272`): calçada superior com meio-fio amarelo, rampa, faixa dupla contínua e faixa de pedestres |
+| **Piso Zona 2** | `stage01_c2_floor_z2` | `stage01_floor_z2.png` | 1 | Estacionamento (`2320×272`): asfalto liso sem faixa dupla de avenida, 3 baias pintadas largas alinhadas a `VAGA 78/79/80`, faixa da doca e zebra da cancela |
+| **Piso Zona 3** | `stage01_c2_floor_z3` | `stage01_floor_z3.png` | 1 | Complexo PRODEB (`2180×272`): trilhos embutidos dos portões (`4860` e `6420`) e faixa de pedestres da Sede PRODEB (`5560`) |
+| **Arquitetura & Props F1** | `stage01_c2_arch_atlas` | `stage01_c2_arch_atlas.{png,json}` | 57 | Sede única **PRODEB**, Guarita única, Cafeteria limpa, Doca de carga, muros contínuos e gradis limpos (sem cancela colada no muro), carros (`car_sedan_grey`, `car_suv_white`, `car_pickup_red`), mobiliário e destrutíveis limpos |
+| **Portões & Cancelas** | `stage01_c2_gates_atlas` | `stage01_c2_gates_atlas.{png,json}` | 8 | Peças separadas para orientação transversal 2.5D: `boom_pedestal_base`, `boom_arm_bar`, `boom_receiver_post`, `gate_pillar_post`, `gate_south_receiver`, `gate_sliding_leaf_transversal` |
+
+---
+
 ## 2. Assets Rejeitados para Gameplay ou Reservados para Fases 2 a 6
 
 - **Rejeitados para uso direto em gameplay na Fase 1:**
@@ -42,3 +61,22 @@ Gerados deterministicamente por `scripts/process-assets-r03.py` com limpeza de r
   - `npc_ze_da_infra_sheet.png`
   - `enemy_ flaming_skull_sheet.png`, `enemy_flying_drone_sheet.png`, `enemy_masked_bandit_sheet.png`, `enemy_NullPointer_hound_sheet.png`, `enemy_spider_bot_sheet.png`, `enemy_trojan_horse_sheet.png`
   - `boss_02_golem_escopo_sheet.png`, `boss_03_dona_fisco_sheet.png`, `boss_04_banco_parceiro_sheet.png`, `boss_05_mecha_mainframe_sheet.png`, `boss_06_apocalipse_zeroday_sheet.png`
+
+---
+
+## 3. Assets de UI da Rodada `R04.03-V3-ARCADE-EXPERIENCE` (`public/assets/ui/`)
+
+Originais fornecidos pelo PO em `assets/originals/art-r04/` (intocados). Processamento determinístico por `scripts/process-assets-r04.py` (manifesto com SHA-256 em `artifacts/R04-ARCADE-EXPERIENCE/ASSET_MANIFEST.json`).
+
+| Uso | Chave Phaser | Caminho runtime | Dimensões | Observação |
+|---|---|---|---|---|
+| Logo CSOL-4 (abertura, créditos) | `ui_logo_csol4` | `ui/intro/logo_csol4.png` | 1100×320 | reamostrado de 2200×640 |
+| Logo PLAC (abertura) | `ui_logo_plac` | `ui/intro/logo_plac.png` | 200×130 RGBA | resolução oficial preservada (baixa) |
+| Logo PRODEB (abertura, créditos) | `ui_logo_prodeb` | `ui/intro/logo_prodeb.png` | 631×255 RGBA | versão hires |
+| Logo BUGBUSTERS (menu) | `ui_logo_bugbusters` | `ui/menu/logo_bugbusters.png` | 342×101 RGBA | oficial |
+| Fundo do menu | `ui_menu_bg` | `ui/menu/menu_background.png` | 1280×720 | recorte *cover* de `title_background.png` |
+| Title Screen | `ui_splash` | `ui/splash.png` | 1672×941 | arte oficial inalterada, composição única |
+| FX procedurais | `ui_fx_*` | — (gerados em runtime) | — | spark, glow, shine, scanlines, vinhetas |
+
+- Heróis do menu reutilizam os atlas R03 (`hero_*_r03_atlas`, animação `IDLE`); nenhum sprite novo.
+- **Sem arquivos de áudio** (síntese em runtime). Os 3 HTMLs de referência ficam arquivados em `assets/originals/art-r04/` e `docs/r04/` e **não** são carregados em runtime.

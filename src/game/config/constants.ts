@@ -8,41 +8,43 @@ export const GAME_RESOLUTION = {
 export const SCENE_KEYS = {
   BOOT: 'BootScene',
   PRELOAD: 'PreloadScene',
+  INTRO: 'IntroScene',
+  TITLE: 'TitleScene',
   MAIN_MENU: 'MainMenuScene',
   CHARACTER_SELECT: 'CharacterSelectScene',
   STAGE_01: 'Stage01Scene'
 } as const;
 
 export const STAGE_01_BOUNDS = {
-  WORLD_WIDTH: 2752,
+  WORLD_WIDTH: 6720,
   WORLD_HEIGHT: 720,
-  WALKABLE_MIN_Y: 430,
-  WALKABLE_MAX_Y: 675,
+  WALKABLE_MIN_Y: 472,
+  WALKABLE_MAX_Y: 690,
   GROUND_SHADOW_OFFSET_Y: 4,
   ZONES: [
     {
       id: 'zone-1',
-      name: 'Zona 1: Calçadão da PLAC',
+      name: 'Zona 1: Rua Comercial & Calçadão',
       minX: 0,
-      maxX: 920,
+      maxX: 2220,
       enemiesSummary: 'Bugs de Sintaxe & Erros 400 (Bueiros de Fibra Óptica)',
-      eventsSummary: 'Hidrantes quebráveis e caixas de homologação'
+      eventsSummary: 'Hidrante quebrável, caixas de homologação e cratera sinalizada'
     },
     {
       id: 'zone-2',
-      name: 'Zona 2: Estacionamento & Cafeteria',
-      minX: 921,
-      maxX: 1840,
-      enemiesSummary: 'Spammers de Requisição (<REQ>)',
-      eventsSummary: 'João (Client) pede mudanças + Renata (AM) entrega cafés (+35% HP)'
+      name: 'Zona 2: Estacionamento & Serviços',
+      minX: 2221,
+      maxX: 4540,
+      enemiesSummary: 'Spammers de Requisição (<REQ>), Bugs de Sintaxe & Erros 400',
+      eventsSummary: 'João (Client) pede mudanças + Renata (AM) entrega cafés (+35% HP) + RDM Blindado PLAC'
     },
     {
       id: 'zone-3',
-      name: 'Zona 3: Portaria Principal',
-      minX: 1841,
-      maxX: 2752,
+      name: 'Zona 3: Portaria Principal & Sede PRODEB',
+      minX: 4541,
+      maxX: 6720,
       enemiesSummary: 'Chefão: CAPITÃO TIMEOUT',
-      eventsSummary: 'Ampulhetas de congelamento do relógio da sprint'
+      eventsSummary: 'Esplanada da Sede PRODEB com ampulheta de congelamento da sprint'
     }
   ]
 } as const;

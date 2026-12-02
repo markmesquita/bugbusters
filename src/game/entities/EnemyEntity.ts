@@ -114,6 +114,7 @@ export class EnemyEntity {
   public maxHp: number;
   public state: EnemyState = 'SPAWN';
   public isDead = false;
+  public countedAsDefeated = false;
   public readyToRemove = false;
 
   private readonly scene: Phaser.Scene;

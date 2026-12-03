@@ -28,7 +28,17 @@
 - Correção estrutural do alinhamento do `<input>` (ADR-019), seleção de herói V3 com atributos do config, prévias visuais e contagem até a Fase 1 (ADR-020), restauração do efeito `<JSON>` do Mark (ADR-021).
 
 ## R03-C4-CAMERA-NPC-MOBILE-EXPERIENCE — Câmera/Softlock, NPCs, Diálogos e Mobile *(Entregue, validação do PO pendente)*
-- Softlock da câmera corrigido na raiz (ADR-023), ciclo de vida/tempo de diálogo de NPCs (ADR-024), camada mobile por toque na mesma engine (ADR-025/026), diagnóstico de Carlos e higiene Git. Pendências: validação em **aparelho real** (`MOBILE_DEVICE_VALIDATION_PENDING`), decisões do PO (saída antecipada de NPCs, falas sugeridas do Luciano, possível balanceamento do chefe), merge em `main` sob autorização.
+- Softlock da câmera corrigido na raiz (ADR-023), ciclo de vida/tempo de diálogo de NPCs (ADR-024), camada mobile por toque na mesma engine (ADR-025/026), diagnóstico de Carlos e higiene Git. Pendências: validação em **aparelho real** (`MOBILE_DEVICE_VALIDATION_PENDING`), decisões do PO (saída antecipada de NPCs, falas sugeridas do Luciano, possível balanceamento do chefe), merge em `main` concluído na consolidação STAGE01-BASELINE.
+
+## STAGE01-BASELINE — Consolidação da Fase 1 em `main` *(Concluída; tag `v0.2.0-stage01-baseline`)*
+- `main` consolidada como baseline de desenvolvimento (R03-C2 + R03-C3 + R04.04 + R03-C4), por fast-forward, sem reescrita de histórico. **Não** representa homologação mobile definitiva.
+- **Pendências preservadas (não encerradas):**
+  - Validação em **aparelho móvel físico** (`MOBILE_DEVICE_VALIDATION_PENDING`).
+  - **Áudio** (trilha/identidade musical definitiva e efeitos).
+  - **Botões pequenos** (Opções 23–26 px; menu principal 37–43 px; confirmar do Character Select 46 px).
+  - **NPCs**: saída antecipada (`earlyExit`), falas sugeridas do Luciano, Luciano com Renata ativa.
+  - **Avaliação humana do Carlos** (mortes contra o chefe; sem problema de balanceamento comprovado; nenhuma alteração de balanceamento nesta etapa).
+- **Política de artefatos:** nas próximas rodadas, evitar versionar vídeos/screenshots grandes no Git; usar armazenamento externo e manter apenas manifestos (caminho, tamanho, hash) no repositório. Os artefatos já publicados permanecem.
 
 ## R04.05 *(proposta)* — HUD mobile redesenhado e Opções paginadas
 - HUD completo para telas pequenas; paginação das Opções (alvos < 44 px hoje em celular); possível redução do painel do Character Select para alvos 48–64 px.

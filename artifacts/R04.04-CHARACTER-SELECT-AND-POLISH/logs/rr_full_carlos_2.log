@@ -1,0 +1,87 @@
+{
+  "heroId": "carlos",
+  "flow": {
+    "stage01Started": true,
+    "heroId": "carlos",
+    "hp": 110,
+    "progression": "ZONE1_EXPLORE"
+  },
+  "play": {
+    "selectedHero": "carlos",
+    "zonesVisited": [
+      "Zona 1: Rua Pública & Calçadão Comercial",
+      "Zona 2: Estacionamento & Doca de Serviços"
+    ],
+    "maxHeroX": 3716,
+    "joaoSeen": true,
+    "renataSeen": true,
+    "bossSeen": false,
+    "bossTimeFreezeObserved": false,
+    "bossDefeated": false,
+    "victoryReached": false,
+    "gameOver": true,
+    "fallCount": 0,
+    "finalScore": 5742,
+    "finalHp": 0,
+    "sprintRemainingSec": 182.7,
+    "elapsedWallSec": 34.7,
+    "finalState": {
+      "progression": "ZONE2_RENATA_SUPPORT",
+      "victoryOpen": false,
+      "bossDefeated": false,
+      "hp": 0,
+      "maxHp": 110,
+      "score": 5742,
+      "sprintRemainingSec": 182.7
+    }
+  },
+  "orientation": {
+    "textScans": 55,
+    "mirroredTextHits": 0,
+    "leftFacingSamples": 104,
+    "facingViolations": 0
+  },
+  "props": {
+    "brokenDuringRealPlay": [
+      "prop_z1_crate_coffee",
+      "prop_z1_hydrant"
+    ],
+    "finalDestructibles": [
+      {
+        "id": "prop_z1_crate_coffee",
+        "state": "DESTROYED",
+        "solid": false
+      },
+      {
+        "id": "prop_z1_hydrant",
+        "state": "DESTROYED",
+        "solid": false
+      },
+      {
+        "id": "prop_z2_crate_dock_heal",
+        "state": "INTACT",
+        "solid": true
+      },
+      {
+        "id": "prop_z2_case_rdm",
+        "state": "INTACT",
+        "solid": true
+      },
+      {
+        "id": "prop_z3_crate_key",
+        "state": "INTACT",
+        "solid": true
+      },
+      {
+        "id": "prop_z3_case_cafe_boss",
+        "state": "INTACT",
+        "solid": true
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "failedRequests": [],
+  "passed": false
+}
+
+REGRESSÃO COM FALHAS (carlos)

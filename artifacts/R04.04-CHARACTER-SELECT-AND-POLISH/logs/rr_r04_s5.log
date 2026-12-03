@@ -1,0 +1,10 @@
+
+=== S5: opções, persistência e movimento reduzido ===
+ERRO NA SUÍTE: TypeError: Cannot read properties of undefined (reading 'findIndex')
+    at idxOf (file:///Users/markmesquita/Sites/bugbusters/scripts/validate-r04-arcade.mjs:596:41)
+    at sessionOptions (file:///Users/markmesquita/Sites/bugbusters/scripts/validate-r04-arcade.mjs:611:14)
+    at async file:///Users/markmesquita/Sites/bugbusters/scripts/validate-r04-arcade.mjs:863:20
+✘ [ERRO] Exceção não tratada na suíte — TypeError: Cannot read properties of undefined (reading 'findIndex') |     at idxOf (file:///Users/markmesquita/Sites/bugbusters/scripts/validate-r04-arcade.mjs:596:41) |     at sessionOptions (file:///Users/markmesquita/Sites/bugbusters/scripts/validate-r04-arcade.mjs:611:14) |     at async file:///Users/markmesquita/Sites/bugbusters/scripts/validate-r04-arcade.mjs:863:20
+✔ [T20] Console sem erros/exceções em todas as sessões e sem requisições falhas — nenhum erro
+
+Resumo: 1 passou, 1 falhou

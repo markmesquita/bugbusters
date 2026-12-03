@@ -95,3 +95,26 @@
 ## ADR-022: Artefatos de Teste por Variável de Ambiente (`R04.04`)
 - **Decisão:** `R03C3_ART_DIR` (scripts R03-C3) e `R04_ART_DIR` (`validate-r04-arcade.mjs`) redirecionam as saídas, preservando relatórios anteriores; scripts de regressão migrados para o novo fluxo de seleção (Robério central/inicial; Carlos ←, Mark →; contagem).
 
+## ADR-023: Invariante "Jogador Primeiro" — `ArenaBoundsController` (`R03-C4`)
+- **Contexto:** `setArenaBounds` aplicava o novo intervalo à câmera e à colisão imediatamente; com o herói atrás do novo limite esquerdo (eventos de Renata/João/onda 2) ele ficava fora da tela (screenX negativo) e a colisão rejeitava até o passo de volta (softlock permanente). Causa e evidências: `artifacts/R03-C4-CAMERA-NPC-MOBILE-EXPERIENCE/CAMERA_SOFTLOCK_ROOT_CAUSE.md`.
+- **Decisão:** `ArenaBoundsController`: expansão de limites é imediata; restrição avança como **catraca monotônica** conforme o herói entra (folga `ARENA_LEAD_PX = 110`); a câmera e a colisão usam o limite **efetivo**; guarda de viewport mantém o herói visível; sem teletransporte, sem desligar colisão, sem atravessar cancelas.
+- **Consequência:** Matriz 3 heróis × 3 posições (120/120) sem quadro com herói fora da tela.
+
+## ADR-024: Ciclo de Vida Reutilizável de NPCs de Evento e Tempo de Diálogo Centralizado (`R03-C4`)
+- **Decisão:** `NpcEventController` (ENTERING → APPROACHING → PRESENTING → ACTIVE → FAREWELL → LEAVING → COMPLETED) com relógio próprio (congela na pausa), fila de falas, cues de mecânica desacoplados da narrativa e permanência mínima (Renata 20 s, João 25 s, Luciano 20 s, ≥ 5 s após a última fala; entrada não conta). Tempos em `dialogueTimingConfig.ts` (mín. 5 s, 12 car/s, +1 s, máx. 12 s, intervalo 0,8 s; segmentação preservando conteúdo). Renata só dispara após João concluir. Falas existentes preservadas; falas novas só com aprovação do PO (`ENABLE_PO_SUGGESTED_LINES = false`).
+- **Decisão pendente do PO:** `earlyExit` dispensa a permanência mínima quando a área foi limpa/herói passou do NPC (ver `NPC_LIFECYCLE_SPEC.md` §2.3).
+- **Consequência:** Política única para NPCs de qualquer fase; conserta o empilhamento de ondas que impedia Carlos de concluir a Fase 1 (`CARLOS_GAMEPLAY_DIAGNOSTIC.md`).
+
+## ADR-025: Camada Mobile na Mesma Engine — Entrada por Toque, Layout Adaptativo (`R03-C4`)
+- **Decisão:** `VirtualPadOverlay` (joystick de 8 direções ou D-pad, ATAQUE/PULO/ESPECIAL/CORRER/PAUSA) alimenta o `InputAdapter` via `TouchInputSource` com multitouch por `pointer.id` (`activePointers: 6`); `MobileEnvironment` detecta toque primário, mostra "gire o dispositivo" em retrato (pausa sem perder a sessão) e libera todos os comandos em blur/hidden/cancel/rotação/pausa/Game Over. Layout de toque quando `isTouchPrimaryDevice() || escala < 0,9` (alvos ≥ 44 px CSS), desktop inalterado. Opções persistentes em `localStorage` (tipo de movimento, opacidade, tamanho, zona morta, sensibilidade, exibição).
+- **Consequência:** Mesmo código/regras/balanceamento em desktop e celular. Validado só em emulação Chrome (`MOBILE_DEVICE_VALIDATION_PENDING`).
+
+## ADR-026: Correções de Plataforma Descobertas na Validação Mobile (`R03-C4`)
+- (1) **ScaleManager do Phaser** não recalcula após rotação (o handler usa `parentSize` antigo e `getParentBounds()` consome a mudança): `scheduleScaleRefresh` força `getParentBounds()+refresh()` (rAF e 120/400/900 ms). (2) **Hit-test de filhos de container**: não herdam `scrollFactor` do container; com câmera rolada as áreas ficavam deslocadas ⇒ `setScrollFactor(0)` em cada filho interativo (modais, botão do HUD). (3) Botões de modal em layout de toque ≥ 48 px CSS (teto 96 lógicos). (4) `ArcadeAudio.tryResume()` cobre `'interrupted'` (iOS) e é acionado por gestos globais/`visibilitychange`.
+
+## ADR-027: Telemetria de Dano Somente-Leitura (`R03-C4`)
+- `HeroEntity.damageLog` (limite 400) registra fonte, quantidade, HP após e posições; `receiveDamage` ganhou parâmetro opcional `source`. **Não altera** gameplay/balanceamento; exposta em `getState().damageLog` para diagnósticos (`scripts/diagnose-r03-c4-gameplay.mjs`).
+
+## ADR-028: Variáveis de Ambiente de Artefatos e Scripts LAN (`R03-C4`)
+- `R0404_ART_DIR`, `R03C2_ART_DIR` (somando-se a `R03C3_ART_DIR`/`R04_ART_DIR`) preservam relatórios de rodadas anteriores. `pnpm dev:lan` / `pnpm preview:lan` expõem o jogo na rede local para teste no celular (`MOBILE_PLAYTEST_GUIDE.md`).
+

@@ -1,0 +1,16 @@
+
+=== S8: regressão integral da Fase 1 (novo fluxo de menu) ===
+    [carlos#1] ZONE1_EXPLORE x=180 hp=110 inimigos=0 sprint=220
+    [carlos#1] ZONE1_CLEARED x=1997 hp=86 inimigos=0 sprint=204.8
+  carlos tentativa 1: vitória=false boss=false score=2934 hp=0 (28.8s)
+    [carlos#2] ZONE1_EXPLORE x=180 hp=110 inimigos=0 sprint=220
+    [carlos#2] ZONE1_CLEARED x=1879 hp=73 inimigos=0 sprint=204.8
+    [carlos#2] ZONE2_RENATA_SUPPORT x=3693 hp=2 inimigos=6 sprint=189.7
+  carlos tentativa 2: vitória=false boss=false score=4365 hp=0 (31.9s)
+    [carlos#3] ZONE1_EXPLORE x=180 hp=110 inimigos=0 sprint=220
+    [carlos#3] ZONE2_JOAO_EVENT x=3347 hp=68 inimigos=0 sprint=204.8
+  carlos tentativa 3: vitória=false boss=false score=4495 hp=0 (28.5s)
+✘ [T22] Regressão de entrada/combate/conclusão da Fase 1 com os 3 heróis pelo novo fluxo — carlos:FALHA(tentativa 3/3, hp=0, score=4495)
+✔ [T20] Console sem erros/exceções em todas as sessões e sem requisições falhas — nenhum erro
+
+Resumo: 1 passou, 1 falhou

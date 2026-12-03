@@ -14,9 +14,13 @@
 | Código | Execuções | Conclusões | Onde terminou |
 |---|---|---|---|
 | Baseline (`d111fd3`) | 3 | **0/3** (soma com R04.04: 0/17) | 3× Game Over em `ZONE2_RENATA_SUPPORT` (x 3348–3755), HP 0 |
-| Corrigido (R03-C4) | 6 | **3/6** | 3× vitória (`STAGE_COMPLETED`); 3× Game Over em `BOSS_FIGHT` |
+| Corrigido (R03-C4), diagnóstico | 6 | **3/6** | 3× vitória (`STAGE_COMPLETED`); 3× Game Over em `BOSS_FIGHT` |
 
 Nenhuma execução corrigida morreu na Zona 2. Todas chegaram ao chefe.
+
+Execução oficial adicional (`validate-r03-c3-regression.mjs carlos`, fluxo completo de menus + autoplay) no código corrigido: **vitória**, HP final 19, 86,1 s (`regression/r03_c3/regression_results_carlos.json`). Total corrigido: **4 vitórias em 7 execuções**.
+
+Dado histórico: no checkpoint R03-C3 (`1918ca7`) o commit registra uma vitória de Carlos com HP final 9 (57,5 s); a reexecução não commitada em `/tmp/bb_base` (preservada em `data/bb_base_preservado/`) terminou em Game Over em `ZONE2_RENATA_SUPPORT` (maxHeroX 3645, 25,4 s). Ou seja, o empilhamento de ondas já existia antes da R04.04 e a vitória isolada do R03-C3 foi sorte de margem estreita.
 
 ## 3. Causa raiz (classe A + E, comprovada)
 

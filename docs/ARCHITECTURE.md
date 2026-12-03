@@ -1,4 +1,4 @@
-# Arquitetura Técnica — BUGBUSTERS (`R01` ➔ … ➔ `R04.03-V3-ARCADE-EXPERIENCE` ➔ `R04.04-CHARACTER-SELECT-AND-POLISH`)
+# Arquitetura Técnica — BUGBUSTERS (`R01` ➔ … ➔ `R04.04-CHARACTER-SELECT-AND-POLISH` ➔ `R03-C4-CAMERA-NPC-MOBILE-EXPERIENCE`)
 
 ## 1. Visão Geral da Stack
 - **Motor Gráfico:** Phaser `3.90.0` (HTML5 Canvas / WebGL, `pixelArt: true`, `roundPixels: true`).
@@ -100,4 +100,13 @@ Boot → Preload → Intro → Title → MainMenu (páginas) → CharacterSelect
 - Estende `ArcadeUiScene`; usa `MenuRow` para botões, `HERO_ANIMATION_REGISTRY` para as animações (`idle`, `attack_1..3`, `special`, `victory`) e `applyTextSafeFacing` para o texto embutido.
 - Configuração: `CHARACTER_SELECT_CONFIG` (`uiConfig.ts`). Atributos: `config/heroStats.ts` (`buildHeroStatBars`), derivados de `heroesConfig.ts`; fórmula `ratio = max(0.06, valor / máximo do elenco)`.
 - Fases internas: `SELECT` ⇄ `CONFIRMING` (VICTORY + contagem) → `transitionTo(Stage01Scene)`; `countdownToken` invalida contagens canceladas; `getDebugState()` expõe telemetria somente leitura.
+
+### 3.3 Câmera, limites de arena e NPCs de evento (R03-C4)
+- `ArenaBoundsController` (`src/game/systems/`) é a **única** fonte dos limites de arena para câmera e colisão do herói; `Stage01Scene.setArenaBounds(min,max)` só define o **alvo** (ADR-023). Invariante: o jogador nunca fica fora da área visível nem preso por um limite de evento.
+- `NpcEventController` + `NpcDialogueBubble` (`src/game/systems/npc/`) implementam o ciclo de vida de NPCs de evento (ENTERING → … → COMPLETED) com relógio próprio e cues de mecânica; `NpcSupportSystem` configura João, Renata e Luciano. **Política geral de NPC:** qualquer NPC novo (outras fases) entra caminhando por fora da janela, só inicia permanência mínima em `PRESENTING`, usa `computeDialogueDurationMs`/`segmentDialogueText` de `config/dialogueTimingConfig.ts`, protege recompensas/ondas por flag (sem duplicação), nunca bloqueia progressão e só exibe falas novas com aprovação do PO (`ENABLE_PO_SUGGESTED_LINES`).
+- Telemetria de teste: `getState().npcLifecycle`, `getNpcEventLog()`, `damageLog`.
+
+### 3.4 Camada mobile (R03-C4)
+- Mesma engine (1280×720, `Scale.FIT`). `MobileEnvironment` (toque primário, orientação, ciclo de vida, `scheduleScaleRefresh`, retomada de áudio por gesto) + `VirtualPadOverlay` (joystick/D-pad, ATAQUE/PULO/ESPECIAL/CORRER/PAUSA) + `TouchInputSource` → `InputAdapter` (mesmos comandos do teclado/gamepad). Multitouch por `pointer.id`, `activePointers: 6`. Opções persistidas em `SettingsStore` (`touch*`).
+- **Diretrizes mobile (regras para novas telas/fases):** (1) paisagem obrigatória, retrato pausa e mostra "gire o dispositivo"; (2) alvos de toque ≥ 44 px CSS **medidos após a escala** (principais 48–64); (3) todo filho interativo de container precisa de `setScrollFactor(0)` em UI fixa; (4) nunca depender de teclado para navegar (toda tela jogável por toque); (5) libere todos os comandos em blur/hidden/cancel/rotação/pausa/Game Over; (6) layout de toque quando `isTouchPrimaryDevice() || escala < 0,9`, mantendo o layout desktop; (7) não redesenhar HUD fora da R04.05; (8) áudio só após gesto — use `arcadeAudio.tryResume()`.
 

@@ -1,0 +1,74 @@
+# ARQUIVOS ALTERADOS — R03-C4 (base d111fd3 → HEAD, excluindo artifacts/)
+# A=novo M=modificado D=removido do índice
+M	.gitignore
+M	index.html
+A	scripts/diagnose-r03-c4-gameplay.mjs
+A	scripts/lib/r03c4.mjs
+M	scripts/lib/r0404.mjs
+A	scripts/measure-r03-c4-performance.mjs
+A	scripts/record-r03-c4-touch-session.mjs
+A	scripts/repro-r03-c4-softlock.mjs
+M	scripts/validate-r03-c2-full-gameplay.mjs
+M	scripts/validate-r03-c2-regressions.mjs
+A	scripts/validate-r03-c4-dialogue-timing.mjs
+A	scripts/validate-r03-c4-luciano.mjs
+A	scripts/validate-r03-c4-mobile-gameplay.mjs
+A	scripts/validate-r03-c4-mobile-ui.mjs
+A	scripts/validate-r03-c4-npc-matrix.mjs
+A	src/game/config/dialogueTimingConfig.ts
+M	src/game/config/gameConfig.ts
+M	src/game/entities/CapitaoTimeoutBossEntity.ts
+M	src/game/entities/EnemyEntity.ts
+M	src/game/entities/HeroEntity.ts
+M	src/game/input/TouchInputSource.ts
+A	src/game/mobile/MobileEnvironment.ts
+M	src/game/scenes/CharacterSelectScene.ts
+M	src/game/scenes/MainMenuScene.ts
+M	src/game/scenes/Stage01Scene.ts
+M	src/game/systems/ArcadeAudio.ts
+A	src/game/systems/ArenaBoundsController.ts
+M	src/game/systems/NpcSupportSystem.ts
+M	src/game/systems/SettingsStore.ts
+M	src/game/systems/StageMapSystem.ts
+A	src/game/systems/npc/NpcDialogueBubble.ts
+A	src/game/systems/npc/NpcEventController.ts
+M	src/game/ui/TopBarUI.ts
+M	src/game/ui/VirtualPadOverlay.ts
+M	src/main.ts
+M	.gitignore
+M	package.json
+D	scripts/__pycache__/process-heroes-r02.cpython-314.pyc
+
+# Documentos em docs/ (atualizados no commit final)
+docs/GDD.md docs/ARCHITECTURE.md docs/HANDOFF.md docs/DECISIONS.md docs/ROADMAP.md docs/ASSET_CATALOG.md
+
+# Artefatos em artifacts/R03-C4-CAMERA-NPC-MOBILE-EXPERIENCE/
+ARQUIVOS_ALTERADOS.txt
+BASELINE_INTEGRITY.md
+BRANCH_INTEGRATION_REPORT.md
+build.log
+CAMERA_SOFTLOCK_ROOT_CAUSE.md
+CARLOS_GAMEPLAY_DIAGNOSTIC.md
+CHARACTER_SELECT_MOBILE_AUDIT.md
+data
+DIALOGUE_TIMING_SPEC.md
+GIT_HYGIENE_REPORT.md
+logs
+LUCIANO_EVENT_AUDIT.md
+MOBILE_ARCHITECTURE.md
+MOBILE_LAYOUT_SPEC.md
+MOBILE_PLAYTEST_GUIDE.md
+MOBILE_TEST_MATRIX.md
+NPC_EVENT_MATRIX.md
+NPC_LIFECYCLE_SPEC.md
+PERFORMANCE_REPORT.md
+regression
+REGRESSION_REPORT.md
+screenshots
+softlock_baseline.json
+softlock_fixed.json
+TEST_RELIABILITY_REPORT.md
+test_results.json
+TOUCH_CONTROL_SPEC.md
+typecheck.log
+videos

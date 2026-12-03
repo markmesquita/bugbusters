@@ -6,8 +6,8 @@ node_modules/
 dist/
 dist-ssr/
 
-# Logs
-logs
+# Logs (somente a pasta raiz ./logs; logs de evidência em artifacts/** são versionados)
+/logs/
 *.log
 npm-debug.log*
 pnpm-debug.log*

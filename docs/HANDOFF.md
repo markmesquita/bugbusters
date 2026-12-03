@@ -1,4 +1,4 @@
-# BUGBUSTERS — Handoff Técnico (`R01` ➔ … ➔ `R04.03-V3-ARCADE-EXPERIENCE` ➔ `R04.04-CHARACTER-SELECT-AND-POLISH`)
+# BUGBUSTERS — Handoff Técnico (`R01` ➔ … ➔ `R04.04-CHARACTER-SELECT-AND-POLISH` ➔ `R03-C4-CAMERA-NPC-MOBILE-EXPERIENCE`)
 
 ## 1. Status Atual do Projeto
 - **Rodada 01 (`R01`):** Concluída (Fundação Phaser 3 + TypeScript + Vite + InputAdapter + GDD + Preservação de originais).
@@ -15,7 +15,15 @@
 - **Rodada `R04.03-V3-ARCADE-EXPERIENCE`:** **ENTREGUE (`READY` | `BUILD_OK` | `PO_VALIDATION_PENDING`)** — abertura institucional (CSOL-4 → PLAC → Design by Mark Mesquita → PRODEB), Title Screen com `splash`, Menu V3 com IDLE real dos 3 heróis, identificação do jogador, opções persistentes, créditos oficiais, Multiplayer/Ranking como "ainda não implementado", áudio arcade procedural. Evidências em `artifacts/R04-ARCADE-EXPERIENCE/` (35/35 verificações E2E em Chrome real, regressão da Fase 1 com 3 heróis).
   - Pendências conhecidas: música é **provisória**; áudio não foi audível em headless (PO deve ouvir); gamepad físico/dispositivo móvel físico não testados (emulados); `scripts/validate-r03-c2-*.mjs` e `inspect-r03-c2-zones.mjs` assumem o fluxo antigo de menu (usar `scripts/validate-r04-arcade.mjs --regression` ou migrar); errata: **HP do Mark = 125** (docs R03-C2 dizem "120").
 
-- **Rodada `R04.04-CHARACTER-SELECT-AND-POLISH`:** **ENTREGUE (validação do PO pendente)** — causa-raiz do input desalinhado corrigida (ADR-019), `CharacterSelectScene` evoluída com os 3 heróis, atributos reais, prévias de ataque/especial e contagem até a Fase 1 (ADR-020), `<JSON>` do Mark restaurado (ADR-021). Evidências e relatórios em `artifacts/R04.04-CHARACTER-SELECT-AND-POLISH/`. Limitações: áudio não audível em headless; gamepad/touch físicos não testados (emulados); alvos de toque dos botões da seleção < 24 px CSS em 844×390; **Fase 1 completa com Carlos não comprovada pelo autoplay** (morre na Zona 2, também no código anterior — ver `REGRESSION_REPORT.md`; requer partida manual do PO).
+- **Rodada `R04.04-CHARACTER-SELECT-AND-POLISH`:** **ENTREGUE (validação do PO pendente)** — causa-raiz do input desalinhado corrigida (ADR-019), `CharacterSelectScene` evoluída com os 3 heróis, atributos reais, prévias de ataque/especial e contagem até a Fase 1 (ADR-020), `<JSON>` do Mark restaurado (ADR-021). Evidências e relatórios em `artifacts/R04.04-CHARACTER-SELECT-AND-POLISH/`. Limitações: áudio não audível em headless; gamepad/touch físicos não testados (emulados); alvos de toque dos botões da seleção < 24 px CSS em 844×390; **Fase 1 completa com Carlos não comprovada pelo autoplay** (morre na Zona 2, também no código anterior — ver `REGRESSION_REPORT.md`; requer partida manual do PO) — **causa raiz encontrada e corrigida na R03-C4**.
+
+- **Rodada `R03-C4-CAMERA-NPC-MOBILE-EXPERIENCE`:** **ENTREGUE (`PARTIAL` até validação em aparelho real; `MOBILE_DEVICE_VALIDATION_PENDING`)** — evidências, relatórios e vídeos em `artifacts/R03-C4-CAMERA-NPC-MOBILE-EXPERIENCE/` (comece por `RELATORIO_EXECUTIVO_R03_C4.md`).
+  - **Softlock da câmera** (herói some após evento da Renata): causa raiz e correção em `ArenaBoundsController` (ADR-023).
+  - **NPCs** com ciclo de vida, entrada/saída caminhando, permanência mínima e tempos de leitura centralizados (`dialogueTimingConfig.ts`, ADR-024). Falas novas do Luciano **sugeridas e desativadas** aguardando o PO.
+  - **Mobile** (toque na mesma engine): joystick/D-pad, multitouch, orientação, Character Select e menus com alvos de toque, Opções › CONTROLES TOUCH (ADR-025/026). Guia de teste em celular: `MOBILE_PLAYTEST_GUIDE.md` (`pnpm dev:lan`).
+  - **Carlos** não concluía a fase por empilhamento de ondas (João + Renata ⇒ 8 inimigos); corrigido. No diagnóstico: 4 vitórias em 7 execuções; derrotas restantes no chefe (balanceamento **não** provado/alterado).
+  - **Git:** branch `r03-c4-camera-npc-mobile-experience` (local), merge em `main` **não feito** — ver `BRANCH_INTEGRATION_REPORT.md`.
+  - Limitações: emulação Chrome ≠ Safari iOS/hardware; áudio não audível em headless; alvos de Opções em celular < 44 px; menu principal 36–43 px em celulares de 375–430 px de altura.
 
 ---
 
@@ -34,6 +42,21 @@ pnpm build
 # Servidor de desenvolvimento (http://127.0.0.1:5173/)
 pnpm dev
 ```
+
+### R03-C4 — comandos úteis (Chrome headless + CDP; `PATH` com o shim `google-chrome` quando necessário)
+
+```bash
+pnpm dev:lan                                                   # jogo na rede local (celular): http://<IP>:5173/
+node scripts/validate-r03-c4-npc-matrix.mjs --hero=carlos      # câmera/NPC: 3 posições × heróis (--video grava)
+node scripts/validate-r03-c4-luciano.mjs                       # cadeia do Luciano
+node scripts/validate-r03-c4-dialogue-timing.mjs               # tempos de diálogo (unitário)
+node scripts/validate-r03-c4-mobile-ui.mjs                     # UI/menus/Character Select em 7 viewports (toque)
+node scripts/validate-r03-c4-mobile-gameplay.mjs --only=phone_844x390   # joystick/D-pad/multitouch/pausa/orientação (--touch-large p/ desktop)
+node scripts/record-r03-c4-touch-session.mjs --hero=roberio    # partida completa por toque (vídeo)
+node scripts/diagnose-r03-c4-gameplay.mjs --hero=carlos --label=fixed --runs=3   # diagnóstico por herói (HP por zona/dano por fonte)
+node scripts/measure-r03-c4-performance.mjs                    # frame time/heap (proxy de CPU)
+```
+Saídas redirecionáveis: `R03C3_ART_DIR`, `R0404_ART_DIR`, `R03C2_ART_DIR`, `R04_ART_DIR`.
 
 ### Experiência de inicialização (R04) — comandos úteis
 

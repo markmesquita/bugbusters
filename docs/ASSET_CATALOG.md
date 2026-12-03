@@ -87,3 +87,7 @@ Originais fornecidos pelo PO em `assets/originals/art-r04/` (intocados). Process
 - **`hero_mark_r03_atlas` / `hero_mark_r03_atlas__left` — frame `attack_json_burst_03`:** o original `assets/originals/mark_sheet.png.jpeg` (intocado) contém o `<JSON>` completo; o frame é reconstruído com a mesma escala (161/460) e pivot `(0.5, 1.0)`. Demais 51 frames e entradas JSON permanecem idênticos (verificação pixel a pixel contra o checkpoint git `checkpoint-r03-c3-pre-r04-04`). Manifesto/relatório: `artifacts/R04.04-CHARACTER-SELECT-AND-POLISH/MARK_JSON_VFX_FIX.md`, `mark_json_vfx_fix.json`, `mark_json_compare.json`; `text_regions.json` do `__left` atualizado.
 - A `CharacterSelectScene` não adiciona assets: reutiliza os atlases oficiais R03 dos heróis e o fundo/estilo do menu V3; SFX novos (`previewAttack`, `previewSpecial`, `countTick`) são procedurais.
 
+## 5. Rodada `R03-C4-CAMERA-NPC-MOBILE-EXPERIENCE`
+- **Nenhum asset novo, regenerado ou alterado** (`git diff d111fd3 HEAD -- public/assets assets` vazio): atlas dos heróis (incluindo a correção `attack_json_burst_03` do Mark), NPCs (`npc_{renata,joao,luciano}_atlas`), cenário e VFX permanecem como na R04.04.
+- Animações oficiais de NPC reutilizadas por estado: `walk`/`run` (entrada), `kanban`/`phone`/`present_rdm` (apresentação), `offer_coffee`/`shout`/`radio` (mecânica), `wave` (despedida). Controles virtuais são desenhados proceduralmente (sem sprites). Falas sugeridas não exigem assets.
+

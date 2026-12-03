@@ -1,0 +1,27 @@
+
+=== S1: fluxo completo (abertura → Title → Menu → Identificação → CharacterSelect → Fase 1) ===
+✔ [T01] Abertura na ordem CSOL4 → PLAC → AUTHOR → PRODEB — ordem=CSOL4>PLAC>AUTHOR>PRODEB
+  (informativo) durações com gravação de vídeo + screenshots ativos: 2980,3005,2998,3147 ms
+✔ [T03] Title usa a arte splash oficial (imagem única 16:9 em 1280×720) — texture=ui_splash display=1281,721
+✔ [T04] PRESS START pulsante + partículas animadas (quadros diferentes) — embers=11 tweens=4
+✔ [T05] Entrada animada do menu (tweens ativos no início; quadros diferem) — tweensInicio=24
+✔ [T05b] Itens do menu corretos (sem SAIR; JOGAR FASE 1 e demais preservados) — INICIAR PARTIDA | JOGAR FASE 1 (RÁPIDO) | MULTIPLAYER | RANKING | OPÇÕES | CRÉDITOS | VOLTAR AO TÍTULO
+✔ [T06] IDLE real dos 3 heróis (animação de atlas ativa e quadros mudando) — anims=mark:idle,roberio:idle,carlos:idle frames=[["idle_02","idle_06","idle_04"],["idle_04","idle_02","idle_06"],["idle_01","idle_05","idle_03"]]
+✔ [T07] Navegação por teclado (setas e WASD) — sequência=1,2,1,0
+✔ [T09b] Submenus Multiplayer/Ranking indicam "não implementado" e preservam a seleção ao voltar — multi.idx=2 ranking.idx=3
+✔ [T08] Mouse: hover seleciona, clique confirma, VOLTAR retorna — hover=5
+✔ [T18] Créditos exatos e sem "BUGBUSTERS STUDIOS" — BUGBUSTERS — A Batalha pela Antecipação / Design by Mark Mesquita / CSOL-4 — Coordenação de Soluções 4 / PLAC — Sistema / PRODEB — Tecnologia, Informação e Segurança / VOLTAR / ▶
+✔ [T12c] Identificação: campo recebe foco automático ao abrir a página
+✔ [T12a] Identificação: WASD/Espaço digitados no campo sem acionar o menu — valor="Ana W S 1" page=start typing=true
+✔ [T12b] Identificação encaminha ao CharacterSelect existente e persiste o nome — playerName="Ana W S 1"
+✔ [T11a] Confirmação dupla (Enter ×2 em 45 ms) gera 1 única transição para o CharacterSelect — ops=TitleScene,MainMenuScene,CharacterSelectScene
+✔ [T13] CharacterSelect existente ativo e funcional — scenes=CharacterSelectScene
+✔ [T15] Retorno CharacterSelect → Menu sem reiniciar a abertura — ops=TitleScene,MainMenuScene,CharacterSelectScene,MainMenuScene
+✔ [T14] Início real da Fase 1 (Stage01Scene ativa, herói em jogo) — hero=roberio hp=140 x=180
+✔ [T11b] Confirmação dupla no CharacterSelect inicia a Fase 1 uma única vez — ops=TitleScene,MainMenuScene,CharacterSelectScene,MainMenuScene,CharacterSelectScene,Stage01Scene
+✔ [T15b] Abertura (IntroScene) nunca reiniciada durante todo o fluxo — ops=TitleScene,MainMenuScene,CharacterSelectScene,MainMenuScene,CharacterSelectScene,Stage01Scene
+vídeo contínuo: { frames: 2488, durationSec: 58.22038197517395 }
+✔ [T24] Vídeo contínuo da inicialização até o gameplay gravado — frames=2488 duração=58.2s
+✔ [T20] Console sem erros/exceções em todas as sessões e sem requisições falhas — nenhum erro
+
+Resumo: 21 passou, 0 falhou

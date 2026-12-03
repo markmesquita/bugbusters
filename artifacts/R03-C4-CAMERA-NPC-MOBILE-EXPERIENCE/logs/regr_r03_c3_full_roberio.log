@@ -1,0 +1,88 @@
+{
+  "heroId": "roberio",
+  "flow": {
+    "stage01Started": true,
+    "heroId": "roberio",
+    "hp": 140,
+    "progression": "ZONE1_EXPLORE"
+  },
+  "play": {
+    "selectedHero": "roberio",
+    "zonesVisited": [
+      "Zona 1: Rua Pública & Calçadão Comercial",
+      "Zona 2: Estacionamento & Doca de Serviços",
+      "Zona 3: Portaria Principal, Sede PRODEB & Arena"
+    ],
+    "maxHeroX": 6463,
+    "joaoSeen": true,
+    "renataSeen": true,
+    "bossSeen": true,
+    "bossTimeFreezeObserved": true,
+    "bossDefeated": true,
+    "victoryReached": true,
+    "gameOver": false,
+    "fallCount": 0,
+    "finalScore": 10313,
+    "finalHp": 73,
+    "sprintRemainingSec": 152.9,
+    "elapsedWallSec": 69.6,
+    "finalState": {
+      "progression": "STAGE_COMPLETED",
+      "victoryOpen": true,
+      "bossDefeated": true,
+      "hp": 73,
+      "maxHp": 140,
+      "score": 10313,
+      "sprintRemainingSec": 152.9
+    }
+  },
+  "orientation": {
+    "textScans": 107,
+    "mirroredTextHits": 0,
+    "leftFacingSamples": 57,
+    "facingViolations": 0
+  },
+  "props": {
+    "brokenDuringRealPlay": [
+      "prop_z1_crate_coffee",
+      "prop_z3_crate_key"
+    ],
+    "finalDestructibles": [
+      {
+        "id": "prop_z1_crate_coffee",
+        "state": "DESTROYED",
+        "solid": false
+      },
+      {
+        "id": "prop_z1_hydrant",
+        "state": "INTACT",
+        "solid": true
+      },
+      {
+        "id": "prop_z2_crate_dock_heal",
+        "state": "INTACT",
+        "solid": true
+      },
+      {
+        "id": "prop_z2_case_rdm",
+        "state": "INTACT",
+        "solid": true
+      },
+      {
+        "id": "prop_z3_crate_key",
+        "state": "DESTROYED",
+        "solid": false
+      },
+      {
+        "id": "prop_z3_case_cafe_boss",
+        "state": "INTACT",
+        "solid": true
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "failedRequests": [],
+  "passed": true
+}
+
+REGRESSÃO OK (roberio)

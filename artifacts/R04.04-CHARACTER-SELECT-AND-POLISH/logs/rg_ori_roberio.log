@@ -1,0 +1,17 @@
+PASS [roberio] T1 label DEV-01 idêntica (pixels) nas duas direções {"right":"MD5=77d421d2a25a3349ae8b576ca3dff3b2","left":"MD5=77d421d2a25a3349ae8b576ca3dff3b2"}
+PASS [roberio] T1b offset X da label em relação ao herói não muda ao virar {"right":{"facing":1,"frame":"idle_04","textureKey":"hero_roberio_r03_atlas","flipX":false,"labelLocalX":0,"labelWorldX":0,"labelScaleSign":1},"left":{"facing":-1,"frame":"idle_04","textureKey":"hero_roberio_r03_atlas__left","flipX":false,"labelLocalX":0,"labelWorldX":0,"labelScaleSign":1}}
+PASS [roberio] T1c nenhum Text espelhado (idle direita e esquerda) {"texts":["🪙 Moeda Alada (+500 pts):1","DEV-01:1",":1",":1","🪙 Moeda Alada (+500 pts):1","☕ Café Expresso (+35% HP):1","🪙 Moeda Alada (+500 pts):1","[HIGH_OBSTACLE] Base Física da Guarita Única:1"]}
+PASS [roberio] T1d sprite à esquerda usa atlas __left sem flipX; à direita atlas original sem flip {"right":["hero_roberio_r03_atlas",false],"left":["hero_roberio_r03_atlas__left",false]}
+PASS [roberio] T2 nenhuma amostra com Text espelhado (caminhada, corrida, ataque, especial, viradas) {"samples":125,"left":62,"right":63,"mirrored":0}
+PASS [roberio] T2b label não oscila lateralmente (offset X único em todas as amostras) {"distinctOffsets":[0]}
+PASS [roberio] T2c sprites à esquerda sempre no atlas __left (sem flipX) e à direita sem flip {"leftBad":0,"rightBad":0}
+PASS [roberio] T3 VFX/texto do golpe finalizador (right) {"frameHit":true,"hero":{"facing":1,"frame":"attack_slam_java_03","textureKey":"hero_roberio_r03_atlas","flipX":false,"labelLocalX":0,"labelWorldX":0,"labelScaleSign":1}}
+PASS [roberio] T3 VFX/texto do golpe finalizador (left) {"frameHit":true,"hero":{"facing":-1,"frame":"attack_slam_java_03","textureKey":"hero_roberio_r03_atlas__left","flipX":false,"labelLocalX":0,"labelWorldX":0,"labelScaleSign":1}}
+PASS [roberio] T4 especial (right) sem texto espelhado {"hit":true,"hero":{"facing":1,"frame":"special_stackoverflow_01","textureKey":"hero_roberio_r03_atlas","flipX":false,"labelLocalX":0,"labelWorldX":0,"labelScaleSign":1}}
+PASS [roberio] T4 especial (left) sem texto espelhado {"hit":true,"hero":{"facing":-1,"frame":"special_stackoverflow_01","textureKey":"hero_roberio_r03_atlas__left","flipX":false,"labelLocalX":0,"labelWorldX":0,"labelScaleSign":1}}
+PASS [roberio] T5 pose de vitória (right) usa atlas correto {"hit":true,"hero":{"facing":1,"frame":"victory_06","textureKey":"hero_roberio_r03_atlas","flipX":false,"labelLocalX":0,"labelWorldX":0,"labelScaleSign":1}}
+PASS [roberio] T5 pose de vitória (left) usa atlas correto {"hit":true,"hero":{"facing":-1,"frame":"victory_06","textureKey":"hero_roberio_r03_atlas__left","flipX":false,"labelLocalX":0,"labelWorldX":0,"labelScaleSign":1}}
+PASS [roberio] T6 inimigo HTTP_400 voltado à esquerda usa atlas __left {"en":{"id":"enemy_http_400_1","kind":"HTTP_400","facing":-1,"frame":"idle_05","textureKey":"enemy_http_400_atlas__left","flipX":false}}
+PASS [roberio] T6 inimigo REQ_SPAMMER voltado à esquerda usa atlas __left {"en":{"id":"enemy_req_spammer_2","kind":"REQ_SPAMMER","facing":-1,"frame":"walk_04","textureKey":"enemy_purple_goblin_atlas__left","flipX":false}}
+
+TODOS OS CHECKS OK (roberio)

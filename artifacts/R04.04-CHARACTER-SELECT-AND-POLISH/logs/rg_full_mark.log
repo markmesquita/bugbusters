@@ -1,0 +1,89 @@
+{
+  "heroId": "mark",
+  "flow": {
+    "stage01Started": true,
+    "heroId": "mark",
+    "hp": 125,
+    "progression": "ZONE1_EXPLORE"
+  },
+  "play": {
+    "selectedHero": "mark",
+    "zonesVisited": [
+      "Zona 1: Rua Pública & Calçadão Comercial",
+      "Zona 2: Estacionamento & Doca de Serviços",
+      "Zona 3: Portaria Principal, Sede PRODEB & Arena"
+    ],
+    "maxHeroX": 6465,
+    "joaoSeen": true,
+    "renataSeen": true,
+    "bossSeen": true,
+    "bossTimeFreezeObserved": true,
+    "bossDefeated": true,
+    "victoryReached": true,
+    "gameOver": false,
+    "fallCount": 0,
+    "finalScore": 12137,
+    "finalHp": 80,
+    "sprintRemainingSec": 171.9,
+    "elapsedWallSec": 49.7,
+    "finalState": {
+      "progression": "STAGE_COMPLETED",
+      "victoryOpen": true,
+      "bossDefeated": true,
+      "hp": 80,
+      "maxHp": 125,
+      "score": 12137,
+      "sprintRemainingSec": 171.9
+    }
+  },
+  "orientation": {
+    "textScans": 78,
+    "mirroredTextHits": 0,
+    "leftFacingSamples": 58,
+    "facingViolations": 0
+  },
+  "props": {
+    "brokenDuringRealPlay": [
+      "prop_z1_crate_coffee",
+      "prop_z1_hydrant",
+      "prop_z3_crate_key"
+    ],
+    "finalDestructibles": [
+      {
+        "id": "prop_z1_crate_coffee",
+        "state": "DESTROYED",
+        "solid": false
+      },
+      {
+        "id": "prop_z1_hydrant",
+        "state": "DESTROYED",
+        "solid": false
+      },
+      {
+        "id": "prop_z2_crate_dock_heal",
+        "state": "INTACT",
+        "solid": true
+      },
+      {
+        "id": "prop_z2_case_rdm",
+        "state": "INTACT",
+        "solid": true
+      },
+      {
+        "id": "prop_z3_crate_key",
+        "state": "DESTROYED",
+        "solid": false
+      },
+      {
+        "id": "prop_z3_case_cafe_boss",
+        "state": "INTACT",
+        "solid": true
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "failedRequests": [],
+  "passed": true
+}
+
+REGRESSÃO OK (mark)

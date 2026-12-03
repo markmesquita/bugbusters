@@ -1,0 +1,3 @@
+Error: Timeout aguardando cena TitleScene
+    at waitForScene (file:///Users/markmesquita/Sites/bugbusters/scripts/lib/cdp.mjs:289:9)
+    at async main (file:///Users/markmesquita/Sites/bugbusters/scripts/validate-r03-c3-regression.mjs:30:5)

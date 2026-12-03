@@ -1,0 +1,220 @@
+{
+  "heroId": "carlos",
+  "checks": [
+    {
+      "name": "T1 label DEV-01 idêntica (pixels) nas duas direções",
+      "passed": true,
+      "detail": {
+        "right": "MD5=77d421d2a25a3349ae8b576ca3dff3b2",
+        "left": "MD5=77d421d2a25a3349ae8b576ca3dff3b2"
+      }
+    },
+    {
+      "name": "T1b offset X da label em relação ao herói não muda ao virar",
+      "passed": true,
+      "detail": {
+        "right": {
+          "facing": 1,
+          "frame": "idle_04",
+          "textureKey": "hero_carlos_r03_atlas",
+          "flipX": false,
+          "labelLocalX": 0,
+          "labelWorldX": 0,
+          "labelScaleSign": 1
+        },
+        "left": {
+          "facing": -1,
+          "frame": "idle_04",
+          "textureKey": "hero_carlos_r03_atlas__left",
+          "flipX": false,
+          "labelLocalX": 0,
+          "labelWorldX": 0,
+          "labelScaleSign": 1
+        }
+      }
+    },
+    {
+      "name": "T1c nenhum Text espelhado (idle direita e esquerda)",
+      "passed": true,
+      "detail": {
+        "texts": [
+          "🪙 Moeda Alada (+500 pts):1",
+          "DEV-01:1",
+          ":1",
+          ":1",
+          "🪙 Moeda Alada (+500 pts):1",
+          "☕ Café Expresso (+35% HP):1",
+          "🪙 Moeda Alada (+500 pts):1",
+          "[HIGH_OBSTACLE] Base Física da Guarita Única:1"
+        ]
+      }
+    },
+    {
+      "name": "T1d sprite à esquerda usa atlas __left sem flipX; à direita atlas original sem flip",
+      "passed": true,
+      "detail": {
+        "right": [
+          "hero_carlos_r03_atlas",
+          false
+        ],
+        "left": [
+          "hero_carlos_r03_atlas__left",
+          false
+        ]
+      }
+    },
+    {
+      "name": "T2 nenhuma amostra com Text espelhado (caminhada, corrida, ataque, especial, viradas)",
+      "passed": true,
+      "detail": {
+        "samples": 121,
+        "left": 60,
+        "right": 61,
+        "mirrored": 0
+      }
+    },
+    {
+      "name": "T2b label não oscila lateralmente (offset X único em todas as amostras)",
+      "passed": true,
+      "detail": {
+        "distinctOffsets": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "T2c sprites à esquerda sempre no atlas __left (sem flipX) e à direita sem flip",
+      "passed": true,
+      "detail": {
+        "leftBad": 0,
+        "rightBad": 0
+      }
+    },
+    {
+      "name": "T3 VFX/texto do golpe finalizador (right)",
+      "passed": true,
+      "detail": {
+        "frameHit": true,
+        "hero": {
+          "facing": 1,
+          "frame": "attack_kick_python_03",
+          "textureKey": "hero_carlos_r03_atlas",
+          "flipX": false,
+          "labelLocalX": 0,
+          "labelWorldX": 0,
+          "labelScaleSign": 1
+        }
+      }
+    },
+    {
+      "name": "T3 VFX/texto do golpe finalizador (left)",
+      "passed": true,
+      "detail": {
+        "frameHit": true,
+        "hero": {
+          "facing": -1,
+          "frame": "attack_kick_python_03",
+          "textureKey": "hero_carlos_r03_atlas__left",
+          "flipX": false,
+          "labelLocalX": 0,
+          "labelWorldX": 0,
+          "labelScaleSign": 1
+        }
+      }
+    },
+    {
+      "name": "T4 especial (right) sem texto espelhado",
+      "passed": true,
+      "detail": {
+        "hit": true,
+        "hero": {
+          "facing": 1,
+          "frame": "special_hotfix_01",
+          "textureKey": "hero_carlos_r03_atlas",
+          "flipX": false,
+          "labelLocalX": 0,
+          "labelWorldX": 0,
+          "labelScaleSign": 1
+        }
+      }
+    },
+    {
+      "name": "T4 especial (left) sem texto espelhado",
+      "passed": true,
+      "detail": {
+        "hit": true,
+        "hero": {
+          "facing": -1,
+          "frame": "special_hotfix_01",
+          "textureKey": "hero_carlos_r03_atlas__left",
+          "flipX": false,
+          "labelLocalX": 0,
+          "labelWorldX": 0,
+          "labelScaleSign": 1
+        }
+      }
+    },
+    {
+      "name": "T5 pose de vitória (right) usa atlas correto",
+      "passed": true,
+      "detail": {
+        "hit": true,
+        "hero": {
+          "facing": 1,
+          "frame": "victory_06",
+          "textureKey": "hero_carlos_r03_atlas",
+          "flipX": false,
+          "labelLocalX": 0,
+          "labelWorldX": 0,
+          "labelScaleSign": 1
+        }
+      }
+    },
+    {
+      "name": "T5 pose de vitória (left) usa atlas correto",
+      "passed": true,
+      "detail": {
+        "hit": true,
+        "hero": {
+          "facing": -1,
+          "frame": "victory_06",
+          "textureKey": "hero_carlos_r03_atlas__left",
+          "flipX": false,
+          "labelLocalX": 0,
+          "labelWorldX": 0,
+          "labelScaleSign": 1
+        }
+      }
+    },
+    {
+      "name": "T6 inimigo HTTP_400 voltado à esquerda usa atlas __left",
+      "passed": true,
+      "detail": {
+        "en": {
+          "id": "enemy_http_400_1",
+          "kind": "HTTP_400",
+          "facing": -1,
+          "frame": "idle_05",
+          "textureKey": "enemy_http_400_atlas__left",
+          "flipX": false
+        }
+      }
+    },
+    {
+      "name": "T6 inimigo REQ_SPAMMER voltado à esquerda usa atlas __left",
+      "passed": true,
+      "detail": {
+        "en": {
+          "id": "enemy_req_spammer_2",
+          "kind": "REQ_SPAMMER",
+          "facing": -1,
+          "frame": "walk_05",
+          "textureKey": "enemy_purple_goblin_atlas__left",
+          "flipX": false
+        }
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "passedAll": true
+}

@@ -105,3 +105,15 @@ Cada fase é dividida em **3 Zonas de Combate** (com progressão de tela estilo 
 * **Créditos (texto oficial):** "BUGBUSTERS — A Batalha pela Antecipação", "Design by Mark Mesquita", "CSOL-4 — Coordenação de Soluções 4", "PLAC — Sistema", "PRODEB — Tecnologia, Informação e Segurança".
 * **Identidade:** PRODEB = instituição; CSOL-4 = Coordenação de Soluções 4; PLAC = sistema; BUGBUSTERS = o jogo.
 * **Áudio:** efeitos e música provisória sintetizados em runtime (sem arquivos comerciais); a identidade musical definitiva ainda não foi decidida.
+
+## 8. Política de NPCs de Evento e Diálogos (R03-C4)
+- NPCs de evento (João, Renata, Luciano e os de fases futuras) **entram caminhando**, apresentam-se, interagem, **despedem-se e saem caminhando**; nunca surgem/somem abruptamente nem bloqueiam o herói.
+- **Tempo de leitura:** mínimo 5 s por mensagem; 12 caracteres/s + 1 s de margem; teto 12 s (mensagens longas são segmentadas sem perder conteúdo); intervalo de 0,8 s; nova mensagem nunca apaga a anterior antes do tempo. Permanência mínima: Renata 20 s, João 25 s, Luciano 20 s e ≥ 5 s após a última fala (a entrada não conta).
+- **Renata:** recompensa única (Café Expresso, +35% HP) + suporte do Agile Master, sem deslocar a câmera. **João:** brincadeiras de mudança de escopo, Balões de Escopo (atordoam), ondas extras (duração narrativa separada da mecânica; sem mudança de balanceamento). **Luciano:** entra → contexto → autorização RDM → Rádio RDM → Blindado PLAC → suporte → conclusão → saída; sem duplicação e sem bloquear progressão.
+- Falas novas dependem de aprovação do PO; propostas ficam registradas e desativadas.
+
+## 9. Experiência Mobile (R03-C4)
+- O jogo roda no navegador do celular em **paisagem** com a mesma engine e regras; controles virtuais: joystick (8 direções) ou D-pad clássico à esquerda + CORRER; ATAQUE, PULO e ESPECIAL à direita; PAUSA no topo. Multitouch obrigatório (mover + correr + atacar/pular/especial). Em retrato, o jogo pausa e pede para girar o aparelho.
+- Todas as telas (abertura, Title, menu, identificação com teclado virtual, seleção de herói, Opções, Créditos, jogo, pausa, vitória, Game Over) são jogáveis sem teclado. Opções touch: tipo de movimento, opacidade, tamanho, zona morta, sensibilidade, exibição.
+- Validação em aparelho físico: **pendente** (`MOBILE_DEVICE_VALIDATION_PENDING`).
+

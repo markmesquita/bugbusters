@@ -1,0 +1,54 @@
+
+=== S0: cronometragem da abertura (instrumentação mínima) ===
+✔ [T01b] Cada slot dura ~3000 ms (±450 ms em relógio de parede) e a abertura completa ~12 s — durações=3023,2985,3014,3153ms total=12175ms
+
+=== S1: fluxo completo (abertura → Title → Menu → Identificação → CharacterSelect → Fase 1) ===
+✔ [T01] Abertura na ordem CSOL4 → PLAC → AUTHOR → PRODEB — ordem=CSOL4>PLAC>AUTHOR>PRODEB
+  (informativo) durações com gravação de vídeo + screenshots ativos: 2950,2999,2978,3150 ms
+✔ [T03] Title usa a arte splash oficial (imagem única 16:9 em 1280×720) — texture=ui_splash display=1281,721
+✔ [T04] PRESS START pulsante + partículas animadas (quadros diferentes) — embers=11 tweens=4
+✔ [T05] Entrada animada do menu (tweens ativos no início; quadros diferem) — tweensInicio=24
+✔ [T05b] Itens do menu corretos (sem SAIR; JOGAR FASE 1 e demais preservados) — INICIAR PARTIDA | JOGAR FASE 1 (RÁPIDO) | MULTIPLAYER | RANKING | OPÇÕES | CRÉDITOS | VOLTAR AO TÍTULO
+✔ [T06] IDLE real dos 3 heróis (animação de atlas ativa e quadros mudando) — anims=mark:idle,roberio:idle,carlos:idle frames=[["idle_01","idle_05","idle_03"],["idle_04","idle_02","idle_06"],["idle_06","idle_04","idle_02"]]
+✔ [T07] Navegação por teclado (setas e WASD) — sequência=1,2,1,0
+✔ [T09b] Submenus Multiplayer/Ranking indicam "não implementado" e preservam a seleção ao voltar — multi.idx=2 ranking.idx=3
+✔ [T08] Mouse: hover seleciona, clique confirma, VOLTAR retorna — hover=5
+✔ [T18] Créditos exatos e sem "BUGBUSTERS STUDIOS" — BUGBUSTERS — A Batalha pela Antecipação / Design by Mark Mesquita / CSOL-4 — Coordenação de Soluções 4 / PLAC — Sistema / PRODEB — Tecnologia, Informação e Segurança / VOLTAR / ▶
+✔ [T12c] Identificação: campo recebe foco automático ao abrir a página
+✔ [T12a] Identificação: WASD/Espaço digitados no campo sem acionar o menu — valor="Ana W S 1" page=start typing=true
+✔ [T12b] Identificação encaminha ao CharacterSelect existente e persiste o nome — playerName="Ana W S 1"
+✔ [T11a] Confirmação dupla (Enter ×2 em 45 ms) gera 1 única transição para o CharacterSelect — ops=TitleScene,MainMenuScene,CharacterSelectScene
+✔ [T13] CharacterSelect existente ativo e funcional — scenes=CharacterSelectScene
+✔ [T15] Retorno CharacterSelect → Menu sem reiniciar a abertura — ops=TitleScene,MainMenuScene,CharacterSelectScene,MainMenuScene
+✔ [T14] Início real da Fase 1 (Stage01Scene ativa, herói em jogo) — hero=roberio hp=140 x=180
+✔ [T11b] Confirmação dupla no CharacterSelect inicia a Fase 1 uma única vez — ops=TitleScene,MainMenuScene,CharacterSelectScene,MainMenuScene,CharacterSelectScene,Stage01Scene
+✔ [T15b] Abertura (IntroScene) nunca reiniciada durante todo o fluxo — ops=TitleScene,MainMenuScene,CharacterSelectScene,MainMenuScene,CharacterSelectScene,Stage01Scene
+vídeo contínuo: { frames: 2512, durationSec: 58.34743094444275 }
+✔ [T24] Vídeo contínuo da inicialização até o gameplay gravado — frames=2512 duração=58.3s
+
+=== S2: skip da abertura em cada slot ===
+✔ [T02] Skip em cada slot (teclado/mouse/toque/gamepad) leva à Title, sem iniciar partida, sem transição duplicada nem timer residual — CSOL4/teclado (Enter):ok; PLAC/mouse (clique):ok; AUTHOR/toque:ok; PRODEB/gamepad (A):ok
+
+=== S3: mobile paisagem (toque) e desktop 1920×1080 ===
+✔ [T21a] Mobile paisagem: layout íntegro (linhas dentro do quadro, sem sobreposição com rodapé/linhas) — lastBottom=560 menorGap=9
+✔ [T09] Toque: Title → Menu → Opções → Voltar → Identificação — opcoes=true voltar=true start=true hint=touch
+✔ [T21b] Desktop 1920×1080: menu renderizado e escalonado (FIT) — canvas={"l":0,"t":0,"w":1920,"h":1080}
+
+=== S4: gamepad ===
+✔ [T10] Gamepad: A confirma, D-pad navega, B volta; dica de rodapé do gamepad — idx=2 multi=true back=true hint=gamepad
+
+=== S5: opções, persistência e movimento reduzido ===
+✔ [T16] Opções: volume geral/música/efeitos, mudo, CRT, movimento reduzido e tela cheia respondem — settings={"masterVolume":0.65,"musicVolume":0.55,"sfxVolume":0.9,"muted":true,"crt":false,"reducedMotionOverride":true,"playerName":""}
+✔ [T17] Persistência local após recarregar (valores idênticos e aplicados) — reducedMotion(Title)=true
+✔ [T19a] Movimento reduzido (opção): partículas e tweens de ambiente desativados na Title — embers=0 tweens=0 (normal tinha menu)
+✔ [T15c] Abertura pode ser repetida por opção explícita — scenes=IntroScene
+✔ [T19b] prefers-reduced-motion do sistema respeitado (Title e Menu) — title=true menu=true
+
+=== S6: navegação repetida Title/Menu/CharacterSelect (vazamentos) ===
+✔ [T23] Navegação repetida (10 ciclos) sem vazamento de objetos, tweens, listeners ou nós DOM — filhos=34→34 tweens(menu)=5→5 listeners=147→147 nós=113→113 heap=12.4→12.8MB
+
+=== S7: vídeo/GIF das animações do menu ===
+✔ [T25] Vídeo e GIF das animações do menu gravados — frames=882 duração=14.9s
+✔ [T20] Console sem erros/exceções em todas as sessões e sem requisições falhas — nenhum erro
+
+Resumo: 34 passou, 0 falhou

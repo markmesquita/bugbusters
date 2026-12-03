@@ -27,6 +27,12 @@
 ## R04.04-CHARACTER-SELECT-AND-POLISH — Identificação, Seleção de Herói e Correção do `<JSON>` *(Concluída, validação do PO pendente)*
 - Correção estrutural do alinhamento do `<input>` (ADR-019), seleção de herói V3 com atributos do config, prévias visuais e contagem até a Fase 1 (ADR-020), restauração do efeito `<JSON>` do Mark (ADR-021).
 
+## R03-C4-CAMERA-NPC-MOBILE-EXPERIENCE — Câmera/Softlock, NPCs, Diálogos e Mobile *(Entregue, validação do PO pendente)*
+- Softlock da câmera corrigido na raiz (ADR-023), ciclo de vida/tempo de diálogo de NPCs (ADR-024), camada mobile por toque na mesma engine (ADR-025/026), diagnóstico de Carlos e higiene Git. Pendências: validação em **aparelho real** (`MOBILE_DEVICE_VALIDATION_PENDING`), decisões do PO (saída antecipada de NPCs, falas sugeridas do Luciano, possível balanceamento do chefe), merge em `main` sob autorização.
+
+## R04.05 *(proposta)* — HUD mobile redesenhado e Opções paginadas
+- HUD completo para telas pequenas; paginação das Opções (alvos < 44 px hoje em celular); possível redução do painel do Character Select para alvos 48–64 px.
+
 ## Fases 2 e 3 + Novos Inimigos e Chefões *(Próxima Rodada de Conteúdo — antes citada como "R04")*
 - Implementação da **Fase 2 (Sala de Justiça – Time PLAC)** com o chefão **Golem do Escopo Inchado** (`boss_02_golem_escopo_sheet.png`) e da **Fase 3 (Corredor da SEFAZ-BA)** com a chefona **Dona Fisco** (`boss_03_dona_fisco_sheet.png`).
 - Integração de **Zé da Infra** (`npc_ze_da_infra_sheet.png`) e dos inimigos das Fases 2 e 3.

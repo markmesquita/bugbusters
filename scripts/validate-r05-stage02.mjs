@@ -18,7 +18,7 @@ const args = process.argv.slice(2);
 const ONLY = (args.find((a) => a.startsWith('--only=')) ?? '').replace('--only=', '').split(',').filter(Boolean);
 const want = (id) => ONLY.length === 0 || ONLY.includes(id);
 
-const ART = path.resolve('artifacts/R05-STAGE02-PLAYABLE');
+const ART = path.resolve(process.env.R05_ART_DIR ?? 'artifacts/R05-STAGE02-PLAYABLE');
 const DATA = path.join(ART, 'data');
 const LOGS = path.join(ART, 'logs');
 const SHOTS = path.join(ART, 'screenshots');

@@ -1,0 +1,172 @@
+[
+  {
+    "heroId": "roberio",
+    "attempt": 1,
+    "attemptsUsed": 1,
+    "selectedHero": "roberio",
+    "statesVisited": [
+      "ZONE1_EXPLORE",
+      "ZONE1_COMBAT",
+      "ZONE1_CLEARED",
+      "ZONE2_ENTRY",
+      "ZONE2_JOAO_EVENT",
+      "ZONE2_COMBAT",
+      "ZONE2_RENATA_SUPPORT",
+      "ZONE3_UNLOCKED",
+      "ZONE3_ARENA_ENTRY",
+      "BOSS_INTRO",
+      "BOSS_FIGHT",
+      "BOSS_DEFEATED",
+      "STAGE_VICTORY",
+      "STAGE_COMPLETED"
+    ],
+    "zonesVisited": [
+      "Zona 1: Rua Pública & Calçadão Comercial",
+      "Zona 2: Estacionamento & Doca de Serviços",
+      "Zona 3: Portaria Principal, Sede PRODEB & Arena"
+    ],
+    "maxHeroX": 6465,
+    "joaoSeen": true,
+    "renataSeen": true,
+    "bossSeen": true,
+    "bossTimeFreezeObserved": true,
+    "bossDefeated": true,
+    "victoryReached": true,
+    "gameOver": false,
+    "fallCount": 0,
+    "finalScore": 11399,
+    "finalHp": 95,
+    "sprintRemainingSec": 172.9,
+    "elapsedWallSec": 52.3,
+    "videoFrames": 1471,
+    "consoleErrors": [],
+    "attemptLog": [
+      {
+        "attempt": 1,
+        "victory": true,
+        "gameOver": false,
+        "maxHeroX": 6465,
+        "finalHp": 95,
+        "elapsedWallSec": 52.3
+      }
+    ]
+  },
+  {
+    "heroId": "carlos",
+    "attempt": 3,
+    "attemptsUsed": 3,
+    "selectedHero": "carlos",
+    "statesVisited": [
+      "ZONE1_EXPLORE",
+      "ZONE1_COMBAT",
+      "ZONE1_CLEARED",
+      "ZONE2_ENTRY",
+      "ZONE2_JOAO_EVENT",
+      "ZONE2_COMBAT",
+      "ZONE2_RENATA_SUPPORT",
+      "ZONE3_UNLOCKED",
+      "ZONE3_ARENA_ENTRY",
+      "BOSS_INTRO",
+      "BOSS_FIGHT",
+      "BOSS_DEFEATED",
+      "STAGE_VICTORY",
+      "STAGE_COMPLETED"
+    ],
+    "zonesVisited": [
+      "Zona 1: Rua Pública & Calçadão Comercial",
+      "Zona 2: Estacionamento & Doca de Serviços",
+      "Zona 3: Portaria Principal, Sede PRODEB & Arena"
+    ],
+    "maxHeroX": 6465,
+    "joaoSeen": true,
+    "renataSeen": true,
+    "bossSeen": true,
+    "bossTimeFreezeObserved": true,
+    "bossDefeated": true,
+    "victoryReached": true,
+    "gameOver": false,
+    "fallCount": 0,
+    "finalScore": 11929,
+    "finalHp": 28,
+    "sprintRemainingSec": 170.8,
+    "elapsedWallSec": 53.7,
+    "consoleErrors": [],
+    "attemptLog": [
+      {
+        "attempt": 1,
+        "victory": false,
+        "gameOver": true,
+        "maxHeroX": 5956,
+        "finalHp": 0,
+        "elapsedWallSec": 68.8
+      },
+      {
+        "attempt": 2,
+        "victory": false,
+        "gameOver": true,
+        "maxHeroX": 5938,
+        "finalHp": 0,
+        "elapsedWallSec": 60.6
+      },
+      {
+        "attempt": 3,
+        "victory": true,
+        "gameOver": false,
+        "maxHeroX": 6465,
+        "finalHp": 28,
+        "elapsedWallSec": 53.7
+      }
+    ]
+  },
+  {
+    "heroId": "mark",
+    "attempt": 1,
+    "attemptsUsed": 1,
+    "selectedHero": "mark",
+    "statesVisited": [
+      "ZONE1_EXPLORE",
+      "ZONE1_COMBAT",
+      "ZONE1_CLEARED",
+      "ZONE2_ENTRY",
+      "ZONE2_JOAO_EVENT",
+      "ZONE2_COMBAT",
+      "ZONE2_RENATA_SUPPORT",
+      "ZONE3_UNLOCKED",
+      "ZONE3_ARENA_ENTRY",
+      "BOSS_INTRO",
+      "BOSS_FIGHT",
+      "BOSS_DEFEATED",
+      "STAGE_VICTORY",
+      "STAGE_COMPLETED"
+    ],
+    "zonesVisited": [
+      "Zona 1: Rua Pública & Calçadão Comercial",
+      "Zona 2: Estacionamento & Doca de Serviços",
+      "Zona 3: Portaria Principal, Sede PRODEB & Arena"
+    ],
+    "maxHeroX": 6467,
+    "joaoSeen": true,
+    "renataSeen": true,
+    "bossSeen": true,
+    "bossTimeFreezeObserved": true,
+    "bossDefeated": true,
+    "victoryReached": true,
+    "gameOver": false,
+    "fallCount": 0,
+    "finalScore": 12463,
+    "finalHp": 80,
+    "sprintRemainingSec": 170.2,
+    "elapsedWallSec": 54.2,
+    "consoleErrors": [],
+    "attemptLog": [
+      {
+        "attempt": 1,
+        "victory": true,
+        "gameOver": false,
+        "maxHeroX": 6467,
+        "finalHp": 80,
+        "elapsedWallSec": 54.2
+      }
+    ]
+  }
+]

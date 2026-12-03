@@ -928,5 +928,25 @@
         ]
       }
     ]
-  }
+  },
+  "pendingArt": [
+    {
+      "slot": "enemy_null_pointer_atlas",
+      "status": "awaiting_official_sheet",
+      "replacesFileOnly": true,
+      "note": "Trocar o png/json do atlas no lugar. Não reconstruir o mapa."
+    },
+    {
+      "slot": "enemy_memory_virus_atlas",
+      "status": "awaiting_official_sheet",
+      "replacesFileOnly": true,
+      "note": "Trocar o png/json do atlas no lugar. Não reconstruir o mapa."
+    },
+    {
+      "slot": "parallax",
+      "status": "awaiting_complementary_layers",
+      "replacesFileOnly": false,
+      "note": "Quando a arte chegar, acrescentar entradas em layers.parallax. O miolo modular permanece."
+    }
+  ]
 }

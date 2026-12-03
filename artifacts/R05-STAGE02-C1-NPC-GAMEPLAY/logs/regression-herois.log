@@ -1,0 +1,14 @@
+Fase 1 S8 (até 3 tentativas)
+roberio tentativa 1: vitória=true hp=95 score=11399
+carlos tentativa 1: vitória=false hp=0
+carlos tentativa 2: vitória=false hp=0
+carlos tentativa 3: vitória=true hp=28 score=11929
+mark tentativa 1: vitória=true hp=80 score=12463
+T22 OK
+
+Fase 2
+roberio tentativa 1: vitória=true hp=64 score=10039 t=45.2s
+carlos tentativa 1: vitória=false hp=0 no Golem, João e zona 2 já limpos
+carlos tentativa 2: vitória=false hp=0 no Golem, João e zona 2 já limpos
+carlos tentativa 3: vitória=true hp=20 score=10608 t=49s
+mark tentativa 1: vitória=true hp=21 score=10403 t=48.1s

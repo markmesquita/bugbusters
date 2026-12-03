@@ -82,7 +82,11 @@ export interface NpcEventSpec {
   farewellMs: number;
   lines: NpcLine[];
   cues: NpcCue[];
-  /** Sinal de "o jogador avançou": dispensa o restante da permanência mínima (não dispensa as falas nem 5 s após a última). */
+  /**
+   * Sinal de gameplay satisfeito (combate/mecânica daquele NPC).
+   * Dispensa permanência, fila restante e os 5 s finais. Não cancela cues ainda não disparados.
+   * A fala em exibição continua até o fim do balão atual. A câmera não espera este NPC.
+   */
   exitEarlyWhen?: () => boolean;
   onStateChange?: (state: NpcLifecycleState) => void;
   onCompleted?: () => void;
@@ -145,6 +149,8 @@ export class NpcEventController {
   private gapMs = 0;
   private linesDoneAtPresentingMs = -1;
   private earlyExit = false;
+  /** O jogador já pode seguir. A despedida começa assim que as mecânicas (cues) tiverem disparado. */
+  private gameplayReleased = false;
   private done = false;
   private currentAnimKey = '';
   public readonly displayedLines: Array<{ id: string; text: string; startedAtMs: number; durationMs: number }> = [];
@@ -272,6 +278,12 @@ export class NpcEventController {
 
   public requestEarlyExit(): void {
     this.earlyExit = true;
+    this.gameplayReleased = true;
+  }
+
+  /** Libera câmera e progressão: o NPC se despede e sai sem cumprir o restante da permanência narrativa. */
+  public releaseGameplayHold(): void {
+    this.gameplayReleased = true;
   }
 
   public update(dtMs: number, ctx: NpcEventContext): void {
@@ -420,15 +432,21 @@ export class NpcEventController {
   }
 
   private updateStayCondition(ctx: NpcEventContext): void {
-    if (this.spec.exitEarlyWhen?.() === true) this.earlyExit = true;
-    // O jogador já passou do NPC (avançou na fase): dispensa o restante da permanência mínima.
-    if (ctx.heroX > this.x + 260) this.earlyExit = true;
+    if (this.spec.exitEarlyWhen?.() === true) this.releaseGameplayHold();
 
-    // NPC ficou para trás da câmera: nada mais a mostrar. Executa mecânicas pendentes e encerra.
-    if (this.x < ctx.scrollX - 220 || this.x > ctx.scrollX + ctx.viewportW + 220) {
+    const offscreen = this.x < ctx.scrollX - 220 || this.x > ctx.scrollX + ctx.viewportW + 220;
+    if (offscreen) {
       for (const cue of this.spec.cues) if (!this.firedCues.has(cue.id)) this.fireCue(cue, ctx);
       this.log('left_behind');
-      this.finish();
+      this.beginFarewell();
+      return;
+    }
+
+    const cuesOk = this.spec.cues.every((c) => this.firedCues.has(c.id));
+    if (!cuesOk) return;
+
+    if (this.gameplayReleased) {
+      this.beginFarewell();
       return;
     }
 
@@ -436,11 +454,13 @@ export class NpcEventController {
     if (!linesDone) return;
     const postOk = this.presentingMs >= this.linesDoneAtPresentingMs + this.spec.postLastLineMs;
     const stayOk = this.presentingMs >= this.spec.minStayMs || this.earlyExit;
-    const cuesOk = this.spec.cues.every((c) => this.firedCues.has(c.id));
-    if (postOk && stayOk && cuesOk) {
-      this.setState('FAREWELL');
-      this.playAnim(this.spec.farewellAnim);
-    }
+    if (postOk && stayOk) this.beginFarewell();
+  }
+
+  private beginFarewell(): void {
+    if (this.state !== 'PRESENTING' && this.state !== 'ACTIVE') return;
+    this.setState('FAREWELL');
+    this.playAnim(this.spec.farewellAnim);
   }
 
   private updateLeaving(dtMs: number, ctx: NpcEventContext): void {
@@ -497,6 +517,7 @@ export class NpcEventController {
       displayedLines: this.displayedLines,
       firedCues: [...this.firedCues],
       earlyExit: this.earlyExit,
+      gameplayReleased: this.gameplayReleased,
       plan: this.plan.map((p) => ({ id: p.line.id, chars: Array.from(p.text).length, durationMs: p.durationMs }))
     };
   }

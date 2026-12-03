@@ -1,0 +1,115 @@
+{
+  "play": {
+    "selectedHero": "roberio",
+    "statesVisited": [
+      "ZONE1_EXPLORE",
+      "ZONE1_COMBAT",
+      "ZONE1_CLEARED",
+      "ZONE2_ENTRY",
+      "ZONE2_JOAO_EVENT",
+      "ZONE2_COMBAT",
+      "ZONE2_CLEARED"
+    ],
+    "zonesVisited": [
+      "Zona 1: Estações de Trabalho",
+      "Zona 2: Corredor dos Quadros Ágeis"
+    ],
+    "maxHeroX": 3925,
+    "minHeroY": 552,
+    "maxHeroY": 650,
+    "joaoSeen": true,
+    "bossSeen": false,
+    "bossSlamSeen": false,
+    "bossThrowSeen": false,
+    "bossDefeated": false,
+    "victoryReached": false,
+    "gameOver": false,
+    "textOrientationOk": true,
+    "weaponCollected": true,
+    "destructibleBroken": true,
+    "cameraLocked": true,
+    "finalScore": 3979,
+    "finalHp": 140,
+    "camSamples": [],
+    "elapsedWallSec": 25.1
+  },
+  "st": {
+    "stage": 2,
+    "progressionState": "ZONE2_CLEARED",
+    "heroId": "roberio",
+    "heroX": 2908,
+    "heroY": 555,
+    "heroZ": 0,
+    "hp": 140,
+    "maxHp": 140,
+    "score": 3979,
+    "campaignScore": 0,
+    "playerName": "DEV-01",
+    "sprintRemainingSec": 184.3,
+    "activeEnemies": 0,
+    "defeatedEnemiesCount": 10,
+    "weaponStock": 0,
+    "enemies": [],
+    "bossHp": null,
+    "bossMaxHp": 340,
+    "bossX": null,
+    "bossY": null,
+    "bossState": null,
+    "bossDefeated": false,
+    "zone": "Zona 2: Corredor dos Quadros Ágeis",
+    "camBounds": {
+      "minX": 40,
+      "maxX": 6400
+    },
+    "gates": {
+      "zone1": true,
+      "zone2": true,
+      "exit": false
+    },
+    "textOrientationOk": true,
+    "destructibles": [
+      {
+        "id": "crate_z1",
+        "state": "DESTROYED",
+        "hp": 0,
+        "maxHp": 3,
+        "broken": true,
+        "solid": false,
+        "frame": "crate_broken",
+        "x": 980,
+        "groundY": 650
+      },
+      {
+        "id": "crate_z2",
+        "state": "DESTROYED",
+        "hp": 0,
+        "maxHp": 3,
+        "broken": true,
+        "solid": false,
+        "frame": "crate_broken",
+        "x": 3560,
+        "groundY": 560
+      },
+      {
+        "id": "crate_z3",
+        "state": "INTACT",
+        "hp": 3,
+        "maxHp": 3,
+        "broken": false,
+        "solid": true,
+        "frame": "crate_intact",
+        "x": 5400,
+        "groundY": 545
+      }
+    ],
+    "victoryOpen": false,
+    "gameOverOpen": false,
+    "pauseOpen": false,
+    "joao": "FAREWELL",
+    "joaoMechanicsDone": true,
+    "joaoGameplayClear": true,
+    "joaoStateAtGameplayRelease": "ACTIVE",
+    "placSupportUsed": false,
+    "van": null
+  }
+}

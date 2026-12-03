@@ -125,4 +125,5 @@ A seleção de herói abre `Stage02Scene` somente quando `sessionState.pendingSt
 - O piso repetido usa `FloorZoneTileSpec.repeat` (`tileSprite`). A Fase 1 continua esticando o piso como antes.
 - Escala de referência inalterada: Robério = 172 px = 1 U. Heróis, inimigos e o Golem usam as folhas oficiais já existentes.
 - Telemetria: `window.__BUGBUSTERS_STAGE02__.getState()` (progressão, portões, texto, destrutíveis, João, Golem).
+- NPCs: `markGameplayClear` separa o fim do combate da despedida. O mapa pode declarar `layers.vehiclePaths`. Sem essa faixa, `triggerLucianoRdmArmoredStrike` não cria Luciano nem blindado. A emergência provisória está em `config/lucianoSupportConfig.ts`.
 

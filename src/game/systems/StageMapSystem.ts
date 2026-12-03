@@ -79,6 +79,27 @@ export interface DynamicGateSpec {
   initialOpen: boolean;
 }
 
+export interface VehiclePathSpec {
+  id: string;
+  label: string;
+  laneY: number;
+  minX: number;
+  maxX: number;
+  halfHeight: number;
+  /** Onde o Luciano fica a pé. Não é a faixa do blindado. */
+  sidewalkY: number;
+}
+
+export interface VehicleSweep {
+  pathId: string;
+  laneY: number;
+  sidewalkY: number;
+  startX: number;
+  endX: number;
+  reachX: number;
+  reachY: number;
+}
+
 export interface DynamicGateInstance {
   spec: DynamicGateSpec;
   state: DynamicGateState;
@@ -215,6 +236,11 @@ export interface StageMapData {
       scale: number;
     }>;
     walkableBands: WalkableBand[];
+    /**
+     * Faixa de veículos. Ausente = a fase não tem suporte de blindado.
+     * `laneY` é o contato das rodas na rua, nunca a calçada (`sidewalkY`).
+     */
+    vehiclePaths?: VehiclePathSpec[];
     staticColliders: StaticColliderSpec[];
     dynamicGates?: DynamicGateSpec[];
     props: StagePropConfig[];
@@ -1055,6 +1081,89 @@ export class StageMapSystem {
         x: p.x,
         groundY: p.groundY
       }));
+  }
+
+  public getPrimaryVehiclePath(): VehiclePathSpec | null {
+    return this.mapData.layers.vehiclePaths?.[0] ?? null;
+  }
+
+  /**
+   * Trecho livre da faixa de veículos que cruza a janela da câmera.
+   * Portões que não estão abertos e obstáculos altos interrompem o percurso.
+   * Sem faixa no mapa, o blindado não entra.
+   */
+  public resolveVehicleSweep(scrollX: number, viewportW: number): VehicleSweep | null {
+    const path = this.getPrimaryVehiclePath();
+    if (!path || path.maxX - path.minX < 240) return null;
+    const top = path.laneY - path.halfHeight;
+    const bottom = path.laneY + path.halfHeight;
+    const blocks: Array<[number, number]> = [];
+
+    const overlapsLane = (y: number, h: number, x: number, w: number): boolean => {
+      const y1 = y + h;
+      const x1 = x + w;
+      return y1 >= top && y <= bottom && x1 >= path.minX && x <= path.maxX;
+    };
+
+    for (const prop of this.props) {
+      if (prop.isBroken) continue;
+      if (prop.category !== 'HIGH_OBSTACLE' && prop.category !== 'SOLID') continue;
+      const r = prop.getFootprintRect();
+      if (!overlapsLane(r.y, r.height, r.x, r.width)) continue;
+      blocks.push([r.x, r.right]);
+    }
+    for (const col of this.mapData.layers.staticColliders) {
+      const r = col.rect;
+      if (!overlapsLane(r.y, r.h, r.x, r.w)) continue;
+      blocks.push([r.x, r.x + r.w]);
+    }
+    for (const gate of this.gates.values()) {
+      if (gate.state === 'OPEN') continue;
+      const r = gate.spec.closedRect;
+      if (!overlapsLane(r.y, r.h, r.x, r.w)) continue;
+      blocks.push([r.x, r.x + r.w]);
+    }
+
+    let gaps: Array<[number, number]> = [[path.minX, path.maxX]];
+    for (const [b0, b1] of blocks) {
+      const next: Array<[number, number]> = [];
+      for (const [a0, a1] of gaps) {
+        if (b1 <= a0 || b0 >= a1) {
+          next.push([a0, a1]);
+          continue;
+        }
+        if (b0 > a0) next.push([a0, Math.min(b0, a1)]);
+        if (b1 < a1) next.push([Math.max(b1, a0), a1]);
+      }
+      gaps = next;
+    }
+    gaps = gaps.filter(([a, b]) => b - a >= 280);
+
+    const view0 = scrollX;
+    const view1 = scrollX + viewportW;
+    let best: [number, number] | null = null;
+    let bestOverlap = 0;
+    for (const gap of gaps) {
+      const overlap = Math.min(gap[1], view1) - Math.max(gap[0], view0);
+      if (overlap > bestOverlap) {
+        bestOverlap = overlap;
+        best = gap;
+      }
+    }
+    if (!best || bestOverlap < 80) return null;
+
+    const startX = Math.max(best[0], view0 - 220);
+    const endX = Math.min(best[1], view1 + 420);
+    if (endX - startX < 240) return null;
+    return {
+      pathId: path.id,
+      laneY: path.laneY,
+      sidewalkY: path.sidewalkY,
+      startX,
+      endX,
+      reachX: 170,
+      reachY: path.halfHeight + 10
+    };
   }
 
   public getZoneAtX(x: number): CombatZoneSpec {

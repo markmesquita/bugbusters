@@ -47,6 +47,12 @@
 - Configuração reutilizável em `src/game/stages/campaignStageConfig.ts` (slots 3–6 sem cena). Balanceamento dos heróis inalterado.
 - **Assets essenciais ausentes (substitutos oficiais, sem redesenho):** `enemy_NullPointer_hound_sheet.png` e uma folha nomeada de Vírus de Memória. Usados `enemy_digital_serpent_sheet.png` e `enemy_digital_specter_sheet.png`. Ver `artifacts/R05-STAGE02-PLAYABLE/MISSING_ASSETS.json`.
 
+## R05-STAGE02-C1-NPC-GAMEPLAY — João, Luciano e blindado *(Entregue; validação do PO pendente)*
+- A despedida do João não segura câmera nem a onda seguinte. Mecânica, combate e narrativa seguem relógios separados nas Fases 1 e 2.
+- Luciano continua no Rádio RDM e ganha uma emergência provisória (HP ≤ 25%, 3 inimigos, 3 s, uma vez, fora de chefão).
+- O blindado da PLAC usa a faixa da rua (`laneY` 656). A Fase 2 não tem percurso veicular.
+- Folhas oficiais do Null Pointer, do Vírus de Memória e do parallax complementar continuam pendentes. A integração é troca de arquivo ou nova camada, sem reconstruir o mapa.
+
 ## R04.05 *(proposta)* — HUD mobile redesenhado e Opções paginadas
 - HUD completo para telas pequenas; paginação das Opções (alvos < 44 px hoje em celular); possível redução do painel do Character Select para alvos 48–64 px.
 

@@ -517,6 +517,7 @@ export class Stage02Scene extends Phaser.Scene {
     }
 
     if (this.progressionState === 'ZONE2_COMBAT' && this.triggeredEvents.has('joao') && alive === 0 && this.npcSupport.joaoMechanicsDone) {
+      this.npcSupport.markGameplayClear('joao');
       this.progressionState = 'ZONE2_CLEARED';
       this.mapSystem.setGateOpen('gate_zone2_door', true);
       this.setArenaBounds(40, this.mapSystem.mapData.dimensions.authoredWorldWidth);
@@ -772,7 +773,11 @@ export class Stage02Scene extends Phaser.Scene {
         gameOverOpen: this.gameOverOpen,
         pauseOpen: this.pauseOpen,
         joao: this.npcSupport.getState('joao'),
-        joaoMechanicsDone: this.npcSupport.joaoMechanicsDone
+        joaoMechanicsDone: this.npcSupport.joaoMechanicsDone,
+        joaoGameplayClear: this.npcSupport.joaoGameplayClear,
+        joaoStateAtGameplayRelease: this.npcSupport.joaoStateAtGameplayRelease,
+        placSupportUsed: this.npcSupport.placSupportUsed,
+        van: this.npcSupport.getVanTelemetry()
       }),
       getTouchPad: () => ({
         ...this.virtualPad.getGeometry(),
@@ -781,7 +786,11 @@ export class Stage02Scene extends Phaser.Scene {
       }),
       setSettingForTest: (key: string, value: unknown) => {
         (settingsStore.set as (k: string, v: unknown) => void)(key, value);
-      }
+      },
+      previewEmergency: (
+        input: Parameters<NpcSupportSystem['previewEmergency']>[0],
+        persistMs = 0
+      ) => this.npcSupport.previewEmergency(input, persistMs)
     };
   }
 
@@ -819,6 +828,24 @@ export class Stage02Scene extends Phaser.Scene {
     this.processCombat(dt);
     this.updateProgression();
     this.updateCamera(false);
+    const emergency = this.npcSupport.updateEmergency(Math.min(deltaMs, 100), {
+      hp: this.hero.hp,
+      maxHp: this.hero.maxHp,
+      heroX: this.hero.groundX,
+      heroY: this.hero.groundY,
+      enemies: this.enemies,
+      bossActive: Boolean(this.boss && !this.boss.isDefeated),
+      mapSystem: this.mapSystem,
+      scrollX: this.cameras.main.scrollX,
+      viewportW: GAME_RESOLUTION.WIDTH
+    });
+    if (emergency) {
+      this.showEventBanner(
+        '🚓 LUCIANO — SUPORTE EMERGENCIAL',
+        'HP crítico e vários bugs em volta. Uma intervenção provisória nesta fase, fora de chefão.',
+        2400
+      );
+    }
     this.npcSupport.update(Math.min(deltaMs, 100));
 
     const showGo =

@@ -645,6 +645,17 @@
         "description": "Faixa contínua 2.5D (Calçada superior y=474..516, Pista/Pátio y=516..690)"
       }
     ],
+    "vehiclePaths": [
+      {
+        "id": "plac_street_lane",
+        "label": "Faixa de veículos da rua comercial e do pátio. Não é a calçada.",
+        "laneY": 656,
+        "minX": 40,
+        "maxX": 6680,
+        "halfHeight": 22,
+        "sidewalkY": 498
+      }
+    ],
     "staticColliders": [
       {
         "id": "col_guardhouse_base",

@@ -6,6 +6,13 @@ import { ProjectileConfig } from '../entities/ProjectileEntity';
 import { EnemyEntity } from '../entities/EnemyEntity';
 import { NPC_DWELL } from '../config/dialogueTimingConfig';
 import {
+  LUCIANO_EMERGENCY_SUPPORT,
+  LucianoEmergencyClock,
+  LucianoEmergencyInput,
+  tickLucianoEmergency
+} from '../config/lucianoSupportConfig';
+import { StageMapSystem, VehicleSweep } from './StageMapSystem';
+import {
   NpcCueApi,
   NpcEventContext,
   NpcEventController,
@@ -92,6 +99,14 @@ export class NpcSupportSystem {
   public joaoMechanicsDone = false;
   public renataRewardDelivered = false;
   public rdmStrikeStarted = false;
+  /** Uma intervenção do Luciano por fase (rádio ou emergência). Não zera quando ele sai de cena. */
+  public placSupportUsed = false;
+  /** Combate/mecânica do João encerrados. A despedida não segura a fase. */
+  public joaoGameplayClear = false;
+  /** Estado do João no instante em que a gameplay foi liberada (pode não ser COMPLETED). */
+  public joaoStateAtGameplayRelease: string | null = null;
+
+  private readonly emergencyClock: LucianoEmergencyClock = { persistMs: 0 };
 
   private van: {
     sprite: Phaser.GameObjects.Sprite;
@@ -100,9 +115,11 @@ export class NpcSupportSystem {
     startX: number;
     endX: number;
     laneY: number;
+    reachX: number;
+    reachY: number;
     hit: Set<string>;
     enemies: readonly EnemyEntity[];
-    mapSystem?: import('./StageMapSystem').StageMapSystem;
+    mapSystem?: StageMapSystem;
   } | null = null;
 
   constructor(scene: Phaser.Scene, getContext: NpcSceneContextProvider) {
@@ -214,7 +231,7 @@ export class NpcSupportSystem {
           }
         }
       ],
-      exitEarlyWhen: () => this.joaoMechanicsDone && (opts.shouldExitEarly?.() ?? false),
+      exitEarlyWhen: () => this.joaoGameplayClear,
       onCompleted: () => {
         this.joaoActive = false;
         this.controllers.delete('joao');
@@ -293,18 +310,105 @@ export class NpcSupportSystem {
   // Luciano — Autorização RDM -> Rádio RDM -> Carro Blindado da PLAC -> despedida
   // -----------------------------------------------------------------------------------------------
 
+  /**
+   * O combate e as mecânicas deste NPC já bastam para a fase seguir.
+   * A despedida continua, sem segurar câmera nem a próxima onda.
+   */
+  public markGameplayClear(id: 'joao' | 'renata' | 'luciano'): void {
+    if (id === 'joao' && !this.joaoGameplayClear) {
+      this.joaoGameplayClear = true;
+      this.joaoStateAtGameplayRelease = this.getState('joao');
+    }
+    this.controllers.get(id)?.releaseGameplayHold();
+  }
+
+  public lastVan: {
+    laneY: number;
+    startX: number;
+    endX: number;
+    sidewalkY: number;
+    spawned: boolean;
+  } | null = null;
+
+  public getVanTelemetry(): { active: boolean; x: number; laneY: number; reachY: number } | null {
+    if (!this.van) return null;
+    return {
+      active: true,
+      x: Math.round(this.van.sprite.x),
+      laneY: this.van.laneY,
+      reachY: this.van.reachY
+    };
+  }
+
+  public previewEmergency(input: LucianoEmergencyInput, persistMs = 0): { trigger: boolean; persistMs: number } {
+    const clock: LucianoEmergencyClock = { persistMs };
+    const result = tickLucianoEmergency(clock, input);
+    return { trigger: result.trigger, persistMs: clock.persistMs };
+  }
+
+  /**
+   * Emergência provisória. Não age sem faixa de veículos, durante chefão,
+   * nem se o rádio (ou outra emergência) já consumiu a intervenção da fase.
+   */
+  public updateEmergency(dtMs: number, ctx: {
+    hp: number;
+    maxHp: number;
+    heroX: number;
+    heroY: number;
+    enemies: readonly EnemyEntity[];
+    bossActive: boolean;
+    mapSystem: StageMapSystem;
+    scrollX: number;
+    viewportW: number;
+  }): boolean {
+    const range = LUCIANO_EMERGENCY_SUPPORT.threatRangePx;
+    const threateningEnemies = ctx.enemies.filter(
+      (enemy) => !enemy.isDead && Math.hypot(enemy.groundX - ctx.heroX, enemy.groundY - ctx.heroY) <= range
+    ).length;
+    const sweep = ctx.mapSystem.resolveVehicleSweep(ctx.scrollX, ctx.viewportW);
+    const { trigger } = tickLucianoEmergency(this.emergencyClock, {
+      hp: ctx.hp,
+      maxHp: ctx.maxHp,
+      threateningEnemies,
+      bossActive: ctx.bossActive,
+      supportAlreadyUsed: this.placSupportUsed,
+      vehiclePathAvailable: sweep !== null,
+      dtMs
+    });
+    if (!trigger) return false;
+    const heroOnLeft = ctx.heroX < ctx.scrollX + ctx.viewportW / 2;
+    return this.triggerLucianoRdmArmoredStrike({
+      designStandX: heroOnLeft ? ctx.scrollX + ctx.viewportW - 300 : ctx.scrollX + 330,
+      activeEnemies: ctx.enemies,
+      mapSystem: ctx.mapSystem,
+      sweep
+    });
+  }
+
   public triggerLucianoRdmArmoredStrike(opts: {
-    laneGroundY: number;
     designStandX: number;
     activeEnemies: readonly EnemyEntity[];
-    mapSystem?: import('./StageMapSystem').StageMapSystem;
+    mapSystem: StageMapSystem;
+    sweep?: VehicleSweep | null;
     shouldExitEarly?: () => boolean;
     onCompleted?: () => void;
-  }): void {
-    if (this.rdmStrikeActive) return;
+  }): boolean {
+    if (this.placSupportUsed || this.rdmStrikeActive) return false;
+    const sweep = opts.sweep ?? opts.mapSystem.resolveVehicleSweep(this.getContext().scrollX, this.getContext().viewportW);
+    if (!sweep) return false;
+    this.placSupportUsed = true;
     this.rdmStrikeActive = true;
+    this.emergencyClock.persistMs = 0;
+    this.lastVan = {
+      laneY: sweep.laneY,
+      startX: sweep.startX,
+      endX: sweep.endX,
+      sidewalkY: sweep.sidewalkY,
+      spawned: false
+    };
 
     const lines: NpcLine[] = [...NPC_LINES.luciano, ...(ENABLE_PO_SUGGESTED_LINES ? PO_SUGGESTED_LINES.luciano : [])];
+    const savedSweep = sweep;
 
     const spec: NpcEventSpec = {
       id: 'luciano',
@@ -316,7 +420,7 @@ export class NpcSupportSystem {
       headHeightPx: 166,
       accentColor: 0x38bdf8,
       designStandX: opts.designStandX,
-      groundY: opts.laneGroundY,
+      groundY: sweep.sidewalkY,
       entrySide: 'auto',
       entryAnim: 'run',
       walkSpeedPxPerSec: 280,
@@ -329,49 +433,56 @@ export class NpcSupportSystem {
       lines,
       cues: [
         {
-          // Rádio RDM: Luciano comanda a chamada pelo rádio e o Blindado da PLAC entra (uma única vez).
           id: 'luciano_radio_command',
           atMs: 600,
           anim: 'radio',
-          run: (api) => {
+          run: () => {
             if (this.rdmStrikeStarted) return;
             this.rdmStrikeStarted = true;
-            this.startArmoredVan(api.scrollX, opts.laneGroundY, opts.activeEnemies, opts.mapSystem);
+            this.startArmoredVan(savedSweep, opts.activeEnemies, opts.mapSystem);
           }
         }
       ],
       exitEarlyWhen: opts.shouldExitEarly,
       onCompleted: () => {
         this.rdmStrikeActive = false;
-        this.rdmStrikeStarted = false;
         this.controllers.delete('luciano');
         opts.onCompleted?.();
       }
     };
     this.controllers.set('luciano', new NpcEventController(this.scene, spec, this.contextWithOthers('luciano'), this.logSink));
+    return true;
   }
 
   private startArmoredVan(
-    cameraScrollX: number,
-    laneGroundY: number,
+    sweep: VehicleSweep,
     activeEnemies: readonly EnemyEntity[],
-    mapSystem?: import('./StageMapSystem').StageMapSystem
+    mapSystem: StageMapSystem
   ): void {
-    const depth = DepthSystem.computeDepthFromGroundY(laneGroundY, 16);
-    const startX = cameraScrollX - 240;
+    const depth = DepthSystem.computeDepthFromGroundY(sweep.laneY, 16);
+    const distance = Math.max(240, sweep.endX - sweep.startX);
     const sprite = this.scene.add
-      .sprite(startX, laneGroundY + 14, 'vehicle_plac_armored_atlas', 'plac_van_drive_01')
+      .sprite(sweep.startX, sweep.laneY, 'vehicle_plac_armored_atlas', 'plac_van_drive_01')
       .setOrigin(0.5, 1.0)
       .setScale(WORLD_OBJECT_SCALES.plac_armored_van.renderScale)
       .setDepth(depth + 1);
     if (this.scene.anims.exists('vehicle:plac_drive')) sprite.play('vehicle:plac_drive');
+    this.lastVan = {
+      laneY: sweep.laneY,
+      startX: sweep.startX,
+      endX: sweep.endX,
+      sidewalkY: sweep.sidewalkY,
+      spawned: true
+    };
     this.van = {
       sprite,
       elapsedMs: 0,
-      durationMs: 1450,
-      startX,
-      endX: cameraScrollX + 1540,
-      laneY: laneGroundY,
+      durationMs: Math.round((distance / 1200) * 1000),
+      startX: sweep.startX,
+      endX: sweep.endX,
+      laneY: sweep.laneY,
+      reachX: sweep.reachX,
+      reachY: sweep.reachY,
       hit: new Set<string>(),
       enemies: activeEnemies,
       mapSystem
@@ -394,9 +505,11 @@ export class NpcSupportSystem {
       const t = Math.min(1, v.elapsedMs / v.durationMs);
       const eased = 1 - Math.cos((t * Math.PI) / 2); // Sine.easeIn
       v.sprite.x = v.startX + (v.endX - v.startX) * eased;
+      v.sprite.y = v.laneY;
+      v.sprite.setDepth(DepthSystem.computeDepthFromGroundY(v.laneY, 16) + 1);
       for (const enemy of v.enemies) {
         if (enemy.isDead || v.hit.has(enemy.id)) continue;
-        if (Math.abs(enemy.groundX - v.sprite.x) <= 135 && Math.abs(enemy.groundY - v.laneY) <= 105) {
+        if (Math.abs(enemy.groundX - v.sprite.x) <= v.reachX && Math.abs(enemy.groundY - v.laneY) <= v.reachY) {
           v.hit.add(enemy.id);
           enemy.applyDamage(120, 95, true, v.mapSystem);
         }

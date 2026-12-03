@@ -32,6 +32,8 @@
   - **Folhas ausentes:** cão Null Pointer catalogado e folha nomeada de Vírus de Memória. Substitutos oficiais: serpente digital e espectro digital, sem redesenho (`MISSING_ASSETS.json`).
   - Fase 3 não existe nesta rodada. Balanceamento dos heróis não foi alterado.
 
+- **Rodada `R05-STAGE02-C1-NPC-GAMEPLAY`:** João não segura a progressão pela despedida; Luciano tem emergência provisória; o blindado usa a faixa da rua. Evidências em `artifacts/R05-STAGE02-C1-NPC-GAMEPLAY/`. Sem Fase 3 e sem mudança de atributo de herói.
+
 ---
 
 ## 2. Como Executar e Validar

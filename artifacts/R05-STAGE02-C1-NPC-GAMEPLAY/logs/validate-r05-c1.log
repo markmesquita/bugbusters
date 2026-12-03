@@ -1,0 +1,10 @@
+OK pol-persist Emergência espera os 3 segundos — {"trigger":false,"persistMs":1000}
+OK pol-fire Emergência dispara ao completar 3 s — {"trigger":true,"persistMs":3000}
+OK pol-boss Emergência não entra em chefão — {"trigger":false,"persistMs":0}
+OK pol-once Emergência não duplica suporte já usado — {"trigger":false,"persistMs":0}
+OK pol-path Sem faixa de veículos não há intervenção — {"trigger":false,"persistMs":0}
+OK pol-count Menos de 3 inimigos não arma a emergência — {"trigger":false,"persistMs":0}
+OK pol-hp HP acima de 25% não arma a emergência — {"trigger":false,"persistMs":0}
+OK joao-s2 Fase 2 libera o corredor sem esperar a despedida do João — estadoNaLiberacao=ACTIVE fase=ZONE2_CLEARED
+OK joao-s1 Fase 1 chama a Renata sem o João em COMPLETED — estadoNaLiberacao=ACTIVE fase=ZONE2_RENATA_SUPPORT
+OK van-lane Blindado usa a faixa da rua, não a altura do herói — faixa=656 calçadaNpc=498 spawned=true heroiY=511 suporte=true luciano=PRESENTING

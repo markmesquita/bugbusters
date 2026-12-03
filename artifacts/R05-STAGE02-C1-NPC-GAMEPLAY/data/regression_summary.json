@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-12-03T18:56:00.000Z",
+  "note": "O autoplay da Fase 2 não repete sozinho. O Carlos morreu no Golem nas duas primeiras partidas e venceu na terceira, dentro do mesmo teto de 3 tentativas da regressão da Fase 1. Atributos dos heróis não foram alterados.",
+  "c1": { "pass": "10/10", "file": "data/r05_c1_results.json" },
+  "stage01_s8": {
+    "pass": true,
+    "heroes": [
+      { "id": "roberio", "attempt": 1, "victory": true, "hp": 95, "score": 11399 },
+      { "id": "carlos", "attempt": 3, "victory": true, "hp": 28, "score": 11929, "earlierDeaths": 2 },
+      { "id": "mark", "attempt": 1, "victory": true, "hp": 80, "score": 12463 }
+    ]
+  },
+  "stage02": {
+    "heroes": [
+      { "id": "roberio", "attempt": 1, "victory": true, "hp": 64, "score": 10039, "seconds": 45.2 },
+      {
+        "id": "carlos",
+        "attempt": 3,
+        "victory": true,
+        "hp": 20,
+        "score": 10608,
+        "seconds": 49,
+        "earlierDeathsOnGolem": 2
+      },
+      { "id": "mark", "attempt": 1, "victory": true, "hp": 21, "score": 10403, "seconds": 48.1 }
+    ]
+  },
+  "build": "dist/assets/index-lt1xlThy.js",
+  "typecheck": "exit 0"
+}

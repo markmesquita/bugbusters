@@ -1,0 +1,65 @@
+{
+  "pass": true,
+  "results": [
+    {
+      "id": "pol-persist",
+      "name": "Emergência espera os 3 segundos",
+      "pass": true,
+      "detail": "{\"trigger\":false,\"persistMs\":1000}"
+    },
+    {
+      "id": "pol-fire",
+      "name": "Emergência dispara ao completar 3 s",
+      "pass": true,
+      "detail": "{\"trigger\":true,\"persistMs\":3000}"
+    },
+    {
+      "id": "pol-boss",
+      "name": "Emergência não entra em chefão",
+      "pass": true,
+      "detail": "{\"trigger\":false,\"persistMs\":0}"
+    },
+    {
+      "id": "pol-once",
+      "name": "Emergência não duplica suporte já usado",
+      "pass": true,
+      "detail": "{\"trigger\":false,\"persistMs\":0}"
+    },
+    {
+      "id": "pol-path",
+      "name": "Sem faixa de veículos não há intervenção",
+      "pass": true,
+      "detail": "{\"trigger\":false,\"persistMs\":0}"
+    },
+    {
+      "id": "pol-count",
+      "name": "Menos de 3 inimigos não arma a emergência",
+      "pass": true,
+      "detail": "{\"trigger\":false,\"persistMs\":0}"
+    },
+    {
+      "id": "pol-hp",
+      "name": "HP acima de 25% não arma a emergência",
+      "pass": true,
+      "detail": "{\"trigger\":false,\"persistMs\":0}"
+    },
+    {
+      "id": "joao-s2",
+      "name": "Fase 2 libera o corredor sem esperar a despedida do João",
+      "pass": true,
+      "detail": "estadoNaLiberacao=ACTIVE fase=ZONE2_CLEARED"
+    },
+    {
+      "id": "joao-s1",
+      "name": "Fase 1 chama a Renata sem o João em COMPLETED",
+      "pass": true,
+      "detail": "estadoNaLiberacao=ACTIVE fase=ZONE2_RENATA_SUPPORT"
+    },
+    {
+      "id": "van-lane",
+      "name": "Blindado usa a faixa da rua, não a altura do herói",
+      "pass": true,
+      "detail": "faixa=656 calçadaNpc=498 spawned=true heroiY=511 suporte=true luciano=PRESENTING"
+    }
+  ]
+}

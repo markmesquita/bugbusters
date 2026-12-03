@@ -135,3 +135,15 @@
 - **Decisão:** Teclado e notebook PLAC entram como estoque de `THROWN_GEAR` no próximo golpe. Não mudam HP, dano base nem velocidade dos heróis. O Golem permanece na ordem de grandeza do Capitão Timeout (`340 HP`).
 - **Consequência:** Playtests da Fase 2 não ficam mais fáceis por buff de personagem.
 
+## ADR-033: Progressão não espera a despedida do NPC (`R05-C1`)
+- **Decisão:** Conclusão narrativa, conclusão das mecânicas, conclusão do combate e liberação de câmera são sinais separados. `markGameplayClear` libera a fase quando a mecânica do João e a onda dele acabaram. `getState('joao') === 'COMPLETED'` não é mais condição de progressão. A Renata só nasce com essa onda já limpa (sem o atalho `hx >= 3380`).
+- **Consequência:** O NPC ainda fala, solta balões e pode se despedir. Quando a mecânica e a onda dele terminam, a despedida começa sem os 25 s de permanência e sem os 5 s finais, mesmo que o jogador ainda esteja por perto. Andar para além do sprite durante o combate não encerra o evento. Cues ainda não disparados não são cancelados.
+
+## ADR-034: Luciano emergencial provisório (`R05-C1`)
+- **Decisão:** O Rádio RDM continua manual. Além dele, uma intervenção por fase pode ocorrer se o HP ficar em 25% ou menos, com pelo menos 3 inimigos a até 320 px, por 3 segundos seguidos. Não ocorre em chefão, nem duas vezes, nem sem faixa de veículos no mapa. Números em `lucianoSupportConfig.ts`, marcados como provisórios para o PO. Não mudam atributos de herói.
+- **Consequência:** Sem percurso compatível, o Luciano não aparece. A Fase 2 não tem faixa e portanto não tem blindado.
+
+## ADR-035: Percurso veicular explícito (`R05-C1`)
+- **Decisão:** O blindado não usa `hero.groundY`. A Fase 1 declara `vehiclePaths` com rodas em `laneY` 656 (rua) e o Luciano a pé em `sidewalkY` 498. Obstáculos altos e portões fechados cortam o trecho. O alcance do atropelamento acompanha essa faixa.
+- **Consequência:** Fases sem `vehiclePaths` não recebem suporte veicular.
+

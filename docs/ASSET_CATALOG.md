@@ -73,6 +73,8 @@ Processados por `scripts/process-assets-r05-stage02.py` a partir de `assets/orig
 | Golem do Escopo | `boss_golem_escopo_atlas` | `art-r03/boss_02_golem_escopo_sheet.png` | Folha oficial do chefão. |
 | Cenário modular | `stage02_arch_atlas`, `stage02_props_atlas`, pisos e teto | `art-r05-stage02/` | Panorama é só referência. Textos corrigidos na arte processada. |
 
+Ainda sem arte oficial, e sem substituto novo: folha do Null Pointer, folha do Vírus de Memória e camadas extras de parallax. O mapa da Fase 2 lista esses slots em `pendingArt`. Quando os arquivos chegarem, troca-se o atlas no lugar ou acrescenta-se uma entrada em `layers.parallax`. O miolo do mapa não é regerado.
+
 ---
 
 ## 3. Assets de UI da Rodada `R04.03-V3-ARCADE-EXPERIENCE` (`public/assets/ui/`)

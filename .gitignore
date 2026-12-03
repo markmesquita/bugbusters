@@ -35,3 +35,6 @@ __pycache__/
 artifacts/R05-STAGE02-PLAYABLE/screenshots/
 artifacts/R05-STAGE02-PLAYABLE/previews/
 artifacts/R05-STAGE02-PLAYABLE/videos/
+artifacts/R05-STAGE02-C1-NPC-GAMEPLAY/screenshots/
+artifacts/R05-STAGE02-C1-NPC-GAMEPLAY/videos/
+artifacts/R05-STAGE02-C1-NPC-GAMEPLAY/*.mp4

@@ -428,8 +428,13 @@ export class Stage01Scene extends Phaser.Scene {
           renataActive: this.npcSupport.renataActive,
           renataRewardDelivered: this.npcSupport.renataRewardDelivered,
           rdmStrikeActive: this.npcSupport.rdmStrikeActive,
-          rdmStrikeStarted: this.npcSupport.rdmStrikeStarted
+          rdmStrikeStarted: this.npcSupport.rdmStrikeStarted,
+          placSupportUsed: this.npcSupport.placSupportUsed,
+          joaoGameplayClear: this.npcSupport.joaoGameplayClear,
+          joaoStateAtGameplayRelease: this.npcSupport.joaoStateAtGameplayRelease
         },
+        van: this.npcSupport.getVanTelemetry(),
+        lastVan: this.npcSupport.lastVan,
         npcLifecycle: {
           joao: this.npcSupport.getState('joao'),
           renata: this.npcSupport.getState('renata'),
@@ -592,7 +597,11 @@ export class Stage01Scene extends Phaser.Scene {
           this.update(this.time.now, 16.67);
         }
       },
-      restartStage: () => this.restartStageCleanly()
+      restartStage: () => this.restartStageCleanly(),
+      previewEmergency: (
+        input: Parameters<NpcSupportSystem['previewEmergency']>[0],
+        persistMs = 0
+      ) => this.npcSupport.previewEmergency(input, persistMs)
     };
   }
 
@@ -958,21 +967,22 @@ export class Stage01Scene extends Phaser.Scene {
     }
   }
 
-  private triggerLucianoRdmSupport(): void {
-    this.showEventBanner(
-      '🚓 RDM AUTORIZADA! LUCIANO (PO) EM CAMPO!',
-      'O Carro Blindado da PLAC está varrendo a pista e atropelando os bugs!',
-      3400
-    );
+  private triggerLucianoRdmSupport(): boolean {
     const scroll = this.cameras.main.scrollX;
-    // Luciano fica no lado oposto ao herói, dentro da janela visível, sem cobrir o herói.
     const heroOnLeftHalf = this.hero.groundX < scroll + GAME_RESOLUTION.WIDTH / 2;
-    this.npcSupport.triggerLucianoRdmArmoredStrike({
-      laneGroundY: this.hero.groundY,
+    const started = this.npcSupport.triggerLucianoRdmArmoredStrike({
       designStandX: heroOnLeftHalf ? scroll + GAME_RESOLUTION.WIDTH - 300 : scroll + 330,
       activeEnemies: this.enemies,
       mapSystem: this.mapSystem
     });
+    if (started) {
+      this.showEventBanner(
+        '🚓 RDM AUTORIZADA! LUCIANO (PO) EM CAMPO!',
+        'O blindado segue a faixa da rua, sem usar a calçada nem a posição do herói.',
+        3400
+      );
+    }
+    return started;
   }
 
   // ---------------------------------------------------------------------------
@@ -1115,9 +1125,9 @@ export class Stage01Scene extends Phaser.Scene {
       !this.triggeredEvents.has('z2_renata_support') &&
       // R03-C4: espera a mecânica do João concluir e o João sair de cena (sem sobrepor NPCs)
       this.npcSupport.joaoMechanicsDone &&
-      this.npcSupport.getState('joao') === 'COMPLETED' &&
-      (aliveEnemies === 0 || hx >= 3380)
+      aliveEnemies === 0
     ) {
+      this.npcSupport.markGameplayClear('joao');
       this.triggeredEvents.add('z2_renata_support');
       this.advanceProgressionTo('ZONE2_RENATA_SUPPORT');
       this.setArenaBounds(2580, 4450);
@@ -1414,7 +1424,14 @@ export class Stage01Scene extends Phaser.Scene {
       }
       case 'RADIO_RDM': {
         this.score += 400;
-        this.triggerLucianoRdmSupport();
+        const started = this.triggerLucianoRdmSupport();
+        if (!started) {
+          this.showEventBanner(
+            '📻 RÁDIO RDM',
+            'Luciano já atuou nesta fase. Não há segundo blindado nem segunda recompensa de suporte.',
+            2400
+          );
+        }
         break;
       }
     }
@@ -2026,6 +2043,24 @@ export class Stage01Scene extends Phaser.Scene {
 
     // 6. Atualiza câmera horizontal, NPCs de evento (relógio próprio, congela na pausa) e HUD
     this.updateHorizontalCamera(false);
+    const emergency = this.npcSupport.updateEmergency(Math.min(deltaMs, 100), {
+      hp: this.hero.hp,
+      maxHp: this.hero.maxHp,
+      heroX: this.hero.groundX,
+      heroY: this.hero.groundY,
+      enemies: this.enemies,
+      bossActive: Boolean(this.boss && !this.boss.isDefeated),
+      mapSystem: this.mapSystem,
+      scrollX: this.cameras.main.scrollX,
+      viewportW: GAME_RESOLUTION.WIDTH
+    });
+    if (emergency) {
+      this.showEventBanner(
+        '🚓 LUCIANO — SUPORTE EMERGENCIAL',
+        'HP crítico e vários bugs em volta. Uma intervenção provisória nesta fase, fora de chefão.',
+        3200
+      );
+    }
     this.npcSupport.update(Math.min(deltaMs, 100));
     this.trackHeroVisibility();
 

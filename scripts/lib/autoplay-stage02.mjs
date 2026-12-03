@@ -37,7 +37,7 @@ function desiredLaneY(hx) {
   return y;
 }
 
-export async function autoplayStage02(cdp, { maxPlayMs = 280_000, onTick } = {}) {
+export async function autoplayStage02(cdp, { maxPlayMs = 280_000, onTick, stopWhen } = {}) {
   const startWallMs = Date.now();
   const m = {
     selectedHero: null,
@@ -100,6 +100,10 @@ export async function autoplayStage02(cdp, { maxPlayMs = 280_000, onTick } = {})
     }
     if (st.gameOverOpen) {
       m.gameOver = true;
+      await cdp.releaseAll();
+      break;
+    }
+    if (stopWhen && stopWhen(st, Date.now() - startWallMs)) {
       await cdp.releaseAll();
       break;
     }

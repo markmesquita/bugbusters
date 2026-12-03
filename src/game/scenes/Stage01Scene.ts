@@ -449,6 +449,7 @@ export class Stage01Scene extends Phaser.Scene {
         debugEnabled: this.debugOverlayEnabled,
         scaleBoardOpen: this.scaleBoardOpen,
         pauseOpen: this.pauseOpen,
+        modalButtons: this.modalButtonRects,
         victoryOpen: this.victoryOpen,
         gameOverOpen: this.gameOverOpen
       }),
@@ -591,6 +592,7 @@ export class Stage01Scene extends Phaser.Scene {
   }
 
   private hudCompact = false;
+  private modalButtonRects: Array<{ label: string; x: number; y: number; w: number; h: number }> = [];
 
   /** Ciclo de vida mobile: pausa automática (retrato/ocultar/perda de foco em toque), soltar entradas, HUD compacto. */
   private setupMobileLifecycle(): void {
@@ -810,43 +812,65 @@ export class Stage01Scene extends Phaser.Scene {
 
     this.overlayContainer.removeAll(true);
     this.overlayContainer.setVisible(true);
+    this.modalButtonRects = [];
+
+    // R03-C4: layout de toque (alvos >= 44-48 px CSS efetivos e fontes legíveis) quando o dispositivo é de toque
+    // ou o canvas está reduzido; desktop mantém o layout original (card 740x440, botões 440x36).
+    const scale = this.scale.displaySize.width / W;
+    const touchLayout = isTouchPrimaryDevice() || scale < 0.9;
+    const cardW = touchLayout ? 1160 : 740;
+    const cardH = touchLayout ? 700 : 440;
+    const cardTop = H / 2 - cardH / 2;
+    const bh = touchLayout ? Math.min(84, Math.max(52, Math.ceil(48 / Math.max(scale, 0.01)))) : 36;
+    const pitch = touchLayout ? bh + 10 : 46;
+    const bw = touchLayout ? 800 : 440;
+    const titleSize = touchLayout ? 34 : 24;
+    const bodySize = touchLayout ? 22 : 14;
+    const btnSize = touchLayout ? 24 : 14;
+    const titleY = touchLayout ? cardTop + 44 : H / 2 - 165;
+    const bodyY = touchLayout ? cardTop + 150 : H / 2 - 75;
+    const btnY0 = touchLayout ? cardTop + 250 + bh / 2 : H / 2 + 40;
 
     const backdrop = this.add.rectangle(W / 2, H / 2, W, H, 0x090d16, 0.85).setInteractive();
     const card = this.add
-      .rectangle(W / 2, H / 2, 740, 440, 0x0f172a, 0.97)
+      .rectangle(W / 2, H / 2, cardW, cardH, 0x0f172a, 0.97)
       .setStrokeStyle(3, 0xfacc15, 1);
 
     const titleTxt = this.add
-      .text(W / 2, H / 2 - 165, header, {
+      .text(W / 2, titleY, header, {
         fontFamily: 'monospace',
-        fontSize: '24px',
+        fontSize: `${titleSize}px`,
         color: headerColor,
         fontStyle: 'bold'
       })
       .setOrigin(0.5);
 
     const bodyTxt = this.add
-      .text(W / 2, H / 2 - 75, lines.join('\n'), {
+      .text(W / 2, bodyY, lines.join('\n'), {
         fontFamily: 'monospace',
-        fontSize: '14px',
+        fontSize: `${bodySize}px`,
         color: '#f8fafc',
         align: 'center',
-        lineSpacing: 8
+        lineSpacing: touchLayout ? 10 : 8,
+        wordWrap: touchLayout ? { width: cardW - 80 } : undefined
       })
       .setOrigin(0.5);
 
+    // Causa raiz (R03-C4): filhos de container não herdam scrollFactor no HIT-TEST; com a câmera rolada (hero longe do X=0)
+    // a área clicável/tocável ficava deslocada por scrollX. Todos os filhos do modal precisam de scrollFactor 0.
+    [backdrop, card, titleTxt, bodyTxt].forEach((o) => o.setScrollFactor(0));
     this.overlayContainer.add([backdrop, card, titleTxt, bodyTxt]);
 
     buttons.forEach((btn, idx) => {
-      const by = H / 2 + 40 + idx * 46;
+      const by = btnY0 + idx * pitch;
       const bRect = this.add
-        .rectangle(W / 2, by, 440, 36, btn.color, 0.94)
+        .rectangle(W / 2, by, bw, bh, btn.color, 0.94)
         .setStrokeStyle(1.5, 0xf8fafc, 0.85)
         .setInteractive({ useHandCursor: true });
       const bTxt = this.add
         .text(W / 2, by, btn.label, {
           fontFamily: 'monospace',
-          fontSize: '14px',
+          fontSize: `${btnSize}px`,
           color: '#ffffff',
           fontStyle: 'bold'
         })
@@ -855,7 +879,10 @@ export class Stage01Scene extends Phaser.Scene {
       bRect.on('pointerover', () => bRect.setStrokeStyle(2.5, 0xfacc15, 1));
       bRect.on('pointerout', () => bRect.setStrokeStyle(1.5, 0xf8fafc, 0.85));
       bRect.on('pointerdown', btn.action);
+      this.modalButtonRects.push({ label: btn.label, x: W / 2, y: by, w: bw, h: bh });
 
+      bRect.setScrollFactor(0);
+      bTxt.setScrollFactor(0);
       this.overlayContainer.add([bRect, bTxt]);
     });
   }

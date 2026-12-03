@@ -120,10 +120,31 @@ export function isPortraitBlocked(): boolean {
 }
 
 /** Instala os listeners globais (idempotente). Chamar uma vez no bootstrap. */
+/**
+ * Causa raiz (R03-C4): no `orientationchange` o Phaser 3.90 chama `refresh()` com o `parentSize` ANTIGO e, ao final de
+ * `updateScale()`, atualiza o `parentSize` — consumindo a mudança: o `step()` seguinte não vê diferença e o canvas fica
+ * no tamanho da orientação anterior. Reforço: após resize/orientação, recalcula o pai e força `refresh()` quando o layout
+ * já assentou (rAF + atrasos curtos). Idempotente e barato.
+ */
+function scheduleScaleRefresh(game: Phaser.Game): void {
+  const run = (): void => {
+    if (!game.scale || !game.canvas) return;
+    game.scale.getParentBounds();
+    game.scale.refresh();
+  };
+  window.requestAnimationFrame(run);
+  for (const delay of [120, 400, 900]) window.setTimeout(run, delay);
+}
+
 export function installMobileEnvironment(game: Phaser.Game): void {
   if (installed) return;
   installed = true;
   refreshOrientation('resize');
+  window.addEventListener('resize', () => scheduleScaleRefresh(game));
+  window.addEventListener('orientationchange', () => scheduleScaleRefresh(game));
+  if (screen.orientation && typeof screen.orientation.addEventListener === 'function') {
+    screen.orientation.addEventListener('change', () => scheduleScaleRefresh(game));
+  }
 
   window.addEventListener('resize', () => refreshOrientation('resize'));
   window.addEventListener('orientationchange', () => {

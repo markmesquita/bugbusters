@@ -23,3 +23,10 @@ Thumbs.db
 .env
 .env.local
 .env.*.local
+
+# Python caches (R03-C4: higiene Git)
+__pycache__/
+*.py[cod]
+
+# Logs de evidência das rodadas devem ser versionados (typecheck/build)
+!artifacts/**/*.log

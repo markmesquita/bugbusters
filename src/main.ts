@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { phaserGameConfig } from './game/config/gameConfig';
+import { installMobileEnvironment } from './game/mobile/MobileEnvironment';
 
 declare global {
   interface Window {
@@ -9,5 +10,6 @@ declare global {
 
 const game = new Phaser.Game(phaserGameConfig);
 window.__BUGBUSTERS_GAME__ = game;
+installMobileEnvironment(game);
 
 export default game;

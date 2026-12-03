@@ -16,6 +16,11 @@ export class TouchInputSource implements InputSourceProvider {
     this.virtualCommands.clear();
   }
 
+  /** Comandos virtuais atualmente mantidos (telemetria/testes). */
+  public getHeldCommands(): GameCommand[] {
+    return [...this.virtualCommands];
+  }
+
   public poll() {
     const activeCommands = new Set<GameCommand>(this.virtualCommands);
     const moveX =

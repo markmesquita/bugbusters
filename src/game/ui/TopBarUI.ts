@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { GAME_RESOLUTION } from '../config/constants';
+import { isTouchPrimaryDevice } from '../mobile/MobileEnvironment';
 
 export interface TopBarOptions {
   title: string;
@@ -13,7 +14,22 @@ export interface TopBarOptions {
   onPauseOrExit: () => void;
   onToggleInspect?: () => void;
   onToggleTouch?: () => void;
+  /** R03-C4: HUD compacto para celulares em paisagem (agrupa/escala painéis; mesmas informações). */
+  compact?: boolean;
+  /** R03-C4: com controles de toque visíveis, o botão de pausa grande do overlay substitui os botões pequenos. */
+  touchControlsVisible?: boolean;
 }
+
+/** Fatores do HUD compacto (lógico 1280x720; mantém todas as informações do HUD). */
+export const COMPACT_HUD = {
+  leftScale: 1.32,
+  centerScale: 1.2,
+  centerLeft: 520,
+  bossCenterX: 1010,
+  bossY: 46,
+  goCenterX: 1120,
+  goY: 126
+} as const;
 
 export interface GameplayHudSnapshot {
   hp: number;
@@ -54,6 +70,8 @@ export class TopBarUI {
   private bossBarContainer?: Phaser.GameObjects.Container;
   private bossNameText?: Phaser.GameObjects.Text;
   private bossHpFill?: Phaser.GameObjects.Rectangle;
+  private compact = false;
+  private goBaseX = 1150;
 
   constructor(scene: Phaser.Scene, options: TopBarOptions) {
     this.container = scene.add.container(0, 0).setScrollFactor(0).setDepth(2000);
@@ -145,6 +163,10 @@ export class TopBarUI {
 
   private buildArcadeGameplayHud(scene: Phaser.Scene, options: TopBarOptions): void {
     const accent = options.accentColorHex ?? 0xfacc15;
+    this.compact = Boolean(options.compact);
+    const leftGroup = scene.add.container(0, 0);
+    const centerGroup = scene.add.container(0, 0);
+    this.container.add([leftGroup, centerGroup]);
 
     // 1. Painel esquerdo do Herói (Retrato + Nome + HP Real + Especial)
     const hudPanel = scene.add
@@ -155,14 +177,14 @@ export class TopBarUI {
       .rectangle(44, 38, 46, 46, 0x1e293b, 1)
       .setStrokeStyle(1.5, accent, 1);
 
-    this.container.add([hudPanel, portraitFrame]);
+    leftGroup.add([hudPanel, portraitFrame]);
 
     if (options.heroAtlasKey && scene.textures.exists(options.heroAtlasKey)) {
       const portraitSprite = scene.add
         .sprite(44, 62, options.heroAtlasKey, 'idle_01')
         .setOrigin(0.5, 1.0)
         .setScale(0.28);
-      this.container.add(portraitSprite);
+      leftGroup.add(portraitSprite);
     }
 
     const nameText = scene.add.text(
@@ -201,7 +223,7 @@ export class TopBarUI {
       fontStyle: 'bold'
     });
 
-    this.container.add([nameText, hpBarBg, this.hpBarFill, this.hpValueText, specialTag]);
+    leftGroup.add([nameText, hpBarBg, this.hpBarFill, this.hpValueText, specialTag]);
 
     // 2. Painel central de Pontuação, Combo e Cronômetro da Sprint
     const centerPanel = scene.add
@@ -229,10 +251,23 @@ export class TopBarUI {
       fontStyle: 'bold'
     });
 
-    this.container.add([centerPanel, this.scoreText, this.comboText, this.timerText]);
+    centerGroup.add([centerPanel, this.scoreText, this.comboText, this.timerText]);
+
+    if (this.compact) {
+      leftGroup.setScale(COMPACT_HUD.leftScale);
+      // painel central: borda esquerda em x=417 (576-315/2 ~ 417), topo em y=9
+      centerGroup.setScale(COMPACT_HUD.centerScale);
+      centerGroup.setPosition(
+        COMPACT_HUD.centerLeft - 417 * COMPACT_HUD.centerScale,
+        6 - 9 * COMPACT_HUD.centerScale
+      );
+    }
 
     // 3. Indicador dinâmico GO! ➔ (exibido quando a zona está liberada para avançar)
-    this.goBannerContainer = scene.add.container(1150, 92).setVisible(false);
+    this.goBaseX = this.compact ? COMPACT_HUD.goCenterX : 1150;
+    this.goBannerContainer = scene.add
+      .container(this.goBaseX, this.compact ? COMPACT_HUD.goY : 92)
+      .setVisible(false);
     const goBg = scene.add
       .rectangle(0, 0, 196, 48, 0x15803d, 0.94)
       .setStrokeStyle(2.5, 0xfacc15, 1);
@@ -256,14 +291,16 @@ export class TopBarUI {
 
     scene.tweens.add({
       targets: this.goBannerContainer,
-      x: 1162,
+      x: this.goBaseX + 12,
       yoyo: true,
       repeat: -1,
       duration: 380
     });
 
     // 4. Barra de Vida do Chefão (Capitão Timeout)
-    this.bossBarContainer = scene.add.container(895, 36).setVisible(false);
+    this.bossBarContainer = scene.add
+      .container(this.compact ? COMPACT_HUD.bossCenterX : 895, this.compact ? COMPACT_HUD.bossY : 36)
+      .setVisible(false);
     const bossBg = scene.add
       .rectangle(0, 0, 290, 52, 0x1e1b4b, 0.92)
       .setStrokeStyle(2, 0x22d3ee, 1);
@@ -285,6 +322,14 @@ export class TopBarUI {
     this.container.add(this.bossBarContainer);
 
     // 5. Botões discretos de Pausa / Sair e Touch / Tela Cheia no canto superior direito
+    // (com controles de toque, o botão II grande do overlay assume a pausa; Tela Cheia fica em Opções)
+    if (options.touchControlsVisible) {
+      // Desktop com controles virtuais ligados manualmente: mantém o atalho 📱 para desligá-los.
+      if (options.onToggleTouch && !isTouchPrimaryDevice()) {
+        this.createActionButton(scene, GAME_RESOLUTION.WIDTH - 108, 26, '📱', 0x1e293b, options.onToggleTouch);
+      }
+      return;
+    }
     let rightCursor = GAME_RESOLUTION.WIDTH - 14;
     const exitBtn = this.createActionButton(
       scene,

@@ -34,7 +34,9 @@ export const phaserGameConfig: Phaser.Types.Core.GameConfig = {
     keyboard: true,
     mouse: true,
     touch: true,
-    gamepad: true
+    gamepad: true,
+    // R03-C4: multitouch (mover + correr + atacar/pular/especial simultâneos). Padrão do Phaser = 1 ponteiro.
+    activePointers: 6
   },
   dom: {
     createContainer: true

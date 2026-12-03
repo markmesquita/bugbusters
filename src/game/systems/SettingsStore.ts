@@ -13,6 +13,17 @@ export interface UiSettingsSnapshot {
   /** `null` = seguir o sistema (prefers-reduced-motion). */
   reducedMotionOverride: boolean | null;
   playerName: string;
+  /** R03-C4 — Controles virtuais (mobile). `auto` = aparecem em dispositivos com toque primário. */
+  touchControlsMode: 'auto' | 'on' | 'off';
+  touchMoveType: 'joystick' | 'dpad';
+  /** Opacidade dos controles (0.2..1). */
+  touchOpacity: number;
+  /** Escala dos controles (0.8..1.4). */
+  touchSize: number;
+  /** Zona morta do joystick/D-pad (fração do raio, 0.10..0.45). */
+  touchDeadzone: number;
+  /** Sensibilidade do joystick (0.7..1.4): maior = menor curso para atingir a direção. */
+  touchSensitivity: number;
 }
 
 const STORAGE_KEY = 'bugbusters.ui.settings.v1';
@@ -24,8 +35,19 @@ const DEFAULTS: UiSettingsSnapshot = {
   muted: false,
   crt: true,
   reducedMotionOverride: null,
-  playerName: ''
+  playerName: '',
+  touchControlsMode: 'auto',
+  touchMoveType: 'joystick',
+  touchOpacity: 0.6,
+  touchSize: 1,
+  touchDeadzone: 0.22,
+  touchSensitivity: 1
 };
+
+function clampRange(v: unknown, min: number, max: number, fallback: number): number {
+  const n = typeof v === 'number' && Number.isFinite(v) ? v : fallback;
+  return Math.min(max, Math.max(min, n));
+}
 
 type Listener = (settings: Readonly<UiSettingsSnapshot>) => void;
 
@@ -55,7 +77,14 @@ class SettingsStoreImpl {
         crt: typeof parsed.crt === 'boolean' ? parsed.crt : DEFAULTS.crt,
         reducedMotionOverride:
           typeof parsed.reducedMotionOverride === 'boolean' ? parsed.reducedMotionOverride : null,
-        playerName: typeof parsed.playerName === 'string' ? parsed.playerName.slice(0, 16) : ''
+        playerName: typeof parsed.playerName === 'string' ? parsed.playerName.slice(0, 16) : '',
+        touchControlsMode:
+          parsed.touchControlsMode === 'on' || parsed.touchControlsMode === 'off' ? parsed.touchControlsMode : 'auto',
+        touchMoveType: parsed.touchMoveType === 'dpad' ? 'dpad' : 'joystick',
+        touchOpacity: clampRange(parsed.touchOpacity, 0.2, 1, DEFAULTS.touchOpacity),
+        touchSize: clampRange(parsed.touchSize, 0.8, 1.4, DEFAULTS.touchSize),
+        touchDeadzone: clampRange(parsed.touchDeadzone, 0.1, 0.45, DEFAULTS.touchDeadzone),
+        touchSensitivity: clampRange(parsed.touchSensitivity, 0.7, 1.4, DEFAULTS.touchSensitivity)
       };
     } catch {
       this.data = { ...DEFAULTS };
@@ -86,6 +115,17 @@ class SettingsStoreImpl {
   public adjustVolume(key: 'masterVolume' | 'musicVolume' | 'sfxVolume', delta: number): number {
     const next = Math.round(clamp01(this.data[key] + delta, this.data[key]) * 20) / 20;
     this.set(key, Math.min(1, Math.max(0, next)));
+    return this.data[key];
+  }
+
+  /** Ajuste incremental de preferências numéricas de toque (com limites e passo). */
+  public adjustTouch(
+    key: 'touchOpacity' | 'touchSize' | 'touchDeadzone' | 'touchSensitivity',
+    delta: number
+  ): number {
+    const range = { touchOpacity: [0.2, 1], touchSize: [0.8, 1.4], touchDeadzone: [0.1, 0.45], touchSensitivity: [0.7, 1.4] }[key];
+    const next = Math.round(clampRange(this.data[key] + delta, range[0], range[1], this.data[key]) * 100) / 100;
+    this.set(key, next);
     return this.data[key];
   }
 

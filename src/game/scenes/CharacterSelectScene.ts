@@ -10,11 +10,61 @@ import { applyTextSafeFacing } from '../systems/TextSafeFacing';
 import { ArcadeUiScene } from '../ui/arcade/ArcadeUiScene';
 import { MenuRow } from '../ui/arcade/MenuRow';
 import { setSmoothFilter } from '../ui/arcade/UiTextures';
+import { effectiveCanvasScale, isTouchPrimaryDevice } from '../mobile/MobileEnvironment';
 
 const W = GAME_RESOLUTION.WIDTH;
 const H = GAME_RESOLUTION.HEIGHT;
 
 type Phase = 'SELECT' | 'CONFIRMING';
+
+/**
+ * R03-C4 — Layout do Character Select. `desktop` = layout R04.04 preservado. `touch` = layout de toque para
+ * viewports compactos/dispositivos de toque: alvos >= 44-48 px CSS EFETIVOS (após a escala do Phaser).
+ */
+interface CsLayout {
+  touch: boolean;
+  baselineY: number;
+  panel: { x: number; y: number; width: number; height: number };
+  /** Altura da área de informações (colunas A/B) dentro do painel. */
+  infoH: number;
+  heroScale: number;
+  arrowY: number;
+  slotZone: { dy: number; h: number };
+  rowH: number;
+  backRect: { x: number; y: number; w: number; h: number };
+  hintVisible: boolean;
+}
+
+function computeCsLayout(scale: number, touchPrimary: boolean): CsLayout {
+  const touch = touchPrimary || scale < 0.9;
+  if (!touch) {
+    return {
+      touch: false,
+      baselineY: CFG.BASELINE_Y,
+      panel: { ...CFG.PANEL },
+      infoH: CFG.PANEL.height,
+      heroScale: 1,
+      arrowY: 292,
+      slotZone: { dy: -130, h: 370 },
+      rowH: 40,
+      backRect: { x: W - 214, y: 14, w: 178, h: 36 },
+      hintVisible: true
+    };
+  }
+  const rowH = Math.min(92, Math.max(56, Math.ceil(46 / scale)));
+  return {
+    touch: true,
+    baselineY: 340,
+    panel: { x: 40, y: 396, width: 1200, height: 320 },
+    infoH: 196,
+    heroScale: 0.76,
+    arrowY: 235,
+    slotZone: { dy: -105, h: 300 },
+    rowH,
+    backRect: { x: W - 214, y: 10, w: 178, h: rowH },
+    hintVisible: false
+  };
+}
 
 const STAT_COLORS: Record<string, number> = {
   hp: 0x22c55e,
@@ -56,6 +106,7 @@ export class CharacterSelectScene extends ArcadeUiScene {
   private phase: Phase = 'SELECT';
   private selectedIndex = 0;
   private slots: Slot[] = [];
+  private arrowZones: Phaser.GameObjects.Zone[] = [];
   private bars: BarState[] = [];
   private barsGfx!: Phaser.GameObjects.Graphics;
   private barsCaption!: Phaser.GameObjects.Text;
@@ -85,6 +136,7 @@ export class CharacterSelectScene extends ArcadeUiScene {
   private previewState: 'idle' | 'attack' | 'special' = 'idle';
   private swapTweens: Phaser.Tweens.Tween[] = [];
   private entered = false;
+  private L!: CsLayout;
 
   constructor() {
     super({ key: SCENE_KEYS.CHARACTER_SELECT });
@@ -94,8 +146,10 @@ export class CharacterSelectScene extends ArcadeUiScene {
 
   public create(): void {
     this.initUi({ crt: true, inputLockMs: CFG.INPUT_LOCK_MS });
+    this.L = computeCsLayout(effectiveCanvasScale(this), isTouchPrimaryDevice());
     this.phase = 'SELECT';
     this.slots = [];
+    this.arrowZones = [];
     this.bars = [];
     this.panelGroup = [];
     this.swapTweens = [];
@@ -152,15 +206,15 @@ export class CharacterSelectScene extends ArcadeUiScene {
 
     // Linhas técnicas ciano (horizonte do palco + grade em perspectiva sob as plataformas)
     const g = this.add.graphics().setDepth(2);
-    const horizon = CFG.BASELINE_Y - 34;
+    const horizon = this.L.baselineY - 34;
     g.lineStyle(2, UI_COLORS.BLUE_EDGE, 0.35);
     g.lineBetween(0, horizon, W, horizon);
     g.lineStyle(1, UI_COLORS.BLUE_EDGE, 0.16);
     for (let i = -10; i <= 10; i++) {
-      g.lineBetween(W / 2 + i * 64, horizon, W / 2 + i * 190, CFG.PANEL.y);
+      g.lineBetween(W / 2 + i * 64, horizon, W / 2 + i * 190, this.L.panel.y);
     }
     for (let i = 1; i <= 4; i++) {
-      const yy = horizon + Math.pow(i / 4, 1.7) * (CFG.PANEL.y - horizon);
+      const yy = horizon + Math.pow(i / 4, 1.7) * (this.L.panel.y - horizon);
       g.lineBetween(0, yy, W, yy);
     }
 
@@ -212,7 +266,8 @@ export class CharacterSelectScene extends ArcadeUiScene {
     this.hintText = this.add
       .text(W / 2, 712, '', this.textStyle(13, '#cfd9ee', { stroke: '#000000', strokeThickness: 3 }))
       .setOrigin(0.5)
-      .setDepth(41);
+      .setDepth(41)
+      .setVisible(this.L.hintVisible);
 
     if (!this.reducedMotion) {
       title.setAlpha(0);
@@ -223,8 +278,9 @@ export class CharacterSelectScene extends ArcadeUiScene {
 
     // Setas laterais (alvos de toque grandes)
     const makeArrow = (x: number, glyph: string, dir: -1 | 1): void => {
-      const t = this.add.text(x, 292, glyph, this.textStyle(54, UI_COLORS.TEXT_GOLD, { stroke: '#000000', strokeThickness: 6 })).setOrigin(0.5).setDepth(40).setAlpha(0.7);
-      const z = this.add.zone(x, 292, 84, 150).setInteractive({ useHandCursor: true });
+      const t = this.add.text(x, this.L.arrowY, glyph, this.textStyle(54, UI_COLORS.TEXT_GOLD, { stroke: '#000000', strokeThickness: 6 })).setOrigin(0.5).setDepth(40).setAlpha(0.7);
+      const z = this.add.zone(x, this.L.arrowY, this.L.touch ? 96 : 84, 170).setInteractive({ useHandCursor: true });
+      this.arrowZones.push(z);
       z.on('pointerover', () => t.setAlpha(1));
       z.on('pointerout', () => t.setAlpha(0.7));
       z.on('pointerdown', () => this.moveSelection(dir));
@@ -238,19 +294,19 @@ export class CharacterSelectScene extends ArcadeUiScene {
       const hero = HEROES_CONFIG.find((h) => h.id === slotCfg.heroId);
       if (!hero) return;
       const x = slotCfg.centerX;
-      const baseline = CFG.BASELINE_Y;
-      const presentationScale = slotCfg.presentationHeight / CFG.ATLAS_CONTENT_HEIGHT;
+      const baseline = this.L.baselineY;
+      const presentationScale = (slotCfg.presentationHeight * this.L.heroScale) / CFG.ATLAS_CONTENT_HEIGHT;
 
       const beam = this.add
-        .image(x, baseline - 170, UI_TEXTURE_KEYS.GLOW)
+        .image(x, baseline - 170 * this.L.heroScale, UI_TEXTURE_KEYS.GLOW)
         .setTint(hero.accentColorHex)
         .setBlendMode(Phaser.BlendModes.ADD)
-        .setDisplaySize(300, 520)
+        .setDisplaySize(300 * this.L.heroScale, 520 * this.L.heroScale)
         .setAlpha(0.12)
         .setDepth(4);
 
       const platform = this.add.graphics().setDepth(6);
-      const shadow = this.add.ellipse(x, baseline - 2, 150 * (slotCfg.presentationHeight / 300), 26, 0x000000, 0.5).setDepth(8);
+      const shadow = this.add.ellipse(x, baseline - 2, 150 * ((slotCfg.presentationHeight * this.L.heroScale) / 300), 26, 0x000000, 0.5).setDepth(8);
 
       const idleKey = HERO_ANIMATION_REGISTRY[hero.id].animations.IDLE.animKey;
       const sprite = this.add
@@ -266,7 +322,7 @@ export class CharacterSelectScene extends ArcadeUiScene {
         .setOrigin(0.5)
         .setDepth(26);
 
-      const zone = this.add.zone(x, baseline - 130, 290, 370).setInteractive({ useHandCursor: true });
+      const zone = this.add.zone(x, baseline + this.L.slotZone.dy, 290, this.L.slotZone.h).setInteractive({ useHandCursor: true });
       zone.on('pointerover', () => this.hoverSlot(index));
       zone.on('pointerdown', () => this.clickSlot(index));
 
@@ -286,7 +342,7 @@ export class CharacterSelectScene extends ArcadeUiScene {
   }
 
   private buildPanel(): void {
-    const P = CFG.PANEL;
+    const P = this.L.panel;
     const g = this.add.graphics().setDepth(30);
     g.fillStyle(0x08122e, 0.95);
     g.fillPoints(this.panelPolygon(P.x, P.y, P.width, P.height), true);
@@ -298,8 +354,12 @@ export class CharacterSelectScene extends ArcadeUiScene {
     g.strokePoints(this.panelPolygon(P.x + 7, P.y + 7, P.width - 14, P.height - 14, 14), true, true);
     // divisórias entre colunas
     g.lineStyle(1, 0x3f6aa8, 0.7);
-    g.lineBetween(418, P.y + 18, 418, P.y + P.height - 18);
-    g.lineBetween(892, P.y + 18, 892, P.y + P.height - 18);
+    g.lineBetween(418, P.y + 18, 418, P.y + this.L.infoH - 18);
+    g.lineBetween(892, P.y + 18, 892, P.y + this.L.infoH - 18);
+    if (this.L.touch) {
+      g.lineStyle(1, 0x3f6aa8, 0.7);
+      g.lineBetween(P.x + 24, P.y + this.L.infoH + 6, P.x + P.width - 24, P.y + this.L.infoH + 6);
+    }
     this.panelGroup.push(g);
 
     // Coluna A: nome, título, habilidade especial
@@ -325,7 +385,7 @@ export class CharacterSelectScene extends ArcadeUiScene {
     });
 
     this.barsCaption = this.add
-      .text(655, P.y + P.height - 20, 'BARRAS: VALOR REAL ÷ MAIOR VALOR DO ELENCO', this.textStyle(10, '#8da2c8', { fontStyle: 'normal' }))
+      .text(655, P.y + this.L.infoH - 20, 'BARRAS: VALOR REAL ÷ MAIOR VALOR DO ELENCO', this.textStyle(10, '#8da2c8', { fontStyle: 'normal' }))
       .setOrigin(0.5)
       .setDepth(32);
 
@@ -342,7 +402,7 @@ export class CharacterSelectScene extends ArcadeUiScene {
   }
 
   private buildActions(): void {
-    const P = CFG.PANEL;
+    const P = this.L.panel;
     this.rowsContainer = this.add.container(0, 0).setDepth(34);
     const x = 912;
     const w = 296;
@@ -362,15 +422,31 @@ export class CharacterSelectScene extends ArcadeUiScene {
       });
       return row;
     };
-    this.attackRow = mk('previewAttack', 'PRÉVIA: ATAQUE', y0, true, () => this.previewAttack());
-    this.specialRow = mk('previewSpecial', 'PRÉVIA: ESPECIAL', y0 + 48, true, () => this.previewSpecial());
-    this.confirmRow = mk('confirm', 'CONFIRMAR HERÓI', y0 + 106, false, () => this.confirmHero(), x, w, 52);
-    this.confirmRow.setSelected(true);
-    this.cancelRow = mk('cancel', 'CANCELAR (ESC)', y0 + 106, true, () => this.cancelConfirm(), x, w, 52);
+    if (this.L.touch) {
+      // Layout de toque: prévias empilhadas na coluna C; CONFIRMAR/CANCELAR em faixa larga inferior (alvos >= 44 px CSS efetivos).
+      const rh = Math.min(this.L.rowH, 86);
+      const yA = P.y + 10;
+      const yS = yA + rh + 10;
+      const yC = P.y + this.L.infoH + 16;
+      const cx = P.x + 24;
+      const cw = P.width - 48;
+      this.attackRow = mk('previewAttack', 'PRÉVIA: ATAQUE', yA, true, () => this.previewAttack(), x, w, rh);
+      this.specialRow = mk('previewSpecial', 'PRÉVIA: ESPECIAL', yS, true, () => this.previewSpecial(), x, w, rh);
+      this.confirmRow = mk('confirm', 'CONFIRMAR HERÓI', yC, false, () => this.confirmHero(), cx, cw, this.L.rowH);
+      this.confirmRow.setSelected(true);
+      this.cancelRow = mk('cancel', 'CANCELAR', yC, true, () => this.cancelConfirm(), cx, cw, this.L.rowH);
+    } else {
+      this.attackRow = mk('previewAttack', 'PRÉVIA: ATAQUE', y0, true, () => this.previewAttack());
+      this.specialRow = mk('previewSpecial', 'PRÉVIA: ESPECIAL', y0 + 48, true, () => this.previewSpecial());
+      this.confirmRow = mk('confirm', 'CONFIRMAR HERÓI', y0 + 106, false, () => this.confirmHero(), x, w, 52);
+      this.confirmRow.setSelected(true);
+      this.cancelRow = mk('cancel', 'CANCELAR (ESC)', y0 + 106, true, () => this.cancelConfirm(), x, w, 52);
+    }
     this.cancelRow.setSelected(true);
     this.cancelRow.container.setVisible(false);
     this.cancelRow.setInteractiveEnabled(false);
-    this.backRow = mk('back', 'VOLTAR', 14, true, () => this.backToMenu(), W - 214, 178, 36);
+    const b = this.L.backRect;
+    this.backRow = mk('back', 'VOLTAR', b.y, true, () => this.backToMenu(), b.x, b.w, b.h);
   }
 
   // ====================================================================== entrada e seleção
@@ -383,12 +459,12 @@ export class CharacterSelectScene extends ArcadeUiScene {
     }
     this.slots.forEach((s, i) => {
       const delay = 140 + i * CFG.ENTER_STAGGER_MS;
-      s.sprite.setAlpha(0).y = CFG.BASELINE_Y + 64;
+      s.sprite.setAlpha(0).y = this.L.baselineY + 64;
       s.shadow.setAlpha(0);
       s.platform.setAlpha(0);
       s.plate.setAlpha(0);
       s.plateText.setAlpha(0);
-      this.tweens.add({ targets: s.sprite, y: CFG.BASELINE_Y, alpha: 1, duration: CFG.ENTER_MS, delay, ease: 'Back.easeOut' });
+      this.tweens.add({ targets: s.sprite, y: this.L.baselineY, alpha: 1, duration: CFG.ENTER_MS, delay, ease: 'Back.easeOut' });
       this.tweens.add({ targets: [s.platform, s.plate, s.plateText], alpha: 1, duration: 340, delay });
       this.tweens.add({ targets: s.shadow, alpha: 0.5, duration: CFG.ENTER_MS, delay });
     });
@@ -438,7 +514,7 @@ export class CharacterSelectScene extends ArcadeUiScene {
     const g = slot.platform;
     const accent = slot.hero.accentColorHex;
     const x = slot.x;
-    const y = CFG.BASELINE_Y;
+    const y = this.L.baselineY;
     const w = 252 * (slot.presentationScale / 1.95);
     g.clear();
     g.fillStyle(0x050a1c, 1);
@@ -456,7 +532,7 @@ export class CharacterSelectScene extends ArcadeUiScene {
   private drawPlate(slot: Slot, selected: boolean): void {
     const g = slot.plate;
     const cx = slot.x;
-    const cy = CFG.BASELINE_Y + 46;
+    const cy = this.L.baselineY + 46;
     const w = 190;
     const h = 30;
     g.clear();
@@ -568,7 +644,7 @@ export class CharacterSelectScene extends ArcadeUiScene {
   private drawBars(): void {
     const g = this.barsGfx;
     g.clear();
-    const P = CFG.PANEL;
+    const P = this.L.panel;
     const bx = 628;
     const bw = 170;
     const bh = 14;
@@ -656,9 +732,9 @@ export class CharacterSelectScene extends ArcadeUiScene {
     const draw = (): void => {
       ring.clear();
       ring.lineStyle(5, slot.hero.accentColorHex, state.a);
-      ring.strokeEllipse(slot.x, CFG.BASELINE_Y + 4, 260 * state.r * 1.9, 52 * state.r * 1.9);
+      ring.strokeEllipse(slot.x, this.L.baselineY + 4, 260 * state.r * 1.9, 52 * state.r * 1.9);
       ring.lineStyle(2, 0xffffff, state.a * 0.7);
-      ring.strokeEllipse(slot.x, CFG.BASELINE_Y + 4, 220 * state.r * 1.9, 44 * state.r * 1.9);
+      ring.strokeEllipse(slot.x, this.L.baselineY + 4, 220 * state.r * 1.9, 44 * state.r * 1.9);
     };
     draw();
     this.tweens.add({
@@ -893,8 +969,9 @@ export class CharacterSelectScene extends ArcadeUiScene {
         confirmVisible: this.confirmRow.container.visible,
         cancelVisible: this.cancelRow.container.visible
       },
+      arrowZones: this.arrowZones.map((z) => ({ x: z.x, y: z.y, w: z.width, h: z.height })),
       slotZones: this.slots.map((s) => ({ x: s.zone.x, y: s.zone.y, w: s.zone.width, h: s.zone.height })),
-      panelRect: CFG.PANEL,
+      panelRect: this.L.panel,
       hint: this.lastHint,
       entered: this.entered,
       leaving: this.leaving,

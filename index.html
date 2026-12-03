@@ -46,6 +46,102 @@
         display: block;
         image-rendering: pixelated;
       }
+
+      /*
+       * R03-C4 (mobile): sem rolagem/zoom/seleção/menu de contexto nos gestos de jogo; o campo de identificação
+       * (DOM) continua editável. O #app respeita as áreas seguras (notch/cantos arredondados/barras do navegador):
+       * o Phaser escala (FIT) apenas dentro da área segura. No desktop env() = 0 (sem efeito).
+       */
+      html,
+      body,
+      #app,
+      canvas {
+        touch-action: none;
+        overscroll-behavior: none;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-user-drag: none;
+      }
+      input,
+      textarea {
+        user-select: text;
+        -webkit-user-select: text;
+        touch-action: manipulation;
+      }
+      #app {
+        position: fixed;
+        top: env(safe-area-inset-top, 0px);
+        right: env(safe-area-inset-right, 0px);
+        bottom: env(safe-area-inset-bottom, 0px);
+        left: env(safe-area-inset-left, 0px);
+        width: auto;
+        height: auto;
+      }
+
+      /* Instrução de rotação (somente quando JS detecta toque em retrato) */
+      #bb-rotate-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background: rgba(9, 13, 22, 0.97);
+        color: #f8fafc;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 24px;
+        touch-action: none;
+      }
+      #bb-rotate-overlay.bb-visible {
+        display: flex;
+      }
+      .bb-rotate-card {
+        max-width: 420px;
+      }
+      .bb-rotate-title {
+        font-size: 24px;
+        font-weight: bold;
+        color: #facc15;
+        letter-spacing: 1px;
+        margin: 18px 0 10px;
+      }
+      .bb-rotate-sub {
+        font-size: 15px;
+        line-height: 1.5;
+        color: #cbd5e1;
+      }
+      .bb-rotate-icon {
+        height: 96px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .bb-phone {
+        width: 46px;
+        height: 80px;
+        border: 4px solid #38bdf8;
+        border-radius: 10px;
+        position: relative;
+        animation: bb-rotate-phone 2.4s ease-in-out infinite;
+      }
+      .bb-phone::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: 6px;
+        width: 14px;
+        height: 4px;
+        margin-left: -7px;
+        border-radius: 2px;
+        background: #38bdf8;
+      }
+      @keyframes bb-rotate-phone {
+        0%, 20% { transform: rotate(0deg); }
+        60%, 100% { transform: rotate(-90deg); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bb-phone { animation: none; transform: rotate(-90deg); }
+      }
     </style>
   </head>
   <body>

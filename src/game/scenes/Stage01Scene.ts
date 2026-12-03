@@ -25,6 +25,13 @@ import { sessionState } from '../systems/SessionStateSystem';
 import { StageMapSystem } from '../systems/StageMapSystem';
 import { TopBarUI } from '../ui/TopBarUI';
 import { VirtualPadOverlay } from '../ui/VirtualPadOverlay';
+import {
+  isCompactViewport,
+  isTouchPrimaryDevice,
+  resolveTouchControlsVisible,
+  subscribeMobileLifecycle
+} from '../mobile/MobileEnvironment';
+import { settingsStore } from '../systems/SettingsStore';
 
 const INSPECTABLE_STATES: readonly HeroAnimationState[] = [
   'IDLE',
@@ -217,7 +224,8 @@ export class Stage01Scene extends Phaser.Scene {
 
     this.updateHorizontalCamera(true);
 
-    // 3. HUD Arcade completo
+    // 3. HUD Arcade completo (compacto em celulares)
+    this.hudCompact = isCompactViewport(this);
     this.rebuildTopHud();
     this.createEventBanner();
     this.createModalOverlayContainer();
@@ -225,8 +233,13 @@ export class Stage01Scene extends Phaser.Scene {
     this.virtualPad = new VirtualPadOverlay(
       this,
       this.inputAdapter.touchSource,
-      state.touchControlsVisible
+      resolveTouchControlsVisible(),
+      {
+        onPause: () => this.togglePauseModal(!this.pauseOpen),
+        isInputAllowed: () => !this.pauseOpen && !this.victoryOpen && !this.gameOverOpen
+      }
     );
+    this.setupMobileLifecycle();
 
     // 4. Camadas de Depuração (F3 = Colisões | F4 = Prancha Comparativa de Escala | TAB = Inspetor)
     this.createExplicitDebugHud();
@@ -466,6 +479,15 @@ export class Stage01Scene extends Phaser.Scene {
         return out;
       },
       getNpcEventLog: () => this.npcSupport.eventLog,
+      getTouchPad: () => ({
+        ...this.virtualPad.getGeometry(),
+        held: this.inputAdapter.touchSource.getHeldCommands(),
+        canvasScale: this.scale.displaySize.width / GAME_RESOLUTION.WIDTH,
+        compactHud: this.hudCompact
+      }),
+      setSettingForTest: (key: string, value: unknown) => {
+        (settingsStore.set as (k: string, v: unknown) => void)(key, value);
+      },
       getFacingAudit: () => ({
         hero: this.hero.getFacingDebug(),
         enemies: this.enemies.filter((e) => !e.isDead).map((e) => e.getFacingDebug())
@@ -568,6 +590,34 @@ export class Stage01Scene extends Phaser.Scene {
     };
   }
 
+  private hudCompact = false;
+
+  /** Ciclo de vida mobile: pausa automática (retrato/ocultar/perda de foco em toque), soltar entradas, HUD compacto. */
+  private setupMobileLifecycle(): void {
+    this.hudCompact = isCompactViewport(this);
+    const unsub = subscribeMobileLifecycle((reason) => {
+      if (!this.virtualPad || !this.scene.isActive(SCENE_KEYS.STAGE_01)) return;
+      this.virtualPad.releaseAll();
+      const autoPause =
+        reason === 'portrait' || reason === 'hidden' || (reason === 'blur' && isTouchPrimaryDevice());
+      if (autoPause && !this.pauseOpen && !this.victoryOpen && !this.gameOverOpen && this.hero) {
+        this.togglePauseModal(true);
+      }
+    });
+    const onResize = (): void => {
+      const compact = isCompactViewport(this);
+      if (compact !== this.hudCompact && this.topBar) {
+        this.hudCompact = compact;
+        this.rebuildTopHud();
+      }
+    };
+    this.scale.on(Phaser.Scale.Events.RESIZE, onResize);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      unsub();
+      this.scale.off(Phaser.Scale.Events.RESIZE, onResize);
+    });
+  }
+
   private rebuildTopHud(): void {
     if (this.topBar) {
       this.topBar.destroy();
@@ -583,9 +633,13 @@ export class Stage01Scene extends Phaser.Scene {
       accentColorHex: this.hero.profile.accentColorHex,
       onPauseOrExit: () => this.togglePauseModal(!this.pauseOpen),
       onToggleTouch: () => {
-        const next = sessionState.toggleTouchControls();
+        const next = !resolveTouchControlsVisible();
+        settingsStore.set('touchControlsMode', next ? 'on' : 'off');
         this.virtualPad.setVisible(next);
-      }
+        this.rebuildTopHud();
+      },
+      compact: this.hudCompact,
+      touchControlsVisible: resolveTouchControlsVisible()
     });
     this.syncTopHudMetrics();
   }
@@ -674,6 +728,7 @@ export class Stage01Scene extends Phaser.Scene {
   private togglePauseModal(open: boolean): void {
     if (this.victoryOpen || this.gameOverOpen) return;
     this.pauseOpen = open;
+    this.virtualPad?.releaseAll();
     if (!open) {
       this.overlayContainer.removeAll(true);
       this.overlayContainer.setVisible(false);
@@ -701,6 +756,7 @@ export class Stage01Scene extends Phaser.Scene {
     if (this.victoryOpen) return;
     this.progressionState = 'STAGE_COMPLETED';
     this.victoryOpen = true;
+    this.virtualPad?.releaseAll();
     const timeBonus = Math.round(this.sprintRemainingSec) * 10;
     this.score += timeBonus;
 
@@ -725,6 +781,7 @@ export class Stage01Scene extends Phaser.Scene {
   private triggerGameOver(reason: string): void {
     if (this.gameOverOpen || this.victoryOpen) return;
     this.gameOverOpen = true;
+    this.virtualPad?.releaseAll();
 
     this.renderModalOverlay(
       '💥 GAME OVER — A SPRINT CAIU EM PRODUÇÃO!',

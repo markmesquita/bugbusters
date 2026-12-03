@@ -1,0 +1,156 @@
+{
+  "label": "baseline",
+  "scenarios": [
+    {
+      "id": "z1_wave2_hero_far_left",
+      "steps": [
+        {
+          "tag": "antes_limpar_wave1",
+          "prog": "ZONE1_COMBAT",
+          "heroX": 120,
+          "camScrollX": 40,
+          "camBounds": {
+            "minX": 40,
+            "maxX": 1620
+          },
+          "heroScreenX": 80,
+          "heroVisible": true,
+          "effectiveBounds": null,
+          "npc": null
+        },
+        {
+          "tag": "apos_wave2_disparada",
+          "prog": "ZONE1_COMBAT",
+          "heroX": 120,
+          "camScrollX": 437,
+          "camBounds": {
+            "minX": 440,
+            "maxX": 2090
+          },
+          "heroScreenX": -317,
+          "heroVisible": false,
+          "effectiveBounds": null,
+          "npc": null
+        },
+        {
+          "tag": "apos_tentar_mover",
+          "prog": "ZONE1_COMBAT",
+          "heroX": 120,
+          "camScrollX": 437,
+          "camBounds": {
+            "minX": 440,
+            "maxX": 2090
+          },
+          "heroScreenX": -317,
+          "heroVisible": false,
+          "effectiveBounds": null,
+          "npc": null
+        }
+      ],
+      "moveRight": {
+        "before": 120,
+        "after": 120,
+        "moved": 0
+      }
+    },
+    {
+      "id": "renata_hero_far_left_of_arena",
+      "steps": [
+        {
+          "tag": "zona1_limpa",
+          "prog": "ZONE1_CLEARED",
+          "heroX": 460,
+          "camScrollX": 3,
+          "camBounds": {
+            "minX": 0,
+            "maxX": 4450
+          },
+          "heroScreenX": 457,
+          "heroVisible": true,
+          "effectiveBounds": null,
+          "npc": null
+        },
+        {
+          "tag": "joao_disparado",
+          "prog": "ZONE2_JOAO_EVENT",
+          "heroX": 2440,
+          "camScrollX": 2177,
+          "camBounds": {
+            "minX": 2180,
+            "maxX": 3880
+          },
+          "heroScreenX": 263,
+          "heroVisible": true,
+          "effectiveBounds": null,
+          "npc": null
+        },
+        {
+          "tag": "herói_a_esquerda_apos_joao",
+          "prog": "ZONE2_COMBAT",
+          "heroX": 2300,
+          "camScrollX": 2180,
+          "camBounds": {
+            "minX": 2180,
+            "maxX": 3880
+          },
+          "heroScreenX": 120,
+          "heroVisible": true,
+          "effectiveBounds": null,
+          "npc": null
+        },
+        {
+          "tag": "renata_disparada",
+          "prog": "ZONE2_RENATA_SUPPORT",
+          "heroX": 2300,
+          "camScrollX": 2577,
+          "camBounds": {
+            "minX": 2580,
+            "maxX": 4450
+          },
+          "heroScreenX": -277,
+          "heroVisible": false,
+          "effectiveBounds": null,
+          "npc": null
+        },
+        {
+          "tag": "renata_em_cena",
+          "prog": "ZONE2_RENATA_SUPPORT",
+          "heroX": 2300,
+          "camScrollX": 2577,
+          "camBounds": {
+            "minX": 2580,
+            "maxX": 4450
+          },
+          "heroScreenX": -277,
+          "heroVisible": false,
+          "effectiveBounds": null,
+          "npc": null
+        },
+        {
+          "tag": "apos_tentar_mover",
+          "prog": "ZONE2_RENATA_SUPPORT",
+          "heroX": 2300,
+          "camScrollX": 2577,
+          "camBounds": {
+            "minX": 2580,
+            "maxX": 4450
+          },
+          "heroScreenX": -277,
+          "heroVisible": false,
+          "effectiveBounds": null,
+          "npc": null
+        }
+      ],
+      "moveRight": {
+        "before": 2300,
+        "after": 2300,
+        "moved": 0
+      },
+      "video": {
+        "frames": 419,
+        "durationSec": 7.272432088851929
+      }
+    }
+  ],
+  "consoleErrors": []
+}

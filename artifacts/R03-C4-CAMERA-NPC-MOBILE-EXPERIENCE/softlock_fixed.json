@@ -1,0 +1,1815 @@
+{
+  "label": "fixed",
+  "scenarios": [
+    {
+      "id": "z1_wave2_hero_far_left",
+      "steps": [
+        {
+          "tag": "antes_limpar_wave1",
+          "prog": "ZONE1_COMBAT",
+          "heroX": 120,
+          "camScrollX": 40,
+          "camBounds": {
+            "minX": 40,
+            "maxX": 1620
+          },
+          "heroScreenX": 80,
+          "heroVisible": true,
+          "effectiveBounds": null,
+          "npc": []
+        },
+        {
+          "tag": "apos_wave2_disparada",
+          "prog": "ZONE1_COMBAT",
+          "heroX": 120,
+          "camScrollX": 40,
+          "camBounds": {
+            "minX": 40,
+            "maxX": 2090
+          },
+          "heroScreenX": 80,
+          "heroVisible": true,
+          "effectiveBounds": null,
+          "npc": []
+        },
+        {
+          "tag": "apos_tentar_mover",
+          "prog": "ZONE1_COMBAT",
+          "heroX": 451,
+          "camScrollX": 338,
+          "camBounds": {
+            "minX": 340.73429999888,
+            "maxX": 2090
+          },
+          "heroScreenX": 113,
+          "heroVisible": true,
+          "effectiveBounds": null,
+          "npc": []
+        }
+      ],
+      "moveRight": {
+        "before": 120,
+        "after": 451,
+        "moved": 331
+      }
+    },
+    {
+      "id": "renata_hero_far_left_of_arena",
+      "steps": [
+        {
+          "tag": "zona1_limpa",
+          "prog": "ZONE1_CLEARED",
+          "heroX": 460,
+          "camScrollX": 3,
+          "camBounds": {
+            "minX": 0,
+            "maxX": 4450
+          },
+          "heroScreenX": 457,
+          "heroVisible": true,
+          "effectiveBounds": null,
+          "npc": []
+        },
+        {
+          "tag": "joao_disparado",
+          "prog": "ZONE2_JOAO_EVENT",
+          "heroX": 2440,
+          "camScrollX": 2177,
+          "camBounds": {
+            "minX": 2180,
+            "maxX": 3880
+          },
+          "heroScreenX": 263,
+          "heroVisible": true,
+          "effectiveBounds": null,
+          "npc": [
+            {
+              "id": "joao",
+              "state": "ENTERING",
+              "x": 3143,
+              "y": 626,
+              "screenX": 966,
+              "onScreen": true,
+              "entrySide": "right",
+              "standX": 2932,
+              "presentingMs": -1,
+              "lineIdx": -1,
+              "bubbleText": "",
+              "bubbleRect": null,
+              "displayedLines": [],
+              "firedCues": [],
+              "earlyExit": false,
+              "plan": [
+                {
+                  "id": "joao_1",
+                  "chars": 46,
+                  "durationMs": 5000
+                },
+                {
+                  "id": "joao_2",
+                  "chars": 40,
+                  "durationMs": 5000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "herói_a_esquerda_apos_joao",
+          "prog": "ZONE2_COMBAT",
+          "heroX": 2300,
+          "camScrollX": 2180,
+          "camBounds": {
+            "minX": 2180,
+            "maxX": 3880
+          },
+          "heroScreenX": 120,
+          "heroVisible": true,
+          "effectiveBounds": null,
+          "npc": [
+            {
+              "id": "joao",
+              "state": "PRESENTING",
+              "x": 2932,
+              "y": 626,
+              "screenX": 752,
+              "onScreen": true,
+              "entrySide": "right",
+              "standX": 2932,
+              "presentingMs": 3716,
+              "lineIdx": 0,
+              "bubbleText": "📱 JOÃO (CLIENT): \"Só mais um botãozinho hoje!\"",
+              "bubbleRect": {
+                "x": 2674,
+                "y": 365,
+                "w": 516,
+                "h": 95
+              },
+              "displayedLines": [
+                {
+                  "id": "joao_1",
+                  "text": "📱 JOÃO (CLIENT): \"Só mais um botãozinho hoje!\"",
+                  "startedAtMs": 0,
+                  "durationMs": 5000
+                }
+              ],
+              "firedCues": [
+                "joao_balloon_1",
+                "joao_balloon_2",
+                "joao_extra_wave"
+              ],
+              "earlyExit": false,
+              "plan": [
+                {
+                  "id": "joao_1",
+                  "chars": 46,
+                  "durationMs": 5000
+                },
+                {
+                  "id": "joao_2",
+                  "chars": 40,
+                  "durationMs": 5000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "renata_disparada",
+          "prog": "ZONE2_COMBAT",
+          "heroX": 2300,
+          "camScrollX": 2180,
+          "camBounds": {
+            "minX": 2180,
+            "maxX": 3880
+          },
+          "heroScreenX": 120,
+          "heroVisible": true,
+          "effectiveBounds": null,
+          "npc": [
+            {
+              "id": "joao",
+              "state": "PRESENTING",
+              "x": 2932,
+              "y": 626,
+              "screenX": 752,
+              "onScreen": true,
+              "entrySide": "right",
+              "standX": 2932,
+              "presentingMs": 5233,
+              "lineIdx": 0,
+              "bubbleText": "",
+              "bubbleRect": null,
+              "displayedLines": [
+                {
+                  "id": "joao_1",
+                  "text": "📱 JOÃO (CLIENT): \"Só mais um botãozinho hoje!\"",
+                  "startedAtMs": 0,
+                  "durationMs": 5000
+                }
+              ],
+              "firedCues": [
+                "joao_balloon_1",
+                "joao_balloon_2",
+                "joao_extra_wave"
+              ],
+              "earlyExit": true,
+              "plan": [
+                {
+                  "id": "joao_1",
+                  "chars": 46,
+                  "durationMs": 5000
+                },
+                {
+                  "id": "joao_2",
+                  "chars": 40,
+                  "durationMs": 5000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "apos_tentar_mover",
+          "prog": "ZONE2_COMBAT",
+          "heroX": 2605,
+          "camScrollX": 2180,
+          "camBounds": {
+            "minX": 2180,
+            "maxX": 3880
+          },
+          "heroScreenX": 425,
+          "heroVisible": true,
+          "effectiveBounds": null,
+          "npc": [
+            {
+              "id": "joao",
+              "state": "ACTIVE",
+              "x": 2932,
+              "y": 626,
+              "screenX": 752,
+              "onScreen": true,
+              "entrySide": "right",
+              "standX": 2932,
+              "presentingMs": 7484,
+              "lineIdx": 1,
+              "bubbleText": "📢 JOÃO: \"Muda a regra de negócio agora!\"",
+              "bubbleRect": {
+                "x": 2668,
+                "y": 394,
+                "w": 528,
+                "h": 66
+              },
+              "displayedLines": [
+                {
+                  "id": "joao_1",
+                  "text": "📱 JOÃO (CLIENT): \"Só mais um botãozinho hoje!\"",
+                  "startedAtMs": 0,
+                  "durationMs": 5000
+                },
+                {
+                  "id": "joao_2",
+                  "text": "📢 JOÃO: \"Muda a regra de negócio agora!\"",
+                  "startedAtMs": 5817,
+                  "durationMs": 5000
+                }
+              ],
+              "firedCues": [
+                "joao_balloon_1",
+                "joao_balloon_2",
+                "joao_extra_wave"
+              ],
+              "earlyExit": true,
+              "plan": [
+                {
+                  "id": "joao_1",
+                  "chars": 46,
+                  "durationMs": 5000
+                },
+                {
+                  "id": "joao_2",
+                  "chars": 40,
+                  "durationMs": 5000
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "moveRight": {
+        "before": 2300,
+        "after": 2605,
+        "moved": 305
+      },
+      "timeline": [
+        {
+          "wallMs": 6,
+          "renata": null,
+          "heroScreenX": 425,
+          "heroOnScreen": true,
+          "cafes": 1,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 507,
+          "renata": null,
+          "heroScreenX": 425,
+          "heroOnScreen": true,
+          "cafes": 1,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 1009,
+          "renata": null,
+          "heroScreenX": 425,
+          "heroOnScreen": true,
+          "cafes": 1,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 1511,
+          "renata": null,
+          "heroScreenX": 425,
+          "heroOnScreen": true,
+          "cafes": 1,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 2015,
+          "renata": null,
+          "heroScreenX": 425,
+          "heroOnScreen": true,
+          "cafes": 1,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 2520,
+          "renata": null,
+          "heroScreenX": 425,
+          "heroOnScreen": true,
+          "cafes": 1,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 3040,
+          "renata": null,
+          "heroScreenX": 425,
+          "heroOnScreen": true,
+          "cafes": 1,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 3540,
+          "renata": null,
+          "heroScreenX": 425,
+          "heroOnScreen": true,
+          "cafes": 1,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 4042,
+          "renata": null,
+          "heroScreenX": 425,
+          "heroOnScreen": true,
+          "cafes": 1,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 4543,
+          "renata": null,
+          "heroScreenX": 425,
+          "heroOnScreen": true,
+          "cafes": 1,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 5048,
+          "renata": null,
+          "heroScreenX": 425,
+          "heroOnScreen": true,
+          "cafes": 1,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 5556,
+          "renata": null,
+          "heroScreenX": 425,
+          "heroOnScreen": true,
+          "cafes": 1,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 6060,
+          "renata": null,
+          "heroScreenX": 425,
+          "heroOnScreen": true,
+          "cafes": 1,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 6564,
+          "renata": null,
+          "heroScreenX": 425,
+          "heroOnScreen": true,
+          "cafes": 1,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 7067,
+          "renata": null,
+          "heroScreenX": 425,
+          "heroOnScreen": true,
+          "cafes": 1,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 7568,
+          "renata": null,
+          "heroScreenX": 425,
+          "heroOnScreen": true,
+          "cafes": 1,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 8078,
+          "renata": null,
+          "heroScreenX": 425,
+          "heroOnScreen": true,
+          "cafes": 1,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 8584,
+          "renata": {
+            "state": "ENTERING",
+            "screenX": 1034,
+            "onScreen": true,
+            "presentingMs": -1,
+            "bubble": ""
+          },
+          "heroScreenX": 119,
+          "heroOnScreen": true,
+          "cafes": 1,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 9087,
+          "renata": {
+            "state": "ENTERING",
+            "screenX": 942,
+            "onScreen": true,
+            "presentingMs": -1,
+            "bubble": ""
+          },
+          "heroScreenX": 113,
+          "heroOnScreen": true,
+          "cafes": 1,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 9594,
+          "renata": {
+            "state": "ENTERING",
+            "screenX": 858,
+            "onScreen": true,
+            "presentingMs": -1,
+            "bubble": ""
+          },
+          "heroScreenX": 113,
+          "heroOnScreen": true,
+          "cafes": 1,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 10098,
+          "renata": {
+            "state": "ENTERING",
+            "screenX": 769,
+            "onScreen": true,
+            "presentingMs": -1,
+            "bubble": ""
+          },
+          "heroScreenX": 113,
+          "heroOnScreen": true,
+          "cafes": 1,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 10599,
+          "renata": {
+            "state": "APPROACHING",
+            "screenX": 718,
+            "onScreen": true,
+            "presentingMs": -1,
+            "bubble": ""
+          },
+          "heroScreenX": 113,
+          "heroOnScreen": true,
+          "cafes": 1,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 11101,
+          "renata": {
+            "state": "PRESENTING",
+            "screenX": 718,
+            "onScreen": true,
+            "presentingMs": 233,
+            "bubble": "📋 RENATA (AM): \"Sprint protegida! Café Expresso pro time!\""
+          },
+          "heroScreenX": 113,
+          "heroOnScreen": true,
+          "cafes": 1,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 11790,
+          "renata": {
+            "state": "PRESENTING",
+            "screenX": 718,
+            "onScreen": true,
+            "presentingMs": 917,
+            "bubble": "📋 RENATA (AM): \"Sprint protegida! Café Expresso pro time!\""
+          },
+          "heroScreenX": 113,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 12292,
+          "renata": {
+            "state": "PRESENTING",
+            "screenX": 718,
+            "onScreen": true,
+            "presentingMs": 1417,
+            "bubble": "📋 RENATA (AM): \"Sprint protegida! Café Expresso pro time!\""
+          },
+          "heroScreenX": 113,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 12793,
+          "renata": {
+            "state": "PRESENTING",
+            "screenX": 718,
+            "onScreen": true,
+            "presentingMs": 1917,
+            "bubble": "📋 RENATA (AM): \"Sprint protegida! Café Expresso pro time!\""
+          },
+          "heroScreenX": 113,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 13298,
+          "renata": {
+            "state": "PRESENTING",
+            "screenX": 718,
+            "onScreen": true,
+            "presentingMs": 2433,
+            "bubble": "📋 RENATA (AM): \"Sprint protegida! Café Expresso pro time!\""
+          },
+          "heroScreenX": 113,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 13806,
+          "renata": {
+            "state": "PRESENTING",
+            "screenX": 718,
+            "onScreen": true,
+            "presentingMs": 2933,
+            "bubble": "📋 RENATA (AM): \"Sprint protegida! Café Expresso pro time!\""
+          },
+          "heroScreenX": 113,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 14307,
+          "renata": {
+            "state": "PRESENTING",
+            "screenX": 718,
+            "onScreen": true,
+            "presentingMs": 3433,
+            "bubble": "📋 RENATA (AM): \"Sprint protegida! Café Expresso pro time!\""
+          },
+          "heroScreenX": 113,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 14808,
+          "renata": {
+            "state": "PRESENTING",
+            "screenX": 718,
+            "onScreen": true,
+            "presentingMs": 3933,
+            "bubble": "📋 RENATA (AM): \"Sprint protegida! Café Expresso pro time!\""
+          },
+          "heroScreenX": 113,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 15309,
+          "renata": {
+            "state": "PRESENTING",
+            "screenX": 718,
+            "onScreen": true,
+            "presentingMs": 4433,
+            "bubble": "📋 RENATA (AM): \"Sprint protegida! Café Expresso pro time!\""
+          },
+          "heroScreenX": 113,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 15815,
+          "renata": {
+            "state": "PRESENTING",
+            "screenX": 718,
+            "onScreen": true,
+            "presentingMs": 4950,
+            "bubble": "📋 RENATA (AM): \"Sprint protegida! Café Expresso pro time!\""
+          },
+          "heroScreenX": 113,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 16337,
+          "renata": {
+            "state": "PRESENTING",
+            "screenX": 718,
+            "onScreen": true,
+            "presentingMs": 5450,
+            "bubble": "📋 RENATA (AM): \"Sprint protegida! Café Expresso pro time!\""
+          },
+          "heroScreenX": 113,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 16840,
+          "renata": {
+            "state": "PRESENTING",
+            "screenX": 718,
+            "onScreen": true,
+            "presentingMs": 5967,
+            "bubble": ""
+          },
+          "heroScreenX": 113,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 17343,
+          "renata": {
+            "state": "PRESENTING",
+            "screenX": 718,
+            "onScreen": true,
+            "presentingMs": 6467,
+            "bubble": ""
+          },
+          "heroScreenX": 89,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 17845,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 718,
+            "onScreen": true,
+            "presentingMs": 6967,
+            "bubble": "☕ RENATA (AM): \"Recuperem o fôlego e avancem para a Portaria!\""
+          },
+          "heroScreenX": 89,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 18350,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 725,
+            "onScreen": true,
+            "presentingMs": 7483,
+            "bubble": "☕ RENATA (AM): \"Recuperem o fôlego e avancem para a Portaria!\""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 18859,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 725,
+            "onScreen": true,
+            "presentingMs": 7983,
+            "bubble": "☕ RENATA (AM): \"Recuperem o fôlego e avancem para a Portaria!\""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 19360,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 749,
+            "onScreen": true,
+            "presentingMs": 8483,
+            "bubble": "☕ RENATA (AM): \"Recuperem o fôlego e avancem para a Portaria!\""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 19864,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 9000,
+            "bubble": "☕ RENATA (AM): \"Recuperem o fôlego e avancem para a Portaria!\""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 20372,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 9500,
+            "bubble": "☕ RENATA (AM): \"Recuperem o fôlego e avancem para a Portaria!\""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 20873,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 10000,
+            "bubble": "☕ RENATA (AM): \"Recuperem o fôlego e avancem para a Portaria!\""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 21373,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 10501,
+            "bubble": "☕ RENATA (AM): \"Recuperem o fôlego e avancem para a Portaria!\""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 21886,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 11017,
+            "bubble": "☕ RENATA (AM): \"Recuperem o fôlego e avancem para a Portaria!\""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 22389,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 11518,
+            "bubble": "☕ RENATA (AM): \"Recuperem o fôlego e avancem para a Portaria!\""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 22890,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 12016,
+            "bubble": "☕ RENATA (AM): \"Recuperem o fôlego e avancem para a Portaria!\""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 23391,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 12518,
+            "bubble": "☕ RENATA (AM): \"Recuperem o fôlego e avancem para a Portaria!\""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 23898,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 13034,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 24405,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 13533,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 24907,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 14033,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 25408,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 14534,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 25914,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 15049,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 26416,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 15550,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 26922,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 16050,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 27424,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 16550,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 27926,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 17051,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 28427,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 17550,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 28931,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 18066,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 29438,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 18566,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 29947,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 19066,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 30450,
+          "renata": {
+            "state": "ACTIVE",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 19583,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 30955,
+          "renata": {
+            "state": "FAREWELL",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 20083,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 31457,
+          "renata": {
+            "state": "FAREWELL",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 20582,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 31959,
+          "renata": {
+            "state": "FAREWELL",
+            "screenX": 754,
+            "onScreen": true,
+            "presentingMs": 21083,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 32464,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 782,
+            "onScreen": true,
+            "presentingMs": 21599,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 32965,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 867,
+            "onScreen": true,
+            "presentingMs": 22099,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 33473,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 952,
+            "onScreen": true,
+            "presentingMs": 22599,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 33974,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1037,
+            "onScreen": true,
+            "presentingMs": 23099,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 34475,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 34982,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 35484,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 35989,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 36492,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 36993,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 37497,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 38000,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 38509,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 39014,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 39517,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 40022,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 40523,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 41023,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 41523,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 42025,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 42531,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 43033,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 43535,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 44039,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 44539,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 45040,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 45541,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 46043,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 46547,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 47049,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 47551,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 48054,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 48557,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 49059,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 49564,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        },
+        {
+          "wallMs": 50066,
+          "renata": {
+            "state": "LEAVING",
+            "screenX": 1071,
+            "onScreen": true,
+            "presentingMs": 23299,
+            "bubble": ""
+          },
+          "heroScreenX": 72,
+          "heroOnScreen": true,
+          "cafes": 3,
+          "pickedUp": 0
+        }
+      ],
+      "finalState": {
+        "tag": "final",
+        "prog": "ZONE2_RENATA_SUPPORT",
+        "heroX": 2528,
+        "camScrollX": 2456,
+        "camBounds": {
+          "minX": 2494.943050000631,
+          "maxX": 4450
+        },
+        "heroScreenX": 72,
+        "heroVisible": true,
+        "effectiveBounds": null,
+        "npc": [
+          {
+            "id": "renata",
+            "state": "LEAVING",
+            "x": 3527,
+            "y": 620,
+            "screenX": 1071,
+            "onScreen": true,
+            "entrySide": "right",
+            "standX": 3210,
+            "presentingMs": 23299,
+            "lineIdx": 1,
+            "bubbleText": "",
+            "bubbleRect": null,
+            "displayedLines": [
+              {
+                "id": "renata_1",
+                "text": "📋 RENATA (AM): \"Sprint protegida! Café Expresso pro time!\"",
+                "startedAtMs": 0,
+                "durationMs": 5833
+              },
+              {
+                "id": "renata_2",
+                "text": "☕ RENATA (AM): \"Recuperem o fôlego e avancem para a Portaria!\"",
+                "startedAtMs": 6633,
+                "durationMs": 6167
+              }
+            ],
+            "firedCues": [
+              "renata_coffee"
+            ],
+            "earlyExit": false,
+            "plan": [
+              {
+                "id": "renata_1",
+                "chars": 58,
+                "durationMs": 5833
+              },
+              {
+                "id": "renata_2",
+                "chars": 62,
+                "durationMs": 6167
+              }
+            ]
+          }
+        ]
+      },
+      "finalInvariants": {
+        "heroScreenX": 72,
+        "heroOnScreen": true,
+        "viewportGuardActivations": 975,
+        "arenaRecoveryFrames": 0,
+        "maxHeroOffscreenFrames": 0
+      },
+      "npcLog": [
+        {
+          "tMs": 0,
+          "npc": "joao",
+          "event": "state",
+          "detail": "ENTERING"
+        },
+        {
+          "tMs": 2243,
+          "npc": "joao",
+          "event": "state",
+          "detail": "APPROACHING"
+        },
+        {
+          "tMs": 2700,
+          "npc": "joao",
+          "event": "state",
+          "detail": "PRESENTING"
+        },
+        {
+          "tMs": 2700,
+          "npc": "joao",
+          "event": "line",
+          "detail": "joao_1 (5000ms)"
+        },
+        {
+          "tMs": 3417,
+          "npc": "joao",
+          "event": "cue",
+          "detail": "joao_balloon_1"
+        },
+        {
+          "tMs": 4366,
+          "npc": "joao",
+          "event": "cue",
+          "detail": "joao_balloon_2"
+        },
+        {
+          "tMs": 5905,
+          "npc": "joao",
+          "event": "cue",
+          "detail": "joao_extra_wave"
+        },
+        {
+          "tMs": 8517,
+          "npc": "joao",
+          "event": "line",
+          "detail": "joao_2 (5000ms)"
+        },
+        {
+          "tMs": 8517,
+          "npc": "joao",
+          "event": "state",
+          "detail": "ACTIVE"
+        },
+        {
+          "tMs": 13521,
+          "npc": "joao",
+          "event": "lines_done"
+        },
+        {
+          "tMs": 18533,
+          "npc": "joao",
+          "event": "state",
+          "detail": "FAREWELL"
+        },
+        {
+          "tMs": 0,
+          "npc": "renata",
+          "event": "state",
+          "detail": "ENTERING"
+        },
+        {
+          "tMs": 19947,
+          "npc": "joao",
+          "event": "state",
+          "detail": "LEAVING"
+        },
+        {
+          "tMs": 2249,
+          "npc": "renata",
+          "event": "state",
+          "detail": "APPROACHING"
+        },
+        {
+          "tMs": 2699,
+          "npc": "renata",
+          "event": "state",
+          "detail": "PRESENTING"
+        },
+        {
+          "tMs": 2699,
+          "npc": "renata",
+          "event": "line",
+          "detail": "renata_1 (5833ms)"
+        },
+        {
+          "tMs": 3349,
+          "npc": "renata",
+          "event": "cue",
+          "detail": "renata_coffee"
+        },
+        {
+          "tMs": 25782,
+          "npc": "joao",
+          "event": "state",
+          "detail": "COMPLETED"
+        },
+        {
+          "tMs": 9332,
+          "npc": "renata",
+          "event": "line",
+          "detail": "renata_2 (6167ms)"
+        },
+        {
+          "tMs": 9332,
+          "npc": "renata",
+          "event": "state",
+          "detail": "ACTIVE"
+        },
+        {
+          "tMs": 15500,
+          "npc": "renata",
+          "event": "lines_done"
+        },
+        {
+          "tMs": 22715,
+          "npc": "renata",
+          "event": "state",
+          "detail": "FAREWELL"
+        },
+        {
+          "tMs": 24132,
+          "npc": "renata",
+          "event": "state",
+          "detail": "LEAVING"
+        }
+      ],
+      "video": {
+        "frames": 3229,
+        "durationSec": 54.513871908187866
+      }
+    }
+  ],
+  "consoleErrors": []
+}

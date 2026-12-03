@@ -17,11 +17,12 @@ import { ArcadeUiScene } from '../ui/arcade/ArcadeUiScene';
 import { ClippedShine } from '../ui/arcade/ClippedShine';
 import { MenuRow, RowSpec } from '../ui/arcade/MenuRow';
 import { setSmoothFilter } from '../ui/arcade/UiTextures';
+import { effectiveCanvasScale, isTouchPrimaryDevice } from '../mobile/MobileEnvironment';
 
 const W = GAME_RESOLUTION.WIDTH;
 const H = GAME_RESOLUTION.HEIGHT;
 
-type PageId = 'main' | 'start' | 'multi' | 'ranking' | 'options' | 'controls' | 'credits';
+type PageId = 'main' | 'start' | 'multi' | 'ranking' | 'options' | 'controls' | 'credits' | 'touch';
 
 type Selectable =
   | { type: 'row'; row: MenuRow }
@@ -421,7 +422,23 @@ export class MainMenuScene extends ArcadeUiScene {
         return 'CONTROLES';
       case 'credits':
         return 'CRÉDITOS';
+      case 'touch':
+        return 'CONTROLES TOUCH';
     }
+  }
+
+  /**
+   * R03-C4 — Métricas de linha. Desktop = valores V3 preservados. Em toque/viewport compacto a altura cresce até o limite
+   * que cabe na página (alvo: 44-48 px CSS EFETIVOS, após a escala do Phaser; cap pelo espaço disponível).
+   */
+  private rowMetrics(rowCount: number, top: number, bottom = 684): { IH: number; GAP: number; touch: boolean } {
+    const scale = effectiveCanvasScale(this);
+    const touch = isTouchPrimaryDevice() || scale < 0.9;
+    if (!touch) return { IH: MENU_LAYOUT.ITEM_HEIGHT, GAP: MENU_LAYOUT.ITEM_GAP, touch: false };
+    const GAP = 4;
+    const want = Math.ceil(46 / scale);
+    const fit = Math.floor((bottom - top + GAP) / rowCount) - GAP;
+    return { IH: Math.max(36, Math.min(want, fit, 84)), GAP, touch: true };
   }
 
   /** Troca de página com animações curtas de saída/entrada. */
@@ -517,8 +534,10 @@ export class MainMenuScene extends ArcadeUiScene {
     this.page = next;
     this.headingText.setText(this.headingFor(next));
     const top = MENU_LAYOUT.PANEL.topY + 38;
-    const IH = MENU_LAYOUT.ITEM_HEIGHT;
-    const GAP = MENU_LAYOUT.ITEM_GAP;
+    const rowCount = next === 'main' ? 7 : next === 'touch' ? 7 : 3;
+    const metrics = this.rowMetrics(rowCount, top);
+    const IH = metrics.IH;
+    const GAP = metrics.GAP;
 
     switch (next) {
       case 'main': {
@@ -562,6 +581,9 @@ export class MainMenuScene extends ArcadeUiScene {
         break;
       case 'options':
         this.buildOptionsPage(top);
+        break;
+      case 'touch':
+        this.buildTouchPage(top);
         break;
       case 'controls':
         this.buildControlsPage(top, IH);
@@ -711,8 +733,7 @@ export class MainMenuScene extends ArcadeUiScene {
   }
 
   private buildOptionsPage(top: number): void {
-    const IH = 40;
-    const GAP = 6;
+    const { IH, GAP } = this.optionsMetrics(top);
     const specs: RowSpec[] = [
       this.sliderSpec('master', 'VOLUME GERAL', 'masterVolume'),
       this.sliderSpec('music', 'MÚSICA', 'musicVolume'),
@@ -742,10 +763,90 @@ export class MainMenuScene extends ArcadeUiScene {
         }
       ),
       { id: 'controls', label: 'VER CONTROLES', kind: 'button', onActivate: () => this.changePage('controls') },
+      { id: 'touchSettings', label: 'CONTROLES TOUCH', kind: 'button', onActivate: () => this.changePage('touch') },
       { id: 'replayIntro', label: 'REPETIR ABERTURA', kind: 'button', onActivate: () => this.replayIntro() },
       { id: 'backOptions', label: 'VOLTAR', kind: 'button', secondary: true, onActivate: () => this.changePage('main', 'back') }
     ];
     specs.forEach((s, i) => this.addRow(s, top - 4 + i * (IH + GAP), IH));
+  }
+
+  /** Opções: 11 linhas. Desktop mantém 40/6; em toque usa o máximo que cabe (documentado em MOBILE_LAYOUT_SPEC). */
+  private optionsMetrics(top: number): { IH: number; GAP: number } {
+    const scale = effectiveCanvasScale(this);
+    const touch = isTouchPrimaryDevice() || scale < 0.9;
+    if (!touch) return { IH: 40, GAP: 6 };
+    const GAP = 4;
+    const n = 11;
+    const bottom = 682;
+    const fit = Math.floor((bottom - (top - 4) + GAP) / n) - GAP;
+    return { IH: Math.max(34, Math.min(fit, Math.ceil(46 / scale))), GAP };
+  }
+
+  private touchSliderSpec(
+    id: string,
+    label: string,
+    key: 'touchOpacity' | 'touchSize' | 'touchDeadzone' | 'touchSensitivity',
+    range: [number, number],
+    step: number
+  ): RowSpec {
+    return {
+      id,
+      label,
+      kind: 'slider',
+      getValue: () => `${Math.round(settingsStore.get()[key] * 100)}%`,
+      getRatio: () => (settingsStore.get()[key] - range[0]) / (range[1] - range[0]),
+      onAdjust: (dir) => {
+        settingsStore.adjustTouch(key, dir * step);
+        arcadeAudio.tryResume();
+        arcadeAudio.play('nav');
+      }
+    };
+  }
+
+  private buildTouchPage(top: number): void {
+    const { IH, GAP } = this.rowMetrics(7, top);
+    const modeLabel = (): string => {
+      const m = settingsStore.get().touchControlsMode;
+      return m === 'on' ? 'LIGADO' : m === 'off' ? 'DESLIGADO' : 'AUTO';
+    };
+    const cycleMode = (dir: 1 | -1 = 1): void => {
+      const order: Array<'auto' | 'on' | 'off'> = ['auto', 'on', 'off'];
+      const i = order.indexOf(settingsStore.get().touchControlsMode);
+      settingsStore.set('touchControlsMode', order[(i + dir + order.length) % order.length]);
+      arcadeAudio.tryResume();
+      arcadeAudio.play('toggle');
+    };
+    const toggleMove = (): void => {
+      settingsStore.set('touchMoveType', settingsStore.get().touchMoveType === 'joystick' ? 'dpad' : 'joystick');
+      arcadeAudio.tryResume();
+      arcadeAudio.play('toggle');
+    };
+    const specs: RowSpec[] = [
+      {
+        id: 'touchMode',
+        label: 'CONTROLES NA TELA',
+        kind: 'toggle',
+        getValue: modeLabel,
+        getValueColor: () => (settingsStore.get().touchControlsMode === 'off' ? '#fca5a5' : '#86efac'),
+        onActivate: () => cycleMode(1),
+        onAdjust: (d) => cycleMode(d)
+      },
+      {
+        id: 'touchMove',
+        label: 'MOVIMENTO',
+        kind: 'toggle',
+        getValue: () => (settingsStore.get().touchMoveType === 'dpad' ? 'D-PAD' : 'JOYSTICK'),
+        getValueColor: () => '#7dd3fc',
+        onActivate: toggleMove,
+        onAdjust: toggleMove
+      },
+      this.touchSliderSpec('touchOpacity', 'OPACIDADE', 'touchOpacity', [0.2, 1], 0.1),
+      this.touchSliderSpec('touchSize', 'TAMANHO', 'touchSize', [0.8, 1.4], 0.1),
+      this.touchSliderSpec('touchDeadzone', 'ZONA MORTA', 'touchDeadzone', [0.1, 0.45], 0.05),
+      this.touchSliderSpec('touchSens', 'SENSIBILIDADE', 'touchSensitivity', [0.7, 1.4], 0.1),
+      { id: 'backTouch', label: 'VOLTAR', kind: 'button', secondary: true, onActivate: () => this.changePage('options', 'back') }
+    ];
+    specs.forEach((sp, i) => this.addRow(sp, top - 4 + i * (IH + GAP), IH));
   }
 
   private buildControlsPage(top: number, IH: number): void {
@@ -763,7 +864,8 @@ export class MainMenuScene extends ArcadeUiScene {
       '  X atacar · Y/B especial · Start pausa',
       '',
       'TOQUE',
-      '  D-Pad e botões na tela durante a fase'
+      '  Joystick ou D-Pad + CORRER/ATACAR/PULAR/ESPECIAL na tela',
+      '  (Opções > CONTROLES TOUCH para tipo, tamanho e opacidade)'
     ];
     const t = this.addText(lines.join('\n'), PANEL_X, top - 2, 15, '#e3e9f5');
     t.setLineSpacing(3);
@@ -1027,6 +1129,7 @@ export class MainMenuScene extends ArcadeUiScene {
         this.backToTitle();
         break;
       case 'controls':
+      case 'touch':
         this.changePage('options', 'back');
         break;
       default:
@@ -1153,7 +1256,7 @@ export class MainMenuScene extends ArcadeUiScene {
     let text: string;
     if (this.hintDevice === 'gamepad') text = HINTS.gamepad;
     else if (this.hintDevice === 'touch') text = HINTS.touch;
-    else if (this.page === 'options') text = HINTS.keyboardOptions;
+    else if (this.page === 'options' || this.page === 'touch') text = HINTS.keyboardOptions;
     else if (this.page === 'start') text = HINTS.keyboardName;
     else text = HINTS.keyboard;
     if (text !== this.lastHint) {

@@ -430,7 +430,7 @@ export class EnemyEntity {
         const distY = Math.abs(hero.groundY - this.groundY);
         if (distX <= this.profile.attackReachX && distY <= 30 && hero.jumpHeightZ < 48) {
           this.hasDealtDamageInCurrentAttack = true;
-          hero.receiveDamage(this.profile.attackDamage, this.groundX, false, mapSystem);
+          hero.receiveDamage(this.profile.attackDamage, this.groundX, false, mapSystem, `INIMIGO_${this.profile.kind}`);
         }
       }
       if (this.stateTimerMs <= 0) {

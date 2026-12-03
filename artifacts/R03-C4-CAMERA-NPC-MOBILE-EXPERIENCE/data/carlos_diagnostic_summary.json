@@ -1,0 +1,303 @@
+[
+  {
+    "arquivo": "diag_baseline_carlos_run1.json",
+    "label": "baseline",
+    "run": 1,
+    "vitoria": false,
+    "gameOver": true,
+    "fim": "ZONE2_RENATA_SUPPORT",
+    "heroX": 3348,
+    "hp": 0,
+    "camFim": 2793,
+    "zonas": {
+      "Zona 1": [
+        110,
+        94
+      ],
+      "Zona 2": [
+        94,
+        0
+      ]
+    },
+    "danoPorFonte": null,
+    "avgFps": 59,
+    "minFps": 58,
+    "loadStart": 28.7548828125,
+    "loadEnd": 28.6396484375
+  },
+  {
+    "arquivo": "diag_baseline_carlos_run2.json",
+    "label": "baseline",
+    "run": 2,
+    "vitoria": false,
+    "gameOver": true,
+    "fim": "ZONE2_RENATA_SUPPORT",
+    "heroX": 3755,
+    "hp": 0,
+    "camFim": 3167,
+    "zonas": {
+      "Zona 1": [
+        110,
+        89
+      ],
+      "Zona 2": [
+        89,
+        0
+      ]
+    },
+    "danoPorFonte": null,
+    "avgFps": 60,
+    "minFps": 59,
+    "loadStart": 28.6396484375,
+    "loadEnd": 22.20166015625
+  },
+  {
+    "arquivo": "diag_baseline_carlos_run3.json",
+    "label": "baseline",
+    "run": 3,
+    "vitoria": false,
+    "gameOver": true,
+    "fim": "ZONE2_RENATA_SUPPORT",
+    "heroX": 3600,
+    "hp": 0,
+    "camFim": 3060,
+    "zonas": {
+      "Zona 1": [
+        110,
+        41
+      ],
+      "Zona 2": [
+        41,
+        0
+      ]
+    },
+    "danoPorFonte": null,
+    "avgFps": 59,
+    "minFps": 58,
+    "loadStart": 22.20166015625,
+    "loadEnd": 12.4697265625
+  },
+  {
+    "arquivo": "diag_fixedB_carlos_run1.json",
+    "label": "fixedB",
+    "run": 1,
+    "vitoria": true,
+    "gameOver": false,
+    "fim": "STAGE_COMPLETED",
+    "heroX": 6467,
+    "hp": 22,
+    "camFim": 5437,
+    "zonas": {
+      "Zona 1": [
+        110,
+        65
+      ],
+      "Zona 2": [
+        65,
+        6
+      ],
+      "Zona 3": [
+        6,
+        6
+      ]
+    },
+    "danoPorFonte": {
+      "INIMIGO_SYNTAX_BUG": 32,
+      "INIMIGO_HTTP_400": 26,
+      "QUEDA_BURACO": 24,
+      "PROJETIL": 35,
+      "CHEFE_CONGELAMENTO": 10
+    },
+    "avgFps": 60,
+    "minFps": 59,
+    "loadStart": 9.888671875,
+    "loadEnd": 6.3974609375
+  },
+  {
+    "arquivo": "diag_fixedB_carlos_run2.json",
+    "label": "fixedB",
+    "run": 2,
+    "vitoria": false,
+    "gameOver": true,
+    "fim": "BOSS_FIGHT",
+    "heroX": 5862,
+    "hp": 0,
+    "camFim": 5107,
+    "zonas": {
+      "Zona 1": [
+        110,
+        81
+      ],
+      "Zona 2": [
+        81,
+        33
+      ],
+      "Zona 3": [
+        33,
+        0
+      ]
+    },
+    "danoPorFonte": {
+      "INIMIGO_SYNTAX_BUG": 16,
+      "INIMIGO_HTTP_400": 26,
+      "QUEDA_BURACO": 24,
+      "PROJETIL": 24,
+      "CHEFE_SLAM": 49,
+      "CHEFE_CONGELAMENTO": 10
+    },
+    "avgFps": 59,
+    "minFps": 58,
+    "loadStart": 9.6484375,
+    "loadEnd": 12.1884765625
+  },
+  {
+    "arquivo": "diag_fixedB_carlos_run3.json",
+    "label": "fixedB",
+    "run": 3,
+    "vitoria": true,
+    "gameOver": false,
+    "fim": "STAGE_COMPLETED",
+    "heroX": 6465,
+    "hp": 5,
+    "camFim": 5437,
+    "zonas": {
+      "Zona 1": [
+        110,
+        76
+      ],
+      "Zona 2": [
+        76,
+        26
+      ],
+      "Zona 3": [
+        69,
+        5
+      ]
+    },
+    "danoPorFonte": {
+      "INIMIGO_SYNTAX_BUG": 8,
+      "INIMIGO_HTTP_400": 104,
+      "QUEDA_BURACO": 24,
+      "PROJETIL": 22,
+      "CHEFE_CONGELAMENTO": 20,
+      "CHEFE_SLAM": 44
+    },
+    "avgFps": 60,
+    "minFps": 58,
+    "loadStart": 17.13818359375,
+    "loadEnd": 45.927734375
+  },
+  {
+    "arquivo": "diag_fixedB_carlos_run4.json",
+    "label": "fixedB",
+    "run": 4,
+    "vitoria": false,
+    "gameOver": true,
+    "fim": "BOSS_FIGHT",
+    "heroX": 5477,
+    "hp": 0,
+    "camFim": 4906,
+    "zonas": {
+      "Zona 1": [
+        110,
+        89
+      ],
+      "Zona 2": [
+        89,
+        52
+      ],
+      "Zona 3": [
+        110,
+        0
+      ]
+    },
+    "danoPorFonte": {
+      "INIMIGO_SYNTAX_BUG": 16,
+      "INIMIGO_HTTP_400": 39,
+      "QUEDA_BURACO": 24,
+      "PROJETIL": 26,
+      "CHEFE_CONGELAMENTO": 10,
+      "CHEFE_SOCO": 16,
+      "CHEFE_SLAM": 37
+    },
+    "avgFps": 60,
+    "minFps": 58,
+    "loadStart": 46.73388671875,
+    "loadEnd": 17.22021484375
+  },
+  {
+    "arquivo": "diag_fixed_carlos_run1.json",
+    "label": "fixed",
+    "run": 1,
+    "vitoria": false,
+    "gameOver": true,
+    "fim": "BOSS_FIGHT",
+    "heroX": 5913,
+    "hp": 0,
+    "camFim": 5107,
+    "zonas": {
+      "Zona 1": [
+        110,
+        81
+      ],
+      "Zona 2": [
+        81,
+        49
+      ],
+      "Zona 3": [
+        65,
+        0
+      ]
+    },
+    "danoPorFonte": {
+      "INIMIGO_SYNTAX_BUG": 40,
+      "INIMIGO_HTTP_400": 52,
+      "PROJETIL": 35,
+      "CHEFE_SLAM": 57,
+      "CHEFE_CONGELAMENTO": 10,
+      "CHEFE_SOCO": 16
+    },
+    "avgFps": 60,
+    "minFps": 58,
+    "loadStart": 13.99951171875,
+    "loadEnd": 14.62939453125
+  },
+  {
+    "arquivo": "diag_fixed_carlos_run2.json",
+    "label": "fixed",
+    "run": 2,
+    "vitoria": true,
+    "gameOver": false,
+    "fim": "STAGE_COMPLETED",
+    "heroX": 6464,
+    "hp": 42,
+    "camFim": 5437,
+    "zonas": {
+      "Zona 1": [
+        110,
+        86
+      ],
+      "Zona 2": [
+        86,
+        36
+      ],
+      "Zona 3": [
+        64,
+        42
+      ]
+    },
+    "danoPorFonte": {
+      "INIMIGO_SYNTAX_BUG": 24,
+      "INIMIGO_HTTP_400": 26,
+      "QUEDA_BURACO": 24,
+      "PROJETIL": 24,
+      "CHEFE_SLAM": 22,
+      "CHEFE_CONGELAMENTO": 10,
+      "CHEFE_SOCO": 16
+    },
+    "avgFps": 59,
+    "minFps": 58,
+    "loadStart": 34.51806640625,
+    "loadEnd": 32.79345703125
+  }
+]

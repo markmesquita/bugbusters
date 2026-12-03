@@ -1,0 +1,3189 @@
+{
+  "label": "fixedB",
+  "hero": "carlos",
+  "run": 3,
+  "startedAt": "2026-12-03T12:23:28.318Z",
+  "loadAvgStart": [
+    17.13818359375,
+    16.0576171875,
+    15.41259765625
+  ],
+  "samples": [
+    {
+      "tMs": 29192,
+      "fps": 58,
+      "hp": 110,
+      "zone": "Zona 1: Rua Pública & Calçadão Comercial",
+      "prog": "ZONE1_EXPLORE",
+      "heroX": 180,
+      "heroY": 588,
+      "cam": 0,
+      "enemies": 0,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": null,
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 0,
+        "targetMaxX": 2100,
+        "effectiveMinX": 0,
+        "effectiveMaxX": 2100,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 29972,
+      "fps": 58,
+      "hp": 110,
+      "zone": "Zona 1: Rua Pública & Calçadão Comercial",
+      "prog": "ZONE1_COMBAT",
+      "heroX": 505,
+      "heroY": 646,
+      "cam": 29,
+      "enemies": 3,
+      "heroState": "RUN",
+      "npc": {
+        "joao": null,
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 40,
+        "targetMaxX": 1620,
+        "effectiveMinX": 40,
+        "effectiveMaxX": 1620,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 30711,
+      "fps": 58,
+      "hp": 110,
+      "zone": "Zona 1: Rua Pública & Calçadão Comercial",
+      "prog": "ZONE1_COMBAT",
+      "heroX": 770,
+      "heroY": 646,
+      "cam": 223,
+      "enemies": 3,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": null,
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 40,
+        "targetMaxX": 1620,
+        "effectiveMinX": 40,
+        "effectiveMaxX": 1620,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 31417,
+      "fps": 58,
+      "hp": 102,
+      "zone": "Zona 1: Rua Pública & Calçadão Comercial",
+      "prog": "ZONE1_COMBAT",
+      "heroX": 746,
+      "heroY": 646,
+      "cam": 211,
+      "enemies": 3,
+      "heroState": "HURT",
+      "npc": {
+        "joao": null,
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 40,
+        "targetMaxX": 1620,
+        "effectiveMinX": 40,
+        "effectiveMaxX": 1620,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 32245,
+      "fps": 59,
+      "hp": 102,
+      "zone": "Zona 1: Rua Pública & Calçadão Comercial",
+      "prog": "ZONE1_COMBAT",
+      "heroX": 586,
+      "heroY": 646,
+      "cam": 56,
+      "enemies": 3,
+      "heroState": "SPECIAL",
+      "npc": {
+        "joao": null,
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 40,
+        "targetMaxX": 1620,
+        "effectiveMinX": 40,
+        "effectiveMaxX": 1620,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 32959,
+      "fps": 59,
+      "hp": 102,
+      "zone": "Zona 1: Rua Pública & Calçadão Comercial",
+      "prog": "ZONE1_COMBAT",
+      "heroX": 667,
+      "heroY": 636,
+      "cam": 93,
+      "enemies": 1,
+      "heroState": "RUN",
+      "npc": {
+        "joao": null,
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 40,
+        "targetMaxX": 1620,
+        "effectiveMinX": 40,
+        "effectiveMaxX": 1620,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 33777,
+      "fps": 59,
+      "hp": 102,
+      "zone": "Zona 1: Rua Pública & Calçadão Comercial",
+      "prog": "ZONE1_COMBAT",
+      "heroX": 772,
+      "heroY": 636,
+      "cam": 231,
+      "enemies": 1,
+      "heroState": "JUMP_ATTACK",
+      "npc": {
+        "joao": null,
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 40,
+        "targetMaxX": 1620,
+        "effectiveMinX": 40,
+        "effectiveMaxX": 1620,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 34608,
+      "fps": 59,
+      "hp": 102,
+      "zone": "Zona 1: Rua Pública & Calçadão Comercial",
+      "prog": "ZONE1_COMBAT",
+      "heroX": 906,
+      "heroY": 636,
+      "cam": 327,
+      "enemies": 1,
+      "heroState": "JUMP_ATTACK",
+      "npc": {
+        "joao": null,
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 40,
+        "targetMaxX": 1620,
+        "effectiveMinX": 40,
+        "effectiveMaxX": 1620,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 35437,
+      "fps": 59,
+      "hp": 89,
+      "zone": "Zona 1: Rua Pública & Calçadão Comercial",
+      "prog": "ZONE1_COMBAT",
+      "heroX": 859,
+      "heroY": 636,
+      "cam": 324,
+      "enemies": 1,
+      "heroState": "JUMP_ATTACK",
+      "npc": {
+        "joao": null,
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 40,
+        "targetMaxX": 1620,
+        "effectiveMinX": 40,
+        "effectiveMaxX": 1620,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 36198,
+      "fps": 59,
+      "hp": 89,
+      "zone": "Zona 1: Rua Pública & Calçadão Comercial",
+      "prog": "ZONE1_COMBAT",
+      "heroX": 859,
+      "heroY": 601,
+      "cam": 324,
+      "enemies": 1,
+      "heroState": "LAND",
+      "npc": {
+        "joao": null,
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 40,
+        "targetMaxX": 1620,
+        "effectiveMinX": 40,
+        "effectiveMaxX": 1620,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 36943,
+      "fps": 59,
+      "hp": 89,
+      "zone": "Zona 1: Rua Pública & Calçadão Comercial",
+      "prog": "ZONE1_COMBAT",
+      "heroX": 859,
+      "heroY": 601,
+      "cam": 324,
+      "enemies": 1,
+      "heroState": "JUMP_ATTACK",
+      "npc": {
+        "joao": null,
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 40,
+        "targetMaxX": 1620,
+        "effectiveMinX": 40,
+        "effectiveMaxX": 1620,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 37704,
+      "fps": 60,
+      "hp": 76,
+      "zone": "Zona 1: Rua Pública & Calçadão Comercial",
+      "prog": "ZONE1_COMBAT",
+      "heroX": 856,
+      "heroY": 597,
+      "cam": 390,
+      "enemies": 4,
+      "heroState": "JUMP_ATTACK",
+      "npc": {
+        "joao": null,
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 440,
+        "targetMaxX": 2090,
+        "effectiveMinX": 440,
+        "effectiveMaxX": 2090,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 38410,
+      "fps": 60,
+      "hp": 76,
+      "zone": "Zona 1: Rua Pública & Calçadão Comercial",
+      "prog": "ZONE1_COMBAT",
+      "heroX": 1188,
+      "heroY": 561,
+      "cam": 598,
+      "enemies": 4,
+      "heroState": "JUMP_ATTACK",
+      "npc": {
+        "joao": null,
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 440,
+        "targetMaxX": 2090,
+        "effectiveMinX": 440,
+        "effectiveMaxX": 2090,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 39176,
+      "fps": 60,
+      "hp": 76,
+      "zone": "Zona 1: Rua Pública & Calçadão Comercial",
+      "prog": "ZONE1_COMBAT",
+      "heroX": 1480,
+      "heroY": 561,
+      "cam": 807,
+      "enemies": 4,
+      "heroState": "SPECIAL",
+      "npc": {
+        "joao": null,
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 440,
+        "targetMaxX": 2090,
+        "effectiveMinX": 440,
+        "effectiveMaxX": 2090,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 40021,
+      "fps": 60,
+      "hp": 76,
+      "zone": "Zona 1: Rua Pública & Calçadão Comercial",
+      "prog": "ZONE1_COMBAT",
+      "heroX": 1655,
+      "heroY": 565,
+      "cam": 807,
+      "enemies": 2,
+      "heroState": "ATTACK_1",
+      "npc": {
+        "joao": null,
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 440,
+        "targetMaxX": 2090,
+        "effectiveMinX": 440,
+        "effectiveMaxX": 2090,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 40798,
+      "fps": 60,
+      "hp": 76,
+      "zone": "Zona 1: Rua Pública & Calçadão Comercial",
+      "prog": "ZONE1_COMBAT",
+      "heroX": 1732,
+      "heroY": 557,
+      "cam": 807,
+      "enemies": 1,
+      "heroState": "WALK",
+      "npc": {
+        "joao": null,
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 440,
+        "targetMaxX": 2090,
+        "effectiveMinX": 440,
+        "effectiveMaxX": 2090,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 42139,
+      "fps": 58,
+      "hp": 76,
+      "zone": "Zona 1: Rua Pública & Calçadão Comercial",
+      "prog": "ZONE1_COMBAT",
+      "heroX": 1786,
+      "heroY": 576,
+      "cam": 807,
+      "enemies": 1,
+      "heroState": "LAND",
+      "npc": {
+        "joao": null,
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 440,
+        "targetMaxX": 2090,
+        "effectiveMinX": 440,
+        "effectiveMaxX": 2090,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 42922,
+      "fps": 58,
+      "hp": 76,
+      "zone": "Zona 1: Rua Pública & Calçadão Comercial",
+      "prog": "ZONE1_CLEARED",
+      "heroX": 1893,
+      "heroY": 608,
+      "cam": 1318,
+      "enemies": 0,
+      "heroState": "RUN",
+      "npc": {
+        "joao": null,
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 0,
+        "targetMaxX": 4450,
+        "effectiveMinX": 0,
+        "effectiveMaxX": 4450,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 43842,
+      "fps": 59,
+      "hp": 76,
+      "zone": "Zona 1: Rua Pública & Calçadão Comercial",
+      "prog": "ZONE1_CLEARED",
+      "heroX": 2091,
+      "heroY": 528,
+      "cam": 1517,
+      "enemies": 0,
+      "heroState": "RUN",
+      "npc": {
+        "joao": null,
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 0,
+        "targetMaxX": 4450,
+        "effectiveMinX": 0,
+        "effectiveMaxX": 4450,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 44592,
+      "fps": 59,
+      "hp": 76,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_JOAO_EVENT",
+      "heroX": 2473,
+      "heroY": 530,
+      "cam": 2094,
+      "enemies": 0,
+      "heroState": "RUN",
+      "npc": {
+        "joao": "ENTERING",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 45367,
+      "fps": 59,
+      "hp": 76,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_JOAO_EVENT",
+      "heroX": 2746,
+      "heroY": 542,
+      "cam": 2188,
+      "enemies": 0,
+      "heroState": "RUN",
+      "npc": {
+        "joao": "ENTERING",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 46139,
+      "fps": 59,
+      "hp": 76,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_JOAO_EVENT",
+      "heroX": 3000,
+      "heroY": 553,
+      "cam": 2435,
+      "enemies": 0,
+      "heroState": "RUN",
+      "npc": {
+        "joao": "ENTERING",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 46876,
+      "fps": 59,
+      "hp": 76,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_JOAO_EVENT",
+      "heroX": 3261,
+      "heroY": 549,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "RUN",
+      "npc": {
+        "joao": "APPROACHING",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 47622,
+      "fps": 59,
+      "hp": 76,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_JOAO_EVENT",
+      "heroX": 3511,
+      "heroY": 529,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "RUN",
+      "npc": {
+        "joao": "PRESENTING",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 48347,
+      "fps": 60,
+      "hp": 76,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_JOAO_EVENT",
+      "heroX": 3761,
+      "heroY": 529,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "RUN",
+      "npc": {
+        "joao": "PRESENTING",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 49082,
+      "fps": 60,
+      "hp": 76,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_JOAO_EVENT",
+      "heroX": 3841,
+      "heroY": 584,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "PRESENTING",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 49820,
+      "fps": 60,
+      "hp": 76,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_JOAO_EVENT",
+      "heroX": 3841,
+      "heroY": 584,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "PRESENTING",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 50524,
+      "fps": 60,
+      "hp": 76,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3787,
+      "heroY": 620,
+      "cam": 2597,
+      "enemies": 4,
+      "heroState": "RUN",
+      "npc": {
+        "joao": "PRESENTING",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 51239,
+      "fps": 60,
+      "hp": 76,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3387,
+      "heroY": 640,
+      "cam": 2597,
+      "enemies": 4,
+      "heroState": "SPECIAL",
+      "npc": {
+        "joao": "PRESENTING",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 52072,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3438,
+      "heroY": 640,
+      "cam": 2597,
+      "enemies": 4,
+      "heroState": "HURT",
+      "npc": {
+        "joao": "PRESENTING",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 52851,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3377,
+      "heroY": 640,
+      "cam": 2597,
+      "enemies": 4,
+      "heroState": "WALK",
+      "npc": {
+        "joao": "PRESENTING",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 53609,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3321,
+      "heroY": 640,
+      "cam": 2597,
+      "enemies": 3,
+      "heroState": "ATTACK_1",
+      "npc": {
+        "joao": "ACTIVE",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 54377,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3118,
+      "heroY": 640,
+      "cam": 2584,
+      "enemies": 2,
+      "heroState": "SPECIAL",
+      "npc": {
+        "joao": "ACTIVE",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 55149,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3041,
+      "heroY": 604,
+      "cam": 2510,
+      "enemies": 1,
+      "heroState": "ATTACK_1",
+      "npc": {
+        "joao": "ACTIVE",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 55855,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 2974,
+      "heroY": 579,
+      "cam": 2439,
+      "enemies": 1,
+      "heroState": "ATTACK_2",
+      "npc": {
+        "joao": "ACTIVE",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 56616,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 2945,
+      "heroY": 579,
+      "cam": 2410,
+      "enemies": 0,
+      "heroState": "ATTACK_1",
+      "npc": {
+        "joao": "ACTIVE",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 57392,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3206,
+      "heroY": 608,
+      "cam": 2594,
+      "enemies": 0,
+      "heroState": "RUN",
+      "npc": {
+        "joao": "ACTIVE",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 58149,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3435,
+      "heroY": 609,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "RUN",
+      "npc": {
+        "joao": "ACTIVE",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 58866,
+      "fps": 59,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3677,
+      "heroY": 607,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "RUN",
+      "npc": {
+        "joao": "ACTIVE",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 59582,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3834,
+      "heroY": 600,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "ACTIVE",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 60357,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3834,
+      "heroY": 600,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "ACTIVE",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 61059,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3834,
+      "heroY": 600,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "ACTIVE",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 61764,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3834,
+      "heroY": 600,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "ACTIVE",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 62465,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3834,
+      "heroY": 600,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "ACTIVE",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 63165,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3834,
+      "heroY": 600,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "FAREWELL",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 63872,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3834,
+      "heroY": 600,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "FAREWELL",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 64647,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3834,
+      "heroY": 600,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "LEAVING",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 65352,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3834,
+      "heroY": 600,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "LEAVING",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 66078,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3834,
+      "heroY": 600,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "LEAVING",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 66781,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3834,
+      "heroY": 600,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "LEAVING",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 67488,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3834,
+      "heroY": 600,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "LEAVING",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 68207,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3834,
+      "heroY": 600,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "LEAVING",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 68923,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3834,
+      "heroY": 600,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "LEAVING",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 69631,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3834,
+      "heroY": 600,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "LEAVING",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 70331,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3834,
+      "heroY": 600,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "LEAVING",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 71033,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_COMBAT",
+      "heroX": 3834,
+      "heroY": 600,
+      "cam": 2597,
+      "enemies": 0,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "LEAVING",
+        "renata": null,
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2180,
+        "targetMaxX": 3880,
+        "effectiveMinX": 2180,
+        "effectiveMaxX": 3880,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 71807,
+      "fps": 60,
+      "hp": 63,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_RENATA_SUPPORT",
+      "heroX": 4020,
+      "heroY": 644,
+      "cam": 3167,
+      "enemies": 4,
+      "heroState": "HURT",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "ENTERING",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2580,
+        "targetMaxX": 4450,
+        "effectiveMinX": 2580,
+        "effectiveMaxX": 4450,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 72649,
+      "fps": 60,
+      "hp": 39,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_RENATA_SUPPORT",
+      "heroX": 3860,
+      "heroY": 642,
+      "cam": 3167,
+      "enemies": 4,
+      "heroState": "ATTACK_1",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "ENTERING",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2580,
+        "targetMaxX": 4450,
+        "effectiveMinX": 2580,
+        "effectiveMaxX": 4450,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 73405,
+      "fps": 60,
+      "hp": 39,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_RENATA_SUPPORT",
+      "heroX": 3824,
+      "heroY": 629,
+      "cam": 3167,
+      "enemies": 4,
+      "heroState": "WALK",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "ENTERING",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2580,
+        "targetMaxX": 4450,
+        "effectiveMinX": 2580,
+        "effectiveMaxX": 4450,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 74232,
+      "fps": 60,
+      "hp": 26,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_RENATA_SUPPORT",
+      "heroX": 3782,
+      "heroY": 629,
+      "cam": 3167,
+      "enemies": 4,
+      "heroState": "ATTACK_1",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "PRESENTING",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2580,
+        "targetMaxX": 4450,
+        "effectiveMinX": 2580,
+        "effectiveMaxX": 4450,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 74983,
+      "fps": 60,
+      "hp": 104,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_RENATA_SUPPORT",
+      "heroX": 3731,
+      "heroY": 629,
+      "cam": 3167,
+      "enemies": 4,
+      "heroState": "ATTACK_3",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "PRESENTING",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2580,
+        "targetMaxX": 4450,
+        "effectiveMinX": 2580,
+        "effectiveMaxX": 4450,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 75699,
+      "fps": 60,
+      "hp": 93,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_RENATA_SUPPORT",
+      "heroX": 3782,
+      "heroY": 629,
+      "cam": 3167,
+      "enemies": 4,
+      "heroState": "ATTACK_1",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "PRESENTING",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2580,
+        "targetMaxX": 4450,
+        "effectiveMinX": 2580,
+        "effectiveMaxX": 4450,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 76448,
+      "fps": 60,
+      "hp": 80,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_RENATA_SUPPORT",
+      "heroX": 3806,
+      "heroY": 629,
+      "cam": 3167,
+      "enemies": 2,
+      "heroState": "ATTACK_2",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "PRESENTING",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2580,
+        "targetMaxX": 4450,
+        "effectiveMinX": 2580,
+        "effectiveMaxX": 4450,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 77184,
+      "fps": 60,
+      "hp": 80,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_RENATA_SUPPORT",
+      "heroX": 3824,
+      "heroY": 629,
+      "cam": 3167,
+      "enemies": 2,
+      "heroState": "ATTACK_1",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "PRESENTING",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2580,
+        "targetMaxX": 4450,
+        "effectiveMinX": 2580,
+        "effectiveMaxX": 4450,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 77954,
+      "fps": 60,
+      "hp": 80,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_RENATA_SUPPORT",
+      "heroX": 3842,
+      "heroY": 629,
+      "cam": 3167,
+      "enemies": 2,
+      "heroState": "ATTACK_3",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "PRESENTING",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2580,
+        "targetMaxX": 4450,
+        "effectiveMinX": 2580,
+        "effectiveMaxX": 4450,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 78679,
+      "fps": 60,
+      "hp": 69,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_RENATA_SUPPORT",
+      "heroX": 3823,
+      "heroY": 629,
+      "cam": 3167,
+      "enemies": 2,
+      "heroState": "ATTACK_1",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "PRESENTING",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2580,
+        "targetMaxX": 4450,
+        "effectiveMinX": 2580,
+        "effectiveMaxX": 4450,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 79423,
+      "fps": 60,
+      "hp": 69,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE2_RENATA_SUPPORT",
+      "heroX": 3734,
+      "heroY": 629,
+      "cam": 3167,
+      "enemies": 2,
+      "heroState": "ATTACK_2",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "PRESENTING",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 2580,
+        "targetMaxX": 4450,
+        "effectiveMinX": 2580,
+        "effectiveMaxX": 4450,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 80181,
+      "fps": 60,
+      "hp": 69,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE3_UNLOCKED",
+      "heroX": 3548,
+      "heroY": 621,
+      "cam": 3003,
+      "enemies": 0,
+      "heroState": "RUN",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "PRESENTING",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 0,
+        "targetMaxX": 6720,
+        "effectiveMinX": 0,
+        "effectiveMaxX": 6720,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 80921,
+      "fps": 60,
+      "hp": 69,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE3_UNLOCKED",
+      "heroX": 3799,
+      "heroY": 604,
+      "cam": 3228,
+      "enemies": 0,
+      "heroState": "RUN",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "ACTIVE",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 0,
+        "targetMaxX": 6720,
+        "effectiveMinX": 0,
+        "effectiveMaxX": 6720,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 81631,
+      "fps": 60,
+      "hp": 69,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE3_UNLOCKED",
+      "heroX": 4128,
+      "heroY": 581,
+      "cam": 3544,
+      "enemies": 0,
+      "heroState": "RUN",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "ACTIVE",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 0,
+        "targetMaxX": 6720,
+        "effectiveMinX": 0,
+        "effectiveMaxX": 6720,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 82343,
+      "fps": 60,
+      "hp": 69,
+      "zone": "Zona 2: Estacionamento & Doca de Serviços",
+      "prog": "ZONE3_UNLOCKED",
+      "heroX": 4471,
+      "heroY": 581,
+      "cam": 3887,
+      "enemies": 0,
+      "heroState": "RUN",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 0,
+        "targetMaxX": 6720,
+        "effectiveMinX": 0,
+        "effectiveMaxX": 6720,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 83052,
+      "fps": 60,
+      "hp": 108,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "ZONE3_ARENA_ENTRY",
+      "heroX": 4809,
+      "heroY": 581,
+      "cam": 4223,
+      "enemies": 0,
+      "heroState": "RUN",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 0,
+        "targetMaxX": 6720,
+        "effectiveMinX": 0,
+        "effectiveMaxX": 6720,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 83753,
+      "fps": 60,
+      "hp": 108,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_INTRO",
+      "heroX": 5113,
+      "heroY": 544,
+      "cam": 4873,
+      "enemies": 2,
+      "heroState": "WALK",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 84539,
+      "fps": 60,
+      "hp": 108,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5326,
+      "heroY": 544,
+      "cam": 4887,
+      "enemies": 2,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 85255,
+      "fps": 60,
+      "hp": 108,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5357,
+      "heroY": 570,
+      "cam": 4887,
+      "enemies": 1,
+      "heroState": "ATTACK_2",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 86119,
+      "fps": 60,
+      "hp": 108,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5417,
+      "heroY": 570,
+      "cam": 4887,
+      "enemies": 1,
+      "heroState": "WALK",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 86992,
+      "fps": 59,
+      "hp": 95,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5607,
+      "heroY": 570,
+      "cam": 5066,
+      "enemies": 1,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 87804,
+      "fps": 58,
+      "hp": 95,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5506,
+      "heroY": 569,
+      "cam": 4990,
+      "enemies": 1,
+      "heroState": "WALK",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 88516,
+      "fps": 59,
+      "hp": 82,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5457,
+      "heroY": 574,
+      "cam": 4922,
+      "enemies": 1,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 89361,
+      "fps": 59,
+      "hp": 82,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5457,
+      "heroY": 574,
+      "cam": 4922,
+      "enemies": 1,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 90094,
+      "fps": 59,
+      "hp": 82,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5439,
+      "heroY": 574,
+      "cam": 4904,
+      "enemies": 1,
+      "heroState": "JUMP",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 90814,
+      "fps": 59,
+      "hp": 82,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5439,
+      "heroY": 574,
+      "cam": 4904,
+      "enemies": 1,
+      "heroState": "JUMP_ATTACK",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 91611,
+      "fps": 59,
+      "hp": 72,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5415,
+      "heroY": 574,
+      "cam": 4893,
+      "enemies": 1,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 92587,
+      "fps": 59,
+      "hp": 59,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5404,
+      "heroY": 574,
+      "cam": 4893,
+      "enemies": 1,
+      "heroState": "HURT",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 93288,
+      "fps": 59,
+      "hp": 59,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5533,
+      "heroY": 574,
+      "cam": 4980,
+      "enemies": 1,
+      "heroState": "WALK",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 94035,
+      "fps": 60,
+      "hp": 59,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5710,
+      "heroY": 574,
+      "cam": 5107,
+      "enemies": 0,
+      "heroState": "ATTACK_1",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 94737,
+      "fps": 60,
+      "hp": 59,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5770,
+      "heroY": 563,
+      "cam": 5107,
+      "enemies": 0,
+      "heroState": "WALK",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 95580,
+      "fps": 60,
+      "hp": 59,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5747,
+      "heroY": 574,
+      "cam": 5107,
+      "enemies": 0,
+      "heroState": "IDLE",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 96302,
+      "fps": 60,
+      "hp": 59,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5734,
+      "heroY": 563,
+      "cam": 5107,
+      "enemies": 0,
+      "heroState": "WALK",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 97006,
+      "fps": 60,
+      "hp": 59,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5791,
+      "heroY": 561,
+      "cam": 5107,
+      "enemies": 0,
+      "heroState": "WALK",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 97727,
+      "fps": 60,
+      "hp": 59,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5720,
+      "heroY": 572,
+      "cam": 5107,
+      "enemies": 0,
+      "heroState": "ATTACK_1",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 98466,
+      "fps": 60,
+      "hp": 59,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5692,
+      "heroY": 569,
+      "cam": 5107,
+      "enemies": 0,
+      "heroState": "WALK",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 99180,
+      "fps": 60,
+      "hp": 59,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5623,
+      "heroY": 572,
+      "cam": 5100,
+      "enemies": 0,
+      "heroState": "WALK",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 99892,
+      "fps": 60,
+      "hp": 59,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5583,
+      "heroY": 572,
+      "cam": 5048,
+      "enemies": 0,
+      "heroState": "ATTACK_3",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 100604,
+      "fps": 60,
+      "hp": 59,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5539,
+      "heroY": 561,
+      "cam": 5010,
+      "enemies": 0,
+      "heroState": "WALK",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 101312,
+      "fps": 60,
+      "hp": 37,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5587,
+      "heroY": 561,
+      "cam": 5046,
+      "enemies": 0,
+      "heroState": "KNOCKDOWN",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 102094,
+      "fps": 60,
+      "hp": 37,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5494,
+      "heroY": 561,
+      "cam": 4964,
+      "enemies": 0,
+      "heroState": "ATTACK_1",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 102935,
+      "fps": 60,
+      "hp": 37,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5420,
+      "heroY": 561,
+      "cam": 4897,
+      "enemies": 0,
+      "heroState": "ATTACK_3",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 103653,
+      "fps": 60,
+      "hp": 37,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5372,
+      "heroY": 561,
+      "cam": 4893,
+      "enemies": 0,
+      "heroState": "WALK",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 104354,
+      "fps": 60,
+      "hp": 15,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5433,
+      "heroY": 565,
+      "cam": 4893,
+      "enemies": 0,
+      "heroState": "KNOCKDOWN",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 105121,
+      "fps": 60,
+      "hp": 15,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5345,
+      "heroY": 565,
+      "cam": 4893,
+      "enemies": 0,
+      "heroState": "WALK",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 105889,
+      "fps": 60,
+      "hp": 15,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5295,
+      "heroY": 565,
+      "cam": 4893,
+      "enemies": 0,
+      "heroState": "JUMP_ATTACK",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 106680,
+      "fps": 60,
+      "hp": 15,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5265,
+      "heroY": 565,
+      "cam": 4893,
+      "enemies": 0,
+      "heroState": "LAND",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 107415,
+      "fps": 60,
+      "hp": 5,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_FIGHT",
+      "heroX": 5262,
+      "heroY": 565,
+      "cam": 4893,
+      "enemies": 0,
+      "heroState": "WALK",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6390,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6390,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 108120,
+      "fps": 60,
+      "hp": 5,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "BOSS_DEFEATED",
+      "heroX": 5097,
+      "heroY": 565,
+      "cam": 4893,
+      "enemies": 0,
+      "heroState": "VICTORY",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6720,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6720,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 108833,
+      "fps": 60,
+      "hp": 5,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "STAGE_VICTORY",
+      "heroX": 5201,
+      "heroY": 582,
+      "cam": 4893,
+      "enemies": 0,
+      "heroState": "RUN",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6720,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6720,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 109543,
+      "fps": 60,
+      "hp": 5,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "STAGE_VICTORY",
+      "heroX": 5390,
+      "heroY": 582,
+      "cam": 4893,
+      "enemies": 0,
+      "heroState": "RUN",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6720,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6720,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 110282,
+      "fps": 60,
+      "hp": 5,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "STAGE_VICTORY",
+      "heroX": 5645,
+      "heroY": 582,
+      "cam": 5061,
+      "enemies": 0,
+      "heroState": "RUN",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6720,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6720,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 110984,
+      "fps": 60,
+      "hp": 5,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "STAGE_VICTORY",
+      "heroX": 5987,
+      "heroY": 582,
+      "cam": 5400,
+      "enemies": 0,
+      "heroState": "RUN",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6720,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6720,
+        "transitioning": false
+      },
+      "pause": false
+    },
+    {
+      "tMs": 111699,
+      "fps": 60,
+      "hp": 5,
+      "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+      "prog": "STAGE_VICTORY",
+      "heroX": 6327,
+      "heroY": 582,
+      "cam": 5437,
+      "enemies": 0,
+      "heroState": "RUN",
+      "npc": {
+        "joao": "COMPLETED",
+        "renata": "COMPLETED",
+        "luciano": null
+      },
+      "heroOnScreen": true,
+      "arena": {
+        "targetMinX": 4890,
+        "targetMaxX": 6720,
+        "effectiveMinX": 4890,
+        "effectiveMaxX": 6720,
+        "transitioning": false
+      },
+      "pause": false
+    }
+  ],
+  "zoneHp": {
+    "Zona 1: Rua Pública & Calçadão Comercial": {
+      "enteredHp": 110,
+      "minHp": 76,
+      "enteredAtMs": 29192,
+      "firstProg": "ZONE1_EXPLORE",
+      "lastHp": 76
+    },
+    "Zona 2: Estacionamento & Doca de Serviços": {
+      "enteredHp": 76,
+      "minHp": 26,
+      "enteredAtMs": 44153,
+      "firstProg": "ZONE2_ENTRY",
+      "lastHp": 69
+    },
+    "Zona 3: Portaria Principal, Sede PRODEB & Arena": {
+      "enteredHp": 69,
+      "minHp": 5,
+      "enteredAtMs": 82500,
+      "firstProg": "ZONE3_ARENA_ENTRY",
+      "lastHp": 5
+    }
+  },
+  "victory": true,
+  "gameOver": false,
+  "play": {
+    "selectedHero": "carlos",
+    "statesVisited": [
+      "ZONE1_EXPLORE",
+      "ZONE1_COMBAT",
+      "ZONE1_CLEARED",
+      "ZONE2_ENTRY",
+      "ZONE2_JOAO_EVENT",
+      "ZONE2_COMBAT",
+      "ZONE2_RENATA_SUPPORT",
+      "ZONE3_UNLOCKED",
+      "ZONE3_ARENA_ENTRY",
+      "BOSS_INTRO",
+      "BOSS_FIGHT",
+      "BOSS_DEFEATED",
+      "STAGE_VICTORY",
+      "STAGE_COMPLETED"
+    ],
+    "zonesVisited": [
+      "Zona 1: Rua Pública & Calçadão Comercial",
+      "Zona 2: Estacionamento & Doca de Serviços",
+      "Zona 3: Portaria Principal, Sede PRODEB & Arena"
+    ],
+    "maxHeroX": 6465,
+    "joaoSeen": true,
+    "renataSeen": true,
+    "bossSeen": true,
+    "bossTimeFreezeObserved": true,
+    "bossDefeated": true,
+    "victoryReached": true,
+    "gameOver": false,
+    "fallCount": 1,
+    "finalScore": 11425,
+    "finalHp": 5,
+    "sprintRemainingSec": 142.8,
+    "elapsedWallSec": 82.8
+  },
+  "end": {
+    "prog": "STAGE_COMPLETED",
+    "zone": "Zona 3: Portaria Principal, Sede PRODEB & Arena",
+    "heroX": 6465,
+    "hp": 5,
+    "maxHp": 110,
+    "gameOver": false,
+    "victory": true,
+    "bossHp": 0,
+    "cam": 5437,
+    "npc": {
+      "joao": "COMPLETED",
+      "renata": "COMPLETED",
+      "luciano": null
+    },
+    "sprint": 142.8
+  },
+  "damageLog": [
+    {
+      "tMs": 28660,
+      "source": "INIMIGO_SYNTAX_BUG",
+      "amount": 8,
+      "hpAfter": 102,
+      "heroX": 770,
+      "sourceX": 834
+    },
+    {
+      "tMs": 32526,
+      "source": "INIMIGO_HTTP_400",
+      "amount": 13,
+      "hpAfter": 89,
+      "heroX": 883,
+      "sourceX": 940
+    },
+    {
+      "tMs": 34710,
+      "source": "INIMIGO_HTTP_400",
+      "amount": 13,
+      "hpAfter": 76,
+      "heroX": 859,
+      "sourceX": 935
+    },
+    {
+      "tMs": 49444,
+      "source": "INIMIGO_HTTP_400",
+      "amount": 13,
+      "hpAfter": 63,
+      "heroX": 3414,
+      "sourceX": 3347
+    },
+    {
+      "tMs": 69675,
+      "source": "QUEDA_BURACO",
+      "amount": 24,
+      "hpAfter": 39,
+      "heroX": 4020,
+      "sourceX": 4020
+    },
+    {
+      "tMs": 71258,
+      "source": "INIMIGO_HTTP_400",
+      "amount": 13,
+      "hpAfter": 26,
+      "heroX": 3806,
+      "sourceX": 3865
+    },
+    {
+      "tMs": 72011,
+      "source": "CURA",
+      "amount": -39,
+      "hpAfter": 65,
+      "heroX": 3782,
+      "sourceX": 3782
+    },
+    {
+      "tMs": 72317,
+      "source": "CURA",
+      "amount": -39,
+      "hpAfter": 104,
+      "heroX": 3731,
+      "sourceX": 3731
+    },
+    {
+      "tMs": 72592,
+      "source": "PROJETIL",
+      "amount": 11,
+      "hpAfter": 93,
+      "heroX": 3731,
+      "sourceX": 3687
+    },
+    {
+      "tMs": 73363,
+      "source": "INIMIGO_HTTP_400",
+      "amount": 13,
+      "hpAfter": 80,
+      "heroX": 3782,
+      "sourceX": 3747
+    },
+    {
+      "tMs": 75525,
+      "source": "PROJETIL",
+      "amount": 11,
+      "hpAfter": 69,
+      "heroX": 3842,
+      "sourceX": 3797
+    },
+    {
+      "tMs": 80026,
+      "source": "CURA",
+      "amount": -39,
+      "hpAfter": 108,
+      "heroX": 4575,
+      "sourceX": 4575
+    },
+    {
+      "tMs": 83385,
+      "source": "INIMIGO_HTTP_400",
+      "amount": 13,
+      "hpAfter": 95,
+      "heroX": 5527,
+      "sourceX": 5494
+    },
+    {
+      "tMs": 85558,
+      "source": "INIMIGO_HTTP_400",
+      "amount": 13,
+      "hpAfter": 82,
+      "heroX": 5481,
+      "sourceX": 5539
+    },
+    {
+      "tMs": 88591,
+      "source": "CHEFE_CONGELAMENTO",
+      "amount": 10,
+      "hpAfter": 72,
+      "heroX": 5439,
+      "sourceX": 5620
+    },
+    {
+      "tMs": 89741,
+      "source": "INIMIGO_HTTP_400",
+      "amount": 13,
+      "hpAfter": 59,
+      "heroX": 5428,
+      "sourceX": 5497
+    },
+    {
+      "tMs": 98457,
+      "source": "CHEFE_SLAM",
+      "amount": 22,
+      "hpAfter": 37,
+      "heroX": 5543,
+      "sourceX": 5401
+    },
+    {
+      "tMs": 101657,
+      "source": "CHEFE_SLAM",
+      "amount": 22,
+      "hpAfter": 15,
+      "heroX": 5389,
+      "sourceX": 5237
+    },
+    {
+      "tMs": 104258,
+      "source": "CHEFE_CONGELAMENTO",
+      "amount": 10,
+      "hpAfter": 5,
+      "heroX": 5265,
+      "sourceX": 5175
+    }
+  ],
+  "damageBySource": {
+    "INIMIGO_SYNTAX_BUG": 8,
+    "INIMIGO_HTTP_400": 104,
+    "QUEDA_BURACO": 24,
+    "PROJETIL": 22,
+    "CHEFE_CONGELAMENTO": 20,
+    "CHEFE_SLAM": 44
+  },
+  "lastDamageEvents": [
+    {
+      "tMs": 80026,
+      "source": "CURA",
+      "amount": -39,
+      "hpAfter": 108,
+      "heroX": 4575,
+      "sourceX": 4575
+    },
+    {
+      "tMs": 83385,
+      "source": "INIMIGO_HTTP_400",
+      "amount": 13,
+      "hpAfter": 95,
+      "heroX": 5527,
+      "sourceX": 5494
+    },
+    {
+      "tMs": 85558,
+      "source": "INIMIGO_HTTP_400",
+      "amount": 13,
+      "hpAfter": 82,
+      "heroX": 5481,
+      "sourceX": 5539
+    },
+    {
+      "tMs": 88591,
+      "source": "CHEFE_CONGELAMENTO",
+      "amount": 10,
+      "hpAfter": 72,
+      "heroX": 5439,
+      "sourceX": 5620
+    },
+    {
+      "tMs": 89741,
+      "source": "INIMIGO_HTTP_400",
+      "amount": 13,
+      "hpAfter": 59,
+      "heroX": 5428,
+      "sourceX": 5497
+    },
+    {
+      "tMs": 98457,
+      "source": "CHEFE_SLAM",
+      "amount": 22,
+      "hpAfter": 37,
+      "heroX": 5543,
+      "sourceX": 5401
+    },
+    {
+      "tMs": 101657,
+      "source": "CHEFE_SLAM",
+      "amount": 22,
+      "hpAfter": 15,
+      "heroX": 5389,
+      "sourceX": 5237
+    },
+    {
+      "tMs": 104258,
+      "source": "CHEFE_CONGELAMENTO",
+      "amount": 10,
+      "hpAfter": 5,
+      "heroX": 5265,
+      "sourceX": 5175
+    }
+  ],
+  "lowFpsSamples": 0,
+  "minFps": 58,
+  "avgFps": 60,
+  "consoleErrors": [],
+  "loadAvgEnd": [
+    45.927734375,
+    31.8408203125,
+    22.03515625
+  ]
+}

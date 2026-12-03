@@ -320,6 +320,7 @@ export class HeroEntity {
     const amount = Math.round(this.maxHp * (percent / 100));
     const prev = this.hp;
     this.hp = Math.min(this.maxHp, this.hp + amount);
+    if (this.hp !== prev) this.recordDamage('CURA', prev - this.hp, this.groundX);
     return this.hp - prev;
   }
 
@@ -353,6 +354,22 @@ export class HeroEntity {
     return true;
   }
 
+  /** Telemetria somente-leitura (R03-C4): dano recebido por fonte. Não influencia o gameplay. */
+  public readonly damageLog: Array<{ tMs: number; source: string; amount: number; hpAfter: number; heroX: number; sourceX: number }> = [];
+
+  private recordDamage(source: string, amount: number, sourceX: number): void {
+    if (this.damageLog.length < 400) {
+      this.damageLog.push({
+        tMs: Math.round(this.scene.time.now),
+        source,
+        amount,
+        hpAfter: this.hp,
+        heroX: Math.round(this.groundX),
+        sourceX: Math.round(sourceX)
+      });
+    }
+  }
+
   /**
    * Recebe dano com knockback resolvido pelo sistema de colisão (Seção 11: impede atravessar obstáculos).
    */
@@ -360,7 +377,8 @@ export class HeroEntity {
     amount: number,
     sourceX: number,
     isHeavy = false,
-    mapSystem?: StageMapSystem
+    mapSystem?: StageMapSystem,
+    source = 'DESCONHECIDO'
   ): boolean {
     if (
       this.isDefeated ||
@@ -371,7 +389,9 @@ export class HeroEntity {
       return false;
     }
 
+    const hpBefore = this.hp;
     this.hp = Math.max(0, this.hp - Math.max(1, Math.round(amount)));
+    this.recordDamage(source, hpBefore - this.hp, sourceX);
     this.invulnerableTimerMs = isHeavy ? 950 : 520;
     this.currentAttackType = null;
 
@@ -476,7 +496,9 @@ export class HeroEntity {
     this.sprite.setScale(this.profile.baseScale);
 
     const dmg = haz ? haz.damageHp : 15;
+    const hpBeforeFall = this.hp;
     this.hp = Math.max(0, this.hp - dmg);
+    this.recordDamage('QUEDA_BURACO', hpBeforeFall - this.hp, this.groundX);
 
     if (this.onFallIntoHazard && haz) {
       this.onFallIntoHazard(haz, dmg);

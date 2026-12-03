@@ -416,6 +416,7 @@ export class Stage01Scene extends Phaser.Scene {
           arenaRecoveryFrames: this.arenaRecoveryFrames,
           maxHeroOffscreenFrames: this.maxHeroOffscreenFrames
         },
+        damageLog: this.hero.damageLog,
         npcEvents: this.npcSupport.getTelemetry(this.cameras.main.scrollX, GAME_RESOLUTION.WIDTH),
         npcFlags: {
           joaoActive: this.npcSupport.joaoActive,
@@ -1306,14 +1307,14 @@ export class Stage01Scene extends Phaser.Scene {
         if (Phaser.Geom.Intersects.RectangleToRectangle(pRect, heroHurtRect)) {
           if (proj.config.stunsHero) {
             this.hero.applyScopeBalloonStun(1200);
-            this.hero.receiveDamage(proj.config.damage, proj.x, false, this.mapSystem);
+            this.hero.receiveDamage(proj.config.damage, proj.x, false, this.mapSystem, 'BALAO_DE_ESCOPO');
             this.showEventBanner(
               '💬 ATORDOADO PELO BALÃO DE ESCOPO!',
               'João mudou os requisitos no meio da Sprint! Recupere o foco!',
               2200
             );
           } else {
-            this.hero.receiveDamage(proj.config.damage, proj.x, false, this.mapSystem);
+            this.hero.receiveDamage(proj.config.damage, proj.x, false, this.mapSystem, 'PROJETIL');
           }
           proj.isExpired = true;
           proj.destroy();

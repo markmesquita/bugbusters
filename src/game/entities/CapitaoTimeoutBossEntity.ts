@@ -426,7 +426,8 @@ export class CapitaoTimeoutBossEntity {
             BOSS_TIMEOUT_BALANCE.timeFreeze.damageInsideRadius,
             this.groundX,
             false,
-            mapSystem
+            mapSystem,
+            'CHEFE_CONGELAMENTO'
           );
         }
 
@@ -485,7 +486,7 @@ export class CapitaoTimeoutBossEntity {
           dxN * dxN + dyN * dyN <= 1.0 &&
           hero.jumpHeightZ < BOSS_TIMEOUT_BALANCE.slam.dodgeJumpZ
         ) {
-          hero.receiveDamage(BOSS_TIMEOUT_BALANCE.slam.damage, this.groundX, true, mapSystem);
+          hero.receiveDamage(BOSS_TIMEOUT_BALANCE.slam.damage, this.groundX, true, mapSystem, 'CHEFE_SLAM');
         }
       }
       if (this.stateTimerMs <= 0) {
@@ -580,7 +581,7 @@ export class CapitaoTimeoutBossEntity {
           distY <= BOSS_TIMEOUT_BALANCE.punch.reachY &&
           hero.jumpHeightZ < BOSS_TIMEOUT_BALANCE.punch.dodgeJumpZ
         ) {
-          hero.receiveDamage(BOSS_TIMEOUT_BALANCE.punch.damage, this.groundX, false, mapSystem);
+          hero.receiveDamage(BOSS_TIMEOUT_BALANCE.punch.damage, this.groundX, false, mapSystem, 'CHEFE_SOCO');
         }
       }
       if (this.stateTimerMs <= 0) {

@@ -807,7 +807,8 @@ export class CharacterSelectScene extends ArcadeUiScene {
     this.time.delayedCall(CFG.GO_HOLD_MS, () => {
       if (token !== this.countdownToken || this.phase !== 'CONFIRMING' || this.leaving) return;
       arcadeAudio.stopMusic();
-      this.transitionTo(SCENE_KEYS.STAGE_01, CFG.TRANSITION_FADE_MS);
+      const next = sessionState.getState().pendingStage === 2 ? SCENE_KEYS.STAGE_02 : SCENE_KEYS.STAGE_01;
+      this.transitionTo(next, CFG.TRANSITION_FADE_MS);
     });
   }
 

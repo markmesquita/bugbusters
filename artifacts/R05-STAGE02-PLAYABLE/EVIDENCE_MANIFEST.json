@@ -1,0 +1,85 @@
+{
+  "round": "R05-STAGE02-PLAYABLE",
+  "policy": "Relat\u00f3rio, JSON, logs e este manifesto ficam no Git. PNGs de screenshot e previews ficam fora.",
+  "screenshots": [
+    {
+      "path": "artifacts/R05-STAGE02-PLAYABLE/screenshots/carlos_golem.png",
+      "bytes": 512030,
+      "sha256": "427424519163a0b053073f10747668bdb160720065c652acc1b91e026be4ce9c",
+      "inGit": false,
+      "note": "m\u00eddia local; n\u00e3o versionada"
+    },
+    {
+      "path": "artifacts/R05-STAGE02-PLAYABLE/screenshots/carlos_stage02_end.png",
+      "bytes": 119033,
+      "sha256": "4312e4e1499432788ec5b27848aa3c03e2f7d7a3f5d28084ea4dff0fb9962ffc",
+      "inGit": false,
+      "note": "m\u00eddia local; n\u00e3o versionada"
+    },
+    {
+      "path": "artifacts/R05-STAGE02-PLAYABLE/screenshots/carlos_stage02_start.png",
+      "bytes": 514133,
+      "sha256": "c022444a6e61c7f408c804fab9d6fc9084c2ec422be9b99b048c1ab688b4065d",
+      "inGit": false,
+      "note": "m\u00eddia local; n\u00e3o versionada"
+    },
+    {
+      "path": "artifacts/R05-STAGE02-PLAYABLE/screenshots/mark_golem.png",
+      "bytes": 525371,
+      "sha256": "49c1a6b15e876c9335b6146d9f2875cab002b82451ae17aea9224872c27ee1be",
+      "inGit": false,
+      "note": "m\u00eddia local; n\u00e3o versionada"
+    },
+    {
+      "path": "artifacts/R05-STAGE02-PLAYABLE/screenshots/mark_stage02_end.png",
+      "bytes": 118648,
+      "sha256": "b5917bdaefd17d9efad918965defe8c8198bdbef26b79d9a4c209694d672e46e",
+      "inGit": false,
+      "note": "m\u00eddia local; n\u00e3o versionada"
+    },
+    {
+      "path": "artifacts/R05-STAGE02-PLAYABLE/screenshots/mark_stage02_start.png",
+      "bytes": 511641,
+      "sha256": "0dea9bdbbd257ab4c6795adc3ad0cd1e832b00b05c73f19e9fbdce35718b0353",
+      "inGit": false,
+      "note": "m\u00eddia local; n\u00e3o versionada"
+    },
+    {
+      "path": "artifacts/R05-STAGE02-PLAYABLE/screenshots/mobile_multitouch_844x390.png",
+      "bytes": 766815,
+      "sha256": "566625474722b56b37985365295ea82dc06bd8dc79a6e64c5efb9947d259fc7c",
+      "inGit": false,
+      "note": "m\u00eddia local; n\u00e3o versionada"
+    },
+    {
+      "path": "artifacts/R05-STAGE02-PLAYABLE/screenshots/progression_stage02_entry.png",
+      "bytes": 512936,
+      "sha256": "15fbd7853c19c349a87fa91ee9d60f2b9e4b913e8253689aabfcd0e730aeca15",
+      "inGit": false,
+      "note": "m\u00eddia local; n\u00e3o versionada"
+    },
+    {
+      "path": "artifacts/R05-STAGE02-PLAYABLE/screenshots/roberio_golem.png",
+      "bytes": 517268,
+      "sha256": "a56b5caf27ba44c76cb6324734e07fd740af61863648061b0c5f8db7c5cc0c73",
+      "inGit": false,
+      "note": "m\u00eddia local; n\u00e3o versionada"
+    },
+    {
+      "path": "artifacts/R05-STAGE02-PLAYABLE/screenshots/roberio_stage02_end.png",
+      "bytes": 118437,
+      "sha256": "182fed31d6ea9f808d2aaa48b68d95bd331adfcc3e92c3d20694a94a385dd65c",
+      "inGit": false,
+      "note": "m\u00eddia local; n\u00e3o versionada"
+    },
+    {
+      "path": "artifacts/R05-STAGE02-PLAYABLE/screenshots/roberio_stage02_start.png",
+      "bytes": 513423,
+      "sha256": "000a9fd0675176cde273a5a6295c3cb298759f1141ef3fbd90886154383f3df6",
+      "inGit": false,
+      "note": "m\u00eddia local; n\u00e3o versionada"
+    }
+  ],
+  "previewFileCount": 23,
+  "previewBytes": 8920810
+}

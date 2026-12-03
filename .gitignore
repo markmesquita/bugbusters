@@ -30,3 +30,8 @@ __pycache__/
 
 # Logs de evidência das rodadas devem ser versionados (typecheck/build)
 !artifacts/**/*.log
+
+# R05: mídia volumosa fora do Git. O manifesto (caminho, tamanho, hash) permanece versionado.
+artifacts/R05-STAGE02-PLAYABLE/screenshots/
+artifacts/R05-STAGE02-PLAYABLE/previews/
+artifacts/R05-STAGE02-PLAYABLE/videos/

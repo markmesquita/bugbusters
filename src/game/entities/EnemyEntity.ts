@@ -6,7 +6,12 @@ import { GroundHazardSpec, StageMapSystem } from '../systems/StageMapSystem';
 import { ActiveHeroAttack, HeroEntity } from './HeroEntity';
 import { ProjectileConfig } from './ProjectileEntity';
 
-export type Stage01EnemyKind = 'SYNTAX_BUG' | 'HTTP_400' | 'REQ_SPAMMER';
+export type Stage01EnemyKind =
+  | 'SYNTAX_BUG'
+  | 'HTTP_400'
+  | 'REQ_SPAMMER'
+  | 'MEMORY_VIRUS'
+  | 'NULL_POINTER';
 export type EnemyMovementDomain = 'GROUND' | 'FLYING';
 
 export type EnemyState =
@@ -102,6 +107,46 @@ const ENEMY_PROFILES: Record<Stage01EnemyKind, EnemyKindProfile> = {
     activeDurationMs: 240,
     recoveryDurationMs: 460,
     cooldownDurationMs: 1850
+  },
+  MEMORY_VIRUS: {
+    kind: 'MEMORY_VIRUS',
+    displayName: 'Vírus de Memória',
+    movementDomain: 'FLYING',
+    atlasKey: 'enemy_memory_virus_atlas',
+    animPrefix: 'enemy_virus',
+    maxHp: 42,
+    moveSpeedX: 148,
+    moveSpeedY: 108,
+    scale: 0.92,
+    hurtHeightPx: 96,
+    scoreValue: 180,
+    preferredRangeX: 70,
+    attackReachX: 84,
+    attackDamage: 9,
+    prepDurationMs: 300,
+    activeDurationMs: 220,
+    recoveryDurationMs: 340,
+    cooldownDurationMs: 1200
+  },
+  NULL_POINTER: {
+    kind: 'NULL_POINTER',
+    displayName: 'Null Pointer',
+    movementDomain: 'GROUND',
+    atlasKey: 'enemy_null_pointer_atlas',
+    animPrefix: 'enemy_null',
+    maxHp: 56,
+    moveSpeedX: 126,
+    moveSpeedY: 96,
+    scale: 0.96,
+    hurtHeightPx: 88,
+    scoreValue: 220,
+    preferredRangeX: 78,
+    attackReachX: 92,
+    attackDamage: 12,
+    prepDurationMs: 340,
+    activeDurationMs: 240,
+    recoveryDurationMs: 380,
+    cooldownDurationMs: 1300
   }
 };
 

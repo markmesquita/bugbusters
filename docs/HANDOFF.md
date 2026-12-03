@@ -1,4 +1,4 @@
-# BUGBUSTERS — Handoff Técnico (`R01` ➔ … ➔ `R04.04-CHARACTER-SELECT-AND-POLISH` ➔ `R03-C4-CAMERA-NPC-MOBILE-EXPERIENCE`)
+# BUGBUSTERS — Handoff Técnico (`R01` ➔ … ➔ `R03-C4` ➔ `R05-STAGE02-PLAYABLE`)
 
 ## 1. Status Atual do Projeto
 - **Rodada 01 (`R01`):** Concluída (Fundação Phaser 3 + TypeScript + Vite + InputAdapter + GDD + Preservação de originais).
@@ -24,6 +24,13 @@
   - **Carlos** não concluía a fase por empilhamento de ondas (João + Renata ⇒ 8 inimigos); corrigido. No diagnóstico: 4 vitórias em 7 execuções; derrotas restantes no chefe (balanceamento **não** provado/alterado).
   - **Git:** branch `r03-c4-camera-npc-mobile-experience` (local), merge em `main` **não feito** — ver `BRANCH_INTEGRATION_REPORT.md`.
   - Limitações: emulação Chrome ≠ Safari iOS/hardware; áudio não audível em headless; alvos de Opções em celular < 44 px; menu principal 36–43 px em celulares de 375–430 px de altura.
+
+- **Rodada `R05-STAGE02-PLAYABLE`:** **ENTREGUE (`PARTIAL` pelos dois inimigos sem folha nomeada; `BUILD_OK`; `PO_VALIDATION_PENDING`)** — evidências em `artifacts/R05-STAGE02-PLAYABLE/` (comece por `RELATORIO_EXECUTIVO_R05.md`).
+  - Fase 2 jogável do início ao fim em `Stage02Scene`, reusando mapa, arena, NPCs, combate, HUD, pausa e Game Over. A Fase 1 não foi clonada.
+  - Stage Clear (Enter) abre a Fase 2 com herói, nome e pontuação. `?devStage=2` não altera os rótulos do menu.
+  - Textos ambientais corrigidos no pipeline (`ERRO`, `DESENVOLVIMENTO`, `INFRAESTRUTURA`, `FASE 2`). Placas não são espelhadas.
+  - **Folhas ausentes:** cão Null Pointer catalogado e folha nomeada de Vírus de Memória. Substitutos oficiais: serpente digital e espectro digital, sem redesenho (`MISSING_ASSETS.json`).
+  - Fase 3 não existe nesta rodada. Balanceamento dos heróis não foi alterado.
 
 ---
 
@@ -67,6 +74,16 @@ node scripts/validate-r04-04.mjs [--only=A,B,B2,B3,B4]               # R04.04: i
 python3 scripts/compare-mark-json-vfx-r04-04.py               # comparação antes/depois do <JSON> (precisa do venv com Pillow)
 python3 scripts/process-assets-r04.py                           # regenera assets/ui/{intro,menu} a partir de assets/originals/art-r04
 ```
+
+### Fase 2 (R05)
+
+```bash
+/tmp/bb-pil/bin/python scripts/process-assets-r05-stage02.py   # recorte, texto, atlas e stage02_map.json
+node scripts/validate-r05-stage02.mjs                          # 3 heróis, multitouch e progressão Fase 1 → 2
+```
+
+- Playtest direto: `?skipIntro=1&devStage=2&autostart=1&hero=roberio` (também `carlos` ou `mark`). Com só `?devStage=2`, a tecla `2` no menu principal abre a Fase 2. O menu homologado não ganha linha.
+- Após o Stage Clear da Fase 1, Enter avança para a Fase 2. `R` reinicia a Fase 1.
 - `?skipIntro=1` (somente dev/testes) pula direto para a Title. Navegação: setas/WASD, Enter/Espaço, ESC, mouse, toque e gamepad.
 - Configurações do jogador: `localStorage` chave `bugbusters.ui.settings.v1` (volumes, mudo, CRT, movimento reduzido, nome).
 

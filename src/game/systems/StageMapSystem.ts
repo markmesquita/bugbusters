@@ -135,6 +135,8 @@ export interface FloorZoneTileSpec {
   width: number;
   height: number;
   depth: number;
+  /** Repete o tile em vez de esticar a textura. A Fase 1 não define este campo. */
+  repeat?: boolean;
 }
 
 export interface CombatZoneSpec {
@@ -287,11 +289,18 @@ export class StageMapSystem {
     if (floorZones && floorZones.length > 0) {
       for (const fz of floorZones) {
         if (this.scene.textures.exists(fz.textureKey)) {
-          this.scene.add
-            .image(fz.x, fz.y, fz.textureKey)
-            .setOrigin(0, 0)
-            .setDisplaySize(fz.width, fz.height)
-            .setDepth(fz.depth);
+          if (fz.repeat) {
+            this.scene.add
+              .tileSprite(fz.x, fz.y, fz.width, fz.height, fz.textureKey)
+              .setOrigin(0, 0)
+              .setDepth(fz.depth);
+          } else {
+            this.scene.add
+              .image(fz.x, fz.y, fz.textureKey)
+              .setOrigin(0, 0)
+              .setDisplaySize(fz.width, fz.height)
+              .setDepth(fz.depth);
+          }
         }
       }
     } else {

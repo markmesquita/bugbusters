@@ -1,0 +1,37 @@
+{
+  "selectedHero": "roberio",
+  "statesVisited": [
+    "ZONE1_EXPLORE",
+    "ZONE1_COMBAT",
+    "ZONE1_CLEARED",
+    "ZONE2_ENTRY",
+    "ZONE2_JOAO_EVENT",
+    "ZONE2_COMBAT",
+    "ZONE2_RENATA_SUPPORT",
+    "ZONE3_UNLOCKED",
+    "ZONE3_ARENA_ENTRY",
+    "BOSS_INTRO",
+    "BOSS_FIGHT",
+    "BOSS_DEFEATED",
+    "STAGE_VICTORY",
+    "STAGE_COMPLETED"
+  ],
+  "zonesVisited": [
+    "Zona 1: Rua Pública & Calçadão Comercial",
+    "Zona 2: Estacionamento & Doca de Serviços",
+    "Zona 3: Portaria Principal, Sede PRODEB & Arena"
+  ],
+  "maxHeroX": 6462,
+  "joaoSeen": true,
+  "renataSeen": true,
+  "bossSeen": true,
+  "bossTimeFreezeObserved": true,
+  "bossDefeated": true,
+  "victoryReached": true,
+  "gameOver": false,
+  "fallCount": 0,
+  "finalScore": 10590,
+  "finalHp": 73,
+  "sprintRemainingSec": 162.6,
+  "elapsedWallSec": 62.4
+}

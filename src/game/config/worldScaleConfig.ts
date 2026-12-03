@@ -187,6 +187,48 @@ export const WORLD_CHARACTER_SCALES: Record<string, EntityScaleSpec> = {
     physicalHeightZ: 224,
     blocksJump: true,
     causesDamage: true
+  },
+  enemy_memory_virus: {
+    id: 'enemy_memory_virus',
+    label: 'Vírus de Memória',
+    category: 'SOLID',
+    proportionToRoberio: 0.85,
+    rawVisiblePx: { w: 120, h: 140 },
+    renderScale: 0.92,
+    targetVisiblePx: { w: 110, h: 146 },
+    pivot: { x: 0.5, y: 1.0 },
+    footprint: { w: 36, h: 12 },
+    physicalHeightZ: 146,
+    blocksJump: false,
+    causesDamage: true
+  },
+  enemy_null_pointer: {
+    id: 'enemy_null_pointer',
+    label: 'Null Pointer',
+    category: 'SOLID',
+    proportionToRoberio: 0.9,
+    rawVisiblePx: { w: 150, h: 110 },
+    renderScale: 0.96,
+    targetVisiblePx: { w: 144, h: 155 },
+    pivot: { x: 0.5, y: 1.0 },
+    footprint: { w: 48, h: 16 },
+    physicalHeightZ: 120,
+    blocksJump: false,
+    causesDamage: true
+  },
+  boss_golem_escopo: {
+    id: 'boss_golem_escopo',
+    label: 'Golem do Escopo Inchado',
+    category: 'SOLID',
+    proportionToRoberio: 1.45,
+    rawVisiblePx: { w: 160, h: 180 },
+    renderScale: 1.38,
+    targetVisiblePx: { w: 220, h: 250 },
+    pivot: { x: 0.5, y: 1.0 },
+    footprint: { w: 64, h: 22 },
+    physicalHeightZ: 250,
+    blocksJump: true,
+    causesDamage: true
   }
 };
 

@@ -62,6 +62,17 @@ Gerados deterministicamente por `scripts/process-assets-r03-c2.py`:
   - `enemy_ flaming_skull_sheet.png`, `enemy_flying_drone_sheet.png`, `enemy_masked_bandit_sheet.png`, `enemy_NullPointer_hound_sheet.png`, `enemy_spider_bot_sheet.png`, `enemy_trojan_horse_sheet.png`
   - `boss_02_golem_escopo_sheet.png`, `boss_03_dona_fisco_sheet.png`, `boss_04_banco_parceiro_sheet.png`, `boss_05_mecha_mainframe_sheet.png`, `boss_06_apocalipse_zeroday_sheet.png`
 
+### Fase 2 em runtime (`R05-STAGE02-PLAYABLE`)
+
+Processados por `scripts/process-assets-r05-stage02.py` a partir de `assets/originals/art-r05-stage02/` e das folhas oficiais já existentes. Publicados em `public/assets/processed/r05/` e `public/assets/maps/stage02_map.json`.
+
+| Uso | Chave Phaser | Origem | Observação |
+|---|---|---|---|
+| Vírus de Memória | `enemy_memory_virus_atlas` | `art-r03/enemy_digital_specter_sheet.png` | Folha nomeada de vírus ausente. Sem redesenho. |
+| Null Pointer | `enemy_null_pointer_atlas` | `art-r03/enemy_digital_serpent_sheet.png` | `enemy_NullPointer_hound_sheet.png` ausente. Sem redesenho. |
+| Golem do Escopo | `boss_golem_escopo_atlas` | `art-r03/boss_02_golem_escopo_sheet.png` | Folha oficial do chefão. |
+| Cenário modular | `stage02_arch_atlas`, `stage02_props_atlas`, pisos e teto | `art-r05-stage02/` | Panorama é só referência. Textos corrigidos na arte processada. |
+
 ---
 
 ## 3. Assets de UI da Rodada `R04.03-V3-ARCADE-EXPERIENCE` (`public/assets/ui/`)

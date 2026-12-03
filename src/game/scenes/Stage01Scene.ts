@@ -263,7 +263,9 @@ export class Stage01Scene extends Phaser.Scene {
       }
     });
     this.input.keyboard?.on('keydown-C', () => {
-      if (this.pauseOpen || this.victoryOpen || this.gameOverOpen) {
+      if (this.victoryOpen) {
+        this.advanceHeroSelect();
+      } else if (this.pauseOpen || this.gameOverOpen) {
         this.scene.start(SCENE_KEYS.CHARACTER_SELECT);
       }
     });
@@ -273,7 +275,9 @@ export class Stage01Scene extends Phaser.Scene {
       }
     });
     this.input.keyboard?.on('keydown-ENTER', () => {
-      if (this.victoryOpen || this.gameOverOpen) {
+      if (this.victoryOpen) {
+        this.advanceToStage02();
+      } else if (this.gameOverOpen) {
         this.restartStageCleanly();
       } else if (this.pauseOpen) {
         this.togglePauseModal(false);
@@ -774,8 +778,9 @@ export class Stage01Scene extends Phaser.Scene {
         `PONTUAÇÃO FINAL DA FASE 1: ${this.score} PONTOS`
       ],
       [
-        { label: '↻ JOGAR FASE 1 NOVAMENTE (ENTER / R)', color: 0x16a34a, action: () => this.restartStageCleanly() },
-        { label: '⇄ SELECIONAR OUTRO HERÓI (C)', color: 0x0284c7, action: () => this.scene.start(SCENE_KEYS.CHARACTER_SELECT) },
+        { label: '▶ AVANÇAR PARA A FASE 2 (ENTER)', color: 0x16a34a, action: () => this.advanceToStage02() },
+        { label: '↻ JOGAR FASE 1 NOVAMENTE (R)', color: 0x0284c7, action: () => this.restartStageCleanly() },
+        { label: '⇄ SELECIONAR OUTRO HERÓI (C)', color: 0xca8a04, action: () => this.advanceHeroSelect() },
         { label: '⌂ VOLTAR AO MENU PRINCIPAL (M)', color: 0x475569, action: () => this.scene.start(SCENE_KEYS.MAIN_MENU) }
       ]
     );
@@ -890,6 +895,17 @@ export class Stage01Scene extends Phaser.Scene {
 
   private restartStageCleanly(): void {
     this.scene.restart();
+  }
+
+  /** Preserva herói, identificação e pontuação e abre a Fase 2. */
+  private advanceToStage02(): void {
+    sessionState.noteStageClear(this.score);
+    this.scene.start(SCENE_KEYS.STAGE_02);
+  }
+
+  private advanceHeroSelect(): void {
+    sessionState.noteStageClear(this.score);
+    this.scene.start(SCENE_KEYS.CHARACTER_SELECT);
   }
 
   // ---------------------------------------------------------------------------

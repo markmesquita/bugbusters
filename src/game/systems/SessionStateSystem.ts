@@ -5,6 +5,10 @@ export interface SessionState {
   selectedHeroId: HeroId;
   roomName: string;
   touchControlsVisible: boolean;
+  /** Pontuação carregada entre fases da campanha. */
+  campaignScore: number;
+  /** Fase que a próxima entrada de gameplay deve abrir. */
+  pendingStage: 1 | 2;
 }
 
 class SessionStateStore {
@@ -12,7 +16,9 @@ class SessionStateStore {
     playerName: 'DEV-01',
     selectedHeroId: 'roberio',
     roomName: 'Sprint-PLAC-Manhã',
-    touchControlsVisible: false
+    touchControlsVisible: false,
+    campaignScore: 0,
+    pendingStage: 1
   };
 
   public getState(): Readonly<SessionState> {
@@ -25,6 +31,26 @@ class SessionStateStore {
 
   public setPlayerName(name: string): void {
     this.state.playerName = name.trim() || 'DEV-01';
+  }
+
+  /** Nova partida a partir do menu: zera a campanha e volta para a Fase 1. */
+  public beginNewRun(): void {
+    this.state.campaignScore = 0;
+    this.state.pendingStage = 1;
+  }
+
+  /** Stage Clear da Fase 1: preserva herói, nome e pontuação e libera a Fase 2. */
+  public noteStageClear(score: number): void {
+    this.state.campaignScore = score;
+    this.state.pendingStage = 2;
+  }
+
+  /** Acesso de desenvolvimento direto à Fase 2 (não altera o menu homologado). */
+  public armDevStage(stage: 1 | 2): void {
+    this.state.pendingStage = stage;
+    if (stage === 2 && this.state.campaignScore < 0) {
+      this.state.campaignScore = 0;
+    }
   }
 
   public toggleTouchControls(): boolean {

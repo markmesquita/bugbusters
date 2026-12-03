@@ -1,0 +1,109 @@
+{
+  "round": "R05-STAGE02-PLAYABLE",
+  "textFixes": [
+    {
+      "component": "prop_01",
+      "from": "ENCORER",
+      "to": "ERRO"
+    },
+    {
+      "component": "prop_17",
+      "from": "ENCORER",
+      "to": "ERRO"
+    },
+    {
+      "component": "sign_directory",
+      "from": "Desenvollimento / Infraestruura",
+      "to": "Desenvolvimento / Infraestrutura"
+    },
+    {
+      "component": "sign_bugbusters",
+      "from": "PHASE 2",
+      "to": "FASE 2"
+    }
+  ],
+  "referencePanorama": "não usado como cenário esticado",
+  "scale": "172 px = 1 U (Róberio)",
+  "outputs": [
+    {
+      "path": "public/assets/processed/r05/stage02/stage02_props_atlas.json",
+      "bytes": 27615,
+      "sha256": "cf38f719ecb5e076a41014bbebb7fafc8ca3ec50f8d4be9109489f9d9587b46e"
+    },
+    {
+      "path": "public/assets/processed/r05/stage02/stage02_props_atlas.png",
+      "bytes": 1280134,
+      "sha256": "d7faa87fab1e1dbbc3b97d74a02ed08e40b7655bcaae7e1f1eb168ee070ca1fb"
+    },
+    {
+      "path": "public/assets/processed/r05/stage02/stage02_floor_tile.png",
+      "bytes": 24846,
+      "sha256": "08c8adb55e9b2d25770628dcf20d0bdd309afd85a82f3519d26276aa1780b27e"
+    },
+    {
+      "path": "public/assets/processed/r05/stage02/stage02_floor_carpet.png",
+      "bytes": 35112,
+      "sha256": "0ede480efeaee4787ee93ac078a58ad3e4bf3515605cdb7f4817daca204baab7"
+    },
+    {
+      "path": "public/assets/processed/r05/stage02/stage02_floor_war.png",
+      "bytes": 40937,
+      "sha256": "5d379a5f33dc7959fe14f398090a39210988be7000866a0c3a97a54f34425bec"
+    },
+    {
+      "path": "public/assets/processed/r05/stage02/stage02_arch_atlas.json",
+      "bytes": 25690,
+      "sha256": "808155e0154f750428d99f2c1591b92d36bdc5594f6a9d9547b646f0c0f13177"
+    },
+    {
+      "path": "public/assets/processed/r05/stage02/stage02_arch_atlas.png",
+      "bytes": 1307193,
+      "sha256": "410785abb63de2fc2e85403c4243bf24910be1a341985a20aa0540d061d28503"
+    },
+    {
+      "path": "public/assets/processed/r05/stage02/stage02_wall_wash.png",
+      "bytes": 4568,
+      "sha256": "55093cc934ffff2e77f6b136f1a993ca3529a4feb7a695b6a21919f0e95aa02f"
+    },
+    {
+      "path": "public/assets/processed/r05/stage02/stage02_ceiling.png",
+      "bytes": 73861,
+      "sha256": "9f59e4f0833f54d68e6a6f046c98b706c6d18730f7ecdd1a5ccd3fb677de6177"
+    },
+    {
+      "path": "public/assets/processed/r05/bosses/boss_golem_escopo_atlas.png",
+      "bytes": 2174331,
+      "sha256": "1eb6544929304df4a46ee7db9f79ea359412bf30b4ec81cb07c7068b19949e1b"
+    },
+    {
+      "path": "public/assets/processed/r05/bosses/boss_golem_escopo_atlas.json",
+      "bytes": 19339,
+      "sha256": "04a002541f0c698bd7866eccd9fc8fc49c474f2a5ecc2a13dc4aa7f112fd4bcf"
+    },
+    {
+      "path": "public/assets/processed/r05/enemies/enemy_null_pointer_atlas.png",
+      "bytes": 1770785,
+      "sha256": "fdfcc5dc3839dcbc945becc0b89b85b2be5e48fee4fb1a3d57e904ebef140dbd"
+    },
+    {
+      "path": "public/assets/processed/r05/enemies/enemy_memory_virus_atlas.png",
+      "bytes": 1440630,
+      "sha256": "14f79d60f859b2ab470a26182a0953b49d4e6176b2576e38a1e83243865ff077"
+    },
+    {
+      "path": "public/assets/processed/r05/enemies/enemy_null_pointer_atlas.json",
+      "bytes": 19364,
+      "sha256": "4cbb9d7f6a323fe23521cc5358d17f1a4effba871b40b1b7bd028d6af61e9edd"
+    },
+    {
+      "path": "public/assets/processed/r05/enemies/enemy_memory_virus_atlas.json",
+      "bytes": 19376,
+      "sha256": "9644f9ecfcbd2a844f593860d6f0bfa6900f4f345a4f3bb1a9bd60309a132838"
+    },
+    {
+      "path": "public/assets/maps/stage02_map.json",
+      "bytes": 22796,
+      "sha256": "f616eca935dcb24227aef92aef40f5cc03de4b3a791684725589fdda937116c1"
+    }
+  ]
+}

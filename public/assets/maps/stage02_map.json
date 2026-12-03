@@ -1,0 +1,932 @@
+{
+  "mapId": "stage02_justice_office",
+  "stageNumber": 2,
+  "title": "Fase 2: Invasão na Sala de Justiça — Time PLAC",
+  "version": "1.0.0-R05",
+  "dimensions": {
+    "viewportWidth": 1280,
+    "viewportHeight": 720,
+    "authoredWorldWidth": 6400,
+    "worldHeight": 720,
+    "targetScreensPerZone": 1.7,
+    "targetScreensPerStage": 5.0,
+    "recommendedExpandedWorldWidth": 6400,
+    "expansionNote": "Mapa modular contínuo 6400 px. Zona 1 0–2100, Zona 2 2100–4200, Zona 3 4200–6400. Panorama é referência e não é o cenário."
+  },
+  "playerSpawn": {
+    "x": 180,
+    "y": 560
+  },
+  "layers": {
+    "parallax": [
+      {
+        "id": "ceiling",
+        "textureKey": "stage02_ceiling",
+        "x": 0,
+        "y": 0,
+        "width": 6400,
+        "height": 210,
+        "scrollFactorX": 0.18,
+        "depth": -90
+      },
+      {
+        "id": "wall_wash",
+        "textureKey": "stage02_wall_wash",
+        "x": 0,
+        "y": 188,
+        "width": 6400,
+        "height": 280,
+        "scrollFactorX": 0.42,
+        "depth": -70
+      }
+    ],
+    "background": [],
+    "floor": {
+      "textureKey": "stage02_floor_carpet",
+      "x": 0,
+      "y": 470,
+      "width": 2100,
+      "height": 250,
+      "depth": -60
+    },
+    "floorZones": [
+      {
+        "id": "floor_z1",
+        "textureKey": "stage02_floor_carpet",
+        "x": 0,
+        "y": 470,
+        "width": 2100,
+        "height": 250,
+        "depth": -60,
+        "repeat": true
+      },
+      {
+        "id": "floor_z2",
+        "textureKey": "stage02_floor_tile",
+        "x": 2100,
+        "y": 470,
+        "width": 2100,
+        "height": 250,
+        "depth": -60,
+        "repeat": true
+      },
+      {
+        "id": "floor_z3",
+        "textureKey": "stage02_floor_war",
+        "x": 4200,
+        "y": 470,
+        "width": 2200,
+        "height": 250,
+        "depth": -60,
+        "repeat": true
+      }
+    ],
+    "architectureModules": [
+      {
+        "id": "wall_00",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_plain",
+        "x": 70,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_01",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_window",
+        "x": 231,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_02",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_window_wide",
+        "x": 433,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_03",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_arch",
+        "x": 771,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_04",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_cork",
+        "x": 955,
+        "groundY": 500,
+        "scale": 1.5244,
+        "flipX": false
+      },
+      {
+        "id": "wall_05",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_plain",
+        "x": 1119,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_06",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_plain",
+        "x": 1280,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_07",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_window",
+        "x": 1442,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_08",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_window_wide",
+        "x": 1644,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_09",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_arch",
+        "x": 1982,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_10",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_cork",
+        "x": 2166,
+        "groundY": 500,
+        "scale": 1.5244,
+        "flipX": false
+      },
+      {
+        "id": "wall_11",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_plain",
+        "x": 2330,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_12",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_window",
+        "x": 2491,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_13",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_window",
+        "x": 2694,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_14",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_window_wide",
+        "x": 2896,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_15",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_window",
+        "x": 3233,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_16",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_cork",
+        "x": 3435,
+        "groundY": 500,
+        "scale": 1.5244,
+        "flipX": false
+      },
+      {
+        "id": "wall_17",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_plain",
+        "x": 3599,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_18",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_window",
+        "x": 3761,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_19",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_window",
+        "x": 3963,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_20",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_window_wide",
+        "x": 4165,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_21",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_arch",
+        "x": 4503,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_22",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_cork",
+        "x": 4687,
+        "groundY": 500,
+        "scale": 1.5244,
+        "flipX": false
+      },
+      {
+        "id": "wall_23",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_plain",
+        "x": 4851,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_24",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_window_wide",
+        "x": 5012,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_25",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_window",
+        "x": 5350,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_26",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_window_wide",
+        "x": 5552,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_27",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_arch",
+        "x": 5889,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_28",
+        "label": "Módulo de parede da Sala de Justiça",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_window_wide",
+        "x": 6073,
+        "groundY": 500,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "sign_z1",
+        "label": "sign_bugbusters",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "sign_bugbusters",
+        "x": 360,
+        "groundY": 470,
+        "scale": 1.0263,
+        "flipX": false
+      },
+      {
+        "id": "board_z2_a",
+        "label": "board_kanban",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "board_kanban",
+        "x": 2500,
+        "groundY": 490,
+        "scale": 1.2264,
+        "flipX": false
+      },
+      {
+        "id": "board_z2_b",
+        "label": "board_quadros",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "board_quadros",
+        "x": 2920,
+        "groundY": 490,
+        "scale": 1.1321,
+        "flipX": false
+      },
+      {
+        "id": "dir_z2",
+        "label": "sign_directory",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "sign_directory",
+        "x": 3340,
+        "groundY": 470,
+        "scale": 1.0476,
+        "flipX": false
+      },
+      {
+        "id": "board_z3",
+        "label": "board_war_room",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "board_war_room",
+        "x": 4700,
+        "groundY": 490,
+        "scale": 1.215,
+        "flipX": false
+      },
+      {
+        "id": "board_z3_w",
+        "label": "board_whiteboard",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "board_whiteboard",
+        "x": 5200,
+        "groundY": 490,
+        "scale": 1.1215,
+        "flipX": false
+      },
+      {
+        "id": "shelf_z2",
+        "label": "shelf_books",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "shelf_books",
+        "x": 3680,
+        "groundY": 500,
+        "scale": 1.6393,
+        "flipX": false
+      },
+      {
+        "id": "server_z3",
+        "label": "server_rack",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "server_rack",
+        "x": 4500,
+        "groundY": 500,
+        "scale": 1.5672,
+        "flipX": false
+      },
+      {
+        "id": "server_z3b",
+        "label": "server_wide",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "server_wide",
+        "x": 6020,
+        "groundY": 500,
+        "scale": 1.5672,
+        "flipX": false
+      }
+    ],
+    "props": [
+      {
+        "id": "cub_n1",
+        "label": "cubicle_code",
+        "atlasKey": "stage02_props_atlas",
+        "frame": "cubicle_code",
+        "x": 520,
+        "groundY": 528,
+        "scale": 0.8,
+        "footprint": {
+          "w": 78,
+          "h": 16
+        },
+        "physicalHeightZ": 150,
+        "blocksJump": true,
+        "destructible": false
+      },
+      {
+        "id": "cub_s1",
+        "label": "cubicle_bug",
+        "atlasKey": "stage02_props_atlas",
+        "frame": "cubicle_bug",
+        "x": 860,
+        "groundY": 662,
+        "scale": 0.8,
+        "footprint": {
+          "w": 78,
+          "h": 16
+        },
+        "physicalHeightZ": 150,
+        "blocksJump": true,
+        "destructible": false
+      },
+      {
+        "id": "cub_mid",
+        "label": "cubicle_error",
+        "atlasKey": "stage02_props_atlas",
+        "frame": "cubicle_error",
+        "x": 1240,
+        "groundY": 590,
+        "scale": 0.8381,
+        "footprint": {
+          "w": 92,
+          "h": 28
+        },
+        "physicalHeightZ": 150,
+        "blocksJump": true,
+        "destructible": false
+      },
+      {
+        "id": "desk_z1",
+        "label": "desk_rect",
+        "atlasKey": "stage02_props_atlas",
+        "frame": "desk_rect",
+        "x": 1680,
+        "groundY": 640,
+        "scale": 0.8649,
+        "footprint": {
+          "w": 88,
+          "h": 20
+        },
+        "physicalHeightZ": 150,
+        "blocksJump": true,
+        "destructible": false
+      },
+      {
+        "id": "chair_z1",
+        "label": "chair_office",
+        "atlasKey": "stage02_props_atlas",
+        "frame": "chair_office",
+        "x": 700,
+        "groundY": 560,
+        "scale": 0.6232,
+        "footprint": {
+          "w": 36,
+          "h": 14
+        },
+        "physicalHeightZ": 48,
+        "blocksJump": false,
+        "destructible": false
+      },
+      {
+        "id": "crate_z1",
+        "label": "crate_intact",
+        "atlasKey": "stage02_props_atlas",
+        "frame": "crate_intact",
+        "x": 980,
+        "groundY": 650,
+        "scale": 0.6545,
+        "footprint": {
+          "w": 40,
+          "h": 18
+        },
+        "physicalHeightZ": 48,
+        "blocksJump": false,
+        "destructible": true,
+        "destructibleFrames": [
+          "crate_intact",
+          "crate_cracked",
+          "crate_broken",
+          "crate_broken"
+        ],
+        "maxHp": 3,
+        "debrisKind": "WOOD",
+        "category": "DESTRUCTIBLE",
+        "dropItemType": "TECLADO"
+      },
+      {
+        "id": "plant_z1",
+        "label": "plant_01",
+        "atlasKey": "stage02_props_atlas",
+        "frame": "plant_01",
+        "x": 1500,
+        "groundY": 530,
+        "scale": 0.5954,
+        "footprint": {
+          "w": 22,
+          "h": 12
+        },
+        "physicalHeightZ": 48,
+        "blocksJump": false,
+        "destructible": false
+      },
+      {
+        "id": "sofa_z2",
+        "label": "sofa",
+        "atlasKey": "stage02_props_atlas",
+        "frame": "sofa",
+        "x": 2460,
+        "groundY": 648,
+        "scale": 0.885,
+        "footprint": {
+          "w": 90,
+          "h": 22
+        },
+        "physicalHeightZ": 150,
+        "blocksJump": true,
+        "destructible": false
+      },
+      {
+        "id": "table_z2",
+        "label": "table_round",
+        "atlasKey": "stage02_props_atlas",
+        "frame": "table_round",
+        "x": 2860,
+        "groundY": 560,
+        "scale": 0.8182,
+        "footprint": {
+          "w": 54,
+          "h": 18
+        },
+        "physicalHeightZ": 48,
+        "blocksJump": false,
+        "destructible": false
+      },
+      {
+        "id": "printer_z2",
+        "label": "printer",
+        "atlasKey": "stage02_props_atlas",
+        "frame": "printer",
+        "x": 3300,
+        "groundY": 650,
+        "scale": 0.6707,
+        "footprint": {
+          "w": 48,
+          "h": 18
+        },
+        "physicalHeightZ": 150,
+        "blocksJump": true,
+        "destructible": false
+      },
+      {
+        "id": "crate_z2",
+        "label": "box_homolog",
+        "atlasKey": "stage02_props_atlas",
+        "frame": "box_homolog",
+        "x": 3560,
+        "groundY": 560,
+        "scale": 0.7865,
+        "footprint": {
+          "w": 40,
+          "h": 16
+        },
+        "physicalHeightZ": 48,
+        "blocksJump": false,
+        "destructible": true,
+        "destructibleFrames": [
+          "box_homolog",
+          "crate_cracked",
+          "crate_broken",
+          "crate_broken"
+        ],
+        "maxHp": 3,
+        "debrisKind": "WOOD",
+        "category": "DESTRUCTIBLE",
+        "dropItemType": "NOTEBOOK_PLAC"
+      },
+      {
+        "id": "cooler_z2",
+        "label": "water_cooler",
+        "atlasKey": "stage02_props_atlas",
+        "frame": "water_cooler",
+        "x": 3900,
+        "groundY": 640,
+        "scale": 0.6842,
+        "footprint": {
+          "w": 36,
+          "h": 16
+        },
+        "physicalHeightZ": 150,
+        "blocksJump": true,
+        "destructible": false
+      },
+      {
+        "id": "mug_z2",
+        "label": "mug_plac",
+        "atlasKey": "stage02_props_atlas",
+        "frame": "mug_plac",
+        "x": 2700,
+        "groundY": 545,
+        "scale": 0.5625,
+        "footprint": {
+          "w": 0,
+          "h": 0
+        },
+        "physicalHeightZ": 48,
+        "blocksJump": false,
+        "destructible": false,
+        "category": "DECORATION"
+      },
+      {
+        "id": "desk_z3",
+        "label": "desk_executive",
+        "atlasKey": "stage02_props_atlas",
+        "frame": "desk_executive",
+        "x": 5000,
+        "groundY": 640,
+        "scale": 0.5641,
+        "footprint": {
+          "w": 100,
+          "h": 22
+        },
+        "physicalHeightZ": 150,
+        "blocksJump": true,
+        "destructible": false
+      },
+      {
+        "id": "chair_z3",
+        "label": "chair_guest",
+        "atlasKey": "stage02_props_atlas",
+        "frame": "chair_guest",
+        "x": 4680,
+        "groundY": 560,
+        "scale": 0.6462,
+        "footprint": {
+          "w": 34,
+          "h": 14
+        },
+        "physicalHeightZ": 48,
+        "blocksJump": false,
+        "destructible": false
+      },
+      {
+        "id": "crate_z3",
+        "label": "crate_intact",
+        "atlasKey": "stage02_props_atlas",
+        "frame": "crate_intact",
+        "x": 5400,
+        "groundY": 545,
+        "scale": 0.6545,
+        "footprint": {
+          "w": 40,
+          "h": 16
+        },
+        "physicalHeightZ": 48,
+        "blocksJump": false,
+        "destructible": true,
+        "destructibleFrames": [
+          "crate_intact",
+          "crate_cracked",
+          "crate_broken",
+          "crate_broken"
+        ],
+        "maxHp": 3,
+        "debrisKind": "WOOD",
+        "category": "DESTRUCTIBLE",
+        "dropItemType": "CAFE_EXPRESSO"
+      },
+      {
+        "id": "plant_z3",
+        "label": "plant_01",
+        "atlasKey": "stage02_props_atlas",
+        "frame": "plant_01",
+        "x": 5800,
+        "groundY": 650,
+        "scale": 0.5954,
+        "footprint": {
+          "w": 22,
+          "h": 12
+        },
+        "physicalHeightZ": 48,
+        "blocksJump": false,
+        "destructible": false
+      },
+      {
+        "id": "monitor_z3",
+        "label": "monitor_bug",
+        "atlasKey": "stage02_props_atlas",
+        "frame": "monitor_bug",
+        "x": 4900,
+        "groundY": 520,
+        "scale": 0.7071,
+        "footprint": {
+          "w": 0,
+          "h": 0
+        },
+        "physicalHeightZ": 48,
+        "blocksJump": false,
+        "destructible": false,
+        "category": "DECORATION"
+      }
+    ],
+    "walkableBands": [
+      {
+        "minX": 24,
+        "maxX": 6376,
+        "minY": 508,
+        "maxY": 686,
+        "description": "Faixa contínua da Sala de Justiça"
+      }
+    ],
+    "staticColliders": [
+      {
+        "id": "back_wall",
+        "label": "Parede norte",
+        "type": "wall",
+        "rect": {
+          "x": 0,
+          "y": 492,
+          "w": 6400,
+          "h": 16
+        },
+        "physicalHeightZ": 200,
+        "blocksJump": true
+      }
+    ],
+    "dynamicGates": [
+      {
+        "id": "gate_zone1_door",
+        "label": "Porta das Estações",
+        "kind": "LEGACY_SPRITE",
+        "atlasKey": "stage02_arch_atlas",
+        "closedFrame": "door_double",
+        "openFrame": "door_open",
+        "x": 2100,
+        "groundY": 670,
+        "scale": 1.6794,
+        "closedRect": {
+          "x": 2072,
+          "y": 500,
+          "w": 56,
+          "h": 190
+        },
+        "blocksJump": true,
+        "initialOpen": false
+      },
+      {
+        "id": "gate_zone2_door",
+        "label": "Porta do Corredor Ágil",
+        "kind": "LEGACY_SPRITE",
+        "atlasKey": "stage02_arch_atlas",
+        "closedFrame": "door_double",
+        "openFrame": "door_open",
+        "x": 4200,
+        "groundY": 670,
+        "scale": 1.6794,
+        "closedRect": {
+          "x": 4172,
+          "y": 500,
+          "w": 56,
+          "h": 190
+        },
+        "blocksJump": true,
+        "initialOpen": false
+      },
+      {
+        "id": "gate_stage02_exit",
+        "label": "Saída da Sala de Guerra",
+        "kind": "LEGACY_SPRITE",
+        "atlasKey": "stage02_arch_atlas",
+        "closedFrame": "door_double",
+        "openFrame": "door_open",
+        "x": 6180,
+        "groundY": 670,
+        "scale": 1.6794,
+        "closedRect": {
+          "x": 6152,
+          "y": 500,
+          "w": 56,
+          "h": 190
+        },
+        "blocksJump": true,
+        "initialOpen": false
+      }
+    ],
+    "groundHazards": [
+      {
+        "id": "cable_pit_z1",
+        "label": "Poço de cabos",
+        "kind": "OPEN_MANHOLE",
+        "category": "GROUND_HAZARD",
+        "atlasKey": "stage02_props_atlas",
+        "frame": "crate_broken",
+        "x": 1100,
+        "groundY": 660,
+        "scale": 0.35,
+        "openingRect": {
+          "x": 1072,
+          "y": 646,
+          "w": 56,
+          "h": 28
+        },
+        "causesFall": true,
+        "damageHp": 8,
+        "safeRespawn": {
+          "x": 1020,
+          "y": 560
+        }
+      }
+    ],
+    "combatZones": [
+      {
+        "id": "z1",
+        "name": "Zona 1: Estações de Trabalho",
+        "minX": 0,
+        "maxX": 2100,
+        "triggerX": 420,
+        "gddEvents": [
+          "Vírus de Memória",
+          "Null Pointers"
+        ]
+      },
+      {
+        "id": "z2",
+        "name": "Zona 2: Corredor dos Quadros Ágeis",
+        "minX": 2101,
+        "maxX": 4200,
+        "triggerX": 2500,
+        "gddEvents": [
+          "João",
+          "teclados",
+          "notebooks"
+        ]
+      },
+      {
+        "id": "z3",
+        "name": "Zona 3: Sala de Guerra",
+        "minX": 4201,
+        "maxX": 6400,
+        "triggerX": 4700,
+        "gddEvents": [
+          "Golem do Escopo Inchado"
+        ]
+      }
+    ]
+  }
+}

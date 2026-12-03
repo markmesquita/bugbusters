@@ -1,4 +1,4 @@
-# Registro de Decisões Técnicas (ADRs) — BUGBUSTERS (`R01` ➔ `R04.03-V3-ARCADE-EXPERIENCE`)
+# Registro de Decisões Técnicas (ADRs) — BUGBUSTERS (`R01` ➔ `R05-STAGE02-PLAYABLE`)
 
 ## ADR-001: Preservação Intacta de `assets/originals/` e Staging em `public/assets/processed/`
 - **Decisão:** Manter todos os arquivos originais intocados em `assets/originals/` (incluindo os 43 novos PNGs em `assets/originals/art-r03/`) e publicar os artefatos processados em `public/assets/processed/` sem sobrescrever entregas anteriores (`r03/` separado de `heroes/` e `stage01/` da R02).
@@ -117,4 +117,21 @@
 
 ## ADR-028: Variáveis de Ambiente de Artefatos e Scripts LAN (`R03-C4`)
 - `R0404_ART_DIR`, `R03C2_ART_DIR` (somando-se a `R03C3_ART_DIR`/`R04_ART_DIR`) preservam relatórios de rodadas anteriores. `pnpm dev:lan` / `pnpm preview:lan` expõem o jogo na rede local para teste no celular (`MOBILE_PLAYTEST_GUIDE.md`).
+
+## ADR-029: Fase seguinte por configuração, sem clonar `Stage01Scene` (`R05`)
+- **Decisão:** `Stage02Scene` é uma cena própria que reusa os sistemas da Fase 1. `campaignStageConfig.ts` guarda o contrato (mapa, sprint, próxima cena) para as fases 3–6, sem registrar essas cenas.
+- **Consequência:** A Fase 3 entra preenchendo um slot e uma cena, sem copiar a máquina de progressão da Rua do Escritório.
+
+## ADR-030: Substitutos oficiais para folhas ausentes e correção de texto no pipeline (`R05`)
+- **Decisão:** Não redesenhar personagens. Sem `enemy_NullPointer_hound_sheet.png` e sem folha nomeada de Vírus de Memória, a Fase 2 usa `enemy_digital_serpent_sheet.png` (Null Pointer) e `enemy_digital_specter_sheet.png` (Vírus de Memória). O Golem usa `boss_02_golem_escopo_sheet.png`.
+- **Decisão:** O pipeline `process-assets-r05-stage02.py` corrige, na arte processada, `ENCORER` → `ERRO`, `Desenvollimento` → `DESENVOLVIMENTO`, `Infraestruura` → `INFRAESTRUTURA` e `PHASE 2` → `FASE 2`. Os originais permanecem intactos. Placas com texto legível não recebem `flipX`.
+- **Consequência:** A rodada fica `PARTIAL` até existirem as folhas nomeadas. O panorama não é carregado como cenário.
+
+## ADR-031: Stage Clear preserva a campanha; acesso de desenvolvimento não altera o menu (`R05`)
+- **Decisão:** `noteStageClear` grava pontuação e `pendingStage = 2`. `beginNewRun` zera a campanha. Enter no Stage Clear da Fase 1 abre a Fase 2. `?devStage=2` (tecla `2` ou `autostart=1`) chama `armDevStage(2)` e não adiciona rótulo ao menu homologado.
+- **Consequência:** Herói, identificação e pontuação seguem o GDD. A suíte do menu (`MAIN_LABELS`) continua válida.
+
+## ADR-032: Armas coletáveis não alteram o balanceamento dos heróis (`R05`)
+- **Decisão:** Teclado e notebook PLAC entram como estoque de `THROWN_GEAR` no próximo golpe. Não mudam HP, dano base nem velocidade dos heróis. O Golem permanece na ordem de grandeza do Capitão Timeout (`340 HP`).
+- **Consequência:** Playtests da Fase 2 não ficam mais fáceis por buff de personagem.
 

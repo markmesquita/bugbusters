@@ -124,6 +124,37 @@ export class PreloadScene extends Phaser.Scene {
     );
 
     this.load.json('stage01_map', 'assets/maps/stage01_map.json');
+    this.load.json('stage02_map', 'assets/maps/stage02_map.json');
+    this.load.image('stage02_ceiling', 'assets/processed/r05/stage02/stage02_ceiling.png');
+    this.load.image('stage02_wall_wash', 'assets/processed/r05/stage02/stage02_wall_wash.png');
+    this.load.image('stage02_floor_carpet', 'assets/processed/r05/stage02/stage02_floor_carpet.png');
+    this.load.image('stage02_floor_tile', 'assets/processed/r05/stage02/stage02_floor_tile.png');
+    this.load.image('stage02_floor_war', 'assets/processed/r05/stage02/stage02_floor_war.png');
+    this.load.atlas(
+      'stage02_arch_atlas',
+      'assets/processed/r05/stage02/stage02_arch_atlas.png',
+      'assets/processed/r05/stage02/stage02_arch_atlas.json'
+    );
+    this.load.atlas(
+      'stage02_props_atlas',
+      'assets/processed/r05/stage02/stage02_props_atlas.png',
+      'assets/processed/r05/stage02/stage02_props_atlas.json'
+    );
+    this.load.atlas(
+      'enemy_memory_virus_atlas',
+      'assets/processed/r05/enemies/enemy_memory_virus_atlas.png',
+      'assets/processed/r05/enemies/enemy_memory_virus_atlas.json'
+    );
+    this.load.atlas(
+      'enemy_null_pointer_atlas',
+      'assets/processed/r05/enemies/enemy_null_pointer_atlas.png',
+      'assets/processed/r05/enemies/enemy_null_pointer_atlas.json'
+    );
+    this.load.atlas(
+      'boss_golem_escopo_atlas',
+      'assets/processed/r05/bosses/boss_golem_escopo_atlas.png',
+      'assets/processed/r05/bosses/boss_golem_escopo_atlas.json'
+    );
 
     // Atlas RGBA + JSON dos 3 Heróis Jogáveis (R03)
     for (const hero of HEROES_CONFIG) {
@@ -238,6 +269,37 @@ export class PreloadScene extends Phaser.Scene {
     ]);
 
     // 4. Animações do Capitão Timeout (Chefão da Fase 1)
+    registerCharacterAnimations(this, 'enemy_memory_virus_atlas', 'enemy_virus', [
+      { name: 'idle', fps: 7, repeat: -1 },
+      { name: 'walk', fps: 11, repeat: -1 },
+      { name: 'run', fps: 13, repeat: -1 },
+      { name: 'attack1', fps: 14, repeat: 0 },
+      { name: 'attack2', fps: 12, repeat: 0 },
+      { name: 'hurt', fps: 12, repeat: 0 },
+      { name: 'glitch', fps: 10, repeat: 0 },
+      { name: 'defeat', fps: 10, repeat: 0 }
+    ]);
+    registerCharacterAnimations(this, 'enemy_null_pointer_atlas', 'enemy_null', [
+      { name: 'idle', fps: 6, repeat: -1 },
+      { name: 'walk', fps: 10, repeat: -1 },
+      { name: 'run', fps: 13, repeat: -1 },
+      { name: 'attack1', fps: 13, repeat: 0 },
+      { name: 'attack2', fps: 13, repeat: 0 },
+      { name: 'rear', fps: 10, repeat: 0 },
+      { name: 'hurt', fps: 12, repeat: 0 },
+      { name: 'defeat', fps: 10, repeat: 0 }
+    ]);
+    registerCharacterAnimations(this, 'boss_golem_escopo_atlas', 'boss_golem', [
+      { name: 'idle', fps: 6, repeat: -1 },
+      { name: 'walk', fps: 10, repeat: -1 },
+      { name: 'run', fps: 12, repeat: -1 },
+      { name: 'punch', fps: 13, repeat: 0 },
+      { name: 'slam', fps: 12, repeat: 0 },
+      { name: 'throw', fps: 12, repeat: 0 },
+      { name: 'hurt', fps: 12, repeat: 0 },
+      { name: 'defeat', fps: 8, repeat: 0 }
+    ]);
+
     registerCharacterAnimations(this, 'boss_capitao_timeout_atlas', 'boss_timeout', [
       { name: 'intro', fps: 8, repeat: 0 },
       { name: 'idle', fps: 6, repeat: -1 },

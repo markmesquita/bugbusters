@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { DepthSystem } from '../systems/DepthSystem';
 
-export type ProjectileKind = 'REQ_ENVELOPE' | 'SCOPE_BALLOON' | 'TIME_PULSE';
+export type ProjectileKind = 'REQ_ENVELOPE' | 'SCOPE_BALLOON' | 'TIME_PULSE' | 'UNPLANNED_REQ' | 'THROWN_GEAR';
 
 export interface ProjectileConfig {
   kind: ProjectileKind;
@@ -74,6 +74,35 @@ export class ProjectileEntity {
         })
         .setOrigin(0.5);
       this.container.add([ring, balloonTxt]);
+    } else if (config.kind === 'UNPLANNED_REQ') {
+      const note = scene.add
+        .rectangle(0, 0, 54, 22, 0xfef3c7, 1)
+        .setStrokeStyle(2, 0xb45309, 1);
+      const tag = scene.add
+        .text(0, 0, config.labelText ?? 'FORA DO ESCOPO', {
+          fontFamily: 'monospace',
+          fontSize: '9px',
+          color: '#7f1d1d',
+          fontStyle: 'bold'
+        })
+        .setOrigin(0.5);
+      this.container.add([note, tag]);
+    } else if (config.kind === 'THROWN_GEAR') {
+      const atlas = config.labelText === 'NOTEBOOK' ? 'shared_items_atlas' : 'stage02_props_atlas';
+      const frame = config.labelText === 'NOTEBOOK' ? 'laptop_plac' : 'keyboard_01';
+      if (scene.textures.exists(atlas)) {
+        const gear = scene.add.sprite(0, 0, atlas, frame).setScale(0.28);
+        this.container.add(gear);
+      }
+      const tag = scene.add
+        .text(0, -18, config.labelText ?? 'ARMA', {
+          fontFamily: 'monospace',
+          fontSize: '9px',
+          color: '#e0f2fe',
+          backgroundColor: '#0f172acc'
+        })
+        .setOrigin(0.5);
+      this.container.add(tag);
     } else {
       const slash = scene.add
         .sprite(0, 0, 'shared_vfx_atlas', 'slash_blue_04')

@@ -4,7 +4,7 @@ import { DepthSystem } from '../systems/DepthSystem';
 
 const ITEM_VISUALS: Record<
   CollectibleItemType,
-  { frame: string; label: string; scale: number; color: string }
+  { frame: string; label: string; scale: number; color: string; atlas?: string }
 > = {
   CAFE_EXPRESSO: {
     frame: 'coffee_expresso',
@@ -35,6 +35,19 @@ const ITEM_VISUALS: Record<
     label: '📻 Rádio RDM (Chamar Luciano PO!)',
     scale: 0.38,
     color: '#f472b6'
+  },
+  TECLADO: {
+    atlas: 'stage02_props_atlas',
+    frame: 'keyboard_01',
+    label: '⌨ Teclado (arma arremessável)',
+    scale: 0.42,
+    color: '#7dd3fc'
+  },
+  NOTEBOOK_PLAC: {
+    frame: 'laptop_plac',
+    label: '💻 Notebook PLAC (arma arremessável)',
+    scale: 0.4,
+    color: '#38bdf8'
   }
 };
 
@@ -67,7 +80,7 @@ export class CollectibleEntity {
       .setDepth(depth - 1);
 
     this.sprite = scene.add
-      .sprite(this.x, this.groundY - 6, 'shared_items_atlas', vis.frame)
+      .sprite(this.x, this.groundY - 6, vis.atlas ?? 'shared_items_atlas', vis.frame)
       .setOrigin(0.5, 1.0)
       .setScale(vis.scale)
       .setDepth(depth);

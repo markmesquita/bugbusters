@@ -8,7 +8,9 @@ export type CollectibleItemType =
   | 'LANCHE_MADRUGADA'
   | 'MOEDA_ALADA'
   | 'CHAVE_CONSENTIMENTO'
-  | 'RADIO_RDM';
+  | 'RADIO_RDM'
+  | 'TECLADO'
+  | 'NOTEBOOK_PLAC';
 
 export type PropDebrisKind = 'WOOD' | 'METAL' | 'HYDRANT';
 

@@ -12,6 +12,7 @@ import {
 } from '../config/uiConfig';
 import { arcadeAudio } from '../systems/ArcadeAudio';
 import { sessionState } from '../systems/SessionStateSystem';
+import { devHeroFromQuery, isDevAutostart, isDevStageRequested } from '../config/devAccess';
 import { settingsStore } from '../systems/SettingsStore';
 import { ArcadeUiScene } from '../ui/arcade/ArcadeUiScene';
 import { ClippedShine } from '../ui/arcade/ClippedShine';
@@ -153,6 +154,18 @@ export class MainMenuScene extends ArcadeUiScene {
     });
 
     this.addCleanup(() => this.destroyNameInput());
+
+    // Acesso de desenvolvimento à Fase 2: não adiciona linha ao menu homologado.
+    // `?devStage=2` + tecla 2, ou `?devStage=2&autostart=1`.
+    this.input.keyboard?.on('keydown-TWO', () => {
+      if (this.page !== 'main' || this.leaving || !isDevStageRequested(2)) return;
+      this.startStage02Dev();
+    });
+    if (isDevStageRequested(2) && isDevAutostart()) {
+      this.time.delayedCall(350, () => {
+        if (!this.leaving && this.page === 'main') this.startStage02Dev();
+      });
+    }
   }
 
   // ====================================================================== construção estática
@@ -1037,6 +1050,7 @@ export class MainMenuScene extends ArcadeUiScene {
     if (this.leaving || this.pageBusy) return;
     const raw = (this.nameInput?.value ?? '').trim();
     const name = raw.length > 0 ? raw : DEFAULT_PLAYER_NAME;
+    sessionState.beginNewRun();
     sessionState.setPlayerName(name);
     settingsStore.set('playerName', raw.length > 0 ? sessionState.getState().playerName : '');
     this.mainIndex = 0;
@@ -1154,8 +1168,19 @@ export class MainMenuScene extends ArcadeUiScene {
     this.transitionTo(SCENE_KEYS.INTRO, MENU_ANIMATION.CONFIRM_TRANSITION_MS);
   }
 
+  private startStage02Dev(): void {
+    if (this.leaving) return;
+    const hero = devHeroFromQuery();
+    if (hero) sessionState.setSelectedHero(hero);
+    sessionState.armDevStage(2);
+    arcadeAudio.play('startGame');
+    arcadeAudio.stopMusic();
+    this.transitionTo(SCENE_KEYS.STAGE_02, MENU_ANIMATION.CONFIRM_TRANSITION_MS);
+  }
+
   private startStageDirect(): void {
     if (this.leaving) return;
+    sessionState.beginNewRun();
     arcadeAudio.play('startGame');
     arcadeAudio.stopMusic();
     this.flashScreen(0xffffff, 0.5, MENU_ANIMATION.CONFIRM_FLASH_MS + 40);

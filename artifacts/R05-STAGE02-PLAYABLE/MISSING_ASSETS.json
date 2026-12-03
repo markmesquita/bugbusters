@@ -1,0 +1,22 @@
+{
+  "missingOfficialFiles": [
+    {
+      "file": "enemy_NullPointer_hound_sheet.png",
+      "expectedBy": "docs/ASSET_CATALOG.md",
+      "impact": "A folha catalogada do cão Null Pointer não está no repositório.",
+      "usedInstead": "assets/originals/art-r03/enemy_digital_serpent_sheet.png",
+      "reason": "Folha oficial já existente, sem redesenho. Identidade de gameplay: Null Pointer."
+    },
+    {
+      "file": "enemy_memory_virus_sheet.png",
+      "expectedBy": "GDD — Vírus de Memória",
+      "impact": "Não há folha com esse nome.",
+      "usedInstead": "assets/originals/art-r03/enemy_digital_specter_sheet.png",
+      "reason": "Espectro digital oficial (corrupção/glitch). Identidade de gameplay: Vírus de Memória."
+    }
+  ],
+  "presentOfficialFiles": [
+    "assets/originals/art-r03/boss_02_golem_escopo_sheet.png",
+    "assets/originals/art-r05-stage02/"
+  ]
+}

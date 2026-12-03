@@ -42,12 +42,15 @@ bugbusters_game/
         │   ├── gameConfig.ts       # Configuração Phaser 3
         │   ├── assetManifest.ts    # Manifesto tipado de assets
         │   ├── heroesConfig.ts     # Perfis e atributos diferenciados de combate/movimento dos 3 heróis
-        │   └── uiConfig.ts         # Tempos, layout, cores e chaves de textura da experiência arcade (R04)
+        │   ├── uiConfig.ts         # Tempos, layout, cores e chaves de textura da experiência arcade (R04)
+        │   ├── bossGolemBalance.ts # Números do Golem, sem alterar os heróis
+        │   └── devAccess.ts        # ?devStage=2 sem item novo no menu
         ├── entities/
         │   ├── HeroEntity.ts       # Entidade jogável 2.5D com corrida, salto Z, footBox, hurtBox, activeAttack e buffs/debuffs
-        │   ├── EnemyEntity.ts      # Entidade reutilizável dos 3 inimigos da Fase 1 (SYNTAX_BUG, HTTP_400, REQ_SPAMMER)
+        │   ├── EnemyEntity.ts      # Inimigos da Fase 1 e da Fase 2 (MEMORY_VIRUS, NULL_POINTER)
         │   ├── CapitaoTimeoutBossEntity.ts # Chefão Capitão Timeout com IA tática e Poder Temporal de congelamento da Sprint
-        │   ├── ProjectileEntity.ts # Projéteis independentes 2.5D (REQ_ENVELOPE, SCOPE_BALLOON, TIME_PULSE)
+        │   ├── GolemEscopoBossEntity.ts # Chefão da Fase 2: soco, slam desviável e requisito não planejado
+        │   ├── ProjectileEntity.ts # Projéteis 2.5D, inclusive UNPLANNED_REQ e THROWN_GEAR
         │   ├── CollectibleEntity.ts # Itens coletáveis do GDD (Café Expresso, Lanche, Moeda Alada, Chave de Consentimento, Rádio RDM)
         │   └── StagePropEntity.ts  # Objetos reais de cenário com footprint nos pés, 4 estágios de dano e gêiser de hidrante
         ├── input/
@@ -63,7 +66,10 @@ bugbusters_game/
         │   ├── TitleScene.ts       # Title Screen com splash oficial, PRESS START e partículas
         │   ├── MainMenuScene.ts    # Menu V3 + páginas internas (identificação, multi, ranking, opções, controles, créditos)
         │   ├── CharacterSelectScene.ts # Seleção dos 3 heróis com sprites RGBA R03
-        │   └── Stage01Scene.ts     # Fase 1 completa com máquina de 15 estados, combate 2.5D, eventos e modais
+        │   ├── Stage01Scene.ts     # Fase 1 completa com máquina de 15 estados, combate 2.5D, eventos e modais
+        │   └── Stage02Scene.ts     # Fase 2 (Sala de Justiça) reusando os sistemas da Fase 1
+        ├── stages/
+        │   └── campaignStageConfig.ts # Configuração de fase reutilizável; slots 3–6 sem cena
         ├── systems/
         │   ├── DepthSystem.ts      # Ordenação Y-sort (depth = groundY)
         │   ├── StageMapSystem.ts   # Carregador de mapa JSON, portões dinâmicos, colisões 2.5D e objetos destrutíveis
@@ -83,8 +89,11 @@ bugbusters_game/
 ## 3. Fluxo de cenas e arquitetura de UI (R04)
 
 ```text
-Boot → Preload → Intro → Title → MainMenu (páginas) → CharacterSelect → Stage01
+Boot → Preload → Intro → Title → MainMenu (páginas) → CharacterSelect → Stage01 → Stage02
 ```
+
+A seleção de herói abre `Stage02Scene` somente quando `sessionState.pendingStage === 2` (Stage Clear da Fase 1). Uma partida nova zera a campanha e volta à Fase 1. `?devStage=2` arma a Fase 2 sem passar pelo Character Select e sem criar linha no menu.
+
 - `ArcadeUiScene` (base abstrata) centraliza: `InputAdapter` (único ponto de entrada), `pollInput()`, `addCleanup()` (listeners/timers removidos no `SHUTDOWN`), bloqueio de entrada herdada (`inputLockMs`), `transitionTo()` com guarda `leaving` (sem confirmação dupla) e overlay CRT.
 - `MainMenuScene` é uma única cena com páginas (`main`, `start`, `multi`, `ranking`, `options`, `controls`, `credits`); a identificação usa `<input>` DOM (`dom.createContainer: true`) — `keydown` interrompe a propagação, `keyup` não.
 - `SettingsStore` (singleton) → persistência local; `SessionStateSystem` continua sendo a fonte do nome do jogador na sessão.
@@ -109,4 +118,11 @@ Boot → Preload → Intro → Title → MainMenu (páginas) → CharacterSelect
 ### 3.4 Camada mobile (R03-C4)
 - Mesma engine (1280×720, `Scale.FIT`). `MobileEnvironment` (toque primário, orientação, ciclo de vida, `scheduleScaleRefresh`, retomada de áudio por gesto) + `VirtualPadOverlay` (joystick/D-pad, ATAQUE/PULO/ESPECIAL/CORRER/PAUSA) + `TouchInputSource` → `InputAdapter` (mesmos comandos do teclado/gamepad). Multitouch por `pointer.id`, `activePointers: 6`. Opções persistidas em `SettingsStore` (`touch*`).
 - **Diretrizes mobile (regras para novas telas/fases):** (1) paisagem obrigatória, retrato pausa e mostra "gire o dispositivo"; (2) alvos de toque ≥ 44 px CSS **medidos após a escala** (principais 48–64); (3) todo filho interativo de container precisa de `setScrollFactor(0)` em UI fixa; (4) nunca depender de teclado para navegar (toda tela jogável por toque); (5) libere todos os comandos em blur/hidden/cancel/rotação/pausa/Game Over; (6) layout de toque quando `isTouchPrimaryDevice() || escala < 0,9`, mantendo o layout desktop; (7) não redesenhar HUD fora da R04.05; (8) áudio só após gesto — use `arcadeAudio.tryResume()`.
+
+### 3.5 Fase 2 e configuração das próximas fases (R05)
+- `CampaignStageConfig` (`src/game/stages/campaignStageConfig.ts`) descreve número, mapa, sprint e a próxima cena. A Fase 2 está preenchida. Os slots 3–6 existem só como reserva e não registram cena.
+- `Stage02Scene` reutiliza `StageMapSystem`, `ArenaBoundsController`, `NpcSupportSystem` (João), `HeroEntity`, `EnemyEntity`, `CollectibleEntity`, `ProjectileEntity`, `TopBarUI` e `VirtualPadOverlay`. Não duplica a máquina da Fase 1.
+- O piso repetido usa `FloorZoneTileSpec.repeat` (`tileSprite`). A Fase 1 continua esticando o piso como antes.
+- Escala de referência inalterada: Robério = 172 px = 1 U. Heróis, inimigos e o Golem usam as folhas oficiais já existentes.
+- Telemetria: `window.__BUGBUSTERS_STAGE02__.getState()` (progressão, portões, texto, destrutíveis, João, Golem).
 

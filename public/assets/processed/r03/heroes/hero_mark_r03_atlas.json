@@ -1374,9 +1374,9 @@
     },
     "attack_json_burst_03": {
       "frame": {
-        "x": 240,
+        "x": 960,
         "y": 1760,
-        "w": 240,
+        "w": 272,
         "h": 220
       },
       "rotated": false,
@@ -1384,11 +1384,11 @@
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 240,
+        "w": 272,
         "h": 220
       },
       "sourceSize": {
-        "w": 240,
+        "w": 272,
         "h": 220
       },
       "pivot": {
@@ -1396,7 +1396,7 @@
         "y": 1.0
       },
       "visibleSize": {
-        "w": 196,
+        "w": 173,
         "h": 161
       }
     },
@@ -1481,6 +1481,14 @@
     "idle01VisibleSize": {
       "w": 133,
       "h": 161
-    }
+    },
+    "patches": [
+      {
+        "round": "R04.04",
+        "frame": "attack_json_burst_03",
+        "note": "Efeito <JSON> restaurado a partir de assets/originals/mark_sheet.png.jpeg; frame 272x220 (eixo x=136), c\u00e9lula x=960,y=1760.",
+        "script": "scripts/fix-mark-json-vfx-r04-04.py"
+      }
+    ]
   }
 }

@@ -29,6 +29,7 @@ type Selectable =
 
 const PANEL_X = Math.round(W * MENU_LAYOUT.PANEL.x);
 const PANEL_W = Math.round(W * MENU_LAYOUT.PANEL.width);
+const NAME_INPUT_HEIGHT = 50;
 
 const HINTS = {
   keyboard: '↑ ↓ / W S  NAVEGAR   ·   ENTER / ESPAÇO  CONFIRMAR   ·   ESC  VOLTAR',
@@ -838,22 +839,41 @@ export class MainMenuScene extends ArcadeUiScene {
     el.setAttribute('autocapitalize', 'off');
     const current = sessionState.getState().playerName;
     el.value = current === DEFAULT_PLAYER_NAME ? '' : current;
+    // R04.04: o <input> preenche 100% de um wrapper com a MESMA largura dos botões (PANEL_W) e é ancorado
+    // no canto superior esquerdo do painel (origin 0,0). Nenhum offset fixo por resolução: o container DOM
+    // do Phaser já aplica a escala/margem do canvas (ver index.html).
     el.style.cssText = [
-      `width:${PANEL_W}px`,
-      'height:50px',
+      'display:block',
+      'width:100%',
+      'height:100%',
       'box-sizing:border-box',
       'background:#0b122a',
       'color:#ffffff',
+      'caret-color:#facc15',
       'border:3px solid #38bdf8',
       'border-radius:4px',
       'padding:0 14px',
+      'margin:0',
       'font:bold 24px "Courier New",Courier,monospace',
       'letter-spacing:2px',
       'outline:none',
-      'text-transform:none'
+      'text-transform:none',
+      'user-select:text',
+      '-webkit-user-select:text',
+      'transition:border-color 90ms linear, box-shadow 90ms linear',
+      'box-shadow:inset 0 0 0 1px rgba(56,189,248,0.18)'
     ].join(';');
-    const onFocus = () => (el.style.borderColor = '#facc15');
-    const onBlur = () => (el.style.borderColor = '#38bdf8');
+    const wrap = document.createElement('div');
+    wrap.style.cssText = `width:${PANEL_W}px;height:${NAME_INPUT_HEIGHT}px;margin:0;padding:0;box-sizing:border-box;overflow:visible`;
+    wrap.appendChild(el);
+    const onFocus = () => {
+      el.style.borderColor = '#facc15';
+      el.style.boxShadow = '0 0 0 2px rgba(250,204,21,0.35), 0 0 14px rgba(250,204,21,0.45)';
+    };
+    const onBlur = () => {
+      el.style.borderColor = '#38bdf8';
+      el.style.boxShadow = 'inset 0 0 0 1px rgba(56,189,248,0.18)';
+    };
     const onInput = () => {
       const clean = el.value.replace(/[^\p{L}\p{N} _.\-]/gu, '').slice(0, NAME_INPUT_MAX_LENGTH);
       if (clean !== el.value) el.value = clean;
@@ -888,7 +908,7 @@ export class MainMenuScene extends ArcadeUiScene {
     };
 
     this.nameInput = el;
-    this.nameDom = this.add.dom(PANEL_X + PANEL_W / 2, y + 25, el).setDepth(35).setVisible(false);
+    this.nameDom = this.add.dom(PANEL_X, y, wrap).setOrigin(0, 0).setDepth(35).setVisible(false);
     this.nameInput.setAttribute('data-testid', 'player-name');
   }
 

@@ -1,4 +1,4 @@
-# Arquitetura Técnica — BUGBUSTERS (`R01` ➔ … ➔ `R03-C2` ➔ `R04.03-V3-ARCADE-EXPERIENCE`)
+# Arquitetura Técnica — BUGBUSTERS (`R01` ➔ … ➔ `R04.03-V3-ARCADE-EXPERIENCE` ➔ `R04.04-CHARACTER-SELECT-AND-POLISH`)
 
 ## 1. Visão Geral da Stack
 - **Motor Gráfico:** Phaser `3.90.0` (HTML5 Canvas / WebGL, `pixelArt: true`, `roundPixels: true`).
@@ -91,3 +91,13 @@ Boot → Preload → Intro → Title → MainMenu (páginas) → CharacterSelect
 - `ArcadeAudio` (singleton) reaproveita o `AudioContext` do Phaser; efeitos são descartados enquanto o contexto está suspenso; apenas uma instância de música.
 - Telemetria de testes: `getDebugState()` somente leitura em `IntroScene`, `TitleScene` e `MainMenuScene`; `window.__BUGBUSTERS_GAME__` já existente.
 - Resolução lógica 1280×720 inalterada; nenhuma escala de mundo da Fase 1 foi alterada (os heróis do menu usam escala de apresentação própria).
+
+### 3.1 Identificação e DOM (R04.04)
+- `index.html`: `#app` é `position:relative; display:block; 100vw × 100vh/100dvh; overflow:hidden`. **Não** usar `display:flex` no pai do canvas: o `domContainer` do Phaser assume o canto superior esquerdo do pai como origem (ADR-019).
+- Todo elemento DOM em `add.dom` deve ter tamanho CSS explícito e `setOrigin(0, 0)` nas coordenadas lógicas (o Phaser usa o tamanho não escalado do elemento).
+
+### 3.2 `CharacterSelectScene` (R04.04)
+- Estende `ArcadeUiScene`; usa `MenuRow` para botões, `HERO_ANIMATION_REGISTRY` para as animações (`idle`, `attack_1..3`, `special`, `victory`) e `applyTextSafeFacing` para o texto embutido.
+- Configuração: `CHARACTER_SELECT_CONFIG` (`uiConfig.ts`). Atributos: `config/heroStats.ts` (`buildHeroStatBars`), derivados de `heroesConfig.ts`; fórmula `ratio = max(0.06, valor / máximo do elenco)`.
+- Fases internas: `SELECT` ⇄ `CONFIRMING` (VICTORY + contagem) → `transitionTo(Stage01Scene)`; `countdownToken` invalida contagens canceladas; `getDebugState()` expõe telemetria somente leitura.
+

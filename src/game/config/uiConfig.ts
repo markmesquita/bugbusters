@@ -109,3 +109,36 @@ export const MENU_ANIMATION = {
 
 export const NAME_INPUT_MAX_LENGTH = 16;
 export const DEFAULT_PLAYER_NAME = 'DEV-01';
+
+/**
+ * Seleção de personagem (R04.04). Tempos em ms, todos configuráveis sem tocar na cena.
+ * Escalas de apresentação são EXCLUSIVAS da interface (não alteram a escala física de gameplay).
+ */
+export const CHARACTER_SELECT_CONFIG = {
+  /** Ordem inicial: Carlos, Robério (centro), Mark. A seleção inicial NÃO é imposta (usa a sessão). */
+  SLOTS: [
+    { heroId: 'carlos', centerX: 300, presentationHeight: 276 },
+    { heroId: 'roberio', centerX: 640, presentationHeight: 308 },
+    { heroId: 'mark', centerX: 980, presentationHeight: 276 }
+  ] as const,
+  BASELINE_Y: 432,
+  /** Altura útil (px do atlas) do herói em idle — mesma referência do menu V3. */
+  ATLAS_CONTENT_HEIGHT: 158,
+  SELECTED_SCALE_BOOST: 1.06,
+  DIMMED_TINT: 0x93a1bf,
+  PANEL: { x: 40, y: 506, width: 1200, height: 196 },
+  ENTER_STAGGER_MS: 140,
+  ENTER_MS: 520,
+  SELECT_TWEEN_MS: 170,
+  TEXT_SWAP_MS: 160,
+  BAR_FILL_MS: 420,
+  BAR_STAGGER_MS: 55,
+  /** Prévia: encadeia ATTACK_1 → ATTACK_2 → ATTACK_3 e volta ao IDLE. */
+  PREVIEW_ATTACK_COOLDOWN_MS: 120,
+  COUNTDOWN_FROM: 3,
+  COUNTDOWN_STEP_MS: 620,
+  COUNTDOWN_STEP_REDUCED_MS: 420,
+  GO_HOLD_MS: 380,
+  TRANSITION_FADE_MS: 300,
+  INPUT_LOCK_MS: 420
+} as const;

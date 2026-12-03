@@ -1,0 +1,265 @@
+{
+  "generatedAt": "2026-12-03T02:47:52.298Z",
+  "total": 43,
+  "passed": 37,
+  "results": [
+    {
+      "id": "S01",
+      "name": "Composição inicial: Carlos, Robério (centro), Mark; sem herói imposto (usa a sessão = Robério)",
+      "pass": true,
+      "detail": "ordem=carlos,roberio,mark x=300,640,980 sel=roberio"
+    },
+    {
+      "id": "S02",
+      "name": "Entrada escalonada: no início os sprites ainda estão em alpha < 1 e ao final todos visíveis",
+      "pass": true,
+      "detail": "inicio=0.00,0.00,0.00 fim=1,1,1"
+    },
+    {
+      "id": "S03",
+      "name": "Nome do jogador visível no chip da seleção",
+      "pass": true,
+      "detail": "chip=TESTE R04"
+    },
+    {
+      "id": "S04",
+      "name": "Atlas oficiais e animação IDLE real (3 heróis simultâneos)",
+      "pass": true,
+      "detail": "tex=hero_carlos_r03_atlas,hero_roberio_r03_atlas,hero_mark_r03_atlas anims=carlos:idle,roberio:idle,mark:idle"
+    },
+    {
+      "id": "S05",
+      "name": "IDLE animando (quadros mudam ao longo do tempo) nos 3 heróis",
+      "pass": true,
+      "detail": "idle_04,idle_06,idle_02 → idle_06,idle_02,idle_04"
+    },
+    {
+      "id": "S06",
+      "name": "Heróis voltados à direita usam o atlas base sem flip (TextSafeFacing coerente)",
+      "pass": true,
+      "detail": "flip=false,false,false"
+    },
+    {
+      "id": "S07",
+      "name": "Pés estáveis na linha de base dos 3 heróis (feet y idênticos)",
+      "pass": true,
+      "detail": "feetY=432,432,432"
+    },
+    {
+      "id": "S08_carlos",
+      "name": "carlos: atributos exibidos = configuração real (HP/Força/Velocidade/Alcance/Especial)",
+      "pass": true,
+      "detail": "hp=110(110 HP) fill=0.7857 strength=61(61 dano) fill=0.7439 speed=325(325 px/s) fill=1 reach=94(94 px) fill=0.7705 special=35(35 dano) fill=0.7955"
+    },
+    {
+      "id": "S09_carlos",
+      "name": "carlos: nome, título, especial e descrição = heroesConfig",
+      "pass": true,
+      "detail": "CARLOS | Hotfix Relâmpago"
+    },
+    {
+      "id": "S10_carlos",
+      "name": "carlos: destaque do selecionado (sem tint) e dimming moderado dos demais; sessão atualizada",
+      "pass": true,
+      "detail": "tints=ffffff,93a1bf,93a1bf session=carlos"
+    },
+    {
+      "id": "S08_roberio",
+      "name": "roberio: atributos exibidos = configuração real (HP/Força/Velocidade/Alcance/Especial)",
+      "pass": true,
+      "detail": "hp=140(140 HP) fill=1 strength=82(82 dano) fill=1 speed=235(235 px/s) fill=0.7231 reach=112(112 px) fill=0.918 special=44(44 dano) fill=1"
+    },
+    {
+      "id": "S09_roberio",
+      "name": "roberio: nome, título, especial e descrição = heroesConfig",
+      "pass": true,
+      "detail": "RÓBERIO | Stack Overflow"
+    },
+    {
+      "id": "S10_roberio",
+      "name": "roberio: destaque do selecionado (sem tint) e dimming moderado dos demais; sessão atualizada",
+      "pass": true,
+      "detail": "tints=93a1bf,ffffff,93a1bf session=roberio"
+    },
+    {
+      "id": "S08_mark",
+      "name": "mark: atributos exibidos = configuração real (HP/Força/Velocidade/Alcance/Especial)",
+      "pass": true,
+      "detail": "hp=125(125 HP) fill=0.8929 strength=70(70 dano) fill=0.8537 speed=285(285 px/s) fill=0.8769 reach=122(122 px) fill=1 special=38(38 dano) fill=0.8636"
+    },
+    {
+      "id": "S09_mark",
+      "name": "mark: nome, título, especial e descrição = heroesConfig",
+      "pass": true,
+      "detail": "MARK | Onda Sonora Bass"
+    },
+    {
+      "id": "S10_mark",
+      "name": "mark: destaque do selecionado (sem tint) e dimming moderado dos demais; sessão atualizada",
+      "pass": true,
+      "detail": "tints=93a1bf,93a1bf,ffffff session=mark"
+    },
+    {
+      "id": "S08_roberio",
+      "name": "roberio: atributos exibidos = configuração real (HP/Força/Velocidade/Alcance/Especial)",
+      "pass": true,
+      "detail": "hp=140(140 HP) fill=1 strength=82(82 dano) fill=1 speed=235(235 px/s) fill=0.7231 reach=112(112 px) fill=0.918 special=44(44 dano) fill=1"
+    },
+    {
+      "id": "S09_roberio",
+      "name": "roberio: nome, título, especial e descrição = heroesConfig",
+      "pass": true,
+      "detail": "RÓBERIO | Stack Overflow"
+    },
+    {
+      "id": "S10_roberio",
+      "name": "roberio: destaque do selecionado (sem tint) e dimming moderado dos demais; sessão atualizada",
+      "pass": true,
+      "detail": "tints=93a1bf,ffffff,93a1bf session=roberio"
+    },
+    {
+      "id": "S11",
+      "name": "Resistência não é atributo independente: HP exibido como \"HP / RESISTÊNCIA\"; sem barra de resistência separada",
+      "pass": true,
+      "detail": "HP / RESISTÊNCIA | FORÇA (COMBO) | VELOCIDADE | ALCANCE | ESPECIAL"
+    },
+    {
+      "id": "S12",
+      "name": "HP do Mark = 125 (código atual)",
+      "pass": true,
+      "detail": "125 HP"
+    },
+    {
+      "id": "P01_carlos",
+      "name": "carlos: prévia de ataque encadeia ATTACK_1→2→3 e retorna ao IDLE (somente visual)",
+      "pass": false,
+      "detail": "seq=carlos:attack_1>carlos:attack_2>carlos:attack_3>carlos:idle cenas=CharacterSelectScene"
+    },
+    {
+      "id": "P02_carlos",
+      "name": "carlos: prévia do especial (Hotfix Relâmpago) reproduz SPECIAL e retorna ao IDLE (sem iniciar combate)",
+      "pass": false,
+      "detail": "seq=carlos:special>carlos:idle fase=SELECT"
+    },
+    {
+      "id": "P01_roberio",
+      "name": "roberio: prévia de ataque encadeia ATTACK_1→2→3 e retorna ao IDLE (somente visual)",
+      "pass": false,
+      "detail": "seq=roberio:attack_1>roberio:attack_2>roberio:attack_3>roberio:idle cenas=CharacterSelectScene"
+    },
+    {
+      "id": "P02_roberio",
+      "name": "roberio: prévia do especial (Stack Overflow) reproduz SPECIAL e retorna ao IDLE (sem iniciar combate)",
+      "pass": false,
+      "detail": "seq=roberio:special>roberio:idle fase=SELECT"
+    },
+    {
+      "id": "P01_mark",
+      "name": "mark: prévia de ataque encadeia ATTACK_1→2→3 e retorna ao IDLE (somente visual)",
+      "pass": false,
+      "detail": "seq=mark:attack_1>mark:attack_2>mark:attack_3>mark:idle cenas=CharacterSelectScene"
+    },
+    {
+      "id": "P02_mark",
+      "name": "mark: prévia do especial (Onda Sonora Bass) reproduz SPECIAL e retorna ao IDLE (sem iniciar combate)",
+      "pass": false,
+      "detail": "seq=mark:special>mark:idle fase=SELECT"
+    },
+    {
+      "id": "P03",
+      "name": "Trocar de herói durante a prévia cancela a prévia e todos voltam ao IDLE",
+      "pass": true,
+      "detail": "anims=carlos:idle,roberio:idle,mark:idle prev=idle"
+    },
+    {
+      "id": "M01",
+      "name": "Mouse: hover sobre o herói o seleciona",
+      "pass": true,
+      "detail": "sel=carlos"
+    },
+    {
+      "id": "M02",
+      "name": "Mouse: botão PRÉVIA: ATAQUE aciona a prévia",
+      "pass": true,
+      "detail": "prev=attack anim=carlos:attack_1"
+    },
+    {
+      "id": "M03",
+      "name": "Mouse: botão PRÉVIA: ESPECIAL aciona a prévia",
+      "pass": true,
+      "detail": "prev=special"
+    },
+    {
+      "id": "M04",
+      "name": "Mouse: botão CONFIRMAR inicia a confirmação (VICTORY + contagem) e troca por CANCELAR",
+      "pass": true,
+      "detail": "fase=CONFIRMING anim=mark:victory countdown=3"
+    },
+    {
+      "id": "M05",
+      "name": "Mouse: botão CANCELAR volta à seleção antes da confirmação definitiva",
+      "pass": true,
+      "detail": "fase=SELECT countdown=null"
+    },
+    {
+      "id": "M05b",
+      "name": "Após cancelar, a fase NÃO inicia sozinha (contagem realmente cancelada)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "K01",
+      "name": "Teclado: ESC durante a contagem cancela e retorna ao estado de seleção",
+      "pass": true,
+      "detail": "CONFIRMING(2) → SELECT"
+    },
+    {
+      "id": "K01b",
+      "name": "Após ESC na contagem a Fase 1 não inicia (3 s observados)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "C01",
+      "name": "Confirmação: VICTORY do herói + contagem regressiva 3 → 2 → 1 → GO!",
+      "pass": true,
+      "detail": "contagem=[{\"v\":\"3\",\"t\":1,\"anim\":\"mark:victory\"},{\"v\":\"2\",\"t\":566,\"anim\":\"mark:victory\"},{\"v\":\"1\",\"t\":1200,\"anim\":\"mark:victory\"},{\"v\":\"GO!\",\"t\":1833,\"anim\":\"mark:victory\"}]"
+    },
+    {
+      "id": "C02",
+      "name": "Contagem usa a duração configurada (≈620 ms por passo, ±200 ms)",
+      "pass": true,
+      "detail": "intervalos=565,634,633"
+    },
+    {
+      "id": "C03",
+      "name": "Fase 1 inicia de verdade (Stage01Scene, herói escolhido em jogo)",
+      "pass": true,
+      "detail": "hero=mark hp=125/125 prog=ZONE1_EXPLORE"
+    },
+    {
+      "id": "C04",
+      "name": "Confirmação dupla (Enter ×2) inicia a fase uma única vez",
+      "pass": true,
+      "detail": "ops=Stage01Scene"
+    },
+    {
+      "id": "C05",
+      "name": "Nome do jogador preservado no gameplay (label do HUD/herói)",
+      "pass": true,
+      "detail": "labels=[\"🪙 Moeda Alada (+500 pts)\",\"🪙 Moeda Alada (+500 pts)\",\"TESTE R04\",\"\",\"\",\"☕ Café Expresso (+35% HP)\"]"
+    },
+    {
+      "id": "C06",
+      "name": "Abertura institucional não reiniciou durante o fluxo",
+      "pass": true,
+      "detail": "ops=Stage01Scene"
+    },
+    {
+      "id": "E01",
+      "name": "Console sem erros/exceções e sem requisições falhas em todas as sessões",
+      "pass": true,
+      "detail": "nenhum erro"
+    }
+  ]
+}

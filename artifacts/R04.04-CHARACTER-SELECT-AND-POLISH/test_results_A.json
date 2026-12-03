@@ -1,0 +1,133 @@
+{
+  "generatedAt": "2026-12-03T02:52:17.859Z",
+  "total": 21,
+  "passed": 21,
+  "results": [
+    {
+      "id": "I01_1280x720",
+      "name": "Input alinhado ao painel/botões e dentro da viewport (1280x720)",
+      "pass": true,
+      "detail": "input=[717,1203] painel=[717,1203]"
+    },
+    {
+      "id": "I01_1920x1080",
+      "name": "Input alinhado ao painel/botões e dentro da viewport (1920x1080)",
+      "pass": true,
+      "detail": "input=[1076,1805] painel=[1076,1805]"
+    },
+    {
+      "id": "I01_1366x768",
+      "name": "Input alinhado ao painel/botões e dentro da viewport (1366x768)",
+      "pass": true,
+      "detail": "input=[765,1283] painel=[765,1283]"
+    },
+    {
+      "id": "I01_1000x800",
+      "name": "Input alinhado ao painel/botões e dentro da viewport (1000x800)",
+      "pass": true,
+      "detail": "input=[560,940] painel=[560,940]"
+    },
+    {
+      "id": "I01_1600x700",
+      "name": "Input alinhado ao painel/botões e dentro da viewport (1600x700)",
+      "pass": true,
+      "detail": "input=[874,1347] painel=[874,1347]"
+    },
+    {
+      "id": "I01_2560x1080",
+      "name": "Input alinhado ao painel/botões e dentro da viewport (2560x1080)",
+      "pass": true,
+      "detail": "input=[1396,2125] painel=[1396,2125]"
+    },
+    {
+      "id": "I01_dpr2_1280x720",
+      "name": "Input alinhado ao painel/botões e dentro da viewport (dpr2_1280x720)",
+      "pass": true,
+      "detail": "input=[717,1203] painel=[717,1203]"
+    },
+    {
+      "id": "I01_mobile_844x390",
+      "name": "Input alinhado ao painel/botões e dentro da viewport (mobile_844x390, mobile paisagem)",
+      "pass": true,
+      "detail": "input=[463,727] painel=[463,727]"
+    },
+    {
+      "id": "I01_mobile_932x430",
+      "name": "Input alinhado ao painel/botões e dentro da viewport (mobile_932x430, mobile paisagem)",
+      "pass": true,
+      "detail": "input=[511,801] painel=[511,801]"
+    },
+    {
+      "id": "I02",
+      "name": "Redimensionar a janela com a identificação aberta mantém o input alinhado em todos os passos",
+      "pass": true,
+      "detail": "1280x720:ok 1600x700:ok 900x900:ok 1920x1080:ok 700x400:ok 1280x720:ok"
+    },
+    {
+      "id": "I03",
+      "name": "Tela cheia real (Fullscreen API): input alinhado e dentro da tela",
+      "pass": true,
+      "detail": "ok fsEl=DIV"
+    },
+    {
+      "id": "I03b",
+      "name": "Saída da tela cheia: input realinhado",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "id": "I04",
+      "name": "Campo recebe foco automático e cursor de edição (caret) funciona",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "I05",
+      "name": "WASD/Z/X/J/K/L/Espaço são digitados no campo sem acionar a navegação do menu",
+      "pass": true,
+      "detail": "valor=\"wasd zxjkl\" page=start"
+    },
+    {
+      "id": "I06",
+      "name": "Limite de 16 caracteres respeitado",
+      "pass": true,
+      "detail": "valor=\"ABCDEFGHIJKLMNOP\" (16)"
+    },
+    {
+      "id": "I07",
+      "name": "Nome vazio mantém o nome padrão DEV-01 (sessão e chip da seleção)",
+      "pass": true,
+      "detail": "session=DEV-01 chip=DEV-01"
+    },
+    {
+      "id": "I08",
+      "name": "Confirmação por mouse (clique em CONFIRMAR) persiste o nome e abre a seleção",
+      "pass": true,
+      "detail": "session=Mouse OK"
+    },
+    {
+      "id": "I09",
+      "name": "Confirmação por teclado (Enter) persiste o nome e abre a seleção",
+      "pass": true,
+      "detail": "session=Teclado"
+    },
+    {
+      "id": "I10",
+      "name": "Entrar/sair da identificação 8× não deixa <input>/nós DOM residuais (1 dentro, 0 fora)",
+      "pass": true,
+      "detail": "{\"i\":7,\"inside\":{\"inputs\":1,\"dom\":1},\"outside\":{\"inputs\":0,\"dom\":0}}"
+    },
+    {
+      "id": "I11",
+      "name": "Ao sair da identificação para a seleção não restam <input> nem nós no container DOM",
+      "pass": true,
+      "detail": "{\"inputs\":0,\"dom\":0}"
+    },
+    {
+      "id": "E01",
+      "name": "Console sem erros/exceções e sem requisições falhas em todas as sessões",
+      "pass": true,
+      "detail": "nenhum erro"
+    }
+  ]
+}

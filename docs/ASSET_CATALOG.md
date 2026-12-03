@@ -12,7 +12,7 @@ Gerados deterministicamente por `scripts/process-assets-r03.py` com limpeza de r
 |---|---|---|---:|---|
 | **Herói** | `hero_roberio_r03_atlas` | `heroes/hero_roberio_r03_atlas.{png,json}` | 52 | 48 poses R03 (`6×8`, halo verde externo removido preservando emblema Java amarelo) + 4 poses complementares R02 |
 | **Herói** | `hero_carlos_r03_atlas` | `heroes/hero_carlos_r03_atlas.{png,json}` | 52 | 48 poses R03 (`6×8`) + 4 poses complementares R02 |
-| **Herói** | `hero_mark_r03_atlas` | `heroes/hero_mark_r03_atlas.{png,json}` | 52 | 48 poses R03 (`6×8`) + 4 poses complementares R02 |
+| **Herói** | `hero_mark_r03_atlas` | `heroes/hero_mark_r03_atlas.{png,json}` | 52 | 48 poses R03 (`6×8`) + 4 poses complementares R02. **R04.04:** `attack_json_burst_03` refeito (272×220, célula 960,1760; efeito `<JSON>` completo) por `scripts/fix-mark-json-vfx-r04-04.py`; atlas `__left` regenerado |
 | **NPC** | `npc_renata_atlas` | `npcs/npc_renata_atlas.{png,json}` | 48 | Renata (Agile Master): idle, walk, run, clipboard, kanban, offer_coffee, offer_snack, wave |
 | **NPC** | `npc_joao_atlas` | `npcs/npc_joao_atlas.{png,json}` | 48 | João (Client): idle, walk, run, phone, watch, scope_walk, shout, wave |
 | **NPC** | `npc_luciano_atlas` | `npcs/npc_luciano_atlas.{png,json}` | 48 | Luciano (PO): idle, walk, run, clipboard, present_rdm, radio, command, wave |
@@ -80,3 +80,10 @@ Originais fornecidos pelo PO em `assets/originals/art-r04/` (intocados). Process
 
 - Heróis do menu reutilizam os atlas R03 (`hero_*_r03_atlas`, animação `IDLE`); nenhum sprite novo.
 - **Sem arquivos de áudio** (síntese em runtime). Os 3 HTMLs de referência ficam arquivados em `assets/originals/art-r04/` e `docs/r04/` e **não** são carregados em runtime.
+
+---
+
+## 4. Correção de Arte da Rodada `R04.04`
+- **`hero_mark_r03_atlas` / `hero_mark_r03_atlas__left` — frame `attack_json_burst_03`:** o original `assets/originals/mark_sheet.png.jpeg` (intocado) contém o `<JSON>` completo; o frame é reconstruído com a mesma escala (161/460) e pivot `(0.5, 1.0)`. Demais 51 frames e entradas JSON permanecem idênticos (verificação pixel a pixel contra o checkpoint git `checkpoint-r03-c3-pre-r04-04`). Manifesto/relatório: `artifacts/R04.04-CHARACTER-SELECT-AND-POLISH/MARK_JSON_VFX_FIX.md`, `mark_json_vfx_fix.json`, `mark_json_compare.json`; `text_regions.json` do `__left` atualizado.
+- A `CharacterSelectScene` não adiciona assets: reutiliza os atlases oficiais R03 dos heróis e o fundo/estilo do menu V3; SFX novos (`previewAttack`, `previewSpecial`, `countTick`) são procedurais.
+

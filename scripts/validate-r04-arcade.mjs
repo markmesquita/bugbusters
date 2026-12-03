@@ -16,7 +16,8 @@ import { execSync } from 'node:child_process';
 import { launchChrome, Cdp, sleep, uiState, waitForScene, startServer } from './lib/cdp.mjs';
 import { autoplayStage01 } from './lib/autoplay.mjs';
 
-const ART = path.resolve('artifacts/R04-ARCADE-EXPERIENCE');
+// R04.04: R04_ART_DIR redireciona as saídas (preserva os artefatos da R04.03-V3).
+const ART = path.resolve(process.env.R04_ART_DIR ?? 'artifacts/R04-ARCADE-EXPERIENCE');
 const SCR = path.join(ART, 'screenshots');
 fs.mkdirSync(SCR, { recursive: true });
 
@@ -783,9 +784,9 @@ async function sessionMenuVideo() {
 async function sessionRegression() {
   console.log('\n=== S8: regressão integral da Fase 1 (novo fluxo de menu) ===');
   const heroes = [
-    { id: 'roberio', idx: 0, record: true },
-    { id: 'carlos', idx: 1, record: false },
-    { id: 'mark', idx: 2, record: false }
+    { id: 'roberio', keys: [], record: true },
+    { id: 'carlos', keys: ['ArrowLeft'], record: false },
+    { id: 'mark', keys: ['ArrowRight'], record: false }
   ];
   const onlyHero = (args.find((a) => a.startsWith('--hero=')) ?? '').replace('--hero=', '');
   const resFile = path.join(ART, 'regression_results.json');
@@ -802,8 +803,9 @@ async function sessionRegression() {
         await titleToMenu(cdp);
         await menuToCharSelect(cdp, 'REGR');
         if (h.record) await cdp.startRecording(2);
-        for (let i = 0; i < h.idx; i++) {
-          await cdp.tap('ArrowRight');
+        // R04.04: a seleção inicia no herói da sessão (Robério, slot central); Carlos = esquerda, Mark = direita
+        for (const key of h.keys) {
+          await cdp.tap(key);
           await sleep(300);
         }
         if (h.record) await shot(cdp, 'regressao_character_select.png');

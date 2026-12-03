@@ -29,7 +29,10 @@ from PIL import Image, ImageDraw
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "public", "assets", "processed", "r03")
 OUT = os.path.join(ROOT, "public", "assets", "processed", "r03_c3", "text_safe")
-DBG = os.path.join(ROOT, "artifacts", "R03-C3-STAGE01-BREAKABLES-UI-FIX", "text_regions_debug")
+DBG = os.environ.get(
+    "TEXT_SAFE_DEBUG_DIR",
+    os.path.join(ROOT, "artifacts", "R03-C3-STAGE01-BREAKABLES-UI-FIX", "text_regions_debug"),
+)
 os.makedirs(OUT, exist_ok=True)
 os.makedirs(DBG, exist_ok=True)
 
@@ -138,9 +141,28 @@ def rule_carlos(name, px):
     return to_rects([[int(x + xs.min()), int(y + ys.min()), int(x + xs.max()), int(y + ys.max())]], 3, fw, fh)
 
 
+def is_cyan(px):
+    """Pixels de efeito ciano/azul-claro (texto <JSON>, chevrons </> e partículas)."""
+    r, g, b, a = [px[..., i].astype(int) for i in range(4)]
+    return (a > 0) & ((b - r) > 40) & ((g - r) > 30)
+
+
+# Frames cujo texto é restaurado por MÁSCARA (só os pixels do efeito), não pelo retângulo inteiro:
+# o efeito <JSON> do Mark sobrepõe os dedos da mão, que não podem ser copiados sem espelhar.
+MASKED_FRAMES = {("hero_mark_r03_atlas", "attack_json_burst_03")}
+MARK_TEXT_MIN_X = 196  # à esquerda disso ficam a mão e o pulso (não são texto)
+
+
 def rule_mark(name, px):
     if name == "attack_json_burst_03":
-        return [[178, 86, 62, 50]]  # "<JSON>" + "< / />" (cortado pela borda do frame na arte original)
+        # R04.04: efeito completo "</>" + "<JSON>" + "</>" (+ partículas), restaurado a partir da folha original.
+        cy = is_cyan(px)
+        cy[:, :MARK_TEXT_MIN_X] = False
+        ys, xs = np.nonzero(cy)
+        if len(xs) < 20:
+            return []
+        fh, fw = px.shape[:2]
+        return to_rects([[int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]], 3, fw, fh)
     return []
 
 
@@ -180,13 +202,23 @@ RULES = {
 }
 
 
-def build_left_frame(orig_rgba, rects):
-    """Espelho horizontal do frame + texto original (não espelhado) recolocado na posição espelhada."""
+def build_left_frame(orig_rgba, rects, masked=False):
+    """Espelho horizontal do frame + texto original (não espelhado) recolocado na posição espelhada.
+
+    masked=True: apaga os pixels de efeito (ciano) espelhados dentro do retângulo de destino e copia
+    somente os pixels de efeito originais (preserva a mão/corpo espelhados por baixo)."""
     fh, fw = orig_rgba.shape[:2]
     left = orig_rgba[:, ::-1].copy()
     for x, y, w, h in rects:
         mx = fw - x - w
-        left[y:y + h, mx:mx + w] = orig_rgba[y:y + h, x:x + w]
+        if masked:
+            dst = left[y:y + h, mx:mx + w]
+            dst[is_cyan(dst)] = 0
+            src = orig_rgba[y:y + h, x:x + w]
+            m = is_cyan(src)
+            dst[m] = src[m]
+        else:
+            left[y:y + h, mx:mx + w] = orig_rgba[y:y + h, x:x + w]
     return left
 
 
@@ -203,7 +235,9 @@ def main():
             assert not info.get("rotated"), "atlas rotacionado não suportado"
             px = atlas[f["y"]:f["y"] + f["h"], f["x"]:f["x"] + f["w"]]
             rects = RULES[key](name, px)
-            out[f["y"]:f["y"] + f["h"], f["x"]:f["x"] + f["w"]] = build_left_frame(px, rects)
+            out[f["y"]:f["y"] + f["h"], f["x"]:f["x"] + f["w"]] = build_left_frame(
+                px, rects, masked=(key, name) in MASKED_FRAMES
+            )
             if rects:
                 regions[name] = rects
                 tile = Image.fromarray(px).convert("RGBA")

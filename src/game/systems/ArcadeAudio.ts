@@ -24,7 +24,10 @@ export type SfxName =
   | 'toggle'
   | 'startGame'
   | 'propHit'
-  | 'propBreak';
+  | 'propBreak'
+  | 'previewAttack'
+  | 'previewSpecial'
+  | 'countTick';
 
 interface ToneSpec {
   type: OscillatorType;
@@ -237,6 +240,20 @@ class ArcadeAudioSystem {
           this.tone(bus, t, { type: 'square', freq: f, start: i * 0.07, duration: 0.14, gain: 0.09 })
         );
         this.noise(bus, t, 0.05, 0.4, 0.08, 500, 6500);
+        break;
+      case 'previewAttack':
+        // Prévia de golpe básico na seleção (R04.04): estalo curto, puramente sonoro
+        this.tone(bus, t, { type: 'square', freq: 300, freqEnd: 180, start: 0, duration: 0.06, gain: 0.08 });
+        this.noise(bus, t, 0, 0.05, 0.06, 1200, 5200);
+        break;
+      case 'previewSpecial':
+        // Prévia de especial: varredura ascendente + brilho
+        this.tone(bus, t, { type: 'sawtooth', freq: 180, freqEnd: 900, start: 0, duration: 0.28, gain: 0.07, attack: 0.02 });
+        this.tone(bus, t, { type: 'square', freq: 1320, start: 0.22, duration: 0.1, gain: 0.06 });
+        this.noise(bus, t, 0.05, 0.22, 0.05, 800, 6000);
+        break;
+      case 'countTick':
+        this.tone(bus, t, { type: 'square', freq: 880, start: 0, duration: 0.08, gain: 0.09 });
         break;
       case 'propHit':
         // Impacto seco em madeira/metal (R03-C3)

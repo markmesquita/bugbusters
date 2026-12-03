@@ -1,0 +1,103 @@
+{
+  "generatedAt": "2026-12-03T02:50:09.918Z",
+  "total": 16,
+  "passed": 15,
+  "results": [
+    {
+      "id": "L01",
+      "name": "Retorno CharacterSelect → Menu (ESC) em 10 ciclos sem reiniciar a abertura e sem iniciar a fase",
+      "pass": true,
+      "detail": "ops=CharacterSelectScene,MainMenuScene contagem(select)=10"
+    },
+    {
+      "id": "L02",
+      "name": "Sem resíduos: cena inativa, 0 tweens, 0 timers e 0 filhos após sair (todos os ciclos)",
+      "pass": true,
+      "detail": "[[false,0,0,0],[false,0,0,0],[false,0,0,0],[false,0,0,0],[false,0,0,0],[false,0,0,0],[false,0,0,0],[false,0,0,0],[false,0,0,0],[false,0,0,0]]"
+    },
+    {
+      "id": "L03",
+      "name": "Navegação repetida (10 ciclos): menu estável (filhos/tweens), listeners ≤ +10, nós ≤ +10, heap < +25 MB",
+      "pass": true,
+      "detail": "filhos=34→34 tweens=17→19 listeners=150→150 nós=115→115 heap=19.4→19.8MB"
+    },
+    {
+      "id": "G01",
+      "name": "Gamepad: D-pad troca de herói",
+      "pass": true,
+      "detail": "carlos → mark"
+    },
+    {
+      "id": "G02",
+      "name": "Gamepad: botão X aciona a prévia de ataque",
+      "pass": true,
+      "detail": "prev=attack hint=gamepad"
+    },
+    {
+      "id": "G03",
+      "name": "Gamepad: botão Y aciona a prévia do especial e a dica de rodapé é do gamepad",
+      "pass": true,
+      "detail": "prev=special hint=◀ ▶ ESCOLHER  ·  X ATAQUE  ·  Y ESPECIAL  ·  A CONFIRMAR  ·  B VOLTAR"
+    },
+    {
+      "id": "G04",
+      "name": "Gamepad: A confirma (contagem) e B cancela sem sair da seleção",
+      "pass": true,
+      "detail": "CONFIRMING → SELECT"
+    },
+    {
+      "id": "G05",
+      "name": "Gamepad: B na seleção volta ao menu",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "T01",
+      "name": "Toque (mobile paisagem 844×390): tocar no herói seleciona; botões de prévia respondem; dica é de toque",
+      "pass": true,
+      "detail": "sel=carlos ataque=attack especial=special hint=touch"
+    },
+    {
+      "id": "T02",
+      "name": "Alvos de toque dos botões ≥ 24 px CSS no mobile paisagem (menor botão medido)",
+      "pass": false,
+      "detail": "menor=21.7px (altura lógica 40)"
+    },
+    {
+      "id": "T03",
+      "name": "Toque: seta lateral troca o herói; CONFIRMAR inicia a contagem e CANCELAR a interrompe",
+      "pass": true,
+      "detail": "roberio CONFIRMING→SELECT"
+    },
+    {
+      "id": "T04",
+      "name": "Toque: confirmar por toque leva à Fase 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "R01",
+      "name": "prefers-reduced-motion: seleção sem entrada animada, sem faíscas e sem tweens de ambiente",
+      "pass": true,
+      "detail": "tweens=0 alpha=1,1,1"
+    },
+    {
+      "id": "R02",
+      "name": "prefers-reduced-motion: fluxo de confirmação → contagem → Fase 1 permanece funcional",
+      "pass": true,
+      "detail": "contagem=3,2,1,GO!"
+    },
+    {
+      "id": "F01",
+      "name": "TextSafeFacing na seleção [instrumentado]: virado à esquerda usa atlas __left sem flipX; à direita, o base",
+      "pass": true,
+      "detail": "{\"left\":{\"tex\":\"hero_mark_r03_atlas__left\",\"flip\":false},\"right\":{\"tex\":\"hero_mark_r03_atlas\",\"flip\":false}}"
+    },
+    {
+      "id": "E01",
+      "name": "Console sem erros/exceções e sem requisições falhas em todas as sessões",
+      "pass": true,
+      "detail": "nenhum erro"
+    }
+  ]
+}

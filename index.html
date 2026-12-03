@@ -26,12 +26,20 @@
         color: #f8fafc;
         font-family: 'Courier New', Courier, monospace, sans-serif;
       }
+      /*
+       * R04.04: o #app NÃO pode ser flex. O Phaser (ScaleManager.refresh) posiciona o container DOM
+       * copiando a margem do canvas (autoCenter) e escalando com transform-origin "left top"; ele assume
+       * que a posição estática do container é o canto superior esquerdo do pai. Com display:flex +
+       * justify/align center, o container (1280x720 não escalado) era centralizado pelo flex e o campo
+       * de identificação saía deslocado/fora da tela em qualquer viewport diferente de 1280x720.
+       * O centralizamento do canvas fica a cargo do Phaser (Scale.CENTER_BOTH).
+       */
       #app {
+        position: relative;
         width: 100vw;
         height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        height: 100dvh;
+        display: block;
         overflow: hidden;
       }
       canvas {

@@ -1,4 +1,4 @@
-# BUGBUSTERS — Handoff Técnico (`R01` ➔ … ➔ `R03-C2-STAGE01-LEVEL-DESIGN` ➔ `R04.03-V3-ARCADE-EXPERIENCE`)
+# BUGBUSTERS — Handoff Técnico (`R01` ➔ … ➔ `R04.03-V3-ARCADE-EXPERIENCE` ➔ `R04.04-CHARACTER-SELECT-AND-POLISH`)
 
 ## 1. Status Atual do Projeto
 - **Rodada 01 (`R01`):** Concluída (Fundação Phaser 3 + TypeScript + Vite + InputAdapter + GDD + Preservação de originais).
@@ -14,6 +14,8 @@
 - **Rodada `R03-C3-STAGE01-BREAKABLES-UI-FIX`:** props destrutíveis (ADR-017) e texto/numerais nunca espelhados via atlases `__left` (ADR-018) — evidências em `artifacts/R03-C3-STAGE01-BREAKABLES-UI-FIX/`.
 - **Rodada `R04.03-V3-ARCADE-EXPERIENCE`:** **ENTREGUE (`READY` | `BUILD_OK` | `PO_VALIDATION_PENDING`)** — abertura institucional (CSOL-4 → PLAC → Design by Mark Mesquita → PRODEB), Title Screen com `splash`, Menu V3 com IDLE real dos 3 heróis, identificação do jogador, opções persistentes, créditos oficiais, Multiplayer/Ranking como "ainda não implementado", áudio arcade procedural. Evidências em `artifacts/R04-ARCADE-EXPERIENCE/` (35/35 verificações E2E em Chrome real, regressão da Fase 1 com 3 heróis).
   - Pendências conhecidas: música é **provisória**; áudio não foi audível em headless (PO deve ouvir); gamepad físico/dispositivo móvel físico não testados (emulados); `scripts/validate-r03-c2-*.mjs` e `inspect-r03-c2-zones.mjs` assumem o fluxo antigo de menu (usar `scripts/validate-r04-arcade.mjs --regression` ou migrar); errata: **HP do Mark = 125** (docs R03-C2 dizem "120").
+
+- **Rodada `R04.04-CHARACTER-SELECT-AND-POLISH`:** **ENTREGUE (validação do PO pendente)** — causa-raiz do input desalinhado corrigida (ADR-019), `CharacterSelectScene` evoluída com os 3 heróis, atributos reais, prévias de ataque/especial e contagem até a Fase 1 (ADR-020), `<JSON>` do Mark restaurado (ADR-021). Evidências e relatórios em `artifacts/R04.04-CHARACTER-SELECT-AND-POLISH/`. Limitações: áudio não audível em headless; gamepad/touch físicos não testados (emulados); alvos de toque dos botões da seleção < 24 px CSS em 844×390.
 
 ---
 
@@ -38,6 +40,8 @@ pnpm dev
 ```bash
 pnpm build && node scripts/validate-r04-arcade.mjs              # suíte E2E (Chrome headless + CDP)
 node scripts/validate-r04-arcade.mjs --only=S8 --hero=roberio   # regressão integral da Fase 1 por herói (também --regression)
+node scripts/validate-r04-04.mjs [--only=A,B,B2,B3,B4]               # R04.04: identificação + CharacterSelect (78 verificações)
+python3 scripts/compare-mark-json-vfx-r04-04.py               # comparação antes/depois do <JSON> (precisa do venv com Pillow)
 python3 scripts/process-assets-r04.py                           # regenera assets/ui/{intro,menu} a partir de assets/originals/art-r04
 ```
 - `?skipIntro=1` (somente dev/testes) pula direto para a Title. Navegação: setas/WASD, Enter/Espaço, ESC, mouse, toque e gamepad.

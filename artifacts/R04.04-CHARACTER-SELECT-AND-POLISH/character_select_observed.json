@@ -1,0 +1,357 @@
+{
+  "expected": [
+    {
+      "id": "roberio",
+      "maxHp": 140,
+      "a1": 18,
+      "a2": 26,
+      "a3": 38,
+      "speed": 235,
+      "reach": 112,
+      "special": 44,
+      "specialName": "Stack Overflow",
+      "specialDesc": "Gira a capa vermelha criando uma onda de choque que derruba todos os bugs ao redor.",
+      "name": "RÓBERIO",
+      "title": "O Tanque Fullstack"
+    },
+    {
+      "id": "carlos",
+      "maxHp": 110,
+      "a1": 13,
+      "a2": 19,
+      "a3": 29,
+      "speed": 325,
+      "reach": 94,
+      "special": 35,
+      "specialName": "Hotfix Relâmpago",
+      "specialDesc": "Avança em alta velocidade atravessando a arena com um rastro elétrico azul.",
+      "name": "CARLOS",
+      "title": "O Ágil"
+    },
+    {
+      "id": "mark",
+      "maxHp": 125,
+      "a1": 15,
+      "a2": 22,
+      "a3": 33,
+      "speed": 285,
+      "reach": 122,
+      "special": 38,
+      "specialName": "Onda Sonora Bass",
+      "specialDesc": "Usa o headphone para disparar uma onda sônica C++ que atordoa os inimigos.",
+      "name": "MARK",
+      "title": "O Técnico Preciso"
+    }
+  ],
+  "perHero": {
+    "carlos": {
+      "bars": [
+        {
+          "id": "hp",
+          "label": "HP / RESISTÊNCIA",
+          "valueText": "110 HP",
+          "value": 110,
+          "rosterMax": 140,
+          "ratio": 0.7857,
+          "fill": 0.7857,
+          "shown": 110,
+          "source": "combat.maxHp"
+        },
+        {
+          "id": "strength",
+          "label": "FORÇA (COMBO)",
+          "valueText": "61 dano",
+          "value": 61,
+          "rosterMax": 82,
+          "ratio": 0.7439,
+          "fill": 0.7439,
+          "shown": 61,
+          "source": "combat.attack1Damage + attack2Damage + attack3Damage"
+        },
+        {
+          "id": "speed",
+          "label": "VELOCIDADE",
+          "valueText": "325 px/s",
+          "value": 325,
+          "rosterMax": 325,
+          "ratio": 1,
+          "fill": 1,
+          "shown": 325,
+          "source": "moveSpeedX"
+        },
+        {
+          "id": "reach",
+          "label": "ALCANCE",
+          "valueText": "94 px",
+          "value": 94,
+          "rosterMax": 122,
+          "ratio": 0.7705,
+          "fill": 0.7705,
+          "shown": 94,
+          "source": "combat.attackReachX"
+        },
+        {
+          "id": "special",
+          "label": "ESPECIAL",
+          "valueText": "35 dano",
+          "value": 35,
+          "rosterMax": 44,
+          "ratio": 0.7955,
+          "fill": 0.7955,
+          "shown": 35,
+          "source": "combat.specialDamage"
+        }
+      ],
+      "info": {
+        "name": "CARLOS",
+        "title": "O Ágil  ·  Capa Azul",
+        "specialName": "Hotfix Relâmpago",
+        "specialDesc": "Avança em alta velocidade atravessando a arena com um rastro elétrico azul."
+      },
+      "tints": [
+        16777215,
+        9675199,
+        9675199
+      ],
+      "scales": [
+        1.852,
+        1.949,
+        1.747
+      ]
+    },
+    "roberio": {
+      "bars": [
+        {
+          "id": "hp",
+          "label": "HP / RESISTÊNCIA",
+          "valueText": "140 HP",
+          "value": 140,
+          "rosterMax": 140,
+          "ratio": 1,
+          "fill": 1,
+          "shown": 140,
+          "source": "combat.maxHp"
+        },
+        {
+          "id": "strength",
+          "label": "FORÇA (COMBO)",
+          "valueText": "82 dano",
+          "value": 82,
+          "rosterMax": 82,
+          "ratio": 1,
+          "fill": 1,
+          "shown": 82,
+          "source": "combat.attack1Damage + attack2Damage + attack3Damage"
+        },
+        {
+          "id": "speed",
+          "label": "VELOCIDADE",
+          "valueText": "235 px/s",
+          "value": 235,
+          "rosterMax": 325,
+          "ratio": 0.7231,
+          "fill": 0.7231,
+          "shown": 235,
+          "source": "moveSpeedX"
+        },
+        {
+          "id": "reach",
+          "label": "ALCANCE",
+          "valueText": "112 px",
+          "value": 112,
+          "rosterMax": 122,
+          "ratio": 0.918,
+          "fill": 0.918,
+          "shown": 112,
+          "source": "combat.attackReachX"
+        },
+        {
+          "id": "special",
+          "label": "ESPECIAL",
+          "valueText": "44 dano",
+          "value": 44,
+          "rosterMax": 44,
+          "ratio": 1,
+          "fill": 1,
+          "shown": 44,
+          "source": "combat.specialDamage"
+        }
+      ],
+      "info": {
+        "name": "RÓBERIO",
+        "title": "O Tanque Fullstack  ·  Capa Vermelha",
+        "specialName": "Stack Overflow",
+        "specialDesc": "Gira a capa vermelha criando uma onda de choque que derruba todos os bugs ao redor."
+      },
+      "tints": [
+        9675199,
+        16777215,
+        9675199
+      ],
+      "scales": [
+        1.747,
+        2.066,
+        1.747
+      ]
+    },
+    "mark": {
+      "bars": [
+        {
+          "id": "hp",
+          "label": "HP / RESISTÊNCIA",
+          "valueText": "125 HP",
+          "value": 125,
+          "rosterMax": 140,
+          "ratio": 0.8929,
+          "fill": 0.8929,
+          "shown": 125,
+          "source": "combat.maxHp"
+        },
+        {
+          "id": "strength",
+          "label": "FORÇA (COMBO)",
+          "valueText": "70 dano",
+          "value": 70,
+          "rosterMax": 82,
+          "ratio": 0.8537,
+          "fill": 0.8537,
+          "shown": 70,
+          "source": "combat.attack1Damage + attack2Damage + attack3Damage"
+        },
+        {
+          "id": "speed",
+          "label": "VELOCIDADE",
+          "valueText": "285 px/s",
+          "value": 285,
+          "rosterMax": 325,
+          "ratio": 0.8769,
+          "fill": 0.8769,
+          "shown": 285,
+          "source": "moveSpeedX"
+        },
+        {
+          "id": "reach",
+          "label": "ALCANCE",
+          "valueText": "122 px",
+          "value": 122,
+          "rosterMax": 122,
+          "ratio": 1,
+          "fill": 1,
+          "shown": 122,
+          "source": "combat.attackReachX"
+        },
+        {
+          "id": "special",
+          "label": "ESPECIAL",
+          "valueText": "38 dano",
+          "value": 38,
+          "rosterMax": 44,
+          "ratio": 0.8636,
+          "fill": 0.8636,
+          "shown": 38,
+          "source": "combat.specialDamage"
+        }
+      ],
+      "info": {
+        "name": "MARK",
+        "title": "O Técnico Preciso  ·  Capa Escura",
+        "specialName": "Onda Sonora Bass",
+        "specialDesc": "Usa o headphone para disparar uma onda sônica C++ que atordoa os inimigos."
+      },
+      "tints": [
+        9675199,
+        9675199,
+        16777215
+      ],
+      "scales": [
+        1.747,
+        1.949,
+        1.852
+      ]
+    }
+  },
+  "preview_carlos": {
+    "seqA": [
+      "carlos:attack_1",
+      "carlos:attack_2",
+      "carlos:attack_3",
+      "carlos:idle"
+    ],
+    "seqS": [
+      "carlos:special",
+      "carlos:idle"
+    ],
+    "video": {
+      "frames": 96,
+      "durationSec": 3.3498871326446533
+    }
+  },
+  "preview_roberio": {
+    "seqA": [
+      "roberio:attack_1",
+      "roberio:attack_2",
+      "roberio:attack_3",
+      "roberio:idle"
+    ],
+    "seqS": [
+      "roberio:special",
+      "roberio:idle"
+    ],
+    "video": {
+      "frames": 93,
+      "durationSec": 3.2998878955841064
+    }
+  },
+  "preview_mark": {
+    "seqA": [
+      "mark:attack_1",
+      "mark:attack_2",
+      "mark:attack_3",
+      "mark:idle"
+    ],
+    "seqS": [
+      "mark:special",
+      "mark:idle"
+    ],
+    "video": {
+      "frames": 95,
+      "durationSec": 3.3665530681610107
+    }
+  },
+  "confirm": {
+    "seen": [
+      {
+        "v": "3",
+        "t": 2,
+        "anim": "mark:victory"
+      },
+      {
+        "v": "2",
+        "t": 560,
+        "anim": "mark:victory"
+      },
+      {
+        "v": "1",
+        "t": 1188,
+        "anim": "mark:victory"
+      },
+      {
+        "v": "GO!",
+        "t": 1820,
+        "anim": "mark:victory"
+      }
+    ],
+    "gaps": [
+      558,
+      628,
+      632
+    ],
+    "ops": [
+      "Stage01Scene"
+    ],
+    "video": {
+      "frames": 123,
+      "durationSec": 5.083161115646362
+    }
+  }
+}

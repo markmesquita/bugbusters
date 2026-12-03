@@ -1,0 +1,317 @@
+[
+  {
+    "id": "1280x720",
+    "vw": 1280,
+    "vh": 720,
+    "dpr": 1,
+    "scale": 1,
+    "canvas": {
+      "l": 0,
+      "t": 0,
+      "w": 1280,
+      "h": 720
+    },
+    "container": {
+      "l": 0,
+      "t": 0,
+      "w": 1280,
+      "h": 720,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "origin": "0px 0px",
+      "pos": "absolute",
+      "display": "block"
+    },
+    "input": {
+      "l": 734,
+      "r": 1220,
+      "t": 187,
+      "b": 237,
+      "w": 486,
+      "h": 50
+    },
+    "panel": {
+      "l": 717,
+      "r": 1203,
+      "w": 486
+    },
+    "firstButton": {
+      "l": 717,
+      "r": 1203,
+      "t": 298
+    },
+    "insideViewport": true,
+    "insidePanel": false,
+    "insideCanvas": true,
+    "parentDisplay": "flex"
+  },
+  {
+    "id": "1920x1080",
+    "vw": 1920,
+    "vh": 1080,
+    "dpr": 1,
+    "scale": 1.5,
+    "canvas": {
+      "l": 0,
+      "t": 0,
+      "w": 1920,
+      "h": 1080
+    },
+    "container": {
+      "l": 320,
+      "t": 180,
+      "w": 1920,
+      "h": 1080,
+      "transform": "matrix(1.5, 0, 0, 1.5, 0, 0)",
+      "origin": "0px 0px",
+      "pos": "absolute",
+      "display": "block"
+    },
+    "input": {
+      "l": 1421,
+      "r": 2150,
+      "t": 460.5,
+      "b": 535.5,
+      "w": 729,
+      "h": 75
+    },
+    "panel": {
+      "l": 1075.5,
+      "r": 1804.5,
+      "w": 729
+    },
+    "firstButton": {
+      "l": 1075.5,
+      "r": 1804.5,
+      "t": 447
+    },
+    "insideViewport": false,
+    "insidePanel": false,
+    "insideCanvas": false,
+    "parentDisplay": "flex"
+  },
+  {
+    "id": "1366x768",
+    "vw": 1366,
+    "vh": 768,
+    "dpr": 1,
+    "scale": 1.06666259765625,
+    "canvas": {
+      "l": 0.328125,
+      "t": 0,
+      "w": 1365.328125,
+      "h": 768
+    },
+    "container": {
+      "l": 43,
+      "t": 24,
+      "w": 1365.3333740234375,
+      "h": 768.0000610351562,
+      "transform": "matrix(1.06667, 0, 0, 1.06667, 0, 0)",
+      "origin": "0px 0px",
+      "pos": "absolute",
+      "display": "block"
+    },
+    "input": {
+      "l": 825.933349609375,
+      "r": 1344.3333740234375,
+      "t": 223.4666748046875,
+      "b": 276.8000183105469,
+      "w": 518.4000244140625,
+      "h": 53.333343505859375
+    },
+    "panel": {
+      "l": 765.1252075195313,
+      "r": 1283.5232299804688,
+      "w": 518.3980224609376
+    },
+    "firstButton": {
+      "l": 765.1252075195313,
+      "r": 1283.5232299804688,
+      "t": 317.86545410156253
+    },
+    "insideViewport": true,
+    "insidePanel": false,
+    "insideCanvas": true,
+    "parentDisplay": "flex"
+  },
+  {
+    "id": "1000x800",
+    "vw": 1000,
+    "vh": 800,
+    "dpr": 1,
+    "scale": 0.78125,
+    "canvas": {
+      "l": 0,
+      "t": 177.75,
+      "w": 1000,
+      "h": 562.5
+    },
+    "container": {
+      "l": -140,
+      "t": 99,
+      "w": 1000,
+      "h": 562.5,
+      "transform": "matrix(0.78125, 0, 0, 0.78125, 0, 0)",
+      "origin": "0px 0px",
+      "pos": "absolute",
+      "display": "block"
+    },
+    "input": {
+      "l": 433.4375,
+      "r": 813.125,
+      "t": 245.09375,
+      "b": 284.15625,
+      "w": 379.6875,
+      "h": 39.0625
+    },
+    "panel": {
+      "l": 560.15625,
+      "r": 939.84375,
+      "w": 379.6875
+    },
+    "firstButton": {
+      "l": 560.15625,
+      "r": 939.84375,
+      "t": 410.5625
+    },
+    "insideViewport": true,
+    "insidePanel": false,
+    "insideCanvas": true,
+    "parentDisplay": "flex"
+  },
+  {
+    "id": "1600x700",
+    "vw": 1600,
+    "vh": 700,
+    "dpr": 1,
+    "scale": 0.972216796875,
+    "canvas": {
+      "l": 266.28125,
+      "t": 0,
+      "w": 1244.4375,
+      "h": 700
+    },
+    "container": {
+      "l": 248.5,
+      "t": -10,
+      "w": 1244.4444580078125,
+      "h": 700,
+      "transform": "matrix(0.972222, 0, 0, 0.972222, 0, 0)",
+      "origin": "0px 0px",
+      "pos": "absolute",
+      "display": "block"
+    },
+    "input": {
+      "l": 962.111083984375,
+      "r": 1434.611083984375,
+      "t": 171.80555725097656,
+      "b": 220.41665649414062,
+      "w": 472.5,
+      "h": 48.61109924316406
+    },
+    "panel": {
+      "l": 963.360693359375,
+      "r": 1435.858056640625,
+      "w": 472.49736328124993
+    },
+    "firstButton": {
+      "l": 963.360693359375,
+      "r": 1435.858056640625,
+      "t": 289.72060546874997
+    },
+    "insideViewport": true,
+    "insidePanel": false,
+    "insideCanvas": true,
+    "parentDisplay": "flex"
+  },
+  {
+    "id": "dpr2_1280x720",
+    "vw": 1280,
+    "vh": 720,
+    "dpr": 2,
+    "scale": 1,
+    "canvas": {
+      "l": 0,
+      "t": 0,
+      "w": 1280,
+      "h": 720
+    },
+    "container": {
+      "l": 0,
+      "t": 0,
+      "w": 1280,
+      "h": 720,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "origin": "0px 0px",
+      "pos": "absolute",
+      "display": "block"
+    },
+    "input": {
+      "l": 734,
+      "r": 1220,
+      "t": 187,
+      "b": 237,
+      "w": 486,
+      "h": 50
+    },
+    "panel": {
+      "l": 717,
+      "r": 1203,
+      "w": 486
+    },
+    "firstButton": {
+      "l": 717,
+      "r": 1203,
+      "t": 298
+    },
+    "insideViewport": true,
+    "insidePanel": false,
+    "insideCanvas": true,
+    "parentDisplay": "flex"
+  },
+  {
+    "id": "mobile_844x390",
+    "vw": 844,
+    "vh": 390,
+    "dpr": 3,
+    "scale": 0.54166259765625,
+    "canvas": {
+      "l": 112.828125,
+      "t": 0,
+      "w": 693.328125,
+      "h": 390
+    },
+    "container": {
+      "l": -180.5,
+      "t": -165,
+      "w": 693.3333740234375,
+      "h": 390,
+      "transform": "matrix(0.541667, 0, 0, 0.541667, 0, 0)",
+      "origin": "0px 0px",
+      "pos": "absolute",
+      "display": "block"
+    },
+    "input": {
+      "l": 217.08334350585938,
+      "r": 480.3333740234375,
+      "t": -63.70832824707031,
+      "b": -36.625,
+      "w": 263.2500305175781,
+      "h": 27.083328247070312
+    },
+    "panel": {
+      "l": 501.20020751953126,
+      "r": 764.4482299804688,
+      "w": 263.24802246093753
+    },
+    "firstButton": {
+      "l": 501.20020751953126,
+      "r": 764.4482299804688,
+      "t": 161.41545410156252
+    },
+    "insideViewport": false,
+    "insidePanel": false,
+    "insideCanvas": false,
+    "parentDisplay": "flex"
+  }
+]

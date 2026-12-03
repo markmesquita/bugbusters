@@ -29,18 +29,26 @@ async function main() {
     // ---- fluxo real até a Fase 1
     await waitForScene(cdp, 'TitleScene', 60000);
     await sleep(1200);
-    if (record) await cdp.startRecording(5);
+    if (record) await cdp.startRecording(Number(process.env.REG_REC_NTH ?? 5));
     await cdp.tap('Enter');
     await waitForScene(cdp, 'MainMenuScene', 8000);
     await sleep(2200);
     await cdp.tap('Enter'); // INICIAR PARTIDA
     await sleep(1200);
-    await cdp.tap('Enter'); // identificação (nome padrão DEV-01)
+    // identificação: R04.04 permite digitar um nome via REG_NAME; sem ele usa o nome padrão DEV-01
+    if (process.env.REG_NAME) {
+      await sleep(500);
+      await cdp.typeText(process.env.REG_NAME);
+      if (record) await cdp.screenshot(path.join(SCR_DIR, `regression_identificacao_${heroId}.png`));
+      await sleep(300);
+    }
+    await cdp.tap('Enter');
     await waitForScene(cdp, 'CharacterSelectScene', 8000);
     await sleep(1300);
-    for (let s = 0; s < idx; s++) {
-      await cdp.tap('ArrowRight', 90);
-      await sleep(300);
+    // R04.04: a seleção inicia no herói da sessão (Robério, slot central). Carlos = esquerda, Mark = direita.
+    for (const key of { roberio: [], carlos: ['ArrowLeft'], mark: ['ArrowRight'] }[heroId]) {
+      await cdp.tap(key, 90);
+      await sleep(450);
     }
     await cdp.screenshot(path.join(SCR_DIR, `regression_select_${heroId}.png`));
     await cdp.keyDown('Enter'); await sleep(40); await cdp.keyUp('Enter');

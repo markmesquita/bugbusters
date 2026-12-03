@@ -24,6 +24,9 @@
 - Abertura institucional CSOL-4 → PLAC → Design by Mark Mesquita → PRODEB, Title Screen com `splash`, Menu V3 com IDLE real dos 3 heróis, identificação, opções persistentes, créditos oficiais, áudio procedural provisório (ADR-013..ADR-016).
 - Pendências para rodadas futuras: trilha/identidade musical definitiva, Attract Mode, migração/aposentadoria dos scripts E2E R03-C2 ao novo fluxo, validação em gamepad e dispositivos móveis físicos.
 
+## R04.04-CHARACTER-SELECT-AND-POLISH — Identificação, Seleção de Herói e Correção do `<JSON>` *(Concluída, validação do PO pendente)*
+- Correção estrutural do alinhamento do `<input>` (ADR-019), seleção de herói V3 com atributos do config, prévias visuais e contagem até a Fase 1 (ADR-020), restauração do efeito `<JSON>` do Mark (ADR-021).
+
 ## Fases 2 e 3 + Novos Inimigos e Chefões *(Próxima Rodada de Conteúdo — antes citada como "R04")*
 - Implementação da **Fase 2 (Sala de Justiça – Time PLAC)** com o chefão **Golem do Escopo Inchado** (`boss_02_golem_escopo_sheet.png`) e da **Fase 3 (Corredor da SEFAZ-BA)** com a chefona **Dona Fisco** (`boss_03_dona_fisco_sheet.png`).
 - Integração de **Zé da Infra** (`npc_ze_da_infra_sheet.png`) e dos inimigos das Fases 2 e 3.

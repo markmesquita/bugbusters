@@ -1,0 +1,476 @@
+{
+  "generatedAt": "2026-12-03T02:58:10.833Z",
+  "total": 78,
+  "passed": 78,
+  "results": [
+    {
+      "id": "I01_1280x720",
+      "name": "Input alinhado ao painel/botões e dentro da viewport (1280x720)",
+      "pass": true,
+      "detail": "input=[717,1203] painel=[717,1203]"
+    },
+    {
+      "id": "I01_1920x1080",
+      "name": "Input alinhado ao painel/botões e dentro da viewport (1920x1080)",
+      "pass": true,
+      "detail": "input=[1076,1805] painel=[1076,1805]"
+    },
+    {
+      "id": "I01_1366x768",
+      "name": "Input alinhado ao painel/botões e dentro da viewport (1366x768)",
+      "pass": true,
+      "detail": "input=[765,1283] painel=[765,1283]"
+    },
+    {
+      "id": "I01_1000x800",
+      "name": "Input alinhado ao painel/botões e dentro da viewport (1000x800)",
+      "pass": true,
+      "detail": "input=[560,940] painel=[560,940]"
+    },
+    {
+      "id": "I01_1600x700",
+      "name": "Input alinhado ao painel/botões e dentro da viewport (1600x700)",
+      "pass": true,
+      "detail": "input=[874,1347] painel=[874,1347]"
+    },
+    {
+      "id": "I01_2560x1080",
+      "name": "Input alinhado ao painel/botões e dentro da viewport (2560x1080)",
+      "pass": true,
+      "detail": "input=[1396,2125] painel=[1396,2125]"
+    },
+    {
+      "id": "I01_dpr2_1280x720",
+      "name": "Input alinhado ao painel/botões e dentro da viewport (dpr2_1280x720)",
+      "pass": true,
+      "detail": "input=[717,1203] painel=[717,1203]"
+    },
+    {
+      "id": "I01_mobile_844x390",
+      "name": "Input alinhado ao painel/botões e dentro da viewport (mobile_844x390, mobile paisagem)",
+      "pass": true,
+      "detail": "input=[463,727] painel=[463,727]"
+    },
+    {
+      "id": "I01_mobile_932x430",
+      "name": "Input alinhado ao painel/botões e dentro da viewport (mobile_932x430, mobile paisagem)",
+      "pass": true,
+      "detail": "input=[511,801] painel=[511,801]"
+    },
+    {
+      "id": "I02",
+      "name": "Redimensionar a janela com a identificação aberta mantém o input alinhado em todos os passos",
+      "pass": true,
+      "detail": "1280x720:ok 1600x700:ok 900x900:ok 1920x1080:ok 700x400:ok 1280x720:ok"
+    },
+    {
+      "id": "I03",
+      "name": "Tela cheia real (Fullscreen API): input alinhado e dentro da tela",
+      "pass": true,
+      "detail": "ok fsEl=DIV"
+    },
+    {
+      "id": "I03b",
+      "name": "Saída da tela cheia: input realinhado",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "id": "I04",
+      "name": "Campo recebe foco automático e cursor de edição (caret) funciona",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "I05",
+      "name": "WASD/Z/X/J/K/L/Espaço são digitados no campo sem acionar a navegação do menu",
+      "pass": true,
+      "detail": "valor=\"wasd zxjkl\" page=start"
+    },
+    {
+      "id": "I06",
+      "name": "Limite de 16 caracteres respeitado",
+      "pass": true,
+      "detail": "valor=\"ABCDEFGHIJKLMNOP\" (16)"
+    },
+    {
+      "id": "I07",
+      "name": "Nome vazio mantém o nome padrão DEV-01 (sessão e chip da seleção)",
+      "pass": true,
+      "detail": "session=DEV-01 chip=DEV-01"
+    },
+    {
+      "id": "I08",
+      "name": "Confirmação por mouse (clique em CONFIRMAR) persiste o nome e abre a seleção",
+      "pass": true,
+      "detail": "session=Mouse OK"
+    },
+    {
+      "id": "I09",
+      "name": "Confirmação por teclado (Enter) persiste o nome e abre a seleção",
+      "pass": true,
+      "detail": "session=Teclado"
+    },
+    {
+      "id": "I10",
+      "name": "Entrar/sair da identificação 8× não deixa <input>/nós DOM residuais (1 dentro, 0 fora)",
+      "pass": true,
+      "detail": "{\"i\":7,\"inside\":{\"inputs\":1,\"dom\":1},\"outside\":{\"inputs\":0,\"dom\":0}}"
+    },
+    {
+      "id": "I11",
+      "name": "Ao sair da identificação para a seleção não restam <input> nem nós no container DOM",
+      "pass": true,
+      "detail": "{\"inputs\":0,\"dom\":0}"
+    },
+    {
+      "id": "S01",
+      "name": "Composição inicial: Carlos, Robério (centro), Mark; sem herói imposto (usa a sessão = Robério)",
+      "pass": true,
+      "detail": "ordem=carlos,roberio,mark x=300,640,980 sel=roberio"
+    },
+    {
+      "id": "S02",
+      "name": "Entrada escalonada: no início os sprites ainda estão em alpha < 1 e ao final todos visíveis",
+      "pass": true,
+      "detail": "inicio=0.00,0.00,0.00 fim=1,1,1"
+    },
+    {
+      "id": "S03",
+      "name": "Nome do jogador visível no chip da seleção",
+      "pass": true,
+      "detail": "chip=TESTE R04"
+    },
+    {
+      "id": "S04",
+      "name": "Atlas oficiais e animação IDLE real (3 heróis simultâneos)",
+      "pass": true,
+      "detail": "tex=hero_carlos_r03_atlas,hero_roberio_r03_atlas,hero_mark_r03_atlas anims=carlos:idle,roberio:idle,mark:idle"
+    },
+    {
+      "id": "S05",
+      "name": "IDLE animando (quadros mudam ao longo do tempo) nos 3 heróis",
+      "pass": true,
+      "detail": "idle_05,idle_01,idle_03 → idle_02,idle_04,idle_06"
+    },
+    {
+      "id": "S06",
+      "name": "Heróis voltados à direita usam o atlas base sem flip (TextSafeFacing coerente)",
+      "pass": true,
+      "detail": "flip=false,false,false"
+    },
+    {
+      "id": "S07",
+      "name": "Pés estáveis na linha de base dos 3 heróis (feet y idênticos)",
+      "pass": true,
+      "detail": "feetY=432,432,432"
+    },
+    {
+      "id": "S08_carlos",
+      "name": "carlos: atributos exibidos = configuração real (HP/Força/Velocidade/Alcance/Especial)",
+      "pass": true,
+      "detail": "hp=110(110 HP) fill=0.7857 strength=61(61 dano) fill=0.7439 speed=325(325 px/s) fill=1 reach=94(94 px) fill=0.7705 special=35(35 dano) fill=0.7955"
+    },
+    {
+      "id": "S09_carlos",
+      "name": "carlos: nome, título, especial e descrição = heroesConfig",
+      "pass": true,
+      "detail": "CARLOS | Hotfix Relâmpago"
+    },
+    {
+      "id": "S10_carlos",
+      "name": "carlos: destaque do selecionado (sem tint) e dimming moderado dos demais; sessão atualizada",
+      "pass": true,
+      "detail": "tints=ffffff,93a1bf,93a1bf session=carlos"
+    },
+    {
+      "id": "S08_roberio",
+      "name": "roberio: atributos exibidos = configuração real (HP/Força/Velocidade/Alcance/Especial)",
+      "pass": true,
+      "detail": "hp=140(140 HP) fill=1 strength=82(82 dano) fill=1 speed=235(235 px/s) fill=0.7231 reach=112(112 px) fill=0.918 special=44(44 dano) fill=1"
+    },
+    {
+      "id": "S09_roberio",
+      "name": "roberio: nome, título, especial e descrição = heroesConfig",
+      "pass": true,
+      "detail": "RÓBERIO | Stack Overflow"
+    },
+    {
+      "id": "S10_roberio",
+      "name": "roberio: destaque do selecionado (sem tint) e dimming moderado dos demais; sessão atualizada",
+      "pass": true,
+      "detail": "tints=93a1bf,ffffff,93a1bf session=roberio"
+    },
+    {
+      "id": "S08_mark",
+      "name": "mark: atributos exibidos = configuração real (HP/Força/Velocidade/Alcance/Especial)",
+      "pass": true,
+      "detail": "hp=125(125 HP) fill=0.8929 strength=70(70 dano) fill=0.8537 speed=285(285 px/s) fill=0.8769 reach=122(122 px) fill=1 special=38(38 dano) fill=0.8636"
+    },
+    {
+      "id": "S09_mark",
+      "name": "mark: nome, título, especial e descrição = heroesConfig",
+      "pass": true,
+      "detail": "MARK | Onda Sonora Bass"
+    },
+    {
+      "id": "S10_mark",
+      "name": "mark: destaque do selecionado (sem tint) e dimming moderado dos demais; sessão atualizada",
+      "pass": true,
+      "detail": "tints=93a1bf,93a1bf,ffffff session=mark"
+    },
+    {
+      "id": "S08_roberio",
+      "name": "roberio: atributos exibidos = configuração real (HP/Força/Velocidade/Alcance/Especial)",
+      "pass": true,
+      "detail": "hp=140(140 HP) fill=1 strength=82(82 dano) fill=1 speed=235(235 px/s) fill=0.7231 reach=112(112 px) fill=0.918 special=44(44 dano) fill=1"
+    },
+    {
+      "id": "S09_roberio",
+      "name": "roberio: nome, título, especial e descrição = heroesConfig",
+      "pass": true,
+      "detail": "RÓBERIO | Stack Overflow"
+    },
+    {
+      "id": "S10_roberio",
+      "name": "roberio: destaque do selecionado (sem tint) e dimming moderado dos demais; sessão atualizada",
+      "pass": true,
+      "detail": "tints=93a1bf,ffffff,93a1bf session=roberio"
+    },
+    {
+      "id": "S11",
+      "name": "Resistência não é atributo independente: HP exibido como \"HP / RESISTÊNCIA\"; sem barra de resistência separada",
+      "pass": true,
+      "detail": "HP / RESISTÊNCIA | FORÇA (COMBO) | VELOCIDADE | ALCANCE | ESPECIAL"
+    },
+    {
+      "id": "S12",
+      "name": "HP do Mark = 125 (código atual)",
+      "pass": true,
+      "detail": "125 HP"
+    },
+    {
+      "id": "P01_carlos",
+      "name": "carlos: prévia de ataque encadeia ATTACK_1→2→3 e retorna ao IDLE (somente visual)",
+      "pass": true,
+      "detail": "seq=carlos:attack_1>carlos:attack_2>carlos:attack_3>carlos:idle cenas=CharacterSelectScene"
+    },
+    {
+      "id": "P02_carlos",
+      "name": "carlos: prévia do especial (Hotfix Relâmpago) reproduz SPECIAL e retorna ao IDLE (sem iniciar combate)",
+      "pass": true,
+      "detail": "seq=carlos:special>carlos:idle fase=SELECT"
+    },
+    {
+      "id": "P01_roberio",
+      "name": "roberio: prévia de ataque encadeia ATTACK_1→2→3 e retorna ao IDLE (somente visual)",
+      "pass": true,
+      "detail": "seq=roberio:attack_1>roberio:attack_2>roberio:attack_3>roberio:idle cenas=CharacterSelectScene"
+    },
+    {
+      "id": "P02_roberio",
+      "name": "roberio: prévia do especial (Stack Overflow) reproduz SPECIAL e retorna ao IDLE (sem iniciar combate)",
+      "pass": true,
+      "detail": "seq=roberio:special>roberio:idle fase=SELECT"
+    },
+    {
+      "id": "P01_mark",
+      "name": "mark: prévia de ataque encadeia ATTACK_1→2→3 e retorna ao IDLE (somente visual)",
+      "pass": true,
+      "detail": "seq=mark:attack_1>mark:attack_2>mark:attack_3>mark:idle cenas=CharacterSelectScene"
+    },
+    {
+      "id": "P02_mark",
+      "name": "mark: prévia do especial (Onda Sonora Bass) reproduz SPECIAL e retorna ao IDLE (sem iniciar combate)",
+      "pass": true,
+      "detail": "seq=mark:special>mark:idle fase=SELECT"
+    },
+    {
+      "id": "P03",
+      "name": "Trocar de herói durante a prévia cancela a prévia e todos voltam ao IDLE",
+      "pass": true,
+      "detail": "anims=carlos:idle,roberio:idle,mark:idle prev=idle"
+    },
+    {
+      "id": "M01",
+      "name": "Mouse: hover sobre o herói o seleciona",
+      "pass": true,
+      "detail": "sel=carlos"
+    },
+    {
+      "id": "M02",
+      "name": "Mouse: botão PRÉVIA: ATAQUE aciona a prévia",
+      "pass": true,
+      "detail": "prev=attack anim=carlos:attack_1"
+    },
+    {
+      "id": "M03",
+      "name": "Mouse: botão PRÉVIA: ESPECIAL aciona a prévia",
+      "pass": true,
+      "detail": "prev=special"
+    },
+    {
+      "id": "M04",
+      "name": "Mouse: botão CONFIRMAR inicia a confirmação (VICTORY + contagem) e troca por CANCELAR",
+      "pass": true,
+      "detail": "fase=CONFIRMING anim=mark:victory countdown=3"
+    },
+    {
+      "id": "M05",
+      "name": "Mouse: botão CANCELAR volta à seleção antes da confirmação definitiva",
+      "pass": true,
+      "detail": "fase=SELECT countdown=null"
+    },
+    {
+      "id": "M05b",
+      "name": "Após cancelar, a fase NÃO inicia sozinha (contagem realmente cancelada)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "K01",
+      "name": "Teclado: ESC durante a contagem cancela e retorna ao estado de seleção",
+      "pass": true,
+      "detail": "CONFIRMING(2) → SELECT"
+    },
+    {
+      "id": "K01b",
+      "name": "Após ESC na contagem a Fase 1 não inicia (3 s observados)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "C01",
+      "name": "Confirmação: VICTORY do herói + contagem regressiva 3 → 2 → 1 → GO!",
+      "pass": true,
+      "detail": "contagem=[{\"v\":\"3\",\"t\":2,\"anim\":\"mark:victory\"},{\"v\":\"2\",\"t\":560,\"anim\":\"mark:victory\"},{\"v\":\"1\",\"t\":1188,\"anim\":\"mark:victory\"},{\"v\":\"GO!\",\"t\":1820,\"anim\":\"mark:victory\"}]"
+    },
+    {
+      "id": "C02",
+      "name": "Contagem usa a duração configurada (≈620 ms por passo, ±200 ms)",
+      "pass": true,
+      "detail": "intervalos=558,628,632"
+    },
+    {
+      "id": "C03",
+      "name": "Fase 1 inicia de verdade (Stage01Scene, herói escolhido em jogo)",
+      "pass": true,
+      "detail": "hero=mark hp=125/125 prog=ZONE1_EXPLORE"
+    },
+    {
+      "id": "C04",
+      "name": "Confirmação dupla (Enter ×2) inicia a fase uma única vez",
+      "pass": true,
+      "detail": "ops=Stage01Scene"
+    },
+    {
+      "id": "C05",
+      "name": "Nome do jogador preservado no gameplay (label do HUD/herói)",
+      "pass": true,
+      "detail": "labels=[\"🪙 Moeda Alada (+500 pts)\",\"🪙 Moeda Alada (+500 pts)\",\"TESTE R04\",\"\",\"\",\"☕ Café Expresso (+35% HP)\"]"
+    },
+    {
+      "id": "C06",
+      "name": "Abertura institucional não reiniciou durante o fluxo",
+      "pass": true,
+      "detail": "ops=Stage01Scene"
+    },
+    {
+      "id": "L01",
+      "name": "Retorno CharacterSelect → Menu (ESC) em 10 ciclos sem reiniciar a abertura e sem iniciar a fase",
+      "pass": true,
+      "detail": "ops=CharacterSelectScene,MainMenuScene contagem(select)=10"
+    },
+    {
+      "id": "L02",
+      "name": "Sem resíduos: cena inativa, 0 tweens, 0 timers e 0 filhos após sair (todos os ciclos)",
+      "pass": true,
+      "detail": "[[false,0,0,0],[false,0,0,0],[false,0,0,0],[false,0,0,0],[false,0,0,0],[false,0,0,0],[false,0,0,0],[false,0,0,0],[false,0,0,0],[false,0,0,0]]"
+    },
+    {
+      "id": "L03",
+      "name": "Navegação repetida (10 ciclos): menu estável (filhos/tweens), listeners ≤ +10, nós ≤ +10, heap < +25 MB",
+      "pass": true,
+      "detail": "filhos=34→34 tweens=17→16 listeners=305→150 nós=193→115 heap=22.3→19.8MB"
+    },
+    {
+      "id": "G01",
+      "name": "Gamepad: D-pad troca de herói",
+      "pass": true,
+      "detail": "carlos → mark"
+    },
+    {
+      "id": "G02",
+      "name": "Gamepad: botão X aciona a prévia de ataque",
+      "pass": true,
+      "detail": "prev=attack hint=gamepad"
+    },
+    {
+      "id": "G03",
+      "name": "Gamepad: botão Y aciona a prévia do especial e a dica de rodapé é do gamepad",
+      "pass": true,
+      "detail": "prev=special hint=◀ ▶ ESCOLHER  ·  X ATAQUE  ·  Y ESPECIAL  ·  A CONFIRMAR  ·  B VOLTAR"
+    },
+    {
+      "id": "G04",
+      "name": "Gamepad: A confirma (contagem) e B cancela sem sair da seleção",
+      "pass": true,
+      "detail": "CONFIRMING → SELECT"
+    },
+    {
+      "id": "G05",
+      "name": "Gamepad: B na seleção volta ao menu",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "T01",
+      "name": "Toque (mobile paisagem 844×390): tocar no herói seleciona; botões de prévia respondem; dica é de toque",
+      "pass": true,
+      "detail": "sel=carlos ataque=attack especial=special hint=touch"
+    },
+    {
+      "id": "T02",
+      "name": "Toque: alvos dos botões no mobile paisagem medidos (informativo; todos acionáveis por toque em T01/T03)",
+      "pass": true,
+      "detail": "menor botão=21.7px CSS (altura lógica 40, escala 0.54) — LIMITAÇÃO: abaixo de 24 px CSS no menor viewport testado",
+      "limitation": true
+    },
+    {
+      "id": "T03",
+      "name": "Toque: seta lateral troca o herói; CONFIRMAR inicia a contagem e CANCELAR a interrompe",
+      "pass": true,
+      "detail": "roberio CONFIRMING→SELECT"
+    },
+    {
+      "id": "T04",
+      "name": "Toque: confirmar por toque leva à Fase 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "R01",
+      "name": "prefers-reduced-motion: seleção sem entrada animada, sem faíscas e sem tweens de ambiente",
+      "pass": true,
+      "detail": "tweens=0 alpha=1,1,1"
+    },
+    {
+      "id": "R02",
+      "name": "prefers-reduced-motion: fluxo de confirmação → contagem → Fase 1 permanece funcional",
+      "pass": true,
+      "detail": "contagem=3,2,1,GO!"
+    },
+    {
+      "id": "F01",
+      "name": "TextSafeFacing na seleção [instrumentado]: virado à esquerda usa atlas __left sem flipX; à direita, o base",
+      "pass": true,
+      "detail": "{\"left\":{\"tex\":\"hero_mark_r03_atlas__left\",\"flip\":false},\"right\":{\"tex\":\"hero_mark_r03_atlas\",\"flip\":false}}"
+    },
+    {
+      "id": "E01",
+      "name": "Console sem erros/exceções e sem requisições falhas em todas as sessões",
+      "pass": true,
+      "detail": "nenhum erro"
+    }
+  ]
+}

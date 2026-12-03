@@ -9,7 +9,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { Cdp, launchChrome, sleep, startServer } from './cdp.mjs';
 
-export const ART_DIR = path.resolve('artifacts/R03-C3-STAGE01-BREAKABLES-UI-FIX');
+// R04.04: permite redirecionar as saídas (preserva os artefatos da R03-C3) via R03C3_ART_DIR.
+export const ART_DIR = path.resolve(process.env.R03C3_ART_DIR ?? 'artifacts/R03-C3-STAGE01-BREAKABLES-UI-FIX');
 export const SCR_DIR = path.join(ART_DIR, 'screenshots');
 export const VID_DIR = path.join(ART_DIR, 'videos');
 for (const d of [ART_DIR, SCR_DIR, VID_DIR]) fs.mkdirSync(d, { recursive: true });

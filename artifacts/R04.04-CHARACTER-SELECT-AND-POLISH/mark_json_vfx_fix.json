@@ -1,0 +1,51 @@
+{
+  "frame": "attack_json_burst_03",
+  "sourceBBoxInOriginalSheet": [
+    1091,
+    1570,
+    559,
+    1018
+  ],
+  "sourceCell": [
+    1038,
+    1580,
+    534,
+    1029
+  ],
+  "originalTouchesCellEdge": {
+    "right": false,
+    "left": false
+  },
+  "r02": {
+    "anchor": 137,
+    "symW": 560,
+    "pasteX": 143,
+    "rightEdgeU": 623,
+    "cellW": 560,
+    "clippedPx": 63
+  },
+  "modelReproducesOldFramePct": 97.73,
+  "oldFrame": {
+    "x": 240,
+    "y": 1760,
+    "w": 240,
+    "h": 220
+  },
+  "newFrame": {
+    "x": 960,
+    "y": 1760,
+    "w": 272,
+    "h": 220
+  },
+  "newVisibleBBox": [
+    86,
+    59,
+    258,
+    219
+  ],
+  "margins": {
+    "left": 86,
+    "right": 13
+  },
+  "scale": "161/460"
+}

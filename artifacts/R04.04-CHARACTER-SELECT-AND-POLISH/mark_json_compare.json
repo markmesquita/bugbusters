@@ -1,0 +1,87 @@
+{
+  "tag": "checkpoint-r03-c3-pre-r04-04",
+  "frame": "attack_json_burst_03",
+  "right": {
+    "file": "artifacts/R04.04-CHARACTER-SELECT-AND-POLISH/visuals/mark_json_antes_depois_direita.png",
+    "oldBBox": [
+      22,
+      59,
+      218,
+      220
+    ],
+    "newBBox": [
+      86,
+      59,
+      259,
+      220
+    ],
+    "oldFrame": [
+      240,
+      1760,
+      480,
+      1980
+    ],
+    "newFrame": [
+      960,
+      1760,
+      1232,
+      1980
+    ]
+  },
+  "left": {
+    "file": "artifacts/R04.04-CHARACTER-SELECT-AND-POLISH/visuals/mark_json_antes_depois_esquerda.png",
+    "oldBBox": [
+      0,
+      59,
+      218,
+      220
+    ],
+    "newBBox": [
+      11,
+      59,
+      186,
+      220
+    ],
+    "oldFrame": [
+      240,
+      1760,
+      480,
+      1980
+    ],
+    "newFrame": [
+      960,
+      1760,
+      1232,
+      1980
+    ]
+  },
+  "unchangedCheck": {
+    "framesOld": 52,
+    "framesNew": 52,
+    "jsonEntriesChanged": [
+      "attack_json_burst_03"
+    ],
+    "jsonMetaEqualExceptPatches": true,
+    "pivotOld": {
+      "x": 0.5,
+      "y": 1.0
+    },
+    "pivotNew": {
+      "x": 0.5,
+      "y": 1.0
+    },
+    "right": {
+      "atlasSizeEqual": true,
+      "otherFramesPixelDifferent": [],
+      "otherFramesCompared": 51,
+      "diffBBoxOutsideEffectCells": null
+    },
+    "left": {
+      "atlasSizeEqual": true,
+      "otherFramesPixelDifferent": [],
+      "otherFramesCompared": 51,
+      "diffBBoxOutsideEffectCells": null
+    }
+  },
+  "passed": true
+}

@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { WORLD_CHARACTER_SCALES } from '../config/worldScaleConfig';
 import { DepthSystem } from '../systems/DepthSystem';
+import { applyTextSafeFacing } from '../systems/TextSafeFacing';
 import { GroundHazardSpec, StageMapSystem } from '../systems/StageMapSystem';
 import { ActiveHeroAttack, HeroEntity } from './HeroEntity';
 import { ProjectileConfig } from './ProjectileEntity';
@@ -534,11 +535,22 @@ export class EnemyEntity {
     this.syncTransforms();
   }
 
+  public getFacingDebug(): { id: string; kind: string; facing: number; frame: string; textureKey: string; flipX: boolean } {
+    return {
+      id: this.id,
+      kind: this.profile.kind,
+      facing: this.facing,
+      frame: this.sprite.frame.name,
+      textureKey: this.sprite.texture.key,
+      flipX: this.sprite.flipX
+    };
+  }
+
   private syncTransforms(): void {
     const depth = DepthSystem.computeDepthFromGroundY(this.groundY, 10);
     this.shadow.setPosition(this.groundX, this.groundY).setDepth(depth - 1);
     this.container.setPosition(this.groundX, this.groundY + this.sinkOffsetY).setDepth(depth);
-    this.sprite.setFlipX(this.facing === -1);
+    applyTextSafeFacing(this.sprite, this.profile.atlasKey, this.facing);
 
     if (this.state === 'STUNNED') {
       this.sprite.setTint(0x38bdf8);

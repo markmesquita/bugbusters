@@ -1047,6 +1047,14 @@
         "physicalHeightZ": 72,
         "blocksJump": false,
         "destructible": true,
+        "destructibleFrames": [
+          "destruct_crate_01",
+          "destruct_crate_02",
+          "destruct_crate_03",
+          "destruct_crate_04"
+        ],
+        "maxHp": 3,
+        "debrisKind": "WOOD",
         "dropItemType": "CAFE_EXPRESSO"
       },
       {
@@ -1055,9 +1063,12 @@
         "frame": "hydrant_intact_01",
         "destructibleFrames": [
           "hydrant_intact_01",
-          "hydrant_damaged_02",
-          "hydrant_broken_03"
+          "hydrant_dmg_02",
+          "hydrant_dmg_03",
+          "hydrant_destroyed_01"
         ],
+        "maxHp": 3,
+        "debrisKind": "HYDRANT",
         "isHydrant": true,
         "category": "DESTRUCTIBLE",
         "label": "Hidrante da Calçada Leste",
@@ -1185,6 +1196,14 @@
         "physicalHeightZ": 70,
         "blocksJump": false,
         "destructible": true,
+        "destructibleFrames": [
+          "destruct_pallet_01",
+          "destruct_pallet_02",
+          "destruct_pallet_03",
+          "destruct_pallet_04"
+        ],
+        "maxHp": 3,
+        "debrisKind": "WOOD",
         "dropItemType": "LANCHE_MADRUGADA"
       },
       {
@@ -1203,6 +1222,14 @@
         "physicalHeightZ": 70,
         "blocksJump": false,
         "destructible": true,
+        "destructibleFrames": [
+          "destruct_case_01",
+          "destruct_case_02",
+          "destruct_case_03",
+          "destruct_case_04"
+        ],
+        "maxHp": 3,
+        "debrisKind": "METAL",
         "dropItemType": "RADIO_RDM"
       },
       {
@@ -1225,7 +1252,7 @@
       {
         "id": "prop_z3_crate_key",
         "atlasKey": "stage01_c2_arch_atlas",
-        "frame": "destruct_crate_02",
+        "frame": "destruct_crate_01",
         "category": "DESTRUCTIBLE",
         "label": "Caixa de Segurança (Chave)",
         "x": 5190,
@@ -1238,12 +1265,20 @@
         "physicalHeightZ": 72,
         "blocksJump": false,
         "destructible": true,
+        "destructibleFrames": [
+          "destruct_crate_01",
+          "destruct_crate_02",
+          "destruct_crate_03",
+          "destruct_crate_04"
+        ],
+        "maxHp": 3,
+        "debrisKind": "WOOD",
         "dropItemType": "CHAVE_CONSENTIMENTO"
       },
       {
         "id": "prop_z3_case_cafe_boss",
         "atlasKey": "stage01_c2_arch_atlas",
-        "frame": "destruct_case_02",
+        "frame": "destruct_case_01",
         "category": "DESTRUCTIBLE",
         "label": "Caixa de Café da Arena",
         "x": 6120,
@@ -1256,6 +1291,14 @@
         "physicalHeightZ": 70,
         "blocksJump": false,
         "destructible": true,
+        "destructibleFrames": [
+          "destruct_case_01",
+          "destruct_case_02",
+          "destruct_case_03",
+          "destruct_case_04"
+        ],
+        "maxHp": 3,
+        "debrisKind": "METAL",
         "dropItemType": "CAFE_EXPRESSO"
       },
       {

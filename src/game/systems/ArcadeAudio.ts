@@ -22,7 +22,9 @@ export type SfxName =
   | 'denied'
   | 'transition'
   | 'toggle'
-  | 'startGame';
+  | 'startGame'
+  | 'propHit'
+  | 'propBreak';
 
 interface ToneSpec {
   type: OscillatorType;
@@ -235,6 +237,17 @@ class ArcadeAudioSystem {
           this.tone(bus, t, { type: 'square', freq: f, start: i * 0.07, duration: 0.14, gain: 0.09 })
         );
         this.noise(bus, t, 0.05, 0.4, 0.08, 500, 6500);
+        break;
+      case 'propHit':
+        // Impacto seco em madeira/metal (R03-C3)
+        this.tone(bus, t, { type: 'square', freq: 210, freqEnd: 120, start: 0, duration: 0.07, gain: 0.1 });
+        this.noise(bus, t, 0, 0.09, 0.12, 1800, 500);
+        break;
+      case 'propBreak':
+        // Quebra: estalo grave + estilhaços de ruído (R03-C3)
+        this.tone(bus, t, { type: 'sawtooth', freq: 180, freqEnd: 55, start: 0, duration: 0.22, gain: 0.14 });
+        this.noise(bus, t, 0, 0.35, 0.2, 2600, 300);
+        this.noise(bus, t, 0.05, 0.25, 0.1, 5000, 900);
         break;
     }
   }

@@ -65,3 +65,13 @@
 ## ADR-016: Áudio Procedural Provisório e Escopo de Multiplayer/Ranking (`R04.03-V3`)
 - **Decisão:** Efeitos e música provisória são sintetizados via Web Audio (nenhum arquivo, nenhuma música comercial, sem questões de licença); respeita autoplay (efeitos descartados com contexto suspenso; sem filas); uma única instância de música. **Multiplayer** e **Ranking** mostram "AINDA NÃO IMPLEMENTADO" sem dados simulados (planejados para a R06). Não adicionar **SAIR** ao menu web.
 - **Errata registrada (sem alteração de balanceamento):** HP do Mark = **125** no código/R03; os documentos da R03-C2 citam "120" por erro de transcrição.
+
+## ADR-017: Durabilidade de Props Destrutíveis e Hit-Test Dedicado (`R03-C3`)
+- **Contexto:** No playtest, caixas/paletes/caixotes/hidrante marcados como `destructible` não quebravam: os props não tinham `destructibleFrames` (e o hidrante apontava para frames inexistentes), então `onHitByAttack` nunca avançava o estado.
+- **Decisão:** `StagePropEntity` passa a ter `maxHp`/`hp` e estados `INTACT → CRACKED → DAMAGED → DESTROYED`. Golpe básico = 1 unidade, especial = 99 (`propBreakPower`); no máximo 1 hit por `swingId` por prop. Hit-test usa o footprint do prop inflado (8 px em x, 10 px em y). Ao destruir: `isBroken` ⇒ colisão removida, detritos (`debrisKind`), poeira/faíscas, tremor curto de câmera, SFX `propHit`/`propBreak` e drop. Props sólidos (floreiras, banco, lixeira, cones, carros) continuam **imunes por design**. `validateDestructibleConfig` registra `console.error` se frames estiverem ausentes.
+- **Consequência:** Golpes básicos e especiais quebram props de qualquer lado; nenhum fade falso.
+
+## ADR-018: Atlas "Text-Safe" (`__left`) para Texto Embutido nos Sprites (`R03-C3`)
+- **Contexto:** Textos (JAVA, JS, `</>`, "400", `<REQ>`) estão pintados nos frames dos atlas; `setFlipX(true)` os espelhava. Labels dinâmicos (Phaser `Text`) nunca foram espelhados.
+- **Decisão:** Gerar offline (`scripts/process-text-safe-atlases-r03-c3.py`) variantes `__left` dos 5 atlases afetados (3 heróis, HTTP400, REQ Spammer): frame espelhado, com cada retângulo de texto substituído pelos pixels originais não espelhados na posição espelhada. `applyTextSafeFacing` troca a textura para a variante `__left` ao virar à esquerda (sem `flipX`); atlases sem texto continuam usando `flipX`.
+- **Consequência:** Sprite gira, texto nunca é espelhado, alinhamento do label preservado. Limitação herdada: o "<JSON>" do Mark aparece cortado ("<JSC") no frame original do atlas (defeito de arte pré-existente, fora do escopo).

@@ -4,6 +4,7 @@ import { JUMP_PHYSICS_CONFIG } from '../config/jumpConfig';
 import { HeroAnimationState, HERO_ANIMATION_REGISTRY } from '../animations/HeroAnimationRegistry';
 import { CommandSnapshot } from '../input/CommandTypes';
 import { DepthSystem } from '../systems/DepthSystem';
+import { applyTextSafeFacing } from '../systems/TextSafeFacing';
 import { GroundHazardSpec, StageMapSystem } from '../systems/StageMapSystem';
 
 export const HERO_FOOT_BOX = {
@@ -18,6 +19,8 @@ export interface ActiveHeroAttack {
   knockbackX: number;
   isKnockdown: boolean;
   isStun: boolean;
+  /** Unidades de durabilidade causadas a props destrutíveis (golpe básico = 1; especial esgota o prop). */
+  propBreakPower: number;
   hitRect: Phaser.Geom.Rectangle;
   centerGroundY: number;
   depthToleranceY: number;
@@ -172,6 +175,28 @@ export class HeroEntity {
     this.drawDebugGizmos();
   }
 
+  /** Telemetria de orientação para auditoria (sprite + label do jogador). */
+  public getFacingDebug(): {
+    facing: number;
+    frame: string;
+    textureKey: string;
+    flipX: boolean;
+    labelLocalX: number;
+    labelWorldX: number;
+    labelScaleSign: number;
+  } {
+    const m = this.playerNameLabel.getWorldTransformMatrix();
+    return {
+      facing: this.facing,
+      frame: this.sprite.frame.name,
+      textureKey: this.sprite.texture.key,
+      flipX: this.sprite.flipX,
+      labelLocalX: this.playerNameLabel.x,
+      labelWorldX: Math.round((m.tx - this.groundX) * 10) / 10,
+      labelScaleSign: Math.sign(m.a)
+    };
+  }
+
   public isDebugEnabled(): boolean {
     return this.debugEnabled;
   }
@@ -245,6 +270,7 @@ export class HeroEntity {
         knockbackX: this.facing * 120,
         isKnockdown: true,
         isStun: this.profile.id === 'mark',
+        propBreakPower: 99,
         hitRect: new Phaser.Geom.Rectangle(
           this.groundX - rx,
           this.groundY - ry,
@@ -277,6 +303,7 @@ export class HeroEntity {
       knockbackX: this.facing * (isFinisher ? 96 : 46),
       isKnockdown: isFinisher,
       isStun: false,
+      propBreakPower: 1,
       hitRect: new Phaser.Geom.Rectangle(
         hx,
         this.groundY - c.attackDepthY,
@@ -654,7 +681,11 @@ export class HeroEntity {
     // Dispara notificação para quebrar objetos do cenário durante a janela ativa do golpe
     const activeAtk = this.getActiveAttack();
     if (activeAtk && mapSystem) {
-      mapSystem.notifyAttackAt(activeAtk.hitRect, activeAtk.swingId);
+      mapSystem.notifyAttackAt(activeAtk.hitRect, activeAtk.swingId, {
+        units: activeAtk.propBreakPower,
+        sourceX: this.groundX,
+        isSpecial: activeAtk.state === 'SPECIAL'
+      });
     }
 
     // Movimento 2.5D com suporte a caminhada e corrida independente
@@ -790,7 +821,8 @@ export class HeroEntity {
     );
     this.bodyContainer.setDepth(depth);
 
-    this.sprite.setFlipX(this.facing === -1);
+    // R03-C3: sprite vira para a esquerda sem espelhar o texto embutido na arte (atlas `__left`)
+    applyTextSafeFacing(this.sprite, this.profile.atlasKey, this.facing);
 
     if (this.isFallingInHazard) {
       this.sprite.setTint(0xfda4af);

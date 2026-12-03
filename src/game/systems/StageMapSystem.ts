@@ -233,6 +233,7 @@ export class StageMapSystem {
   private activeCameraLockMinX = 0;
   private activeCameraLockMaxX: number;
 
+  public onPropDestroyed?: (prop: StagePropEntity) => void;
   public onPropDroppedItem?: (
     itemType: CollectibleItemType,
     x: number,
@@ -970,18 +971,61 @@ export class StageMapSystem {
     return { x: curX, y: curY, collidedX, collidedY };
   }
 
-  public notifyAttackAt(attackRect: Phaser.Geom.Rectangle, swingId?: number): void {
+  /**
+   * Notifica um golpe ativo do herói. Props DESTRUCTIBLE em contato (qualquer lado) recebem dano;
+   * props não destrutíveis (SOLID / LOW_OBSTACLE / HIGH_OBSTACLE / DECORATION) ignoram o golpe.
+   */
+  public notifyAttackAt(
+    attackRect: Phaser.Geom.Rectangle,
+    swingId?: number,
+    hit?: { units?: number; sourceX?: number; isSpecial?: boolean }
+  ): void {
     for (const prop of this.props) {
-      if (Phaser.Geom.Intersects.RectangleToRectangle(attackRect, prop.getFootprintRect())) {
-        const dropped = prop.onHitByAttack(swingId);
-        if (dropped && this.onPropDroppedItem) {
-          this.onPropDroppedItem(dropped, prop.x, prop.groundY + 10);
-        }
+      if (!prop.isDestructible) continue;
+      if (!Phaser.Geom.Intersects.RectangleToRectangle(attackRect, prop.getHitTestRect())) continue;
+      const res = prop.applyHit({
+        units: hit?.units ?? 1,
+        swingId,
+        sourceX: hit?.sourceX,
+        isSpecial: hit?.isSpecial
+      });
+      if (res.accepted && res.destroyed && this.onPropDestroyed) {
+        this.onPropDestroyed(prop);
+      }
+      if (res.drop && this.onPropDroppedItem) {
+        this.onPropDroppedItem(res.drop, prop.x, prop.groundY + 10);
       }
     }
     if (this.debugVisible) {
       this.redrawDebugOverlay();
     }
+  }
+
+  /** Telemetria de props destrutíveis (usada pelos testes de regressão e pelo painel de debug). */
+  public getDestructibleStates(): Array<{
+    id: string;
+    state: string;
+    hp: number;
+    maxHp: number;
+    broken: boolean;
+    solid: boolean;
+    frame: string;
+    x: number;
+    groundY: number;
+  }> {
+    return this.props
+      .filter((p) => p.config.destructible)
+      .map((p) => ({
+        id: p.config.id,
+        state: p.damageState,
+        hp: p.hp,
+        maxHp: p.maxHp,
+        broken: p.isBroken,
+        solid: p.isSolidForHero(0),
+        frame: p.sprite.frame.name,
+        x: p.x,
+        groundY: p.groundY
+      }));
   }
 
   public getZoneAtX(x: number): CombatZoneSpec {

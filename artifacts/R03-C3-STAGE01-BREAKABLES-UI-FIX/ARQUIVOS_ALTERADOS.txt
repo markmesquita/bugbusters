@@ -1,0 +1,38 @@
+BUGBUSTERS — R03-C3-STAGE01-BREAKABLES-UI-FIX — arquivos alterados/criados
+
+[MODIFICADOS]
+src/game/entities/StagePropEntity.ts        durabilidade (hp/maxHp), estados, applyHit, VFX/SFX, colisão removida ao quebrar, validateDestructibleConfig
+src/game/systems/StageMapSystem.ts          notifyAttackAt com unidades/especial/swingId, onPropDestroyed, getDestructibleStates
+src/game/entities/HeroEntity.ts             propBreakPower (básico 1, especial 99), applyTextSafeFacing, getFacingDebug
+src/game/entities/EnemyEntity.ts            applyTextSafeFacing, getFacingDebug
+src/game/scenes/PreloadScene.ts             preloadTextSafeAtlases
+src/game/scenes/Stage01Scene.ts             hooks de teste: destructibles, getTextOrientationAudit, getFacingAudit
+src/game/systems/ArcadeAudio.ts             SFX procedurais propHit e propBreak (aditivo)
+public/assets/maps/stage01_map.json         destructibleFrames, maxHp, debrisKind nos 6 destrutíveis; frames intactos da Zona 3; frames do hidrante
+scripts/generate-stage01-map-r03-c2.py      gerador do mapa (mesmas alterações do JSON)
+docs/DECISIONS.md                           ADR-017 e ADR-018
+docs/HANDOFF.md                             linha da rodada R03-C3
+
+[NOVOS — código]
+src/game/systems/TextSafeFacing.ts          preload dos atlases __left e applyTextSafeFacing
+
+[NOVOS — assets]
+public/assets/processed/r03_c3/text_safe/hero_roberio_r03_atlas__left.png
+public/assets/processed/r03_c3/text_safe/hero_carlos_r03_atlas__left.png
+public/assets/processed/r03_c3/text_safe/hero_mark_r03_atlas__left.png
+public/assets/processed/r03_c3/text_safe/enemy_http_400_atlas__left.png
+public/assets/processed/r03_c3/text_safe/enemy_purple_goblin_atlas__left.png
+public/assets/processed/r03_c3/text_safe/text_regions.json
+
+[NOVOS — scripts]
+scripts/process-text-safe-atlases-r03-c3.py
+scripts/lib/r03c3.mjs
+scripts/validate-r03-c3-breakables.mjs
+scripts/validate-r03-c3-text-orientation.mjs
+scripts/validate-r03-c3-regression.mjs
+
+[NÃO MODIFICADOS (garantia de escopo)]
+IntroScene, TitleScene, MainMenuScene e demais cenas R04; escala global; level design (posições/zonas); progressão; balanceamento de heróis e boss; ProjectileEntity; CapitaoTimeoutBossEntity.
+
+[ARTEFATOS]
+artifacts/R03-C3-STAGE01-BREAKABLES-UI-FIX/ (relatórios, logs, JSONs, screenshots, evidencias, videos, text_regions_debug)

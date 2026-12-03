@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { GAME_RESOLUTION, SCENE_KEYS } from '../config/constants';
 import { HEROES_CONFIG } from '../config/heroesConfig';
+import { preloadTextSafeAtlases } from '../systems/TextSafeFacing';
 import { UI_ASSET_PATHS, UI_TEXTURE_KEYS } from '../config/uiConfig';
 import {
   registerAllHeroAnimations,
@@ -152,6 +153,9 @@ export class PreloadScene extends Phaser.Scene {
         `assets/processed/r03/enemies/${enemyKey}.json`
       );
     }
+
+    // R03-C3: atlases irmãos `__left` (texto embutido preservado ao olhar para a esquerda)
+    preloadTextSafeAtlases(this);
 
     // Atlas RGBA + JSON do Chefão da Fase 1 (Capitão Timeout)
     this.load.atlas(

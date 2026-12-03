@@ -348,11 +348,42 @@ export class Stage01Scene extends Phaser.Scene {
           exit: this.mapSystem.isGateOpen('gate_stage01_exit'),
           exitState: this.mapSystem.getGateState('gate_stage01_exit')
         },
+        destructibles: this.mapSystem.getDestructibleStates(),
         debugEnabled: this.debugOverlayEnabled,
         scaleBoardOpen: this.scaleBoardOpen,
         pauseOpen: this.pauseOpen,
         victoryOpen: this.victoryOpen,
         gameOverOpen: this.gameOverOpen
+      }),
+      getTextOrientationAudit: () => {
+        // Percorre TODA a árvore de display (inclusive containers) e mede a transformação de mundo de cada Text.
+        const out: Array<{ text: string; worldA: number; worldD: number; mirrored: boolean; worldX: number; worldY: number; visible: boolean }> = [];
+        const tmp = new Phaser.GameObjects.Components.TransformMatrix();
+        const walk = (objs: Phaser.GameObjects.GameObject[]): void => {
+          for (const o of objs) {
+            if (o instanceof Phaser.GameObjects.Text) {
+              const m = o.getWorldTransformMatrix(tmp);
+              out.push({
+                text: o.text,
+                worldA: Number(m.a.toFixed(4)),
+                worldD: Number(m.d.toFixed(4)),
+                mirrored: m.a * m.d < 0 || m.a < 0,
+                worldX: Math.round(m.tx * 10) / 10,
+                worldY: Math.round(m.ty * 10) / 10,
+                visible: o.visible
+              });
+            }
+            if (o instanceof Phaser.GameObjects.Container) {
+              walk(o.list as Phaser.GameObjects.GameObject[]);
+            }
+          }
+        };
+        walk(this.children.list as Phaser.GameObjects.GameObject[]);
+        return out;
+      },
+      getFacingAudit: () => ({
+        hero: this.hero.getFacingDebug(),
+        enemies: this.enemies.filter((e) => !e.isDead).map((e) => e.getFacingDebug())
       }),
       switchHero: (id: HeroId) => this.switchHeroInPlace(id),
       teleportHero: (x: number, y: number) => {

@@ -1,0 +1,92 @@
+[
+  {
+    "cycle": 1,
+    "menuTweens": 5,
+    "menuChildren": 34,
+    "titleTweens": 4,
+    "listeners": 147,
+    "nodes": 113,
+    "heapMB": 11.9
+  },
+  {
+    "cycle": 2,
+    "menuTweens": 5,
+    "menuChildren": 34,
+    "titleTweens": 4,
+    "listeners": 147,
+    "nodes": 113,
+    "heapMB": 12.2
+  },
+  {
+    "cycle": 3,
+    "menuTweens": 5,
+    "menuChildren": 34,
+    "titleTweens": 4,
+    "listeners": 147,
+    "nodes": 113,
+    "heapMB": 12.4
+  },
+  {
+    "cycle": 4,
+    "menuTweens": 5,
+    "menuChildren": 34,
+    "titleTweens": 4,
+    "listeners": 147,
+    "nodes": 113,
+    "heapMB": 12.5
+  },
+  {
+    "cycle": 5,
+    "menuTweens": 5,
+    "menuChildren": 34,
+    "titleTweens": 4,
+    "listeners": 147,
+    "nodes": 113,
+    "heapMB": 12.6
+  },
+  {
+    "cycle": 6,
+    "menuTweens": 5,
+    "menuChildren": 34,
+    "titleTweens": 4,
+    "listeners": 147,
+    "nodes": 113,
+    "heapMB": 12.6
+  },
+  {
+    "cycle": 7,
+    "menuTweens": 5,
+    "menuChildren": 34,
+    "titleTweens": 4,
+    "listeners": 147,
+    "nodes": 113,
+    "heapMB": 12.7
+  },
+  {
+    "cycle": 8,
+    "menuTweens": 5,
+    "menuChildren": 34,
+    "titleTweens": 4,
+    "listeners": 147,
+    "nodes": 113,
+    "heapMB": 12.7
+  },
+  {
+    "cycle": 9,
+    "menuTweens": 5,
+    "menuChildren": 34,
+    "titleTweens": 4,
+    "listeners": 147,
+    "nodes": 113,
+    "heapMB": 12.8
+  },
+  {
+    "cycle": 10,
+    "menuTweens": 5,
+    "menuChildren": 34,
+    "titleTweens": 4,
+    "listeners": 147,
+    "nodes": 113,
+    "heapMB": 12.8
+  }
+]

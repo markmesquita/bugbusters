@@ -246,6 +246,7 @@ async function sessionFlow() {
     // ---- submenus por teclado (preservam a posição selecionada)
     const sub = {};
     await cdp.tap('ArrowDown');
+    await sleep(220); // R04.04: intervalo entre toques (máquina carregada colapsa toques sem pausa)
     await cdp.tap('ArrowDown'); // MULTIPLAYER (2)
     await sleep(250);
     await cdp.tap('Enter');
@@ -294,6 +295,7 @@ async function sessionFlow() {
 
     // ---- créditos (teclado) com evidência
     await cdp.tap('ArrowDown');
+    await sleep(220);
     await cdp.tap('ArrowDown'); // de 3 → 5
     await sleep(250);
     let cur = await ui(cdp);
@@ -584,10 +586,11 @@ async function sessionOptions() {
   try {
     await titleToMenu(cdp);
     const normal = await ui(cdp);
-    await cdp.tap('ArrowDown');
-    await cdp.tap('ArrowDown');
-    await cdp.tap('ArrowDown');
-    await cdp.tap('ArrowDown');
+    // R04.04: pausa entre toques (máquina carregada colapsava toques sem intervalo em um único movimento)
+    for (let i = 0; i < 4; i++) {
+      await cdp.tap('ArrowDown');
+      await sleep(260);
+    }
     await sleep(300);
     await cdp.tap('Enter');
     await waitPage(cdp, 'options');
@@ -764,6 +767,7 @@ async function sessionMenuVideo() {
     }
     await sleep(2600); // brilho periódico no item selecionado
     await cdp.tap('ArrowDown');
+    await sleep(220);
     await cdp.tap('ArrowDown'); // OPÇÕES
     await sleep(400);
     await cdp.tap('Enter');

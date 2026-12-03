@@ -1,0 +1,95 @@
+{
+  "heroId": "carlos",
+  "flow": {
+    "stage01Started": true,
+    "heroId": "carlos",
+    "hp": 110,
+    "progression": "ZONE1_EXPLORE"
+  },
+  "play": {
+    "selectedHero": "carlos",
+    "statesVisited": [
+      "ZONE1_EXPLORE",
+      "ZONE1_COMBAT",
+      "ZONE1_CLEARED",
+      "ZONE2_ENTRY",
+      "ZONE2_JOAO_EVENT",
+      "ZONE2_RENATA_SUPPORT"
+    ],
+    "zonesVisited": [
+      "Zona 1: Rua Pública & Calçadão Comercial",
+      "Zona 2: Estacionamento & Doca de Serviços"
+    ],
+    "maxHeroX": 4179,
+    "joaoSeen": true,
+    "renataSeen": true,
+    "bossSeen": false,
+    "bossTimeFreezeObserved": false,
+    "bossDefeated": false,
+    "victoryReached": false,
+    "gameOver": true,
+    "fallCount": 0,
+    "finalScore": 5813,
+    "finalHp": 0,
+    "sprintRemainingSec": 189.3,
+    "elapsedWallSec": 28.2,
+    "finalState": {
+      "progression": "ZONE2_RENATA_SUPPORT",
+      "victoryOpen": false,
+      "bossDefeated": false,
+      "hp": 0,
+      "maxHp": 110,
+      "score": 5813,
+      "sprintRemainingSec": 189.3
+    }
+  },
+  "orientation": {
+    "textScans": 45,
+    "mirroredTextHits": 0,
+    "leftFacingSamples": 68,
+    "facingViolations": 0
+  },
+  "props": {
+    "brokenDuringRealPlay": [
+      "prop_z1_crate_coffee",
+      "prop_z1_hydrant",
+      "prop_z2_crate_dock_heal",
+      "prop_z2_case_rdm"
+    ],
+    "finalDestructibles": [
+      {
+        "id": "prop_z1_crate_coffee",
+        "state": "DESTROYED",
+        "solid": false
+      },
+      {
+        "id": "prop_z1_hydrant",
+        "state": "DESTROYED",
+        "solid": false
+      },
+      {
+        "id": "prop_z2_crate_dock_heal",
+        "state": "DESTROYED",
+        "solid": false
+      },
+      {
+        "id": "prop_z2_case_rdm",
+        "state": "DESTROYED",
+        "solid": false
+      },
+      {
+        "id": "prop_z3_crate_key",
+        "state": "INTACT",
+        "solid": true
+      },
+      {
+        "id": "prop_z3_case_cafe_boss",
+        "state": "INTACT",
+        "solid": true
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "failedRequests": [],
+  "passed": false
+}

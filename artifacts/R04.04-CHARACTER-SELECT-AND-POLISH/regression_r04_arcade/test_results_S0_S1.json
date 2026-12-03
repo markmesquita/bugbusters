@@ -1,0 +1,26 @@
+{
+  "generatedAt": "2026-12-03T03:26:06.606Z",
+  "mode": "preview(build)",
+  "passed": 2,
+  "failed": 1,
+  "results": [
+    {
+      "id": "T01b",
+      "name": "Cada slot dura ~3000 ms (±450 ms em relógio de parede) e a abertura completa ~12 s",
+      "pass": true,
+      "detail": "durações=2987,3024,3002,3130ms total=12143ms"
+    },
+    {
+      "id": "ERRO",
+      "name": "Exceção não tratada na suíte",
+      "pass": false,
+      "detail": "Error: {\"code\":-32000,\"message\":\"Not attached to an active page\"} |     at ws.onmessage (file:///Users/markmesquita/Sites/bugbusters/scripts/lib/cdp.mjs:52:31) |     at [nodejs.internal.kHybridDispatch] (node:internal/event_target:848:20) |     at WebSocket.dispatchEvent (node:internal/event_target:789:26)"
+    },
+    {
+      "id": "T20",
+      "name": "Console sem erros/exceções em todas as sessões e sem requisições falhas",
+      "pass": true,
+      "detail": "nenhum erro"
+    }
+  ]
+}

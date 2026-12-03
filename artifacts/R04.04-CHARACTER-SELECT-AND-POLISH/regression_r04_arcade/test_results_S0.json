@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-03T03:28:08.133Z",
+  "mode": "preview(build)",
+  "passed": 2,
+  "failed": 0,
+  "results": [
+    {
+      "id": "T01b",
+      "name": "Cada slot dura ~3000 ms (±450 ms em relógio de parede) e a abertura completa ~12 s",
+      "pass": true,
+      "detail": "durações=2983,3005,3031,3124ms total=12143ms"
+    },
+    {
+      "id": "T20",
+      "name": "Console sem erros/exceções em todas as sessões e sem requisições falhas",
+      "pass": true,
+      "detail": "nenhum erro"
+    }
+  ]
+}

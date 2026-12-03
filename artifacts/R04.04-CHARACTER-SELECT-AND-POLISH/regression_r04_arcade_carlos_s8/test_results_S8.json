@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-03T03:47:01.213Z",
+  "mode": "preview(build)",
+  "passed": 1,
+  "failed": 1,
+  "results": [
+    {
+      "id": "T22",
+      "name": "Regressão de entrada/combate/conclusão da Fase 1 com os 3 heróis pelo novo fluxo",
+      "pass": false,
+      "detail": "carlos:FALHA(tentativa 3/3, hp=0, score=4495)"
+    },
+    {
+      "id": "T20",
+      "name": "Console sem erros/exceções em todas as sessões e sem requisições falhas",
+      "pass": true,
+      "detail": "nenhum erro"
+    }
+  ]
+}

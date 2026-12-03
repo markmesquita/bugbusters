@@ -1,0 +1,95 @@
+{
+  "round": "R04.04-CHARACTER-SELECT-AND-POLISH",
+  "baselineTag": "checkpoint-r03-c3-pre-r04-04",
+  "baselineCommit": "1918ca781f43516c04cef6c28e6eac20c6dc8ed6",
+  "originalsUntouched": {
+    "assets/originals/mark_sheet.png.jpeg": {
+      "sha256": "cfec47f3e4792e6deee6ff681d75c2a91000d73b8c955329fca16f52d10f6108",
+      "unchangedVsBaseline": true
+    },
+    "assets/originals diff vs baseline": "nenhuma alteração"
+  },
+  "changedAssets": [
+    {
+      "path": "public/assets/processed/r03/heroes/hero_mark_r03_atlas.png",
+      "sha256Before": "564e0f4736d797027050348b21a547c357978c65875f08435b4bf30b31dc8abf",
+      "sha256After": "26a0e645fcad77967828c383b0dc0e4132e18e1e7181d73b2c9e3dd71a858406",
+      "bytesBefore": 1527178,
+      "bytesAfter": 1529646
+    },
+    {
+      "path": "public/assets/processed/r03/heroes/hero_mark_r03_atlas.json",
+      "sha256Before": "9a9ac96cee660ca74838e7a7667cc1a034b829276448abea3d9f68178677ebbe",
+      "sha256After": "16f15450e8078ff87595c68df2df63c16a8d105ded84f9694844d51cff8bec14",
+      "bytesBefore": 24739,
+      "bytesAfter": 25051
+    },
+    {
+      "path": "public/assets/processed/r03_c3/text_safe/hero_mark_r03_atlas__left.png",
+      "sha256Before": "60a6a09d69d650dedffb08b80c932babb58430313ca84c0142763d3218a7d10a",
+      "sha256After": "2d8c143a2d120220cf2213377e78fee8f4d9b35f4816c0be18fbc97099efc5e4",
+      "bytesBefore": 1525911,
+      "bytesAfter": 1532221
+    },
+    {
+      "path": "public/assets/processed/r03_c3/text_safe/text_regions.json",
+      "sha256Before": "d7fffa72ea6863315ecb6d494deca4154fe4adfa7c87ee7f85dc8cc6311c2cb6",
+      "sha256After": "6b90edcd3f95587d0fd182f3211593c30cdef500dd9aba608b9c85d92122eadc",
+      "bytesBefore": 11613,
+      "bytesAfter": 11613
+    }
+  ],
+  "newRuntimeAssets": [],
+  "notes": "Nenhum asset novo; apenas o frame attack_json_burst_03 do Mark foi refeito. SFX da seleção são procedurais.",
+  "frameFix": {
+    "frame": "attack_json_burst_03",
+    "sourceBBoxInOriginalSheet": [
+      1091,
+      1570,
+      559,
+      1018
+    ],
+    "sourceCell": [
+      1038,
+      1580,
+      534,
+      1029
+    ],
+    "originalTouchesCellEdge": {
+      "right": false,
+      "left": false
+    },
+    "r02": {
+      "anchor": 137,
+      "symW": 560,
+      "pasteX": 143,
+      "rightEdgeU": 623,
+      "cellW": 560,
+      "clippedPx": 63
+    },
+    "modelReproducesOldFramePct": 97.73,
+    "oldFrame": {
+      "x": 240,
+      "y": 1760,
+      "w": 240,
+      "h": 220
+    },
+    "newFrame": {
+      "x": 960,
+      "y": 1760,
+      "w": 272,
+      "h": 220
+    },
+    "newVisibleBBox": [
+      86,
+      59,
+      258,
+      219
+    ],
+    "margins": {
+      "left": 86,
+      "right": 13
+    },
+    "scale": "161/460"
+  }
+}

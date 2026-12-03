@@ -1,0 +1,375 @@
+{
+  "heroId": "mark",
+  "scenarios": [
+    {
+      "name": "S1 golpe frontal reduz durabilidade e racha a caixa",
+      "passed": true,
+      "detail": {
+        "before": {
+          "id": "prop_z1_crate_coffee",
+          "destructible": true,
+          "category": "DESTRUCTIBLE",
+          "hp": 3,
+          "maxHp": 3,
+          "state": "INTACT",
+          "broken": false,
+          "frame": "destruct_crate_01",
+          "solid": true,
+          "x": 1350,
+          "y": 498
+        },
+        "after": {
+          "id": "prop_z1_crate_coffee",
+          "destructible": true,
+          "category": "DESTRUCTIBLE",
+          "hp": 2,
+          "maxHp": 3,
+          "state": "CRACKED",
+          "broken": false,
+          "frame": "destruct_crate_02",
+          "solid": true,
+          "x": 1350,
+          "y": 498
+        }
+      }
+    },
+    {
+      "name": "S2 combo completo (3 golpes) destrói a caixa, vira escombros, solta drop",
+      "passed": true,
+      "detail": {
+        "c2": {
+          "id": "prop_z1_crate_coffee",
+          "destructible": true,
+          "category": "DESTRUCTIBLE",
+          "hp": 1,
+          "maxHp": 3,
+          "state": "DAMAGED",
+          "broken": false,
+          "frame": "destruct_crate_03",
+          "solid": true,
+          "x": 1350,
+          "y": 498
+        },
+        "c3": {
+          "id": "prop_z1_crate_coffee",
+          "destructible": true,
+          "category": "DESTRUCTIBLE",
+          "hp": 0,
+          "maxHp": 3,
+          "state": "DESTROYED",
+          "broken": true,
+          "frame": "destruct_crate_04",
+          "solid": false,
+          "x": 1350,
+          "y": 498
+        },
+        "dropsNearby": 1
+      }
+    },
+    {
+      "name": "S3 caixa destruída deixa de bloquear o movimento",
+      "passed": true,
+      "detail": {
+        "heroXAfterWalking": 1440,
+        "cratePassedX": 1350
+      }
+    },
+    {
+      "name": "S4a caixa intacta bloqueia o herói (colisão antes da quebra)",
+      "passed": true,
+      "detail": {
+        "heroX": 5243,
+        "solid": true
+      }
+    },
+    {
+      "name": "S4b golpes pelo lado oposto (direita→esquerda) destroem a caixa",
+      "passed": true,
+      "detail": {
+        "after": {
+          "id": "prop_z3_crate_key",
+          "destructible": true,
+          "category": "DESTRUCTIBLE",
+          "hp": 0,
+          "maxHp": 3,
+          "state": "DESTROYED",
+          "broken": true,
+          "frame": "destruct_crate_04",
+          "solid": false,
+          "x": 5190,
+          "y": 496
+        }
+      }
+    },
+    {
+      "name": "S4c após a quebra o herói atravessa a posição da caixa",
+      "passed": true,
+      "detail": {
+        "heroX": 5109
+      }
+    },
+    {
+      "name": "S5 especial destrói o palete (um único golpe especial)",
+      "passed": true,
+      "detail": {
+        "before": {
+          "id": "prop_z2_crate_dock_heal",
+          "destructible": true,
+          "category": "DESTRUCTIBLE",
+          "hp": 3,
+          "maxHp": 3,
+          "state": "INTACT",
+          "broken": false,
+          "frame": "destruct_pallet_01",
+          "solid": true,
+          "x": 3890,
+          "y": 496
+        },
+        "after": {
+          "id": "prop_z2_crate_dock_heal",
+          "destructible": true,
+          "category": "DESTRUCTIBLE",
+          "hp": 0,
+          "maxHp": 3,
+          "state": "DESTROYED",
+          "broken": true,
+          "frame": "destruct_pallet_04",
+          "solid": false,
+          "x": 3890,
+          "y": 496
+        }
+      }
+    },
+    {
+      "name": "S6 especial destrói a maleta tática (metal)",
+      "passed": true,
+      "detail": {
+        "before": {
+          "id": "prop_z2_case_rdm",
+          "destructible": true,
+          "category": "DESTRUCTIBLE",
+          "hp": 3,
+          "maxHp": 3,
+          "state": "INTACT",
+          "broken": false,
+          "frame": "destruct_case_01",
+          "solid": true,
+          "x": 4140,
+          "y": 496
+        },
+        "after": {
+          "id": "prop_z2_case_rdm",
+          "destructible": true,
+          "category": "DESTRUCTIBLE",
+          "hp": 0,
+          "maxHp": 3,
+          "state": "DESTROYED",
+          "broken": true,
+          "frame": "destruct_case_04",
+          "solid": false,
+          "x": 4140,
+          "y": 496
+        }
+      }
+    },
+    {
+      "name": "S7 hidrante quebra com combo (frame de destruído + gêiser)",
+      "passed": true,
+      "detail": {
+        "before": {
+          "id": "prop_z1_hydrant",
+          "destructible": true,
+          "category": "DESTRUCTIBLE",
+          "hp": 3,
+          "maxHp": 3,
+          "state": "INTACT",
+          "broken": false,
+          "frame": "hydrant_intact_01",
+          "solid": true,
+          "x": 1480,
+          "y": 494
+        },
+        "after": {
+          "id": "prop_z1_hydrant",
+          "destructible": true,
+          "category": "DESTRUCTIBLE",
+          "hp": 0,
+          "maxHp": 3,
+          "state": "DESTROYED",
+          "broken": true,
+          "frame": "hydrant_destroyed_01",
+          "solid": false,
+          "x": 1480,
+          "y": 494
+        },
+        "geyser": true
+      }
+    },
+    {
+      "name": "S8 props não destrutíveis (jardineira, banco, lixeira, carro) seguem íntegros e sólidos",
+      "passed": true,
+      "detail": [
+        {
+          "id": "prop_z1_planter_commercial",
+          "frame": "planter_tall",
+          "broken": false,
+          "solid": true,
+          "intact": true
+        },
+        {
+          "id": "prop_z1_bench_cafe",
+          "frame": "bench_wood",
+          "broken": false,
+          "solid": true,
+          "intact": true
+        },
+        {
+          "id": "prop_z1_trash_cafe",
+          "frame": "trash_bin_tall",
+          "broken": false,
+          "solid": true,
+          "intact": true
+        },
+        {
+          "id": "prop_z2_car_sedan_78",
+          "frame": "car_sedan_grey",
+          "broken": false,
+          "solid": true,
+          "intact": true
+        },
+        {
+          "id": "prop_z3_planter_west",
+          "frame": "planter_square",
+          "broken": false,
+          "solid": true,
+          "intact": true
+        }
+      ]
+    },
+    {
+      "name": "S9 especial destrói a caixa de café da arena",
+      "passed": true,
+      "detail": {
+        "after": {
+          "id": "prop_z3_case_cafe_boss",
+          "destructible": true,
+          "category": "DESTRUCTIBLE",
+          "hp": 0,
+          "maxHp": 3,
+          "state": "DESTROYED",
+          "broken": true,
+          "frame": "destruct_case_04",
+          "solid": false,
+          "x": 6120,
+          "y": 496
+        }
+      }
+    },
+    {
+      "name": "S10 todos os 6 destrutíveis mapeados quebram em gameplay real",
+      "passed": true,
+      "detail": [
+        {
+          "id": "prop_z1_crate_coffee",
+          "state": "DESTROYED",
+          "solid": false
+        },
+        {
+          "id": "prop_z1_hydrant",
+          "state": "DESTROYED",
+          "solid": false
+        },
+        {
+          "id": "prop_z2_crate_dock_heal",
+          "state": "DESTROYED",
+          "solid": false
+        },
+        {
+          "id": "prop_z2_case_rdm",
+          "state": "DESTROYED",
+          "solid": false
+        },
+        {
+          "id": "prop_z3_crate_key",
+          "state": "DESTROYED",
+          "solid": false
+        },
+        {
+          "id": "prop_z3_case_cafe_boss",
+          "state": "DESTROYED",
+          "solid": false
+        }
+      ]
+    }
+  ],
+  "consoleErrors": [],
+  "passedAll": true,
+  "finalDestructibles": [
+    {
+      "id": "prop_z1_crate_coffee",
+      "state": "DESTROYED",
+      "hp": 0,
+      "maxHp": 3,
+      "broken": true,
+      "solid": false,
+      "frame": "destruct_crate_04",
+      "x": 1350,
+      "groundY": 498
+    },
+    {
+      "id": "prop_z1_hydrant",
+      "state": "DESTROYED",
+      "hp": 0,
+      "maxHp": 3,
+      "broken": true,
+      "solid": false,
+      "frame": "hydrant_destroyed_01",
+      "x": 1480,
+      "groundY": 494
+    },
+    {
+      "id": "prop_z2_crate_dock_heal",
+      "state": "DESTROYED",
+      "hp": 0,
+      "maxHp": 3,
+      "broken": true,
+      "solid": false,
+      "frame": "destruct_pallet_04",
+      "x": 3890,
+      "groundY": 496
+    },
+    {
+      "id": "prop_z2_case_rdm",
+      "state": "DESTROYED",
+      "hp": 0,
+      "maxHp": 3,
+      "broken": true,
+      "solid": false,
+      "frame": "destruct_case_04",
+      "x": 4140,
+      "groundY": 496
+    },
+    {
+      "id": "prop_z3_crate_key",
+      "state": "DESTROYED",
+      "hp": 0,
+      "maxHp": 3,
+      "broken": true,
+      "solid": false,
+      "frame": "destruct_crate_04",
+      "x": 5190,
+      "groundY": 496
+    },
+    {
+      "id": "prop_z3_case_cafe_boss",
+      "state": "DESTROYED",
+      "hp": 0,
+      "maxHp": 3,
+      "broken": true,
+      "solid": false,
+      "frame": "destruct_case_04",
+      "x": 6120,
+      "groundY": 496
+    }
+  ]
+}

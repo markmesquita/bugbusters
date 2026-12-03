@@ -1,0 +1,39 @@
+ARQUIVOS ALTERADOS — R04.04-CHARACTER-SELECT-AND-POLISH
+Referência: tag git checkpoint-r03-c3-pre-r04-04 (commit 1918ca7). Fora de artifacts/ (artefatos da rodada ficam em artifacts/R04.04-CHARACTER-SELECT-AND-POLISH/).
+
+[ALTERADOS/REMOVIDOS vs. baseline]
+M	docs/ARCHITECTURE.md
+M	docs/ASSET_CATALOG.md
+M	docs/DECISIONS.md
+M	docs/GDD.md
+M	docs/HANDOFF.md
+M	docs/ROADMAP.md
+M	index.html
+M	public/assets/processed/r03/heroes/hero_mark_r03_atlas.json
+M	public/assets/processed/r03/heroes/hero_mark_r03_atlas.png
+M	public/assets/processed/r03_c3/text_safe/hero_mark_r03_atlas__left.png
+M	public/assets/processed/r03_c3/text_safe/text_regions.json
+A	scripts/__pycache__/process-heroes-r02.cpython-314.pyc
+A	scripts/compare-mark-json-vfx-r04-04.py
+A	scripts/fix-mark-json-vfx-r04-04.py
+M	scripts/lib/r03c3.mjs
+A	scripts/lib/r0404.mjs
+A	scripts/probe-r04-04-input.mjs
+M	scripts/process-text-safe-atlases-r03-c3.py
+M	scripts/validate-r03-c3-regression.mjs
+A	scripts/validate-r04-04.mjs
+M	scripts/validate-r04-arcade.mjs
+A	src/game/config/heroStats.ts
+M	src/game/config/uiConfig.ts
+M	src/game/scenes/CharacterSelectScene.ts
+M	src/game/scenes/MainMenuScene.ts
+M	src/game/systems/ArcadeAudio.ts
+
+[NOVOS (não rastreados)]
+
+[NOTAS]
+- artifacts/R03-C2-STAGE01-LEVEL-DESIGN.zip: exclusão feita pelo PO; NÃO tocada nesta rodada.
+- Um commit automático (1359ca0, "Refactor index.html layout ...") foi criado fora desta execução durante o trabalho e já incorpora parte das alterações acima.
+- scripts/validate-r04-arcade.mjs, scripts/validate-r03-c3-regression.mjs e scripts/lib/r03c3.mjs: apenas redirecionamento de saída por variável de ambiente, adaptação ao novo fluxo de seleção e intervalos entre toques (harness).
+- Originais em assets/originals/: nenhuma alteração.
+- Worktree git temporário /tmp/bb_base (controle do baseline do Carlos) permanece registrado; remover com: git worktree remove --force /tmp/bb_base

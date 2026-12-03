@@ -19,6 +19,8 @@ import { CollectibleEntity } from '../entities/CollectibleEntity';
 import { CollectibleItemType } from '../entities/StagePropEntity';
 import { InputAdapter } from '../input/InputAdapter';
 import { NpcSupportSystem } from '../systems/NpcSupportSystem';
+import type { NpcEventContext } from '../systems/npc/NpcEventController';
+import { ArenaBoundsController, ensureHeroInViewport } from '../systems/ArenaBoundsController';
 import { sessionState } from '../systems/SessionStateSystem';
 import { StageMapSystem } from '../systems/StageMapSystem';
 import { TopBarUI } from '../ui/TopBarUI';
@@ -85,9 +87,16 @@ export class Stage01Scene extends Phaser.Scene {
   private sprintRemainingSec = 220; // Faixa arcade ~3m40s (GDD 3-5 min por fase)
   private sprintFreezeRemainingMs = 0;
 
-  // Limites dinâmicos de câmera horizontal
+  // Limites dinâmicos de câmera horizontal (R03-C4: efetivos, derivados do ArenaBoundsController)
   private camMinX = 0;
   private camMaxX = 1800;
+  private arena!: ArenaBoundsController;
+  /** Telemetria da invariante "jogador sempre acessível" (R03-C4). */
+  private viewportGuardActivations = 0;
+  private arenaRecoveryFrames = 0;
+  private maxHeroOffscreenFrames = 0;
+  private heroOffscreenFrames = 0;
+  private pickupLog: Array<{ type: string; atMs: number }> = [];
 
   // Banners de eventos e overlays de Pausa / Vitória / Game Over
   private eventBannerContainer!: Phaser.GameObjects.Container;
@@ -158,9 +167,15 @@ export class Stage01Scene extends Phaser.Scene {
       this.addComboAndScore(40);
     };
 
-    this.npcSupport = new NpcSupportSystem(this);
+    this.npcSupport = new NpcSupportSystem(this, () => this.buildNpcContext());
 
     const worldW = this.mapSystem.mapData.dimensions.authoredWorldWidth;
+    this.viewportGuardActivations = 0;
+    this.arenaRecoveryFrames = 0;
+    this.maxHeroOffscreenFrames = 0;
+    this.heroOffscreenFrames = 0;
+    this.pickupLog = [];
+    this.arena = new ArenaBoundsController(0, 2100);
     this.setArenaBounds(0, 2100); // Bloqueado na Zona 1 até concluir os confrontos obrigatórios
 
     // Configura estado inicial imediato dos portões dinâmicos (CLOSED / OPEN)
@@ -279,10 +294,13 @@ export class Stage01Scene extends Phaser.Scene {
     });
   }
 
+  /**
+   * R03-C4: o NOVO alvo de arena nunca exclui o herói. Expansões são imediatas; restrições são aplicadas
+   * como "catraca" (ver ArenaBoundsController). Enemies usam o limite-alvo (sempre alcançável).
+   */
   private setArenaBounds(minX: number, maxX: number): void {
-    this.camMinX = minX;
-    this.camMaxX = maxX;
-    this.mapSystem.setActiveHorizontalBounds(minX, maxX);
+    this.arena.setTarget(minX, maxX, this.hero ? this.hero.groundX : null);
+    this.applyEffectiveArenaBounds();
 
     // Blindagem anti-softlock: garante que nenhum inimigo vivo permaneça inacessível fora da arena ativa
     for (const enemy of this.enemies) {
@@ -295,6 +313,44 @@ export class Stage01Scene extends Phaser.Scene {
         enemy.groundY = safeY;
       }
     }
+  }
+
+  private applyEffectiveArenaBounds(): void {
+    this.camMinX = this.arena.minX;
+    this.camMaxX = this.arena.maxX;
+    this.mapSystem.setActiveHorizontalBounds(this.arena.minX, this.arena.maxX);
+  }
+
+  /** Contexto de viewport/arena fornecido aos NPCs de evento (posições sempre compatíveis com a janela visível). */
+  private buildNpcContext(): NpcEventContext {
+    return {
+      scrollX: this.cameras.main.scrollX,
+      heroX: this.hero ? this.hero.groundX : 0,
+      viewportW: GAME_RESOLUTION.WIDTH,
+      arenaMinX: this.camMinX,
+      arenaMaxX: this.camMaxX,
+      walkRange: (x: number) => this.mapSystem.getWalkableYRangeAtX(x),
+      otherNpcXs: []
+    };
+  }
+
+  private aliveEnemyCount(): number {
+    return this.enemies.filter((e) => !e.isDead).length;
+  }
+
+  /**
+   * Última defesa da invariante: se, por QUALQUER causa (knockback, arena, hazard), o herói estiver fora do
+   * intervalo caminhável efetivo, ele é conduzido de volta para dentro de forma suave (sem teleporte, sem
+   * desligar colisão) e a ocorrência é contabilizada para telemetria.
+   */
+  private recoverHeroIfOutsideArena(dtSeconds: number): void {
+    const halfW = HERO_FOOT_BOX.WIDTH / 2;
+    const side = this.mapSystem.arenaOutsideSide(this.hero.groundX, halfW);
+    if (side === 0) return;
+    this.arenaRecoveryFrames += 1;
+    const pull = Math.max(2, 420 * dtSeconds);
+    this.hero.groundX += -side * pull;
+    this.hero.syncTransforms();
   }
 
   private exposeStageHook(): void {
@@ -337,6 +393,30 @@ export class Stage01Scene extends Phaser.Scene {
         bossDefeated: this.boss?.isDefeated ?? false,
         camScrollX: this.cameras.main.scrollX,
         camBounds: { minX: this.camMinX, maxX: this.camMaxX },
+        arena: this.arena.snapshot(),
+        invariants: {
+          heroScreenX: Math.round(this.hero.groundX - this.cameras.main.scrollX),
+          heroOnScreen:
+            this.hero.groundX >= this.cameras.main.scrollX &&
+            this.hero.groundX <= this.cameras.main.scrollX + GAME_RESOLUTION.WIDTH,
+          viewportGuardActivations: this.viewportGuardActivations,
+          arenaRecoveryFrames: this.arenaRecoveryFrames,
+          maxHeroOffscreenFrames: this.maxHeroOffscreenFrames
+        },
+        npcEvents: this.npcSupport.getTelemetry(this.cameras.main.scrollX, GAME_RESOLUTION.WIDTH),
+        npcFlags: {
+          joaoActive: this.npcSupport.joaoActive,
+          joaoMechanicsDone: this.npcSupport.joaoMechanicsDone,
+          renataActive: this.npcSupport.renataActive,
+          renataRewardDelivered: this.npcSupport.renataRewardDelivered,
+          rdmStrikeActive: this.npcSupport.rdmStrikeActive,
+          rdmStrikeStarted: this.npcSupport.rdmStrikeStarted
+        },
+        npcLifecycle: {
+          joao: this.npcSupport.getState('joao'),
+          renata: this.npcSupport.getState('renata'),
+          luciano: this.npcSupport.getState('luciano')
+        },
         zone: this.mapSystem.getZoneAtX(this.hero.groundX).name,
         gates: {
           zone1: this.mapSystem.isGateOpen('gate_zone1_barrier'),
@@ -348,6 +428,10 @@ export class Stage01Scene extends Phaser.Scene {
           exit: this.mapSystem.isGateOpen('gate_stage01_exit'),
           exitState: this.mapSystem.getGateState('gate_stage01_exit')
         },
+        collectibles: this.collectibles
+          .filter((c) => !c.collected)
+          .map((c) => ({ type: c.itemType, x: Math.round(c.x) })),
+        pickedUp: this.pickupLog,
         destructibles: this.mapSystem.getDestructibleStates(),
         debugEnabled: this.debugOverlayEnabled,
         scaleBoardOpen: this.scaleBoardOpen,
@@ -381,6 +465,7 @@ export class Stage01Scene extends Phaser.Scene {
         walk(this.children.list as Phaser.GameObjects.GameObject[]);
         return out;
       },
+      getNpcEventLog: () => this.npcSupport.eventLog,
       getFacingAudit: () => ({
         hero: this.hero.getFacingDebug(),
         enemies: this.enemies.filter((e) => !e.isDead).map((e) => e.getFacingDebug())
@@ -778,12 +863,15 @@ export class Stage01Scene extends Phaser.Scene {
       'O Carro Blindado da PLAC está varrendo a pista e atropelando os bugs!',
       3400
     );
-    this.npcSupport.triggerLucianoRdmArmoredStrike(
-      this.cameras.main.scrollX,
-      this.hero.groundY,
-      this.enemies,
-      this.mapSystem
-    );
+    const scroll = this.cameras.main.scrollX;
+    // Luciano fica no lado oposto ao herói, dentro da janela visível, sem cobrir o herói.
+    const heroOnLeftHalf = this.hero.groundX < scroll + GAME_RESOLUTION.WIDTH / 2;
+    this.npcSupport.triggerLucianoRdmArmoredStrike({
+      laneGroundY: this.hero.groundY,
+      designStandX: heroOnLeftHalf ? scroll + GAME_RESOLUTION.WIDTH - 300 : scroll + 330,
+      activeEnemies: this.enemies,
+      mapSystem: this.mapSystem
+    });
   }
 
   // ---------------------------------------------------------------------------
@@ -893,11 +981,12 @@ export class Stage01Scene extends Phaser.Scene {
       this.advanceProgressionTo('ZONE2_JOAO_EVENT');
       this.setArenaBounds(2180, 3880);
 
-      this.npcSupport.triggerJoaoScopeStorm(
-        2940,
-        626,
-        (projCfg) => this.spawnProjectile(projCfg),
-        () => {
+      this.npcSupport.triggerJoaoScopeStorm({
+        designStandX: 2940,
+        groundY: 626,
+        onSpawnBalloon: (projCfg) => this.spawnProjectile(projCfg),
+        // Mecânica (balões + bugs extras): linha do tempo original, independente da permanência narrativa do NPC.
+        onMechanicsComplete: () => {
           if (this.progressionState === 'ZONE2_JOAO_EVENT') {
             this.advanceProgressionTo('ZONE2_COMBAT');
           }
@@ -906,8 +995,9 @@ export class Stage01Scene extends Phaser.Scene {
           this.spawnEnemyFromManhole('SYNTAX_BUG', 2840, 648);
           this.spawnEnemyFromManhole('REQ_SPAMMER', 3240, 514);
           this.spawnEnemyFromManhole('HTTP_400', 3440, 640);
-        }
-      );
+        },
+        shouldExitEarly: () => this.aliveEnemyCount() === 0
+      });
 
       this.showEventBanner(
         '📢 JOÃO APARECEU: MUDANÇA DE ESCOPO!',
@@ -922,21 +1012,21 @@ export class Stage01Scene extends Phaser.Scene {
       (this.progressionState === 'ZONE2_COMBAT' || this.progressionState === 'ZONE2_JOAO_EVENT') &&
       this.triggeredEvents.has('z2_joao_event') &&
       !this.triggeredEvents.has('z2_renata_support') &&
-      !this.npcSupport.joaoActive &&
+      // R03-C4: espera a mecânica do João concluir e o João sair de cena (sem sobrepor NPCs)
+      this.npcSupport.joaoMechanicsDone &&
+      this.npcSupport.getState('joao') === 'COMPLETED' &&
       (aliveEnemies === 0 || hx >= 3380)
     ) {
       this.triggeredEvents.add('z2_renata_support');
       this.advanceProgressionTo('ZONE2_RENATA_SUPPORT');
       this.setArenaBounds(2580, 4450);
 
-      this.npcSupport.triggerRenataKanbanSupport(
-        3820,
-        620,
-        (itemType, cx, cy) => this.spawnCollectible(itemType, cx, cy),
-        () => {
-          // Callback após encerramento da animação da Renata
-        }
-      );
+      this.npcSupport.triggerRenataKanbanSupport({
+        designStandX: 3820,
+        groundY: 620,
+        onDropSupply: (itemType, cx, cy) => this.spawnCollectible(itemType, cx, cy),
+        shouldExitEarly: () => this.aliveEnemyCount() === 0
+      });
 
       // Segunda onda na pista da Doca de Serviços (fora dos veículos)
       this.spawnEnemyFromManhole('REQ_SPAMMER', 3840, 642);
@@ -1163,6 +1253,7 @@ export class Stage01Scene extends Phaser.Scene {
         this.hero.jumpHeightZ <= 30
       ) {
         item.collected = true;
+        this.pickupLog.push({ type: item.itemType, atMs: Math.round(this.time.now) });
         this.applyCollectibleEffect(item.itemType);
         item.destroy();
       }
@@ -1249,14 +1340,31 @@ export class Stage01Scene extends Phaser.Scene {
       maxScroll
     );
 
-    if (immediate) {
-      this.cameras.main.scrollX = Math.round(targetScrollX);
-    } else {
-      this.cameras.main.scrollX = Math.round(
-        Phaser.Math.Linear(this.cameras.main.scrollX, targetScrollX, 0.14)
-      );
+    let nextScroll = immediate
+      ? Math.round(targetScrollX)
+      : Math.round(Phaser.Math.Linear(this.cameras.main.scrollX, targetScrollX, 0.14));
+
+    // R03-C4 — invariante: o herói SEMPRE permanece dentro da janela visível (jogador primeiro).
+    // Se limites de arena/eventos/knockback o deixariam fora, a câmera se desloca (sem tocar na posição do herói).
+    const guarded = Math.round(ensureHeroInViewport(
+        nextScroll,
+        this.hero.groundX,
+        viewportW,
+        this.mapSystem.mapData.dimensions.authoredWorldWidth
+      ));
+    if (guarded !== nextScroll) {
+      this.viewportGuardActivations += 1;
+      nextScroll = guarded;
     }
+    this.cameras.main.scrollX = nextScroll;
     this.cameras.main.scrollY = 0;
+  }
+
+  private trackHeroVisibility(): void {
+    const sx = this.cameras.main.scrollX;
+    const visible = this.hero.groundX >= sx && this.hero.groundX <= sx + GAME_RESOLUTION.WIDTH;
+    this.heroOffscreenFrames = visible ? 0 : this.heroOffscreenFrames + 1;
+    this.maxHeroOffscreenFrames = Math.max(this.maxHeroOffscreenFrames, this.heroOffscreenFrames);
   }
 
   private createExplicitDebugHud(): void {
@@ -1788,7 +1896,11 @@ export class Stage01Scene extends Phaser.Scene {
     }
 
     // 3. Atualiza Herói, Inimigos e Capitão Timeout
+    // R03-C4: limites efetivos de arena recalculados ANTES do movimento (jogador sempre dentro do intervalo).
+    this.arena.update(this.hero.groundX);
+    this.applyEffectiveArenaBounds();
     this.hero.update(dtSeconds, snap, this.mapSystem);
+    this.recoverHeroIfOutsideArena(dtSeconds);
 
     if (this.hero.isDefeated || this.hero.hp <= 0) {
       this.triggerGameOver('O herói ficou sem energia durante o expediente!');
@@ -1811,8 +1923,10 @@ export class Stage01Scene extends Phaser.Scene {
     // 5. Atualiza máquina de progressão da Fase 1
     this.updateProgressionStateMachine();
 
-    // 6. Atualiza câmera horizontal e HUD
+    // 6. Atualiza câmera horizontal, NPCs de evento (relógio próprio, congela na pausa) e HUD
     this.updateHorizontalCamera(false);
+    this.npcSupport.update(Math.min(deltaMs, 100));
+    this.trackHeroVisibility();
 
     const showGo =
       this.progressionState === 'ZONE1_EXPLORE' ||

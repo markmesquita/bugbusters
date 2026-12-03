@@ -826,21 +826,34 @@ export class StageMapSystem {
     return { minY: 472, maxY: 690 };
   }
 
+  /** Lado em que o centro está fora da arena ativa: -1 (esquerda), +1 (direita) ou 0 (dentro). */
+  public arenaOutsideSide(centerX: number, halfW: number): -1 | 0 | 1 {
+    if (centerX - halfW < Math.max(16, this.activeCameraLockMinX + 12)) return -1;
+    if (
+      centerX + halfW >
+      Math.min(this.mapData.dimensions.authoredWorldWidth - 16, this.activeCameraLockMaxX - 12)
+    ) {
+      return 1;
+    }
+    return 0;
+  }
+
+  private isOutsideArenaBounds(centerX: number, halfW: number): boolean {
+    return this.arenaOutsideSide(centerX, halfW) !== 0;
+  }
+
   public isFootFootprintBlocked(
     centerX: number,
     groundY: number,
     footW: number,
     footH: number,
-    jumpHeightZ: number
+    jumpHeightZ: number,
+    ignoreArenaBounds = false
   ): boolean {
     const halfW = footW / 2;
     const halfH = footH / 2;
 
-    if (
-      centerX - halfW < Math.max(16, this.activeCameraLockMinX + 12) ||
-      centerX + halfW >
-        Math.min(this.mapData.dimensions.authoredWorldWidth - 16, this.activeCameraLockMaxX - 12)
-    ) {
+    if (!ignoreArenaBounds && this.isOutsideArenaBounds(centerX, halfW)) {
       return true;
     }
 
@@ -933,7 +946,13 @@ export class StageMapSystem {
       const stepTargetX = oldX + (totalDx * s) / steps;
       const stepTargetY = oldY + (totalDy * s) / steps;
 
-      if (!this.isFootFootprintBlocked(stepTargetX, curY, footW, footH, jumpHeightZ)) {
+      // R03-C4: se o herói já estiver FORA da arena ativa (qualquer causa), o movimento de volta para dentro
+      // nunca é bloqueado pelo limite de arena (os demais colisores continuam valendo).
+      const outsideSide = this.arenaOutsideSide(curX, footW / 2);
+      const ignoreArenaX =
+        (outsideSide === -1 && stepTargetX > curX) || (outsideSide === 1 && stepTargetX < curX);
+
+      if (!this.isFootFootprintBlocked(stepTargetX, curY, footW, footH, jumpHeightZ, ignoreArenaX)) {
         curX = stepTargetX;
       } else {
         collidedX = true;
@@ -941,7 +960,7 @@ export class StageMapSystem {
         let hi = stepTargetX;
         for (let i = 0; i < 5; i++) {
           const mid = (lo + hi) * 0.5;
-          if (!this.isFootFootprintBlocked(mid, curY, footW, footH, jumpHeightZ)) {
+          if (!this.isFootFootprintBlocked(mid, curY, footW, footH, jumpHeightZ, ignoreArenaX)) {
             lo = mid;
           } else {
             hi = mid;
@@ -950,7 +969,8 @@ export class StageMapSystem {
         curX = lo;
       }
 
-      if (!this.isFootFootprintBlocked(curX, stepTargetY, footW, footH, jumpHeightZ)) {
+      const outsideNow = this.arenaOutsideSide(curX, footW / 2) !== 0;
+      if (!this.isFootFootprintBlocked(curX, stepTargetY, footW, footH, jumpHeightZ, outsideNow)) {
         curY = stepTargetY;
       } else {
         collidedY = true;
@@ -958,7 +978,7 @@ export class StageMapSystem {
         let hi = stepTargetY;
         for (let i = 0; i < 5; i++) {
           const mid = (lo + hi) * 0.5;
-          if (!this.isFootFootprintBlocked(curX, mid, footW, footH, jumpHeightZ)) {
+          if (!this.isFootFootprintBlocked(curX, mid, footW, footH, jumpHeightZ, outsideNow)) {
             lo = mid;
           } else {
             hi = mid;

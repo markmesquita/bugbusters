@@ -1,0 +1,608 @@
+[
+  {
+    "hero": "carlos",
+    "pos": "left",
+    "behavior": "run",
+    "joaoX": 2440,
+    "renataX": 2300,
+    "tag": "carlos_left_run",
+    "checks": [
+      {
+        "name": "João concluiu (COMPLETED)",
+        "pass": true,
+        "detail": "23582ms"
+      },
+      {
+        "name": "Renata concluiu (COMPLETED)",
+        "pass": true,
+        "detail": "23578ms"
+      },
+      {
+        "name": "Herói nunca ficou fora da tela (João)",
+        "pass": true,
+        "detail": "offscreen=0 range=263,428"
+      },
+      {
+        "name": "Herói nunca ficou fora da tela (Renata)",
+        "pass": true,
+        "detail": "offscreen=0 range=113,535"
+      },
+      {
+        "name": "Ciclo de estados completo (João)",
+        "pass": true,
+        "detail": "ENTERING>APPROACHING>PRESENTING>ACTIVE>FAREWELL>LEAVING>COMPLETED"
+      },
+      {
+        "name": "Ciclo de estados completo (Renata)",
+        "pass": true,
+        "detail": "ENTERING>APPROACHING>PRESENTING>ACTIVE>FAREWELL>LEAVING>COMPLETED"
+      },
+      {
+        "name": "Permanência João >= 25 s (ou saída antecipada por jogador à frente)",
+        "pass": true,
+        "detail": "23933ms earlyExit=true"
+      },
+      {
+        "name": "Permanência Renata >= 20 s (ou saída antecipada por jogador à frente)",
+        "pass": true,
+        "detail": "23702ms earlyExit=true"
+      },
+      {
+        "name": "Herói sobreviveu ao evento (sem Game Over do harness)",
+        "pass": true,
+        "detail": "hp=80"
+      },
+      {
+        "name": "Recompensa da Renata entregue uma única vez",
+        "pass": true,
+        "detail": "cues=1"
+      },
+      {
+        "name": "Onda extra do João disparada no máximo 1x",
+        "pass": true,
+        "detail": "cues=1"
+      },
+      {
+        "name": "Herói pode se mover após os eventos",
+        "pass": true,
+        "detail": "{\"before\":2605,\"after\":2605,\"moved\":false}"
+      },
+      {
+        "name": "Sem erros de console",
+        "pass": true,
+        "detail": "0"
+      }
+    ],
+    "notes": [],
+    "joao": {
+      "ok": true,
+      "ms": 23582,
+      "offscreenSamples": 0,
+      "heroScreenXRange": [
+        263,
+        428
+      ],
+      "maxEnemies": 4,
+      "states": [
+        "ENTERING",
+        "APPROACHING",
+        "PRESENTING",
+        "ACTIVE",
+        "FAREWELL",
+        "LEAVING",
+        "COMPLETED"
+      ],
+      "waveCleared": true,
+      "earlyExit": true
+    },
+    "beforeRenata": {
+      "prog": "ZONE2_RENATA_SUPPORT",
+      "enemies": 4,
+      "heroX": 2605,
+      "renata": "ENTERING"
+    },
+    "renata": {
+      "ok": true,
+      "ms": 23578,
+      "offscreenSamples": 0,
+      "heroScreenXRange": [
+        113,
+        535
+      ],
+      "states": [
+        "ENTERING",
+        "APPROACHING",
+        "PRESENTING",
+        "ACTIVE",
+        "FAREWELL",
+        "LEAVING",
+        "COMPLETED"
+      ],
+      "earlyExit": true,
+      "wavesClearedByHarness": 1
+    },
+    "pauseResume": null,
+    "durations": {
+      "joao": {
+        "entering": 0,
+        "presenting": 2717,
+        "active": 8521,
+        "farewell": 18549,
+        "leaving": 19949,
+        "completed": 23933,
+        "order": [
+          "ENTERING",
+          "APPROACHING",
+          "PRESENTING",
+          "ACTIVE",
+          "FAREWELL",
+          "LEAVING",
+          "COMPLETED"
+        ]
+      },
+      "renata": {
+        "entering": 0,
+        "presenting": 2716,
+        "active": 9378,
+        "farewell": 20550,
+        "leaving": 21966,
+        "completed": 23702,
+        "order": [
+          "ENTERING",
+          "APPROACHING",
+          "PRESENTING",
+          "ACTIVE",
+          "FAREWELL",
+          "LEAVING",
+          "COMPLETED"
+        ]
+      }
+    },
+    "coffeeCues": 1,
+    "renataLines": [
+      "renata_1 (5833ms)",
+      "renata_2 (6167ms)"
+    ],
+    "joaoLines": [
+      "joao_1 (5000ms)",
+      "joao_2 (5000ms)"
+    ],
+    "joaoExtraWaveCues": 1,
+    "flags": {
+      "joaoActive": false,
+      "joaoMechanicsDone": true,
+      "renataActive": false,
+      "renataRewardDelivered": true,
+      "rdmStrikeActive": false,
+      "rdmStrikeStarted": false
+    },
+    "invariants": {
+      "heroScreenX": 535,
+      "heroOnScreen": true,
+      "viewportGuardActivations": 0,
+      "arenaRecoveryFrames": 0,
+      "maxHeroOffscreenFrames": 0
+    },
+    "progressionAfter": "ZONE3_UNLOCKED",
+    "hpAfter": "80/110",
+    "canMoveRightAfter": {
+      "before": 2605,
+      "after": 2605,
+      "moved": false
+    },
+    "consoleErrors": [],
+    "dwellMs": {
+      "joao": 23933,
+      "renata": 23702
+    }
+  },
+  {
+    "hero": "carlos",
+    "pos": "center",
+    "behavior": "backoff",
+    "joaoX": 3000,
+    "renataX": 3300,
+    "pauseTest": true,
+    "tag": "carlos_center_backoff",
+    "checks": [
+      {
+        "name": "João concluiu (COMPLETED)",
+        "pass": true,
+        "detail": "29406ms"
+      },
+      {
+        "name": "Renata concluiu (COMPLETED)",
+        "pass": true,
+        "detail": "27695ms"
+      },
+      {
+        "name": "Herói nunca ficou fora da tela (João)",
+        "pass": true,
+        "detail": "offscreen=0 range=383,546"
+      },
+      {
+        "name": "Herói nunca ficou fora da tela (Renata)",
+        "pass": true,
+        "detail": "offscreen=0 range=306,534"
+      },
+      {
+        "name": "Ciclo de estados completo (João)",
+        "pass": true,
+        "detail": "ENTERING>APPROACHING>PRESENTING>ACTIVE>FAREWELL>LEAVING>COMPLETED"
+      },
+      {
+        "name": "Ciclo de estados completo (Renata)",
+        "pass": true,
+        "detail": "ENTERING>APPROACHING>PRESENTING>ACTIVE>FAREWELL>LEAVING>COMPLETED"
+      },
+      {
+        "name": "Permanência João >= 25 s (ou saída antecipada por jogador à frente)",
+        "pass": true,
+        "detail": "29664ms earlyExit=true"
+      },
+      {
+        "name": "Permanência Renata >= 20 s (ou saída antecipada por jogador à frente)",
+        "pass": true,
+        "detail": "24330ms earlyExit=true"
+      },
+      {
+        "name": "Herói sobreviveu ao evento (sem Game Over do harness)",
+        "pass": true,
+        "detail": "hp=96"
+      },
+      {
+        "name": "Recompensa da Renata entregue uma única vez",
+        "pass": true,
+        "detail": "cues=1"
+      },
+      {
+        "name": "Onda extra do João disparada no máximo 1x",
+        "pass": true,
+        "detail": "cues=1"
+      },
+      {
+        "name": "Herói pode se mover após os eventos",
+        "pass": true,
+        "detail": "{\"before\":2883,\"after\":3000,\"moved\":true}"
+      },
+      {
+        "name": "Sem erros de console",
+        "pass": true,
+        "detail": "0"
+      },
+      {
+        "name": "Pausa congela o ciclo do NPC (tempo de apresentação)",
+        "pass": true,
+        "detail": "{\"phase\":\"done\",\"pausedOpen\":true,\"presentingBefore\":6700,\"presentingDuringPause\":6700,\"presentingAfterResume\":7255,\"stateBefore\":\"ACTIVE\",\"stateDuring\":\"ACTIVE\",\"frozen\":true}"
+      }
+    ],
+    "notes": [],
+    "joao": {
+      "ok": true,
+      "ms": 29406,
+      "offscreenSamples": 0,
+      "heroScreenXRange": [
+        383,
+        546
+      ],
+      "maxEnemies": 4,
+      "states": [
+        "ENTERING",
+        "APPROACHING",
+        "PRESENTING",
+        "ACTIVE",
+        "FAREWELL",
+        "LEAVING",
+        "COMPLETED"
+      ],
+      "waveCleared": true,
+      "earlyExit": true
+    },
+    "beforeRenata": {
+      "prog": "ZONE2_RENATA_SUPPORT",
+      "enemies": 4,
+      "heroX": 2883,
+      "renata": "ENTERING"
+    },
+    "renata": {
+      "ok": true,
+      "ms": 27695,
+      "offscreenSamples": 0,
+      "heroScreenXRange": [
+        306,
+        534
+      ],
+      "states": [
+        "ENTERING",
+        "APPROACHING",
+        "PRESENTING",
+        "ACTIVE",
+        "FAREWELL",
+        "LEAVING",
+        "COMPLETED"
+      ],
+      "earlyExit": true,
+      "wavesClearedByHarness": 1
+    },
+    "pauseResume": {
+      "phase": "done",
+      "pausedOpen": true,
+      "presentingBefore": 6700,
+      "presentingDuringPause": 6700,
+      "presentingAfterResume": 7255,
+      "stateBefore": "ACTIVE",
+      "stateDuring": "ACTIVE",
+      "frozen": true
+    },
+    "durations": {
+      "joao": {
+        "entering": 0,
+        "presenting": 6716,
+        "active": 12533,
+        "farewell": 22551,
+        "leaving": 23954,
+        "completed": 29664,
+        "order": [
+          "ENTERING",
+          "APPROACHING",
+          "PRESENTING",
+          "ACTIVE",
+          "FAREWELL",
+          "LEAVING",
+          "COMPLETED"
+        ]
+      },
+      "renata": {
+        "entering": 0,
+        "presenting": 2705,
+        "active": 9353,
+        "farewell": 20547,
+        "leaving": 21963,
+        "completed": 24330,
+        "order": [
+          "ENTERING",
+          "APPROACHING",
+          "PRESENTING",
+          "ACTIVE",
+          "FAREWELL",
+          "LEAVING",
+          "COMPLETED"
+        ]
+      }
+    },
+    "coffeeCues": 1,
+    "renataLines": [
+      "renata_1 (5833ms)",
+      "renata_2 (6167ms)"
+    ],
+    "joaoLines": [
+      "joao_1 (5000ms)",
+      "joao_2 (5000ms)"
+    ],
+    "joaoExtraWaveCues": 1,
+    "flags": {
+      "joaoActive": false,
+      "joaoMechanicsDone": true,
+      "renataActive": false,
+      "renataRewardDelivered": true,
+      "rdmStrikeActive": false,
+      "rdmStrikeStarted": false
+    },
+    "invariants": {
+      "heroScreenX": 534,
+      "heroOnScreen": true,
+      "viewportGuardActivations": 0,
+      "arenaRecoveryFrames": 0,
+      "maxHeroOffscreenFrames": 0
+    },
+    "progressionAfter": "ZONE3_UNLOCKED",
+    "hpAfter": "96/110",
+    "canMoveRightAfter": {
+      "before": 2883,
+      "after": 3000,
+      "moved": true
+    },
+    "consoleErrors": [],
+    "dwellMs": {
+      "joao": 29664,
+      "renata": 24330
+    }
+  },
+  {
+    "hero": "carlos",
+    "pos": "right",
+    "behavior": "jump",
+    "joaoX": 3700,
+    "renataX": 4300,
+    "tag": "carlos_right_jump",
+    "checks": [
+      {
+        "name": "João concluiu (COMPLETED)",
+        "pass": true,
+        "detail": "27069ms"
+      },
+      {
+        "name": "Renata concluiu (COMPLETED)",
+        "pass": true,
+        "detail": "28900ms"
+      },
+      {
+        "name": "Herói nunca ficou fora da tela (João)",
+        "pass": true,
+        "detail": "offscreen=0 range=645,1097"
+      },
+      {
+        "name": "Herói nunca ficou fora da tela (Renata)",
+        "pass": true,
+        "detail": "offscreen=0 range=541,561"
+      },
+      {
+        "name": "Ciclo de estados completo (João)",
+        "pass": true,
+        "detail": "ENTERING>APPROACHING>PRESENTING>ACTIVE>FAREWELL>LEAVING>COMPLETED"
+      },
+      {
+        "name": "Ciclo de estados completo (Renata)",
+        "pass": true,
+        "detail": "ENTERING>APPROACHING>PRESENTING>ACTIVE>FAREWELL>LEAVING>COMPLETED"
+      },
+      {
+        "name": "Permanência João >= 25 s (ou saída antecipada por jogador à frente)",
+        "pass": true,
+        "detail": "27249ms earlyExit=true"
+      },
+      {
+        "name": "Permanência Renata >= 20 s (ou saída antecipada por jogador à frente)",
+        "pass": true,
+        "detail": "29030ms earlyExit=true"
+      },
+      {
+        "name": "Herói sobreviveu ao evento (sem Game Over do harness)",
+        "pass": true,
+        "detail": "hp=71"
+      },
+      {
+        "name": "Recompensa da Renata entregue uma única vez",
+        "pass": true,
+        "detail": "cues=1"
+      },
+      {
+        "name": "Onda extra do João disparada no máximo 1x",
+        "pass": true,
+        "detail": "cues=1"
+      },
+      {
+        "name": "Herói pode se mover após os eventos",
+        "pass": true,
+        "detail": "{\"before\":3700,\"after\":3700,\"moved\":false}"
+      },
+      {
+        "name": "Sem erros de console",
+        "pass": true,
+        "detail": "0"
+      }
+    ],
+    "notes": [],
+    "joao": {
+      "ok": true,
+      "ms": 27069,
+      "offscreenSamples": 0,
+      "heroScreenXRange": [
+        645,
+        1097
+      ],
+      "maxEnemies": 4,
+      "states": [
+        "ENTERING",
+        "APPROACHING",
+        "PRESENTING",
+        "ACTIVE",
+        "FAREWELL",
+        "LEAVING",
+        "COMPLETED"
+      ],
+      "waveCleared": true,
+      "earlyExit": true
+    },
+    "beforeRenata": {
+      "prog": "ZONE2_RENATA_SUPPORT",
+      "enemies": 4,
+      "heroX": 3700,
+      "renata": "ENTERING"
+    },
+    "renata": {
+      "ok": true,
+      "ms": 28900,
+      "offscreenSamples": 0,
+      "heroScreenXRange": [
+        541,
+        561
+      ],
+      "states": [
+        "ENTERING",
+        "APPROACHING",
+        "PRESENTING",
+        "ACTIVE",
+        "FAREWELL",
+        "LEAVING",
+        "COMPLETED"
+      ],
+      "earlyExit": true,
+      "wavesClearedByHarness": 1
+    },
+    "pauseResume": null,
+    "durations": {
+      "joao": {
+        "entering": 0,
+        "presenting": 6831,
+        "active": 12633,
+        "farewell": 22666,
+        "leaving": 24066,
+        "completed": 27249,
+        "order": [
+          "ENTERING",
+          "APPROACHING",
+          "PRESENTING",
+          "ACTIVE",
+          "FAREWELL",
+          "LEAVING",
+          "COMPLETED"
+        ]
+      },
+      "renata": {
+        "entering": 0,
+        "presenting": 3417,
+        "active": 10067,
+        "farewell": 21266,
+        "leaving": 22683,
+        "completed": 29030,
+        "order": [
+          "ENTERING",
+          "APPROACHING",
+          "PRESENTING",
+          "ACTIVE",
+          "FAREWELL",
+          "LEAVING",
+          "COMPLETED"
+        ]
+      }
+    },
+    "coffeeCues": 1,
+    "renataLines": [
+      "renata_1 (5833ms)",
+      "renata_2 (6167ms)"
+    ],
+    "joaoLines": [
+      "joao_1 (5000ms)",
+      "joao_2 (5000ms)"
+    ],
+    "joaoExtraWaveCues": 1,
+    "flags": {
+      "joaoActive": false,
+      "joaoMechanicsDone": true,
+      "renataActive": false,
+      "renataRewardDelivered": true,
+      "rdmStrikeActive": false,
+      "rdmStrikeStarted": false
+    },
+    "invariants": {
+      "heroScreenX": 541,
+      "heroOnScreen": true,
+      "viewportGuardActivations": 0,
+      "arenaRecoveryFrames": 0,
+      "maxHeroOffscreenFrames": 0
+    },
+    "progressionAfter": "ZONE3_UNLOCKED",
+    "hpAfter": "71/110",
+    "canMoveRightAfter": {
+      "before": 3700,
+      "after": 3700,
+      "moved": false
+    },
+    "consoleErrors": [],
+    "dwellMs": {
+      "joao": 27249,
+      "renata": 29030
+    }
+  }
+]

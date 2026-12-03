@@ -1,0 +1,429 @@
+[
+  {
+    "id": "A_prop_real_RADIO_RDM",
+    "checks": [
+      {
+        "name": "Prelúdio (Zonas 1-2, João e Renata) concluído",
+        "pass": true,
+        "detail": "23977ms"
+      },
+      {
+        "name": "Caixa quebrada por ataques reais solta o Rádio RDM",
+        "pass": true,
+        "detail": "{\"type\":\"RADIO_RDM\",\"x\":4140}"
+      },
+      {
+        "name": "Evento disparado ao coletar o Rádio RDM (teclas reais)",
+        "pass": true,
+        "detail": "x=4140"
+      },
+      {
+        "name": "Luciano concluiu",
+        "pass": true,
+        "detail": "25075ms"
+      },
+      {
+        "name": "Herói nunca fora da tela",
+        "pass": true,
+        "detail": "range=541,557"
+      },
+      {
+        "name": "A: ciclo de estados completo",
+        "pass": true,
+        "detail": "ENTERING>APPROACHING>PRESENTING>ACTIVE>FAREWELL>LEAVING>COMPLETED"
+      },
+      {
+        "name": "A: Rádio RDM/Blindado acionado exatamente 1 vez",
+        "pass": true,
+        "detail": "cues=1"
+      },
+      {
+        "name": "A: fala existente exibida 1 vez (sem falas novas)",
+        "pass": true,
+        "detail": "luciano_1 (6583ms)"
+      },
+      {
+        "name": "A: permanência >= 20 s (ou saída antecipada)",
+        "pass": true,
+        "detail": "25153ms earlyExit=false"
+      },
+      {
+        "name": "A: estado final sem flags presas",
+        "pass": true,
+        "detail": "{\"joaoActive\":false,\"joaoMechanicsDone\":true,\"renataActive\":true,\"renataRewardDelivered\":true,\"rdmStrikeActive\":false,\"rdmStrikeStarted\":false}"
+      },
+      {
+        "name": "A: herói continua controlável após o evento",
+        "pass": true,
+        "detail": "4117->4435"
+      },
+      {
+        "name": "Sem erros de console",
+        "pass": true,
+        "detail": "0"
+      }
+    ],
+    "prelude": {
+      "ok": true,
+      "ms": 23977,
+      "cleared": 2
+    },
+    "radioCollectible": {
+      "type": "RADIO_RDM",
+      "x": 4140
+    },
+    "sample": {
+      "ms": 25075,
+      "offscreen": 0,
+      "range": [
+        541,
+        557
+      ]
+    },
+    "earlyExit": false,
+    "log": [
+      {
+        "tMs": 0,
+        "npc": "luciano",
+        "event": "state",
+        "detail": "ENTERING"
+      },
+      {
+        "tMs": 1552,
+        "npc": "luciano",
+        "event": "state",
+        "detail": "APPROACHING"
+      },
+      {
+        "tMs": 2015,
+        "npc": "luciano",
+        "event": "state",
+        "detail": "PRESENTING"
+      },
+      {
+        "tMs": 2015,
+        "npc": "luciano",
+        "event": "line",
+        "detail": "luciano_1 (6583ms)"
+      },
+      {
+        "tMs": 2617,
+        "npc": "luciano",
+        "event": "cue",
+        "detail": "luciano_radio_command"
+      },
+      {
+        "tMs": 8600,
+        "npc": "luciano",
+        "event": "lines_done"
+      },
+      {
+        "tMs": 8600,
+        "npc": "luciano",
+        "event": "state",
+        "detail": "ACTIVE"
+      },
+      {
+        "tMs": 22015,
+        "npc": "luciano",
+        "event": "state",
+        "detail": "FAREWELL"
+      },
+      {
+        "tMs": 23431,
+        "npc": "luciano",
+        "event": "state",
+        "detail": "LEAVING"
+      },
+      {
+        "tMs": 25153,
+        "npc": "luciano",
+        "event": "state",
+        "detail": "COMPLETED"
+      }
+    ],
+    "flags": {
+      "joaoActive": false,
+      "joaoMechanicsDone": true,
+      "renataActive": true,
+      "renataRewardDelivered": true,
+      "rdmStrikeActive": false,
+      "rdmStrikeStarted": false
+    },
+    "lines": [
+      "luciano_1 (6583ms)"
+    ],
+    "dwellMs": 25153,
+    "consoleErrors": [],
+    "video": {
+      "frames": 3475,
+      "durationSec": 58.94060397148132
+    }
+  },
+  {
+    "id": "B_heroi_esquerda_correndo",
+    "checks": [
+      {
+        "name": "Luciano concluiu",
+        "pass": true,
+        "detail": "19550ms"
+      },
+      {
+        "name": "Herói nunca fora da tela",
+        "pass": true,
+        "detail": "range=300,1100"
+      },
+      {
+        "name": "B: ciclo de estados completo",
+        "pass": true,
+        "detail": "ENTERING>APPROACHING>PRESENTING>ACTIVE>FAREWELL>LEAVING>COMPLETED"
+      },
+      {
+        "name": "B: Rádio RDM/Blindado acionado exatamente 1 vez",
+        "pass": true,
+        "detail": "cues=1"
+      },
+      {
+        "name": "B: fala existente exibida 1 vez (sem falas novas)",
+        "pass": true,
+        "detail": "luciano_1 (6583ms)"
+      },
+      {
+        "name": "B: permanência >= 20 s (ou saída antecipada)",
+        "pass": true,
+        "detail": "19544ms earlyExit=true"
+      },
+      {
+        "name": "B: estado final sem flags presas",
+        "pass": true,
+        "detail": "{\"joaoActive\":false,\"joaoMechanicsDone\":false,\"renataActive\":false,\"renataRewardDelivered\":false,\"rdmStrikeActive\":false,\"rdmStrikeStarted\":false}"
+      },
+      {
+        "name": "B: herói continua controlável após o evento",
+        "pass": true,
+        "detail": "1883->2057"
+      },
+      {
+        "name": "Sem erros de console",
+        "pass": true,
+        "detail": "0"
+      }
+    ],
+    "sample": {
+      "ms": 19550,
+      "offscreen": 0,
+      "range": [
+        300,
+        1100
+      ]
+    },
+    "earlyExit": true,
+    "log": [
+      {
+        "tMs": 0,
+        "npc": "luciano",
+        "event": "state",
+        "detail": "ENTERING"
+      },
+      {
+        "tMs": 1553,
+        "npc": "luciano",
+        "event": "state",
+        "detail": "APPROACHING"
+      },
+      {
+        "tMs": 2018,
+        "npc": "luciano",
+        "event": "state",
+        "detail": "PRESENTING"
+      },
+      {
+        "tMs": 2018,
+        "npc": "luciano",
+        "event": "line",
+        "detail": "luciano_1 (6583ms)"
+      },
+      {
+        "tMs": 2628,
+        "npc": "luciano",
+        "event": "cue",
+        "detail": "luciano_radio_command"
+      },
+      {
+        "tMs": 8613,
+        "npc": "luciano",
+        "event": "lines_done"
+      },
+      {
+        "tMs": 8613,
+        "npc": "luciano",
+        "event": "state",
+        "detail": "ACTIVE"
+      },
+      {
+        "tMs": 13627,
+        "npc": "luciano",
+        "event": "state",
+        "detail": "FAREWELL"
+      },
+      {
+        "tMs": 15042,
+        "npc": "luciano",
+        "event": "state",
+        "detail": "LEAVING"
+      },
+      {
+        "tMs": 19544,
+        "npc": "luciano",
+        "event": "state",
+        "detail": "COMPLETED"
+      }
+    ],
+    "flags": {
+      "joaoActive": false,
+      "joaoMechanicsDone": false,
+      "renataActive": false,
+      "renataRewardDelivered": false,
+      "rdmStrikeActive": false,
+      "rdmStrikeStarted": false
+    },
+    "lines": [
+      "luciano_1 (6583ms)"
+    ],
+    "dwellMs": 19544,
+    "consoleErrors": []
+  },
+  {
+    "id": "C_heroi_direita_recuando_duplo_acionamento",
+    "checks": [
+      {
+        "name": "Luciano concluiu",
+        "pass": true,
+        "detail": "30683ms"
+      },
+      {
+        "name": "Herói nunca fora da tela",
+        "pass": true,
+        "detail": "range=513,1256"
+      },
+      {
+        "name": "C: ciclo de estados completo",
+        "pass": true,
+        "detail": "ENTERING>APPROACHING>PRESENTING>ACTIVE>FAREWELL>LEAVING>COMPLETED"
+      },
+      {
+        "name": "C: Rádio RDM/Blindado acionado exatamente 1 vez",
+        "pass": true,
+        "detail": "cues=1"
+      },
+      {
+        "name": "C: fala existente exibida 1 vez (sem falas novas)",
+        "pass": true,
+        "detail": "luciano_1 (6583ms)"
+      },
+      {
+        "name": "C: permanência >= 20 s (ou saída antecipada)",
+        "pass": true,
+        "detail": "30633ms earlyExit=false"
+      },
+      {
+        "name": "C: estado final sem flags presas",
+        "pass": true,
+        "detail": "{\"joaoActive\":false,\"joaoMechanicsDone\":false,\"renataActive\":false,\"renataRewardDelivered\":false,\"rdmStrikeActive\":false,\"rdmStrikeStarted\":false}"
+      },
+      {
+        "name": "C: herói continua controlável após o evento",
+        "pass": true,
+        "detail": "1094->1427"
+      },
+      {
+        "name": "Sem erros de console",
+        "pass": true,
+        "detail": "0"
+      }
+    ],
+    "sample": {
+      "ms": 30683,
+      "offscreen": 0,
+      "range": [
+        513,
+        1256
+      ]
+    },
+    "earlyExit": false,
+    "log": [
+      {
+        "tMs": 0,
+        "npc": "luciano",
+        "event": "state",
+        "detail": "ENTERING"
+      },
+      {
+        "tMs": 3374,
+        "npc": "luciano",
+        "event": "state",
+        "detail": "APPROACHING"
+      },
+      {
+        "tMs": 3834,
+        "npc": "luciano",
+        "event": "state",
+        "detail": "PRESENTING"
+      },
+      {
+        "tMs": 3834,
+        "npc": "luciano",
+        "event": "line",
+        "detail": "luciano_1 (6583ms)"
+      },
+      {
+        "tMs": 4451,
+        "npc": "luciano",
+        "event": "cue",
+        "detail": "luciano_radio_command"
+      },
+      {
+        "tMs": 10433,
+        "npc": "luciano",
+        "event": "lines_done"
+      },
+      {
+        "tMs": 10433,
+        "npc": "luciano",
+        "event": "state",
+        "detail": "ACTIVE"
+      },
+      {
+        "tMs": 23850,
+        "npc": "luciano",
+        "event": "state",
+        "detail": "FAREWELL"
+      },
+      {
+        "tMs": 25250,
+        "npc": "luciano",
+        "event": "state",
+        "detail": "LEAVING"
+      },
+      {
+        "tMs": 30633,
+        "npc": "luciano",
+        "event": "state",
+        "detail": "COMPLETED"
+      }
+    ],
+    "flags": {
+      "joaoActive": false,
+      "joaoMechanicsDone": false,
+      "renataActive": false,
+      "renataRewardDelivered": false,
+      "rdmStrikeActive": false,
+      "rdmStrikeStarted": false
+    },
+    "lines": [
+      "luciano_1 (6583ms)"
+    ],
+    "dwellMs": 30633,
+    "consoleErrors": []
+  }
+]

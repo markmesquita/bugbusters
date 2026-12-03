@@ -1,0 +1,94 @@
+{
+  "results": [
+    {
+      "name": "Constantes: mín 5000, 12 car/s, margem 1000, máx 12000, intervalo 800",
+      "pass": true,
+      "detail": "{\"minMessageMs\":5000,\"readingCharsPerSecond\":12,\"extraMarginMs\":1000,\"maxMessageMs\":12000,\"gapBetweenMessagesMs\":800}"
+    },
+    {
+      "name": "Permanência: Renata 20 s, João 25 s, Luciano 20 s, 5 s após a última fala",
+      "pass": true,
+      "detail": "{\"renataMinStayMs\":20000,\"joaoMinStayMs\":25000,\"lucianoMinStayMs\":20000,\"postLastLineMs\":5000,\"farewellMs\":1400}"
+    },
+    {
+      "name": "Duração curta (20 car) = 5000 ms",
+      "pass": true,
+      "detail": "obtido 5000"
+    },
+    {
+      "name": "Duração média (60 car) = 6000 ms",
+      "pass": true,
+      "detail": "obtido 6000"
+    },
+    {
+      "name": "Duração média-longa (100 car) = 9333 ms",
+      "pass": true,
+      "detail": "obtido 9333"
+    },
+    {
+      "name": "Duração longa (160 car) → teto = 12000 ms",
+      "pass": true,
+      "detail": "obtido 12000"
+    },
+    {
+      "name": "Duração muito longa (400 car) → teto = 12000 ms",
+      "pass": true,
+      "detail": "obtido 12000"
+    },
+    {
+      "name": "Com efeito de digitação o tempo de leitura conta APÓS a revelação (soma revealMs)",
+      "pass": true,
+      "detail": "6500"
+    },
+    {
+      "name": "Segmentação preserva TODO o conteúdo",
+      "pass": true,
+      "detail": "30 segmentos"
+    },
+    {
+      "name": "Cada segmento cabe no teto (<= 132 car e <= 12000 ms)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Mensagem curta não é segmentada",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Fala existente preservada: 📱 JOÃO (CLIENT): \"Só mais um botãozinho hoje!\"…",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Fala existente preservada: 📢 JOÃO: \"Muda a regra de negócio agora!\"…",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Fala existente preservada: 📋 RENATA (AM): \"Sprint protegida! Café Expresso…",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Fala existente preservada: ☕ RENATA (AM): \"Recuperem o fôlego e avancem par…",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Fala existente preservada: 🚓 LUCIANO (PO) — CHAMADA RDM AUTORIZADA! BLINDA…",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Falas SUGERIDAS (PO) permanecem desativadas por padrão (ENABLE_PO_SUGGESTED_LINES = false)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Falas do checkpoint pré-R03-C4 (4 literais) continuam presentes",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

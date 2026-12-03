@@ -1,0 +1,1765 @@
+{
+  "results": [
+    {
+      "viewport": "phone_667x375",
+      "id": "M01",
+      "name": "PRESS START por toque abre o menu principal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "M02",
+      "name": "Menu principal: menor alvo de linha = 37.5px CSS (meta >= 36: teto físico de 7 linhas em telas de celular)",
+      "pass": true,
+      "detail": "37.5px"
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "O01",
+      "name": "Opções por toque: 11 linhas, menor alvo 22.9px CSS",
+      "pass": true,
+      "detail": "22.9px"
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "O02",
+      "name": "Página CONTROLES TOUCH abre por toque",
+      "pass": true,
+      "detail": "CONTROLES NA TELA | MOVIMENTO | OPACIDADE | TAMANHO | ZONA MORTA | SENSIBILIDADE | VOLTAR"
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "O03",
+      "name": "Alternar JOYSTICK/D-PAD por toque persiste em localStorage",
+      "pass": true,
+      "detail": "joystick -> dpad"
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "O04",
+      "name": "VOLTAR (toque) retorna ao menu principal",
+      "pass": true,
+      "detail": "main"
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "M03",
+      "name": "Toque em INICIAR PARTIDA abre a identificação",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "M04",
+      "name": "Campo de identificação dentro do canvas/viewport",
+      "pass": true,
+      "detail": "input 253x26 CSS"
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "M05",
+      "name": "Digitação no campo (foco por toque)",
+      "pass": true,
+      "detail": "valor=\"TOUCH-01\""
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "M06",
+      "name": "Limite de caracteres respeitado",
+      "pass": true,
+      "detail": "len=16/16"
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "M07",
+      "name": "Teclado virtual (viewport reduzida): campo permanece visível e dentro do canvas",
+      "pass": true,
+      "detail": "vh=206 input.t=53 input.b=67 canvas=366x206"
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "M08",
+      "name": "Fechar teclado restaura escala/posição do campo",
+      "pass": true,
+      "detail": "w 253 vs 253; top 96 vs 96"
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "M09",
+      "name": "CONFIRMAR (toque) leva ao Character Select",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "C-arrows",
+      "name": "Character Select: alvo \"arrows\" = 50px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "C-slots",
+      "name": "Character Select: alvo \"slots\" = 151px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "C-attack",
+      "name": "Character Select: alvo \"attack\" = 44.8px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "C-special",
+      "name": "Character Select: alvo \"special\" = 44.8px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "C-confirm",
+      "name": "Character Select: alvo \"confirm\" = 46.4px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "C-back",
+      "name": "Character Select: alvo \"back\" = 46.4px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "C-slots",
+      "name": "Seleção dos 3 heróis por toque",
+      "pass": true,
+      "detail": "[0,1,2]"
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "C-previews",
+      "name": "Prévias de ataque/especial por toque executadas sem erro",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "C-confirm",
+      "name": "Confirmar por toque inicia a contagem e mostra CANCELAR",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "C-cancel",
+      "name": "Cancelar por toque interrompe a contagem",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "S01",
+      "name": "Partida iniciada por toque (Character Select -> Fase 1)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "T01",
+      "name": "Controles virtuais visíveis automaticamente em dispositivo de toque",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "T-ATTACK",
+      "name": "Botão ATTACK: 64.6px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 48"
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "T-JUMP",
+      "name": "Botão JUMP: 54.2px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 48"
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "T-SPECIAL",
+      "name": "Botão SPECIAL: 54.2px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 48"
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "T-RUN",
+      "name": "Botão RUN: 52.1px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 48"
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "T-PAUSE",
+      "name": "Botão PAUSE: 47.9px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "T-stick",
+      "name": "Joystick: 100px CSS de diâmetro",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "T02",
+      "name": "Joystick move o herói para a direita",
+      "pass": true,
+      "detail": "Δx=347 held=MOVE_RIGHT"
+    },
+    {
+      "viewport": "phone_667x375",
+      "id": "T03",
+      "name": "Soltar o dedo para o herói (sem movimento involuntário)",
+      "pass": true,
+      "detail": "Δx pós-soltar=0"
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "M01",
+      "name": "PRESS START por toque abre o menu principal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "M02",
+      "name": "Menu principal: menor alvo de linha = 37.5px CSS (meta >= 36: teto físico de 7 linhas em telas de celular)",
+      "pass": true,
+      "detail": "37.5px"
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "O01",
+      "name": "Opções por toque: 11 linhas, menor alvo 22.9px CSS",
+      "pass": true,
+      "detail": "22.9px"
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "O02",
+      "name": "Página CONTROLES TOUCH abre por toque",
+      "pass": true,
+      "detail": "CONTROLES NA TELA | MOVIMENTO | OPACIDADE | TAMANHO | ZONA MORTA | SENSIBILIDADE | VOLTAR"
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "O03",
+      "name": "Alternar JOYSTICK/D-PAD por toque persiste em localStorage",
+      "pass": true,
+      "detail": "joystick -> dpad"
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "O04",
+      "name": "VOLTAR (toque) retorna ao menu principal",
+      "pass": true,
+      "detail": "main"
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "M03",
+      "name": "Toque em INICIAR PARTIDA abre a identificação",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "M04",
+      "name": "Campo de identificação dentro do canvas/viewport",
+      "pass": true,
+      "detail": "input 253x26 CSS"
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "M05",
+      "name": "Digitação no campo (foco por toque)",
+      "pass": true,
+      "detail": "valor=\"TOUCH-01\""
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "M06",
+      "name": "Limite de caracteres respeitado",
+      "pass": true,
+      "detail": "len=16/16"
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "M07",
+      "name": "Teclado virtual (viewport reduzida): campo permanece visível e dentro do canvas",
+      "pass": true,
+      "detail": "vh=206 input.t=53 input.b=67 canvas=366x206"
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "M08",
+      "name": "Fechar teclado restaura escala/posição do campo",
+      "pass": true,
+      "detail": "w 253 vs 253; top 96 vs 96"
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "M09",
+      "name": "CONFIRMAR (toque) leva ao Character Select",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "C-arrows",
+      "name": "Character Select: alvo \"arrows\" = 50px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "C-slots",
+      "name": "Character Select: alvo \"slots\" = 151px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "C-attack",
+      "name": "Character Select: alvo \"attack\" = 44.8px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "C-special",
+      "name": "Character Select: alvo \"special\" = 44.8px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "C-confirm",
+      "name": "Character Select: alvo \"confirm\" = 46.4px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "C-back",
+      "name": "Character Select: alvo \"back\" = 46.4px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "C-slots",
+      "name": "Seleção dos 3 heróis por toque",
+      "pass": true,
+      "detail": "[0,1,2]"
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "C-previews",
+      "name": "Prévias de ataque/especial por toque executadas sem erro",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "C-confirm",
+      "name": "Confirmar por toque inicia a contagem e mostra CANCELAR",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "C-cancel",
+      "name": "Cancelar por toque interrompe a contagem",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "S01",
+      "name": "Partida iniciada por toque (Character Select -> Fase 1)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "T01",
+      "name": "Controles virtuais visíveis automaticamente em dispositivo de toque",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "T-ATTACK",
+      "name": "Botão ATTACK: 64.6px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 48"
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "T-JUMP",
+      "name": "Botão JUMP: 54.2px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 48"
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "T-SPECIAL",
+      "name": "Botão SPECIAL: 54.2px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 48"
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "T-RUN",
+      "name": "Botão RUN: 52.1px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 48"
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "T-PAUSE",
+      "name": "Botão PAUSE: 47.9px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "T-stick",
+      "name": "Joystick: 100px CSS de diâmetro",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "T02",
+      "name": "Joystick move o herói para a direita",
+      "pass": true,
+      "detail": "Δx=342 held=MOVE_RIGHT"
+    },
+    {
+      "viewport": "phone_812x375",
+      "id": "T03",
+      "name": "Soltar o dedo para o herói (sem movimento involuntário)",
+      "pass": true,
+      "detail": "Δx pós-soltar=0"
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "M01",
+      "name": "PRESS START por toque abre o menu principal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "M02",
+      "name": "Menu principal: menor alvo de linha = 39px CSS (meta >= 36: teto físico de 7 linhas em telas de celular)",
+      "pass": true,
+      "detail": "39px"
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "O01",
+      "name": "Opções por toque: 11 linhas, menor alvo 23.8px CSS",
+      "pass": true,
+      "detail": "23.8px"
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "O02",
+      "name": "Página CONTROLES TOUCH abre por toque",
+      "pass": true,
+      "detail": "CONTROLES NA TELA | MOVIMENTO | OPACIDADE | TAMANHO | ZONA MORTA | SENSIBILIDADE | VOLTAR"
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "O03",
+      "name": "Alternar JOYSTICK/D-PAD por toque persiste em localStorage",
+      "pass": true,
+      "detail": "joystick -> dpad"
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "O04",
+      "name": "VOLTAR (toque) retorna ao menu principal",
+      "pass": true,
+      "detail": "main"
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "M03",
+      "name": "Toque em INICIAR PARTIDA abre a identificação",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "M04",
+      "name": "Campo de identificação dentro do canvas/viewport",
+      "pass": true,
+      "detail": "input 263x27 CSS"
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "M05",
+      "name": "Digitação no campo (foco por toque)",
+      "pass": true,
+      "detail": "valor=\"TOUCH-01\""
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "M06",
+      "name": "Limite de caracteres respeitado",
+      "pass": true,
+      "detail": "len=16/16"
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "M07",
+      "name": "Teclado virtual (viewport reduzida): campo permanece visível e dentro do canvas",
+      "pass": true,
+      "detail": "vh=215 input.t=55 input.b=70 canvas=382x215"
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "M08",
+      "name": "Fechar teclado restaura escala/posição do campo",
+      "pass": true,
+      "detail": "w 263 vs 263; top 100 vs 100"
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "M09",
+      "name": "CONFIRMAR (toque) leva ao Character Select",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "C-arrows",
+      "name": "Character Select: alvo \"arrows\" = 52px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "C-slots",
+      "name": "Character Select: alvo \"slots\" = 157.1px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "C-attack",
+      "name": "Character Select: alvo \"attack\" = 46px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "C-special",
+      "name": "Character Select: alvo \"special\" = 46px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "C-confirm",
+      "name": "Character Select: alvo \"confirm\" = 46px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "C-back",
+      "name": "Character Select: alvo \"back\" = 46px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "C-slots",
+      "name": "Seleção dos 3 heróis por toque",
+      "pass": true,
+      "detail": "[0,1,2]"
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "C-previews",
+      "name": "Prévias de ataque/especial por toque executadas sem erro",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "C-confirm",
+      "name": "Confirmar por toque inicia a contagem e mostra CANCELAR",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "C-cancel",
+      "name": "Cancelar por toque interrompe a contagem",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "S01",
+      "name": "Partida iniciada por toque (Character Select -> Fase 1)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "T01",
+      "name": "Controles virtuais visíveis automaticamente em dispositivo de toque",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "T-ATTACK",
+      "name": "Botão ATTACK: 67.2px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 48"
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "T-JUMP",
+      "name": "Botão JUMP: 56.3px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 48"
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "T-SPECIAL",
+      "name": "Botão SPECIAL: 56.3px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 48"
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "T-RUN",
+      "name": "Botão RUN: 54.2px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 48"
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "T-PAUSE",
+      "name": "Botão PAUSE: 49.8px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "T-stick",
+      "name": "Joystick: 104px CSS de diâmetro",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "T02",
+      "name": "Joystick move o herói para a direita",
+      "pass": true,
+      "detail": "Δx=340 held=MOVE_RIGHT"
+    },
+    {
+      "viewport": "phone_844x390",
+      "id": "T03",
+      "name": "Soltar o dedo para o herói (sem movimento involuntário)",
+      "pass": true,
+      "detail": "Δx pós-soltar=0"
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "M01",
+      "name": "PRESS START por toque abre o menu principal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "M02",
+      "name": "Menu principal: menor alvo de linha = 43px CSS (meta >= 36: teto físico de 7 linhas em telas de celular)",
+      "pass": true,
+      "detail": "43px"
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "O01",
+      "name": "Opções por toque: 11 linhas, menor alvo 26.3px CSS",
+      "pass": true,
+      "detail": "26.3px"
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "O02",
+      "name": "Página CONTROLES TOUCH abre por toque",
+      "pass": true,
+      "detail": "CONTROLES NA TELA | MOVIMENTO | OPACIDADE | TAMANHO | ZONA MORTA | SENSIBILIDADE | VOLTAR"
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "O03",
+      "name": "Alternar JOYSTICK/D-PAD por toque persiste em localStorage",
+      "pass": true,
+      "detail": "joystick -> dpad"
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "O04",
+      "name": "VOLTAR (toque) retorna ao menu principal",
+      "pass": true,
+      "detail": "main"
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "M03",
+      "name": "Toque em INICIAR PARTIDA abre a identificação",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "M04",
+      "name": "Campo de identificação dentro do canvas/viewport",
+      "pass": true,
+      "detail": "input 290x30 CSS"
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "M05",
+      "name": "Digitação no campo (foco por toque)",
+      "pass": true,
+      "detail": "valor=\"TOUCH-01\""
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "M06",
+      "name": "Limite de caracteres respeitado",
+      "pass": true,
+      "detail": "len=16/16"
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "M07",
+      "name": "Teclado virtual (viewport reduzida): campo permanece visível e dentro do canvas",
+      "pass": true,
+      "detail": "vh=237 input.t=61 input.b=77 canvas=421x237"
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "M08",
+      "name": "Fechar teclado restaura escala/posição do campo",
+      "pass": true,
+      "detail": "w 290 vs 290; top 110 vs 110"
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "M09",
+      "name": "CONFIRMAR (toque) leva ao Character Select",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "C-arrows",
+      "name": "Character Select: alvo \"arrows\" = 57.3px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "C-slots",
+      "name": "Character Select: alvo \"slots\" = 173.2px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "C-attack",
+      "name": "Character Select: alvo \"attack\" = 46.6px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "C-special",
+      "name": "Character Select: alvo \"special\" = 46.6px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "C-confirm",
+      "name": "Character Select: alvo \"confirm\" = 46.6px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "C-back",
+      "name": "Character Select: alvo \"back\" = 46.6px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "C-slots",
+      "name": "Seleção dos 3 heróis por toque",
+      "pass": true,
+      "detail": "[0,1,2]"
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "C-previews",
+      "name": "Prévias de ataque/especial por toque executadas sem erro",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "C-confirm",
+      "name": "Confirmar por toque inicia a contagem e mostra CANCELAR",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "C-cancel",
+      "name": "Cancelar por toque interrompe a contagem",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "S01",
+      "name": "Partida iniciada por toque (Character Select -> Fase 1)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "T01",
+      "name": "Controles virtuais visíveis automaticamente em dispositivo de toque",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "T-ATTACK",
+      "name": "Botão ATTACK: 74.1px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 48"
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "T-JUMP",
+      "name": "Botão JUMP: 62.1px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 48"
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "T-SPECIAL",
+      "name": "Botão SPECIAL: 62.1px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 48"
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "T-RUN",
+      "name": "Botão RUN: 59.7px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 48"
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "T-PAUSE",
+      "name": "Botão PAUSE: 54.9px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "T-stick",
+      "name": "Joystick: 115px CSS de diâmetro",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "T02",
+      "name": "Joystick move o herói para a direita",
+      "pass": true,
+      "detail": "Δx=341 held=MOVE_RIGHT"
+    },
+    {
+      "viewport": "phone_932x430",
+      "id": "T03",
+      "name": "Soltar o dedo para o herói (sem movimento involuntário)",
+      "pass": true,
+      "detail": "Δx pós-soltar=0"
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "M01",
+      "name": "PRESS START por toque abre o menu principal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "M02",
+      "name": "Menu principal: menor alvo de linha = 46.4px CSS (meta >= 44: teto físico de 7 linhas em telas de celular)",
+      "pass": true,
+      "detail": "46.4px"
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "O01",
+      "name": "Opções por toque: 11 linhas, menor alvo 35.2px CSS",
+      "pass": true,
+      "detail": "35.2px"
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "O02",
+      "name": "Página CONTROLES TOUCH abre por toque",
+      "pass": true,
+      "detail": "CONTROLES NA TELA | MOVIMENTO | OPACIDADE | TAMANHO | ZONA MORTA | SENSIBILIDADE | VOLTAR"
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "O03",
+      "name": "Alternar JOYSTICK/D-PAD por toque persiste em localStorage",
+      "pass": true,
+      "detail": "joystick -> dpad"
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "O04",
+      "name": "VOLTAR (toque) retorna ao menu principal",
+      "pass": true,
+      "detail": "main"
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "M03",
+      "name": "Toque em INICIAR PARTIDA abre a identificação",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "M04",
+      "name": "Campo de identificação dentro do canvas/viewport",
+      "pass": true,
+      "detail": "input 389x40 CSS"
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "M05",
+      "name": "Digitação no campo (foco por toque)",
+      "pass": true,
+      "detail": "valor=\"TOUCH-01\""
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "M06",
+      "name": "Limite de caracteres respeitado",
+      "pass": true,
+      "detail": "len=16/16"
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "M07",
+      "name": "Teclado virtual (viewport reduzida): campo permanece visível e dentro do canvas",
+      "pass": true,
+      "detail": "vh=422 input.t=108 input.b=137 canvas=750x422"
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "M08",
+      "name": "Fechar teclado restaura escala/posição do campo",
+      "pass": true,
+      "detail": "w 389 vs 389; top 243 vs 243"
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "M09",
+      "name": "CONFIRMAR (toque) leva ao Character Select",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "C-arrows",
+      "name": "Character Select: alvo \"arrows\" = 76.8px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "C-slots",
+      "name": "Character Select: alvo \"slots\" = 232px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "C-attack",
+      "name": "Character Select: alvo \"attack\" = 46.4px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "C-special",
+      "name": "Character Select: alvo \"special\" = 46.4px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "C-confirm",
+      "name": "Character Select: alvo \"confirm\" = 46.4px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "C-back",
+      "name": "Character Select: alvo \"back\" = 46.4px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "C-slots",
+      "name": "Seleção dos 3 heróis por toque",
+      "pass": true,
+      "detail": "[0,1,2]"
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "C-previews",
+      "name": "Prévias de ataque/especial por toque executadas sem erro",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "C-confirm",
+      "name": "Confirmar por toque inicia a contagem e mostra CANCELAR",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "C-cancel",
+      "name": "Cancelar por toque interrompe a contagem",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "S01",
+      "name": "Partida iniciada por toque (Character Select -> Fase 1)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "T01",
+      "name": "Controles virtuais visíveis automaticamente em dispositivo de toque",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "T-ATTACK",
+      "name": "Botão ATTACK: 99.2px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 48"
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "T-JUMP",
+      "name": "Botão JUMP: 83.2px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 48"
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "T-SPECIAL",
+      "name": "Botão SPECIAL: 83.2px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 48"
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "T-RUN",
+      "name": "Botão RUN: 80px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 48"
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "T-PAUSE",
+      "name": "Botão PAUSE: 73.6px CSS de diâmetro efetivo",
+      "pass": true,
+      "detail": "meta >= 44"
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "T-stick",
+      "name": "Joystick: 154px CSS de diâmetro",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "T02",
+      "name": "Joystick move o herói para a direita",
+      "pass": true,
+      "detail": "Δx=340 held=MOVE_RIGHT"
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "id": "T03",
+      "name": "Soltar o dedo para o herói (sem movimento involuntário)",
+      "pass": true,
+      "detail": "Δx pós-soltar=0"
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "id": "M01",
+      "name": "PRESS START por toque abre o menu principal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "id": "M02",
+      "name": "Menu principal: menor alvo de linha = 50px CSS (meta >= 44: teto físico de 7 linhas em telas de celular)",
+      "pass": true,
+      "detail": "50px"
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "id": "O01",
+      "name": "Opções por toque: 11 linhas, menor alvo 40px CSS",
+      "pass": true,
+      "detail": "40px"
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "id": "O02",
+      "name": "Página CONTROLES TOUCH abre por toque",
+      "pass": true,
+      "detail": "CONTROLES NA TELA | MOVIMENTO | OPACIDADE | TAMANHO | ZONA MORTA | SENSIBILIDADE | VOLTAR"
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "id": "O03",
+      "name": "Alternar JOYSTICK/D-PAD por toque persiste em localStorage",
+      "pass": true,
+      "detail": "joystick -> dpad"
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "id": "O04",
+      "name": "VOLTAR (toque) retorna ao menu principal",
+      "pass": true,
+      "detail": "main"
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "id": "M03",
+      "name": "Toque em INICIAR PARTIDA abre a identificação",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "id": "M04",
+      "name": "Campo de identificação dentro do canvas/viewport",
+      "pass": true,
+      "detail": "input 486x50 CSS"
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "id": "M05",
+      "name": "Digitação no campo (foco por toque)",
+      "pass": true,
+      "detail": "valor=\"TOUCH-01\""
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "id": "M06",
+      "name": "Limite de caracteres respeitado",
+      "pass": true,
+      "detail": "len=16/16"
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "id": "M09",
+      "name": "CONFIRMAR (toque) leva ao Character Select",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "id": "C-arrows",
+      "name": "Character Select: alvo \"arrows\" = 84px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 34"
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "id": "C-slots",
+      "name": "Character Select: alvo \"slots\" = 290px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 34"
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "id": "C-attack",
+      "name": "Character Select: alvo \"attack\" = 40px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 34"
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "id": "C-special",
+      "name": "Character Select: alvo \"special\" = 40px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 34"
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "id": "C-confirm",
+      "name": "Character Select: alvo \"confirm\" = 52px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 34"
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "id": "C-back",
+      "name": "Character Select: alvo \"back\" = 36px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 34"
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "id": "C-slots",
+      "name": "Seleção dos 3 heróis por toque",
+      "pass": true,
+      "detail": "[0,1,2]"
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "id": "C-previews",
+      "name": "Prévias de ataque/especial por toque executadas sem erro",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "id": "C-confirm",
+      "name": "Confirmar por toque inicia a contagem e mostra CANCELAR",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "id": "C-cancel",
+      "name": "Cancelar por toque interrompe a contagem",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "id": "S01",
+      "name": "Partida iniciada por toque (Character Select -> Fase 1)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "id": "T01",
+      "name": "Desktop: controles virtuais ocultos por padrão",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "id": "M01",
+      "name": "PRESS START por toque abre o menu principal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "id": "M02",
+      "name": "Menu principal: menor alvo de linha = 75px CSS (meta >= 44: teto físico de 7 linhas em telas de celular)",
+      "pass": true,
+      "detail": "75px"
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "id": "O01",
+      "name": "Opções por toque: 11 linhas, menor alvo 60px CSS",
+      "pass": true,
+      "detail": "60px"
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "id": "O02",
+      "name": "Página CONTROLES TOUCH abre por toque",
+      "pass": true,
+      "detail": "CONTROLES NA TELA | MOVIMENTO | OPACIDADE | TAMANHO | ZONA MORTA | SENSIBILIDADE | VOLTAR"
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "id": "O03",
+      "name": "Alternar JOYSTICK/D-PAD por toque persiste em localStorage",
+      "pass": true,
+      "detail": "joystick -> dpad"
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "id": "O04",
+      "name": "VOLTAR (toque) retorna ao menu principal",
+      "pass": true,
+      "detail": "main"
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "id": "M03",
+      "name": "Toque em INICIAR PARTIDA abre a identificação",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "id": "M04",
+      "name": "Campo de identificação dentro do canvas/viewport",
+      "pass": true,
+      "detail": "input 729x75 CSS"
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "id": "M05",
+      "name": "Digitação no campo (foco por toque)",
+      "pass": true,
+      "detail": "valor=\"TOUCH-01\""
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "id": "M06",
+      "name": "Limite de caracteres respeitado",
+      "pass": true,
+      "detail": "len=16/16"
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "id": "M09",
+      "name": "CONFIRMAR (toque) leva ao Character Select",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "id": "C-arrows",
+      "name": "Character Select: alvo \"arrows\" = 126px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 34"
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "id": "C-slots",
+      "name": "Character Select: alvo \"slots\" = 435px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 34"
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "id": "C-attack",
+      "name": "Character Select: alvo \"attack\" = 60px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 34"
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "id": "C-special",
+      "name": "Character Select: alvo \"special\" = 60px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 34"
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "id": "C-confirm",
+      "name": "Character Select: alvo \"confirm\" = 78px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 34"
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "id": "C-back",
+      "name": "Character Select: alvo \"back\" = 54px CSS efetivo",
+      "pass": true,
+      "detail": "meta >= 34"
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "id": "C-slots",
+      "name": "Seleção dos 3 heróis por toque",
+      "pass": true,
+      "detail": "[0,1,2]"
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "id": "C-previews",
+      "name": "Prévias de ataque/especial por toque executadas sem erro",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "id": "C-confirm",
+      "name": "Confirmar por toque inicia a contagem e mostra CANCELAR",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "id": "C-cancel",
+      "name": "Cancelar por toque interrompe a contagem",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "id": "S01",
+      "name": "Partida iniciada por toque (Character Select -> Fase 1)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "id": "T01",
+      "name": "Desktop: controles virtuais ocultos por padrão",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "metrics": [
+    {
+      "viewport": {
+        "name": "phone_667x375",
+        "w": 667,
+        "h": 375,
+        "mobile": true
+      },
+      "canvasCss": {
+        "w": 667,
+        "h": 375,
+        "scale": 0.521
+      },
+      "mainMenuRowMinCss": 37.5,
+      "optionsRowMinCss": 22.9,
+      "nameInputCss": {
+        "w": 253,
+        "h": 26
+      },
+      "confirmRowCss": 43.7,
+      "characterSelect": {
+        "arrows": 50,
+        "slots": 151,
+        "attack": 44.8,
+        "special": 44.8,
+        "confirm": 46.4,
+        "back": 46.4,
+        "_min": 44.8
+      },
+      "pad": {
+        "canvasScale": 0.5208333333333333,
+        "compactHud": true,
+        "visible": true,
+        "ATTACK": 64.6,
+        "JUMP": 54.2,
+        "SPECIAL": 54.2,
+        "RUN": 52.1,
+        "PAUSE": 47.9,
+        "stickDiameterCss": 100
+      },
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "viewport": {
+        "name": "phone_812x375",
+        "w": 812,
+        "h": 375,
+        "mobile": true
+      },
+      "canvasCss": {
+        "w": 667,
+        "h": 375,
+        "scale": 0.521
+      },
+      "mainMenuRowMinCss": 37.5,
+      "optionsRowMinCss": 22.9,
+      "nameInputCss": {
+        "w": 253,
+        "h": 26
+      },
+      "confirmRowCss": 43.7,
+      "characterSelect": {
+        "arrows": 50,
+        "slots": 151,
+        "attack": 44.8,
+        "special": 44.8,
+        "confirm": 46.4,
+        "back": 46.4,
+        "_min": 44.8
+      },
+      "pad": {
+        "canvasScale": 0.5208333333333333,
+        "compactHud": true,
+        "visible": true,
+        "ATTACK": 64.6,
+        "JUMP": 54.2,
+        "SPECIAL": 54.2,
+        "RUN": 52.1,
+        "PAUSE": 47.9,
+        "stickDiameterCss": 100
+      },
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "viewport": {
+        "name": "phone_844x390",
+        "w": 844,
+        "h": 390,
+        "mobile": true
+      },
+      "canvasCss": {
+        "w": 693,
+        "h": 390,
+        "scale": 0.542
+      },
+      "mainMenuRowMinCss": 39,
+      "optionsRowMinCss": 23.8,
+      "nameInputCss": {
+        "w": 263,
+        "h": 27
+      },
+      "confirmRowCss": 45.5,
+      "characterSelect": {
+        "arrows": 52,
+        "slots": 157.1,
+        "attack": 46,
+        "special": 46,
+        "confirm": 46,
+        "back": 46,
+        "_min": 46
+      },
+      "pad": {
+        "canvasScale": 0.5416666666666666,
+        "compactHud": true,
+        "visible": true,
+        "ATTACK": 67.2,
+        "JUMP": 56.3,
+        "SPECIAL": 56.3,
+        "RUN": 54.2,
+        "PAUSE": 49.8,
+        "stickDiameterCss": 104
+      },
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "viewport": {
+        "name": "phone_932x430",
+        "w": 932,
+        "h": 430,
+        "mobile": true
+      },
+      "canvasCss": {
+        "w": 764,
+        "h": 430,
+        "scale": 0.597
+      },
+      "mainMenuRowMinCss": 43,
+      "optionsRowMinCss": 26.3,
+      "nameInputCss": {
+        "w": 290,
+        "h": 30
+      },
+      "confirmRowCss": 46.6,
+      "characterSelect": {
+        "arrows": 57.3,
+        "slots": 173.2,
+        "attack": 46.6,
+        "special": 46.6,
+        "confirm": 46.6,
+        "back": 46.6,
+        "_min": 46.6
+      },
+      "pad": {
+        "canvasScale": 0.5972222222222222,
+        "compactHud": true,
+        "visible": true,
+        "ATTACK": 74.1,
+        "JUMP": 62.1,
+        "SPECIAL": 62.1,
+        "RUN": 59.7,
+        "PAUSE": 54.9,
+        "stickDiameterCss": 115
+      },
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "viewport": {
+        "name": "tablet_1024x768",
+        "w": 1024,
+        "h": 768,
+        "mobile": true
+      },
+      "canvasCss": {
+        "w": 1024,
+        "h": 576,
+        "scale": 0.8
+      },
+      "mainMenuRowMinCss": 46.4,
+      "optionsRowMinCss": 35.2,
+      "nameInputCss": {
+        "w": 389,
+        "h": 40
+      },
+      "confirmRowCss": 46.4,
+      "characterSelect": {
+        "arrows": 76.8,
+        "slots": 232,
+        "attack": 46.4,
+        "special": 46.4,
+        "confirm": 46.4,
+        "back": 46.4,
+        "_min": 46.4
+      },
+      "pad": {
+        "canvasScale": 0.8,
+        "compactHud": false,
+        "visible": true,
+        "ATTACK": 99.2,
+        "JUMP": 83.2,
+        "SPECIAL": 83.2,
+        "RUN": 80,
+        "PAUSE": 73.6,
+        "stickDiameterCss": 154
+      },
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "viewport": {
+        "name": "desktop_1280x720",
+        "w": 1280,
+        "h": 720,
+        "mobile": false
+      },
+      "canvasCss": {
+        "w": 1280,
+        "h": 720,
+        "scale": 1
+      },
+      "mainMenuRowMinCss": 50,
+      "optionsRowMinCss": 40,
+      "nameInputCss": {
+        "w": 486,
+        "h": 50
+      },
+      "confirmRowCss": 50,
+      "characterSelect": {
+        "arrows": 84,
+        "slots": 290,
+        "attack": 40,
+        "special": 40,
+        "confirm": 52,
+        "back": 36,
+        "_min": 36
+      },
+      "pad": {
+        "canvasScale": 1,
+        "compactHud": false,
+        "visible": false
+      },
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "viewport": {
+        "name": "desktop_1920x1080",
+        "w": 1920,
+        "h": 1080,
+        "mobile": false
+      },
+      "canvasCss": {
+        "w": 1920,
+        "h": 1080,
+        "scale": 1.5
+      },
+      "mainMenuRowMinCss": 75,
+      "optionsRowMinCss": 60,
+      "nameInputCss": {
+        "w": 729,
+        "h": 75
+      },
+      "confirmRowCss": 75,
+      "characterSelect": {
+        "arrows": 126,
+        "slots": 435,
+        "attack": 60,
+        "special": 60,
+        "confirm": 78,
+        "back": 54,
+        "_min": 54
+      },
+      "pad": {
+        "canvasScale": 1.5,
+        "compactHud": false,
+        "visible": false
+      },
+      "consoleErrors": [],
+      "failedRequests": []
+    }
+  ]
+}

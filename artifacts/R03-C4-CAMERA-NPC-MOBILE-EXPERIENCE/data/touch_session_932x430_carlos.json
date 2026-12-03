@@ -1,0 +1,119 @@
+{
+  "tag": "touch_session_932x430_carlos",
+  "viewport": [
+    932,
+    430
+  ],
+  "hero": "carlos",
+  "dpad": false,
+  "method": "emulação Chrome (CDP touch), sem dispositivo físico",
+  "steps": [
+    {
+      "name": "Intro: toque pula a abertura e leva à Title",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "PRESS START por toque",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Identificação digitada (teclado virtual simulado)",
+      "pass": true,
+      "detail": "TOUCH-PO"
+    },
+    {
+      "name": "CONFIRMAR leva ao Character Select",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Character Select → Fase 1 por toque",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Herói em jogo = carlos",
+      "pass": true,
+      "detail": "carlos"
+    },
+    {
+      "name": "Controles virtuais visíveis",
+      "pass": true,
+      "detail": "joystick"
+    },
+    {
+      "name": "Sem comandos presos ao final",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Desfecho: VITÓRIA",
+      "pass": true,
+      "detail": "STAGE_COMPLETED hp=22 boss=true"
+    }
+  ],
+  "play": {
+    "selectedHero": "carlos",
+    "statesVisited": [
+      "ZONE1_EXPLORE",
+      "ZONE1_COMBAT",
+      "ZONE1_CLEARED",
+      "ZONE2_ENTRY",
+      "ZONE2_JOAO_EVENT",
+      "ZONE2_COMBAT",
+      "ZONE2_RENATA_SUPPORT",
+      "ZONE3_UNLOCKED",
+      "ZONE3_ARENA_ENTRY",
+      "BOSS_INTRO",
+      "BOSS_FIGHT",
+      "BOSS_DEFEATED",
+      "STAGE_VICTORY",
+      "STAGE_COMPLETED"
+    ],
+    "zonesVisited": [
+      "Zona 1: Rua Pública & Calçadão Comercial",
+      "Zona 2: Estacionamento & Doca de Serviços",
+      "Zona 3: Portaria Principal, Sede PRODEB & Arena"
+    ],
+    "maxHeroX": 6465,
+    "joaoSeen": true,
+    "renataSeen": true,
+    "bossSeen": true,
+    "bossTimeFreezeObserved": true,
+    "bossDefeated": true,
+    "victoryReached": true,
+    "gameOver": false,
+    "fallCount": 1,
+    "finalScore": 11942,
+    "finalHp": 22,
+    "sprintRemainingSec": 147.1,
+    "elapsedWallSec": 74
+  },
+  "end": {
+    "prog": "STAGE_COMPLETED",
+    "hp": 22,
+    "victory": true,
+    "gameOver": false,
+    "bossDefeated": true,
+    "held": []
+  },
+  "video": {
+    "frames": 2619,
+    "durationSec": 94.51630711555481
+  },
+  "consoleErrors": [],
+  "log": [
+    "2026-12-03T12:49:57.960Z ✔ Intro: toque pula a abertura e leva à Title ",
+    "2026-12-03T12:50:00.245Z ✔ PRESS START por toque ",
+    "2026-12-03T12:50:04.164Z ✔ Identificação digitada (teclado virtual simulado) TOUCH-PO",
+    "2026-12-03T12:50:05.034Z ✔ CONFIRMAR leva ao Character Select ",
+    "2026-12-03T12:50:08.106Z confirmar tentativa 1: rect={\"x\":64,\"y\":608,\"width\":1152,\"height\":78} fase=SELECT",
+    "2026-12-03T12:50:10.828Z ✔ Character Select → Fase 1 por toque ",
+    "2026-12-03T12:50:13.331Z ✔ Herói em jogo = carlos carlos",
+    "2026-12-03T12:50:13.634Z ✔ Controles virtuais visíveis joystick",
+    "2026-12-03T12:51:27.979Z ✔ Sem comandos presos ao final ",
+    "2026-12-03T12:51:27.979Z ✔ Desfecho: VITÓRIA STAGE_COMPLETED hp=22 boss=true"
+  ]
+}

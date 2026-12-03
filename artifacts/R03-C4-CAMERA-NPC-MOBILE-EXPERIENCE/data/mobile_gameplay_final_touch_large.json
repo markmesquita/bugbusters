@@ -1,0 +1,398 @@
+{
+  "results": [
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G00",
+      "name": "Controles virtuais visíveis por padrão em dispositivo de toque",
+      "pass": true,
+      "detail": "moveType=joystick"
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G01",
+      "name": "Joystick: 8 direções corretas",
+      "pass": true,
+      "detail": "RIGHT,LEFT,UP,DOWN,UP_RIGHT,UP_LEFT,DOWN_RIGHT,DOWN_LEFT"
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G01b",
+      "name": "joystick: retorno automático (nenhum comando preso após soltar)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G02",
+      "name": "D-pad: 8 direções corretas",
+      "pass": true,
+      "detail": "RIGHT,LEFT,UP,DOWN,UP_RIGHT,UP_LEFT,DOWN_RIGHT,DOWN_LEFT"
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G02b",
+      "name": "dpad: retorno automático (nenhum comando preso após soltar)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G03",
+      "name": "Joystick: zona morta (10% do raio) não move",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G04",
+      "name": "Joystick usa a velocidade real do herói (50% e 100% do curso equivalentes)",
+      "pass": true,
+      "detail": "Δx@50%=166 Δx@100%=166"
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G05",
+      "name": "Multitouch: 9 combinações sem perda/preso",
+      "pass": true,
+      "detail": "mover+ATAQUE; mover+PULO; mover+ESPECIAL; CORRER+ATAQUE; CORRER+PULO; PULO+ATAQUE; mover+CORRER+ATAQUE; mover+CORRER+PULO; mover(diag)+PULO+ATAQUE"
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G06",
+      "name": "Soltar só o movimento mantém CORRER+ATAQUE",
+      "pass": true,
+      "detail": "RUN+ATTACK"
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G07",
+      "name": "PULO por toque eleva o herói (heroZ>0)",
+      "pass": true,
+      "detail": "heroZ=115 state=JUMP"
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G08",
+      "name": "ATAQUE por toque dispara o estado de ataque",
+      "pass": true,
+      "detail": "state=ATTACK_1"
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G10",
+      "name": "PAUSE por toque abre a pausa e solta todos os comandos (câmera rolada)",
+      "pass": true,
+      "detail": "pauseOpen=true camScrollX=810"
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G11",
+      "name": "Botões da pausa: menor alvo 52px CSS (meta >= 44)",
+      "pass": true,
+      "detail": "4 botões"
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G12",
+      "name": "Retomar por toque fecha a pausa; herói parado e nada preso",
+      "pass": true,
+      "detail": "pauseOpen=false"
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G13",
+      "name": "Perda de foco (blur) pausa e solta comandos",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G14",
+      "name": "touchcancel do navegador solta todos os comandos",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G15",
+      "name": "Aba oculta (visibilitychange) pausa e solta comandos",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G16",
+      "name": "Retrato: instrução \"gire o dispositivo\" visível",
+      "pass": true,
+      "detail": "{\"visible\":true,\"ow\":720,\"oh\":1280}"
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G17",
+      "name": "Retrato: partida pausada e comandos soltos",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G18",
+      "name": "Paisagem restaurada: overlay some; sessão preservada (herói/HP/placar)",
+      "pass": true,
+      "detail": "canvas 1280x720 -> 1280x720 hp 140->140"
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G19",
+      "name": "Retomada após rotação: sem movimento involuntário",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G20",
+      "name": "Game Over solta comandos",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G21",
+      "name": "Game Over: menor alvo 52px CSS",
+      "pass": true,
+      "detail": "3 botões"
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G22",
+      "name": "TENTAR NOVAMENTE por toque reinicia a fase (HP cheio, nada preso)",
+      "pass": true,
+      "detail": "hp=140/140"
+    },
+    {
+      "viewport": "desktop_1280x720_touch",
+      "id": "G23",
+      "name": "Pausa > MENU PRINCIPAL por toque retorna ao menu",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G00",
+      "name": "Controles virtuais visíveis por padrão em dispositivo de toque",
+      "pass": true,
+      "detail": "moveType=joystick"
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G01",
+      "name": "Joystick: 8 direções corretas",
+      "pass": true,
+      "detail": "RIGHT,LEFT,UP,DOWN,UP_RIGHT,UP_LEFT,DOWN_RIGHT,DOWN_LEFT"
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G01b",
+      "name": "joystick: retorno automático (nenhum comando preso após soltar)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G02",
+      "name": "D-pad: 8 direções corretas",
+      "pass": true,
+      "detail": "RIGHT,LEFT,UP,DOWN,UP_RIGHT,UP_LEFT,DOWN_RIGHT,DOWN_LEFT"
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G02b",
+      "name": "dpad: retorno automático (nenhum comando preso após soltar)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G03",
+      "name": "Joystick: zona morta (10% do raio) não move",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G04",
+      "name": "Joystick usa a velocidade real do herói (50% e 100% do curso equivalentes)",
+      "pass": true,
+      "detail": "Δx@50%=167 Δx@100%=167"
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G05",
+      "name": "Multitouch: 9 combinações sem perda/preso",
+      "pass": true,
+      "detail": "mover+ATAQUE; mover+PULO; mover+ESPECIAL; CORRER+ATAQUE; CORRER+PULO; PULO+ATAQUE; mover+CORRER+ATAQUE; mover+CORRER+PULO; mover(diag)+PULO+ATAQUE"
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G06",
+      "name": "Soltar só o movimento mantém CORRER+ATAQUE",
+      "pass": true,
+      "detail": "RUN+ATTACK"
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G07",
+      "name": "PULO por toque eleva o herói (heroZ>0)",
+      "pass": true,
+      "detail": "heroZ=117 state=JUMP"
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G08",
+      "name": "ATAQUE por toque dispara o estado de ataque",
+      "pass": true,
+      "detail": "state=ATTACK_1"
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G10",
+      "name": "PAUSE por toque abre a pausa e solta todos os comandos (câmera rolada)",
+      "pass": true,
+      "detail": "pauseOpen=true camScrollX=810"
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G11",
+      "name": "Botões da pausa: menor alvo 78px CSS (meta >= 44)",
+      "pass": true,
+      "detail": "4 botões"
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G12",
+      "name": "Retomar por toque fecha a pausa; herói parado e nada preso",
+      "pass": true,
+      "detail": "pauseOpen=false"
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G13",
+      "name": "Perda de foco (blur) pausa e solta comandos",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G14",
+      "name": "touchcancel do navegador solta todos os comandos",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G15",
+      "name": "Aba oculta (visibilitychange) pausa e solta comandos",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G16",
+      "name": "Retrato: instrução \"gire o dispositivo\" visível",
+      "pass": true,
+      "detail": "{\"visible\":true,\"ow\":1080,\"oh\":1920}"
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G17",
+      "name": "Retrato: partida pausada e comandos soltos",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G18",
+      "name": "Paisagem restaurada: overlay some; sessão preservada (herói/HP/placar)",
+      "pass": true,
+      "detail": "canvas 1920x1080 -> 1920x1080 hp 140->140"
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G19",
+      "name": "Retomada após rotação: sem movimento involuntário",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G20",
+      "name": "Game Over solta comandos",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G21",
+      "name": "Game Over: menor alvo 78px CSS",
+      "pass": true,
+      "detail": "3 botões"
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G22",
+      "name": "TENTAR NOVAMENTE por toque reinicia a fase (HP cheio, nada preso)",
+      "pass": true,
+      "detail": "hp=140/140"
+    },
+    {
+      "viewport": "desktop_1920x1080_touch",
+      "id": "G23",
+      "name": "Pausa > MENU PRINCIPAL por toque retorna ao menu",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "metrics": [
+    {
+      "viewport": {
+        "name": "desktop_1280x720_touch",
+        "w": 1280,
+        "h": 720,
+        "mobile": true
+      },
+      "modalMinCss": 52,
+      "resumeTapAttempts": 4,
+      "combosTested": [
+        "mover+ATAQUE",
+        "mover+PULO",
+        "mover+ESPECIAL",
+        "CORRER+ATAQUE",
+        "CORRER+PULO",
+        "PULO+ATAQUE",
+        "mover+CORRER+ATAQUE",
+        "mover+CORRER+PULO",
+        "mover(diag)+PULO+ATAQUE"
+      ]
+    },
+    {
+      "viewport": {
+        "name": "desktop_1920x1080_touch",
+        "w": 1920,
+        "h": 1080,
+        "mobile": true
+      },
+      "modalMinCss": 78,
+      "resumeTapAttempts": 4,
+      "combosTested": [
+        "mover+ATAQUE",
+        "mover+PULO",
+        "mover+ESPECIAL",
+        "CORRER+ATAQUE",
+        "CORRER+PULO",
+        "PULO+ATAQUE",
+        "mover+CORRER+ATAQUE",
+        "mover+CORRER+PULO",
+        "mover(diag)+PULO+ATAQUE"
+      ]
+    }
+  ]
+}

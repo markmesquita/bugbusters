@@ -1,0 +1,119 @@
+{
+  "tag": "touch_session_812x375_mark_dpad",
+  "viewport": [
+    812,
+    375
+  ],
+  "hero": "mark",
+  "dpad": true,
+  "method": "emulação Chrome (CDP touch), sem dispositivo físico",
+  "steps": [
+    {
+      "name": "Intro: toque pula a abertura e leva à Title",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "PRESS START por toque",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Identificação digitada (teclado virtual simulado)",
+      "pass": true,
+      "detail": "TOUCH-PO"
+    },
+    {
+      "name": "CONFIRMAR leva ao Character Select",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Character Select → Fase 1 por toque",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Herói em jogo = mark",
+      "pass": true,
+      "detail": "mark"
+    },
+    {
+      "name": "Controles virtuais visíveis",
+      "pass": true,
+      "detail": "dpad"
+    },
+    {
+      "name": "Sem comandos presos ao final",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Desfecho: VITÓRIA",
+      "pass": true,
+      "detail": "STAGE_COMPLETED hp=102 boss=true"
+    }
+  ],
+  "play": {
+    "selectedHero": "mark",
+    "statesVisited": [
+      "ZONE1_EXPLORE",
+      "ZONE1_COMBAT",
+      "ZONE1_CLEARED",
+      "ZONE2_ENTRY",
+      "ZONE2_JOAO_EVENT",
+      "ZONE2_COMBAT",
+      "ZONE2_RENATA_SUPPORT",
+      "ZONE3_UNLOCKED",
+      "ZONE3_ARENA_ENTRY",
+      "BOSS_INTRO",
+      "BOSS_FIGHT",
+      "BOSS_DEFEATED",
+      "STAGE_VICTORY",
+      "STAGE_COMPLETED"
+    ],
+    "zonesVisited": [
+      "Zona 1: Rua Pública & Calçadão Comercial",
+      "Zona 2: Estacionamento & Doca de Serviços",
+      "Zona 3: Portaria Principal, Sede PRODEB & Arena"
+    ],
+    "maxHeroX": 6466,
+    "joaoSeen": true,
+    "renataSeen": true,
+    "bossSeen": true,
+    "bossTimeFreezeObserved": true,
+    "bossDefeated": true,
+    "victoryReached": true,
+    "gameOver": false,
+    "fallCount": 0,
+    "finalScore": 10560,
+    "finalHp": 102,
+    "sprintRemainingSec": 159.6,
+    "elapsedWallSec": 61.6
+  },
+  "end": {
+    "prog": "STAGE_COMPLETED",
+    "hp": 102,
+    "victory": true,
+    "gameOver": false,
+    "bossDefeated": true,
+    "held": []
+  },
+  "video": {
+    "frames": 2258,
+    "durationSec": 83.24732303619385
+  },
+  "consoleErrors": [],
+  "log": [
+    "2026-12-03T12:51:53.524Z ✔ Intro: toque pula a abertura e leva à Title ",
+    "2026-12-03T12:51:55.803Z ✔ PRESS START por toque ",
+    "2026-12-03T12:52:00.004Z ✔ Identificação digitada (teclado virtual simulado) TOUCH-PO",
+    "2026-12-03T12:52:00.872Z ✔ CONFIRMAR leva ao Character Select ",
+    "2026-12-03T12:52:04.130Z confirmar tentativa 1: rect={\"x\":64,\"y\":608,\"width\":1152,\"height\":89} fase=SELECT",
+    "2026-12-03T12:52:06.923Z ✔ Character Select → Fase 1 por toque ",
+    "2026-12-03T12:52:09.431Z ✔ Herói em jogo = mark mark",
+    "2026-12-03T12:52:09.738Z ✔ Controles virtuais visíveis dpad",
+    "2026-12-03T12:53:11.722Z ✔ Sem comandos presos ao final ",
+    "2026-12-03T12:53:11.725Z ✔ Desfecho: VITÓRIA STAGE_COMPLETED hp=102 boss=true"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "generatedAt": "2026-12-03T13:11:56.526Z",
+  "total": 4,
+  "passed": 4,
+  "results": [
+    {
+      "id": "L01",
+      "name": "Retorno CharacterSelect → Menu (ESC) em 10 ciclos sem reiniciar a abertura e sem iniciar a fase",
+      "pass": true,
+      "detail": "ops=CharacterSelectScene,MainMenuScene contagem(select)=10"
+    },
+    {
+      "id": "L02",
+      "name": "Sem resíduos: cena inativa, 0 tweens, 0 timers e 0 filhos após sair (todos os ciclos)",
+      "pass": true,
+      "detail": "[[false,0,0,0],[false,0,0,0],[false,0,0,0],[false,0,0,0],[false,0,0,0],[false,0,0,0],[false,0,0,0],[false,0,0,0],[false,0,0,0],[false,0,0,0]]"
+    },
+    {
+      "id": "L03",
+      "name": "Navegação repetida (10 ciclos): menu estável (filhos/tweens), listeners ≤ +10, nós ≤ +10, heap < +25 MB",
+      "pass": true,
+      "detail": "filhos=34→34 tweens=17→16 listeners=163→163 nós=125→125 heap=19.7→20.1MB"
+    },
+    {
+      "id": "E01",
+      "name": "Console sem erros/exceções e sem requisições falhas em todas as sessões",
+      "pass": true,
+      "detail": "nenhum erro"
+    }
+  ]
+}

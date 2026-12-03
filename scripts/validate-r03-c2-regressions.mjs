@@ -13,7 +13,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ART_DIR = path.resolve('artifacts/R03-C2-STAGE01-LEVEL-DESIGN');
+const ART_DIR = path.resolve(process.env.R03C2_ART_DIR ?? 'artifacts/R03-C2-STAGE01-LEVEL-DESIGN');
 const SCR_DIR = path.join(ART_DIR, 'screenshots');
 fs.mkdirSync(SCR_DIR, { recursive: true });
 
@@ -147,11 +147,17 @@ async function main() {
     });
 
     await sleep(1000);
-    for (let i = 0; i < 6; i++) {
-      const ready = await cdp.evalJS(`Boolean(window.__BUGBUSTERS_STAGE01__)`);
+    // R03-C4: o fluxo Title→menu→identificação (R04.04) substituiu "Enter até iniciar"; a harness inicia a cena diretamente
+    // (atalho de teste declarado) após o carregamento das texturas.
+    for (let i = 0; i < 80; i++) {
+      const ready = await cdp.evalJS(`Boolean(window.__BUGBUSTERS_GAME__ && window.__BUGBUSTERS_GAME__.textures.exists('hero_roberio_r03_atlas__left'))`);
       if (ready) break;
-      await cdp.tapKey('Enter', 80);
-      await sleep(700);
+      await sleep(250);
+    }
+    await cdp.evalJS(`(() => { const g = window.__BUGBUSTERS_GAME__; g.scene.getScenes(true).forEach(s => g.scene.stop(s.scene.key)); g.scene.start('Stage01Scene'); })()`);
+    for (let i = 0; i < 60; i++) {
+      if (await cdp.evalJS(`Boolean(window.__BUGBUSTERS_STAGE01__)`)) break;
+      await sleep(250);
     }
     await sleep(400);
 

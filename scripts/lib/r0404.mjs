@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { Cdp, launchChrome, sleep, startServer, uiState, waitForScene } from './cdp.mjs';
 
-export const ART_DIR = path.resolve('artifacts/R04.04-CHARACTER-SELECT-AND-POLISH');
+export const ART_DIR = path.resolve(process.env.R0404_ART_DIR ?? 'artifacts/R04.04-CHARACTER-SELECT-AND-POLISH');
 export const SCR_DIR = path.join(ART_DIR, 'screenshots');
 export const VID_DIR = path.join(ART_DIR, 'videos');
 for (const d of [ART_DIR, SCR_DIR, VID_DIR]) fs.mkdirSync(d, { recursive: true });

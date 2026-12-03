@@ -822,7 +822,7 @@ export class Stage01Scene extends Phaser.Scene {
     const cardW = touchLayout ? 1160 : 740;
     const cardH = touchLayout ? 700 : 440;
     const cardTop = H / 2 - cardH / 2;
-    const bh = touchLayout ? Math.min(84, Math.max(52, Math.ceil(48 / Math.max(scale, 0.01)))) : 36;
+    const bh = touchLayout ? Math.min(96, Math.max(52, Math.ceil(48 / Math.max(scale, 0.01)))) : 36;
     const pitch = touchLayout ? bh + 10 : 46;
     const bw = touchLayout ? 800 : 440;
     const titleSize = touchLayout ? 34 : 24;

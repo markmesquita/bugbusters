@@ -93,7 +93,9 @@ class ArcadeAudioSystem {
 
   /** Chamado a partir de handlers de gestos do usuário para destravar o contexto. */
   public tryResume(): void {
-    if (this.ctx && this.ctx.state === 'suspended') {
+    // iOS Safari também usa o estado 'interrupted' (ligação, troca de app, bloqueio de tela): exige novo gesto.
+    const state = this.ctx?.state as string | undefined;
+    if (this.ctx && (state === 'suspended' || state === 'interrupted')) {
       void this.ctx.resume().catch(() => undefined);
     }
   }

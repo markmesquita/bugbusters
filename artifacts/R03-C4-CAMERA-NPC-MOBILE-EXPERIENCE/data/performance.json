@@ -1,0 +1,99 @@
+{
+  "measuredAt": "2026-12-03T12:57:24.313Z",
+  "method": "rAF deltas + performance.memory em Chrome headless (macOS); CPU throttling = proxy",
+  "measureMs": 25000,
+  "scenarios": [
+    {
+      "scenario": "phone_844x390_cpu1x",
+      "viewport": [
+        844,
+        390
+      ],
+      "dsf": 2,
+      "cpuThrottle": 1,
+      "frames": 1508,
+      "meanMs": 16.67,
+      "p50Ms": 16.7,
+      "p95Ms": 16.7,
+      "p99Ms": 16.8,
+      "maxMs": 16.8,
+      "over33msPct": 0,
+      "over50msPct": 0,
+      "fpsMean": 60,
+      "phaserFps": 59,
+      "heapStartMB": 37.2,
+      "heapEndMB": 33.6,
+      "heroXEnd": 843,
+      "consoleErrors": 0
+    },
+    {
+      "scenario": "phone_844x390_cpu4x",
+      "viewport": [
+        844,
+        390
+      ],
+      "dsf": 2,
+      "cpuThrottle": 4,
+      "frames": 1423,
+      "meanMs": 17.59,
+      "p50Ms": 16.7,
+      "p95Ms": 16.8,
+      "p99Ms": 33.4,
+      "maxMs": 150,
+      "over33msPct": 0.84,
+      "over50msPct": 0.28,
+      "fpsMean": 56.8,
+      "phaserFps": 51,
+      "heapStartMB": 35.9,
+      "heapEndMB": 33.4,
+      "heroXEnd": 797,
+      "consoleErrors": 0
+    },
+    {
+      "scenario": "phone_844x390_cpu6x",
+      "viewport": [
+        844,
+        390
+      ],
+      "dsf": 2,
+      "cpuThrottle": 6,
+      "frames": 1038,
+      "meanMs": 24.21,
+      "p50Ms": 16.7,
+      "p95Ms": 33.4,
+      "p99Ms": 50,
+      "maxMs": 250.1,
+      "over33msPct": 8.48,
+      "over50msPct": 0.77,
+      "fpsMean": 41.3,
+      "phaserFps": 30,
+      "heapStartMB": 35.5,
+      "heapEndMB": 35.7,
+      "heroXEnd": 922,
+      "consoleErrors": 0
+    },
+    {
+      "scenario": "desktop_1280x720_cpu1x",
+      "viewport": [
+        1280,
+        720
+      ],
+      "dsf": 1,
+      "cpuThrottle": 1,
+      "frames": 1498,
+      "meanMs": 16.67,
+      "p50Ms": 16.7,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "maxMs": 16.8,
+      "over33msPct": 0,
+      "over50msPct": 0,
+      "fpsMean": 60,
+      "phaserFps": 60,
+      "heapStartMB": 35.6,
+      "heapEndMB": 32.3,
+      "heroXEnd": 180,
+      "consoleErrors": 0
+    }
+  ]
+}

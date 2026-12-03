@@ -321,7 +321,10 @@ async function runViewport(vp) {
 }
 
 const all = [];
-for (const vp of MOBILE_VIEWPORTS.filter((v) => ONLY.includes(v.name))) {
+// Em viewports "desktop" a suíte de toque roda com emulação de tela touch (notebook/monitor touch): --touch-large
+const TOUCH_LARGE = args.includes('--touch-large');
+for (const base of MOBILE_VIEWPORTS.filter((v) => ONLY.includes(v.name))) {
+  const vp = TOUCH_LARGE && !base.mobile ? { ...base, mobile: true, name: base.name + '_touch' } : base;
   try {
     all.push(await runViewport(vp));
   } catch (e) {

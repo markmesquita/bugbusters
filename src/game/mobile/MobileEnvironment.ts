@@ -1,3 +1,4 @@
+import { arcadeAudio } from '../systems/ArcadeAudio';
 import Phaser from 'phaser';
 import { GAME_RESOLUTION } from '../config/constants';
 import { settingsStore } from '../systems/SettingsStore';
@@ -160,6 +161,16 @@ export function installMobileEnvironment(game: Phaser.Game): void {
   const cancel = (): void => emit('cancel');
   window.addEventListener('pointercancel', cancel, { passive: true });
   window.addEventListener('touchcancel', cancel, { passive: true });
+
+  // Áudio mobile: qualquer gesto real (toque/tecla) destrava ou retoma o AudioContext (inclusive 'interrupted' do iOS
+  // após voltar de outra aba/app). Não cria contexto novo nem reinicia a trilha (ArcadeAudio.musicActive evita duplicidade).
+  const resumeAudio = (): void => arcadeAudio.tryResume();
+  window.addEventListener('pointerdown', resumeAudio, { passive: true });
+  window.addEventListener('touchend', resumeAudio, { passive: true });
+  window.addEventListener('keydown', resumeAudio, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) resumeAudio();
+  });
 
   game.events.on(Phaser.Core.Events.BLUR, () => emit('blur'));
   game.events.on(Phaser.Core.Events.HIDDEN, () => emit('hidden'));

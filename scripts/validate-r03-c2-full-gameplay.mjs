@@ -11,7 +11,7 @@ import { spawn, execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ART_DIR = path.resolve('artifacts/R03-C2-STAGE01-LEVEL-DESIGN');
+const ART_DIR = path.resolve(process.env.R03C2_ART_DIR ?? 'artifacts/R03-C2-STAGE01-LEVEL-DESIGN');
 const SCR_DIR = path.join(ART_DIR, 'screenshots');
 fs.mkdirSync(SCR_DIR, { recursive: true });
 

@@ -1,0 +1,47 @@
+[
+  {
+    "file": "stage02_reference_panorama.png",
+    "source": "pixel_art_justice_office_panorama.png",
+    "role": "reference_panorama",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "sha256": "55e46423066829535f2caeec7c720e1f749092a72a64766ffe80d2a7b7e2cdfd"
+  },
+  {
+    "file": "stage02_background_architecture.png",
+    "source": "twilight_justice_office_panorama.png",
+    "role": "background_architecture",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "sha256": "599b35c21f91481fa3591648097dffd737807f2b014e411f13e1555c6d9982ae"
+  },
+  {
+    "file": "stage02_floor_tiles.png",
+    "source": "bugbusters_office_floor_tileset.png",
+    "role": "floor_tiles",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGBA",
+    "sha256": "be9509911ad590cd58be72e0261a010921064170659e40c3db273836b2dda139"
+  },
+  {
+    "file": "stage02_modular_architecture.png",
+    "source": "bugbusters_office_modular_sprite_sheet.png",
+    "role": "modular_architecture",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGBA",
+    "sha256": "dfe09d53620607361b51022edb77fdd085999143f558f4fe4b8e7bbe8a1d2f25"
+  },
+  {
+    "file": "stage02_props_sheet.png",
+    "source": "bugbusters_office_prop_sprite_sheet.png",
+    "role": "props_sheet",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGBA",
+    "sha256": "62b7713997c5d7cc413a723690f87d86947e689d0b9b2a2b416f69827f0a5dcb"
+  }
+]

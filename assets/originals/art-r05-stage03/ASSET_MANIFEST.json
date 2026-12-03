@@ -1,0 +1,47 @@
+[
+  {
+    "file": "stage03_reference_panorama.png",
+    "source": "sefaz_ba_government_corridor_interior.png",
+    "role": "reference_panorama",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "sha256": "70fbbaf97855623cc864995536eee98ab02033402f0d48de2d52f628d826c08e"
+  },
+  {
+    "file": "stage03_background_architecture.png",
+    "source": "sefaz_ba_institutional_corridor.png",
+    "role": "background_architecture",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "sha256": "7f7a4dc096e174bbc6b5659339392097f1b7c429a8774e4c669c2f433d0a005a"
+  },
+  {
+    "file": "stage03_floor_tiles.png",
+    "source": "government_building_isometric_tile_set.png",
+    "role": "floor_tiles",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGBA",
+    "sha256": "b34e449ada5826f02c8a24b9b3320ca47eedf88efde3e44c43274725c3eb68a7"
+  },
+  {
+    "file": "stage03_modular_architecture.png",
+    "source": "bugbusters_fase_3_módulos_institucionais.png",
+    "role": "modular_architecture",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGBA",
+    "sha256": "331a172f45280cce97398681bfdebbe90f0f044b6c690e75ba03bba734d46dbd"
+  },
+  {
+    "file": "stage03_props_sheet.png",
+    "source": "sefaz_ba_office_asset_spritesheet.png",
+    "role": "props_sheet",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGBA",
+    "sha256": "24a2dfb1de06e71157ef50d41428b23b6bb662f71697893f914f61d7238098e7"
+  }
+]

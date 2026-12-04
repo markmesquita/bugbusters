@@ -8,6 +8,7 @@ import { MainMenuScene } from '../scenes/MainMenuScene';
 import { CharacterSelectScene } from '../scenes/CharacterSelectScene';
 import { Stage01Scene } from '../scenes/Stage01Scene';
 import { Stage02Scene } from '../scenes/Stage02Scene';
+import { Stage03Scene } from '../scenes/Stage03Scene';
 
 export const phaserGameConfig: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,
@@ -50,6 +51,7 @@ export const phaserGameConfig: Phaser.Types.Core.GameConfig = {
     MainMenuScene,
     CharacterSelectScene,
     Stage01Scene,
-    Stage02Scene
+    Stage02Scene,
+    Stage03Scene
   ]
 };

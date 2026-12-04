@@ -189,7 +189,7 @@ try {
     await run1.cdp.screenshot(path.join(SHOTS, 'stage02_clear.png'));
     rec(
       's2-dados',
-      'Fase 2 mostra o chefão, a pontuação acumulada e o título oficial da Fase 3 sem cena',
+      'Fase 2 mostra o chefão, a pontuação acumulada e abre a Fase 3',
       overlay?.stageNumber === 2 &&
         overlay?.bossName === 'GOLEM DO ESCOPO INCHADO' &&
         overlay?.score === shown.score &&
@@ -197,7 +197,7 @@ try {
         overlay?.gameplayMs > 0 &&
         overlay?.nextStageNumber === 3 &&
         overlay?.nextStageTitle === 'O Corredor da SEFAZ-BA – Autorização Fiscal' &&
-        overlay?.nextSceneKey === null &&
+        overlay?.nextSceneKey === 'Stage03Scene' &&
         overlay?.buttonCss?.h >= 48,
       `score=${overlay?.score} inimigos=${overlay?.defeatedEnemies} tempo=${overlay?.gameplayMs}`
     );
@@ -234,21 +234,21 @@ try {
 
     const countBeforeAuto = await run1.cdp.eval(`window.__BUGBUSTERS_CLEAR__?.count ?? 0`);
     const scoreBeforeAuto = (await stageState(run1.cdp, '__BUGBUSTERS_STAGE02__'))?.score;
-    await waitForScene(run1.cdp, 'MainMenuScene', 16000);
+    await waitForScene(run1.cdp, 'Stage03Scene', 16000);
     await sleep(400);
     const scenes = await run1.cdp.eval(`window.__BUGBUSTERS_GAME__.scene.getScenes(true).map(s => s.scene.key)`);
     const bag2 = await run1.cdp.eval(`window.__BUGBUSTERS_CLEAR__`);
     const session2 = await run1.cdp.eval(`window.__BUGBUSTERS_SESSION__`);
     rec(
       's2-auto',
-      'A contagem avança sozinha, uma vez, para o menu',
-      bag2?.count === countBeforeAuto + 1 && bag2.sources?.[bag2.sources.length - 1] === '2:auto' && scenes?.includes('MainMenuScene') && !scenes?.includes('Stage03Scene'),
+      'A contagem avança sozinha, uma vez, para a Fase 3',
+      bag2?.count === countBeforeAuto + 1 && bag2.sources?.[bag2.sources.length - 1] === '2:auto' && scenes?.includes('Stage03Scene'),
       `fontes=${(bag2?.sources ?? []).join(',')} cenas=${(scenes ?? []).join(',')}`
     );
     rec(
       's2-sessao',
-      'A campanha permanece e a Fase 3 não é armada',
-      session2?.campaignScore === scoreBeforeAuto && session2?.pendingStage === 2 && session2?.selectedHeroId === 'roberio' && session2?.playerName === 'PLAC',
+      'A campanha permanece e a Fase 3 fica armada',
+      session2?.campaignScore === scoreBeforeAuto && session2?.pendingStage === 3 && session2?.selectedHeroId === 'roberio' && session2?.playerName === 'PLAC',
       `campanha=${session2?.campaignScore} esperado=${scoreBeforeAuto} fase=${session2?.pendingStage} nome=${session2?.playerName}`
     );
 
@@ -260,7 +260,7 @@ try {
     rec(
       's2-residual',
       'Enter e gamepad depois do avanço não disparam outra transição',
-      bag3 === bag2?.count && !scenesAfter?.some((key) => String(key).includes('Stage03')),
+      bag3 === bag2?.count && scenesAfter?.includes('Stage03Scene'),
       `count=${bag3} cenas=${(scenesAfter ?? []).join(',')}`
     );
   } finally {

@@ -1,0 +1,30 @@
+{
+  "heroId": "roberio",
+  "statesVisited": [
+    "ZONE1_EXPLORE",
+    "ZONE1_COMBAT",
+    "ZONE1_CLEARED",
+    "ZONE2_ENTRY",
+    "ZONE2_COMBAT",
+    "ZONE2_CLEARED",
+    "BOSS_INTRO",
+    "BOSS_FIGHT",
+    "BOSS_DEFEATED",
+    "STAGE_VICTORY",
+    "STAGE_COMPLETED"
+  ],
+  "maxHeroX": 6280,
+  "bossSeen": true,
+  "bossDefeated": true,
+  "victoryReached": true,
+  "gameOver": false,
+  "lucianoSeen": true,
+  "zeSeen": true,
+  "rtmReleased": true,
+  "destructibleBroken": true,
+  "vanSpawned": false,
+  "npcMaxX": 3337,
+  "finalHp": 64,
+  "finalScore": 9552,
+  "elapsedWallSec": 86.2
+}

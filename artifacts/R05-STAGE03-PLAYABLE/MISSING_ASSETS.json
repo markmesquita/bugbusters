@@ -1,0 +1,25 @@
+{
+  "round": "R05-STAGE03-PLAYABLE",
+  "missing": [
+    {
+      "slot": "enemy_auditor_corrompido",
+      "expected": "folha oficial de Auditor Corrompido",
+      "provisional": "public/assets/processed/r03/enemies/enemy_http_400_atlas.png",
+      "note": "Nenhum arquivo enemy_auditor foi encontrado. O HTTP 400 oficial entra no papel, sem ser declarado como a arte definitiva."
+    }
+  ],
+  "withheld": [
+    {
+      "file": "assets/originals/art-r05-stage03/stage03_parallax_far.png",
+      "reason": "Colunata externa repetitiva. Não compõe o interior do corredor."
+    },
+    {
+      "file": "assets/originals/art-r05-stage03/stage03_foreground_sheet.png",
+      "reason": "Placa opaca única, sem módulos com alfa recortável."
+    },
+    {
+      "file": "assets/originals/art-r05-stage03/stage03_reference_panorama.png",
+      "reason": "Referência de composição. Não é o mapa jogável."
+    }
+  ]
+}

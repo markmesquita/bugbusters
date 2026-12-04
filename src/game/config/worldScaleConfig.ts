@@ -229,6 +229,48 @@ export const WORLD_CHARACTER_SCALES: Record<string, EntityScaleSpec> = {
     physicalHeightZ: 250,
     blocksJump: true,
     causesDamage: true
+  },
+  boss_dona_fisco: {
+    id: 'boss_dona_fisco',
+    label: 'Dona Fisco',
+    category: 'SOLID',
+    proportionToRoberio: 1.32,
+    rawVisiblePx: { w: 150, h: 176 },
+    renderScale: 1.29,
+    targetVisiblePx: { w: 194, h: 227 },
+    pivot: { x: 0.5, y: 1.0 },
+    footprint: { w: 58, h: 20 },
+    physicalHeightZ: 227,
+    blocksJump: true,
+    causesDamage: true
+  },
+  npc_ze_infra: {
+    id: 'npc_ze_infra',
+    label: 'Zé da Infra',
+    category: 'INTERACTIVE',
+    proportionToRoberio: 0.96,
+    rawVisiblePx: { w: 93, h: 166 },
+    renderScale: 0.994,
+    targetVisiblePx: { w: 92, h: 165 },
+    pivot: { x: 0.5, y: 1.0 },
+    footprint: { w: 38, h: 14 },
+    physicalHeightZ: 165,
+    blocksJump: false,
+    causesDamage: false
+  },
+  enemy_glosa_401: {
+    id: 'enemy_glosa_401',
+    label: 'Glosa 401',
+    category: 'SOLID',
+    proportionToRoberio: 1.0,
+    rawVisiblePx: { w: 140, h: 159 },
+    renderScale: 1.08,
+    targetVisiblePx: { w: 151, h: 172 },
+    pivot: { x: 0.5, y: 1.0 },
+    footprint: { w: 42, h: 15 },
+    physicalHeightZ: 172,
+    blocksJump: false,
+    causesDamage: true
   }
 };
 

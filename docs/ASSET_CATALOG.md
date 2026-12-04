@@ -73,7 +73,7 @@ Processados por `scripts/process-assets-r05-stage02.py` a partir de `assets/orig
 | Golem do Escopo | `boss_golem_escopo_atlas` | `art-r03/boss_02_golem_escopo_sheet.png` | Folha oficial do chefão. |
 | Cenário modular | `stage02_arch_atlas`, `stage02_props_atlas`, pisos e teto | `art-r05-stage02/` | Panorama é só referência. Textos corrigidos na arte processada. |
 
-Null Pointer e Vírus de Memória usam as folhas oficiais da C2. O horizonte `stage02_parallax_far.png` entra com scroll 0,28, sem repetir a imagem, e aparece nas janelas. Luminárias e vasos do `stage02_foreground_sheet.png` ficam no scroll do mapa, atrás do herói. O miolo do mapa não foi regerado. O complemento da Fase 3 permanece em `assets/originals/art-r05-stage03/` sem implementação.
+Null Pointer e Vírus de Memória usam as folhas oficiais da C2. O horizonte `stage02_parallax_far.png` entra com scroll 0,28, sem repetir a imagem, e aparece nas janelas. Luminárias e vasos do `stage02_foreground_sheet.png` ficam no scroll do mapa, atrás do herói. O miolo do mapa não foi regerado. O complemento da Fase 3 em `assets/originals/art-r05-stage03/` alimenta `public/assets/processed/r05/stage03/` e `stage03_map.json`. A colunata externa e a folha de foreground opaca não entram no corredor. Não há folha de Auditor Corrompido.
 
 ---
 

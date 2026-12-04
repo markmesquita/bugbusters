@@ -11,7 +11,9 @@ export type Stage01EnemyKind =
   | 'HTTP_400'
   | 'REQ_SPAMMER'
   | 'MEMORY_VIRUS'
-  | 'NULL_POINTER';
+  | 'NULL_POINTER'
+  | 'AUDITOR'
+  | 'GLOSA_401';
 export type EnemyMovementDomain = 'GROUND' | 'FLYING';
 
 export type EnemyState =
@@ -147,6 +149,50 @@ const ENEMY_PROFILES: Record<Stage01EnemyKind, EnemyKindProfile> = {
     activeDurationMs: 240,
     recoveryDurationMs: 380,
     cooldownDurationMs: 1300
+  },
+  /**
+   * Sheet oficial de auditor não existe no repositório.
+   * O HTTP 400 oficial entra como sprite provisório, com outro nome de combate.
+   */
+  AUDITOR: {
+    kind: 'AUDITOR',
+    displayName: 'Auditor Corrompido',
+    movementDomain: 'GROUND',
+    atlasKey: 'enemy_http_400_atlas',
+    animPrefix: 'enemy_http400',
+    maxHp: 64,
+    moveSpeedX: 112,
+    moveSpeedY: 86,
+    scale: WORLD_CHARACTER_SCALES.enemy_http_400.renderScale,
+    hurtHeightPx: 156,
+    scoreValue: 250,
+    preferredRangeX: 76,
+    attackReachX: 88,
+    attackDamage: 13,
+    prepDurationMs: 360,
+    activeDurationMs: 260,
+    recoveryDurationMs: 420,
+    cooldownDurationMs: 1450
+  },
+  GLOSA_401: {
+    kind: 'GLOSA_401',
+    displayName: 'Glosa 401',
+    movementDomain: 'GROUND',
+    atlasKey: 'enemy_glosa_401_atlas',
+    animPrefix: 'enemy_glosa',
+    maxHp: 58,
+    moveSpeedX: 120,
+    moveSpeedY: 90,
+    scale: WORLD_CHARACTER_SCALES.enemy_glosa_401.renderScale,
+    hurtHeightPx: 156,
+    scoreValue: 260,
+    preferredRangeX: 74,
+    attackReachX: 86,
+    attackDamage: 12,
+    prepDurationMs: 340,
+    activeDurationMs: 240,
+    recoveryDurationMs: 400,
+    cooldownDurationMs: 1380
   }
 };
 

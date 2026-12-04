@@ -67,9 +67,10 @@ bugbusters_game/
         │   ├── MainMenuScene.ts    # Menu V3 + páginas internas (identificação, multi, ranking, opções, controles, créditos)
         │   ├── CharacterSelectScene.ts # Seleção dos 3 heróis com sprites RGBA R03
         │   ├── Stage01Scene.ts     # Fase 1 completa com máquina de 15 estados, combate 2.5D, eventos e modais
-        │   └── Stage02Scene.ts     # Fase 2 (Sala de Justiça) reusando os sistemas da Fase 1
+        │   ├── Stage02Scene.ts     # Fase 2 (Sala de Justiça) reusando os sistemas da Fase 1
+        │   └── Stage03Scene.ts     # Fase 3 (Corredor da SEFAZ-BA) reusando os mesmos sistemas
         ├── stages/
-        │   └── campaignStageConfig.ts # Configuração de fase reutilizável; slots 3–6 sem cena
+        │   └── campaignStageConfig.ts # Fases 1–3 jogáveis; slots 4–6 sem cena
         ├── systems/
         │   ├── DepthSystem.ts      # Ordenação Y-sort (depth = groundY)
         │   ├── StageMapSystem.ts   # Carregador de mapa JSON, portões dinâmicos, colisões 2.5D e objetos destrutíveis
@@ -92,7 +93,7 @@ bugbusters_game/
 Boot → Preload → Intro → Title → MainMenu (páginas) → CharacterSelect → Stage01 → Stage02
 ```
 
-A seleção de herói abre `Stage02Scene` somente quando `sessionState.pendingStage === 2` (Stage Clear da Fase 1). Uma partida nova zera a campanha e volta à Fase 1. `?devStage=2` arma a Fase 2 sem passar pelo Character Select e sem criar linha no menu. O fim de fase usa `StageClearOverlay`: a contagem não avança em retrato ou com a aba oculta, e `noteStageClear` só aponta `pendingStage` para uma cena que já existe.
+A seleção de herói abre a fase indicada por `sessionState.pendingStage`: 2 depois da Fase 1, 3 depois da Fase 2. Uma partida nova zera a campanha e volta à Fase 1. `?devStage=2` e `?devStage=3` armam a fase sem linha nova no menu. O fim de fase usa `StageClearOverlay`. A Fase 3 volta ao menu porque a Fase 4 não tem cena. `noteStageClear` só aponta `pendingStage` para uma cena que já existe.
 
 - `ArcadeUiScene` (base abstrata) centraliza: `InputAdapter` (único ponto de entrada), `pollInput()`, `addCleanup()` (listeners/timers removidos no `SHUTDOWN`), bloqueio de entrada herdada (`inputLockMs`), `transitionTo()` com guarda `leaving` (sem confirmação dupla) e overlay CRT.
 - `MainMenuScene` é uma única cena com páginas (`main`, `start`, `multi`, `ranking`, `options`, `controls`, `credits`); a identificação usa `<input>` DOM (`dom.createContainer: true`) — `keydown` interrompe a propagação, `keyup` não.

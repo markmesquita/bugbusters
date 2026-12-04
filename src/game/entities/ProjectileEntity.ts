@@ -1,7 +1,13 @@
 import Phaser from 'phaser';
 import { DepthSystem } from '../systems/DepthSystem';
 
-export type ProjectileKind = 'REQ_ENVELOPE' | 'SCOPE_BALLOON' | 'TIME_PULSE' | 'UNPLANNED_REQ' | 'THROWN_GEAR';
+export type ProjectileKind =
+  | 'REQ_ENVELOPE'
+  | 'SCOPE_BALLOON'
+  | 'TIME_PULSE'
+  | 'UNPLANNED_REQ'
+  | 'THROWN_GEAR'
+  | 'FISCAL_STAMP';
 
 export interface ProjectileConfig {
   kind: ProjectileKind;
@@ -83,6 +89,19 @@ export class ProjectileEntity {
           fontFamily: 'monospace',
           fontSize: '9px',
           color: '#7f1d1d',
+          fontStyle: 'bold'
+        })
+        .setOrigin(0.5);
+      this.container.add([note, tag]);
+    } else if (config.kind === 'FISCAL_STAMP') {
+      const note = scene.add
+        .rectangle(0, 0, 58, 28, 0x7f1d1d, 1)
+        .setStrokeStyle(2, 0xfca5a5, 1);
+      const tag = scene.add
+        .text(0, 0, config.labelText ?? 'CARIMBO', {
+          fontFamily: 'monospace',
+          fontSize: '10px',
+          color: '#fee2e2',
           fontStyle: 'bold'
         })
         .setOrigin(0.5);

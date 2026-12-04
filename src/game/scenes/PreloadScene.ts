@@ -125,6 +125,22 @@ export class PreloadScene extends Phaser.Scene {
 
     this.load.json('stage01_map', 'assets/maps/stage01_map.json');
     this.load.json('stage02_map', 'assets/maps/stage02_map.json');
+    this.load.json('stage03_map', 'assets/maps/stage03_map.json');
+    this.load.image('stage03_ceiling', 'assets/processed/r05/stage03/stage03_ceiling.png');
+    this.load.image('stage03_wall_wash', 'assets/processed/r05/stage03/stage03_wall_wash.png');
+    this.load.image('stage03_floor_reception', 'assets/processed/r05/stage03/stage03_floor_reception.png');
+    this.load.image('stage03_floor_cert', 'assets/processed/r05/stage03/stage03_floor_cert.png');
+    this.load.image('stage03_floor_fiscal', 'assets/processed/r05/stage03/stage03_floor_fiscal.png');
+    this.load.atlas(
+      'stage03_arch_atlas',
+      'assets/processed/r05/stage03/stage03_arch_atlas.png',
+      'assets/processed/r05/stage03/stage03_arch_atlas.json'
+    );
+    this.load.atlas(
+      'stage03_props_atlas',
+      'assets/processed/r05/stage03/stage03_props_atlas.png',
+      'assets/processed/r05/stage03/stage03_props_atlas.json'
+    );
     this.load.image('stage02_parallax_far', 'assets/processed/r05/stage02/stage02_parallax_far.png');
     this.load.image('stage02_parallax_far_loop', 'assets/processed/r05/stage02/stage02_parallax_far_loop.png');
     this.load.image('stage02_ceiling', 'assets/processed/r05/stage02/stage02_ceiling.png');
@@ -161,6 +177,21 @@ export class PreloadScene extends Phaser.Scene {
       'boss_golem_escopo_atlas',
       'assets/processed/r05/bosses/boss_golem_escopo_atlas.png',
       'assets/processed/r05/bosses/boss_golem_escopo_atlas.json'
+    );
+    this.load.atlas(
+      'boss_dona_fisco_atlas',
+      'assets/processed/r05/bosses/boss_dona_fisco_atlas.png',
+      'assets/processed/r05/bosses/boss_dona_fisco_atlas.json'
+    );
+    this.load.atlas(
+      'npc_ze_infra_atlas',
+      'assets/processed/r05/npcs/npc_ze_infra_atlas.png',
+      'assets/processed/r05/npcs/npc_ze_infra_atlas.json'
+    );
+    this.load.atlas(
+      'enemy_glosa_401_atlas',
+      'assets/processed/r05/enemies/enemy_glosa_401_atlas.png',
+      'assets/processed/r05/enemies/enemy_glosa_401_atlas.json'
     );
 
     // Atlas RGBA + JSON dos 3 Heróis Jogáveis (R03)
@@ -301,6 +332,36 @@ export class PreloadScene extends Phaser.Scene {
       { name: 'throw', fps: 12, repeat: 0 },
       { name: 'hurt', fps: 12, repeat: 0 },
       { name: 'defeat', fps: 8, repeat: 0 }
+    ]);
+    registerCharacterAnimations(this, 'boss_dona_fisco_atlas', 'boss_fisco', [
+      { name: 'idle', fps: 6, repeat: -1 },
+      { name: 'walk', fps: 10, repeat: -1 },
+      { name: 'run', fps: 12, repeat: -1 },
+      { name: 'punch', fps: 13, repeat: 0 },
+      { name: 'slam', fps: 12, repeat: 0 },
+      { name: 'throw', fps: 12, repeat: 0 },
+      { name: 'hurt', fps: 12, repeat: 0 },
+      { name: 'defeat', fps: 8, repeat: 0 }
+    ]);
+    registerCharacterAnimations(this, 'npc_ze_infra_atlas', 'npc_ze', [
+      { name: 'idle', fps: 6, repeat: -1 },
+      { name: 'walk', fps: 10, repeat: -1 },
+      { name: 'run', fps: 12, repeat: -1 },
+      { name: 'clipboard', fps: 8, repeat: -1 },
+      { name: 'present', fps: 8, repeat: 0 },
+      { name: 'radio', fps: 8, repeat: -1 },
+      { name: 'command', fps: 10, repeat: -1 },
+      { name: 'wave', fps: 8, repeat: -1 }
+    ]);
+    registerCharacterAnimations(this, 'enemy_glosa_401_atlas', 'enemy_glosa', [
+      { name: 'idle', fps: 6, repeat: -1 },
+      { name: 'walk', fps: 10, repeat: -1 },
+      { name: 'run', fps: 13, repeat: -1 },
+      { name: 'attack1', fps: 13, repeat: 0 },
+      { name: 'attack2', fps: 13, repeat: 0 },
+      { name: 'hurt', fps: 12, repeat: 0 },
+      { name: 'malfunction', fps: 10, repeat: 0 },
+      { name: 'defeat', fps: 10, repeat: 0 }
     ]);
 
     registerCharacterAnimations(this, 'boss_capitao_timeout_atlas', 'boss_timeout', [

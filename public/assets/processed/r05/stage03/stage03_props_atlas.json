@@ -1,0 +1,85 @@
+{
+  "frames": {
+    "file_intact": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 96,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 96,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 84
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "file_cracked": {
+      "frame": {
+        "x": 98,
+        "y": 0,
+        "w": 89,
+        "h": 82
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 89,
+        "h": 82
+      },
+      "sourceSize": {
+        "w": 89,
+        "h": 82
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "file_broken": {
+      "frame": {
+        "x": 189,
+        "y": 0,
+        "w": 74,
+        "h": 72
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 74,
+        "h": 72
+      },
+      "sourceSize": {
+        "w": 74,
+        "h": 72
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    }
+  },
+  "meta": {
+    "app": "bugbusters-r05-stage02",
+    "image": "stage03_props_atlas.png",
+    "size": {
+      "w": 265,
+      "h": 86
+    },
+    "scale": "1"
+  }
+}

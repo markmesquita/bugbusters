@@ -58,7 +58,7 @@ try {
   await cdp.eval(`(() => { window.__padOn = true; window.__pad.buttons[0].pressed = true; window.__pad.buttons[0].value = 1; window.__pad.timestamp = performance.now(); })()`);
   await sleep(200);
   await cdp.eval(`(() => { window.__pad.buttons[0].pressed = false; window.__pad.buttons[0].value = 0; })()`);
-  await waitForScene(cdp, 'MainMenuScene', 8000);
+  await waitForScene(cdp, 'Stage03Scene', 8000);
   const bag = await cdp.eval(`window.__BUGBUSTERS_CLEAR__`);
   const session = await cdp.eval(`window.__BUGBUSTERS_SESSION__`);
   const scenes = await cdp.eval(`window.__BUGBUSTERS_GAME__.scene.getScenes(true).map(s => s.scene.key)`);
@@ -72,7 +72,7 @@ try {
   };
   fs.mkdirSync(path.join(ART, 'data'), { recursive: true });
   fs.writeFileSync(path.join(ART, 'data', 'stage_clear_gamepad.json'), JSON.stringify(out, null, 2));
-  const pass = buttonH >= 48 && bag?.sources?.includes('2:gamepad') && session?.campaignScore === clear?.score && session?.pendingStage === 2 && scenes?.includes('MainMenuScene') && !scenes?.some((key) => String(key).includes('Stage03'));
+  const pass = buttonH >= 48 && bag?.sources?.includes('2:gamepad') && session?.campaignScore === clear?.score && session?.pendingStage === 3 && scenes?.includes('Stage03Scene');
   console.log(JSON.stringify(out, null, 2));
   console.log(pass ? 'PASS' : 'FAIL');
   process.exit(pass ? 0 : 1);

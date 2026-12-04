@@ -1,7 +1,7 @@
 /**
  * Contrato reutilizável das fases 2–6.
  * Cada fase nova declara um CampaignStageConfig e uma cena que consome os sistemas já consolidados
- * (mapa, arena, NPC, combate, HUD, pausa). A Fase 3 não é implementada nesta rodada.
+ * (mapa, arena, NPC, combate, HUD, pausa). A Fase 4 ainda não tem cena.
  */
 export interface CampaignZoneConfig {
   id: string;
@@ -33,7 +33,7 @@ export const STAGE_02_CONFIG: CampaignStageConfig = {
   mapKey: 'stage02_map',
   defaultAtlasKey: 'stage02_arch_atlas',
   sprintSeconds: 210,
-  nextSceneKey: null,
+  nextSceneKey: 'Stage03Scene',
   bossDisplayName: 'GOLEM DO ESCOPO INCHADO',
   bossMaxHp: 340,
   zones: [
@@ -43,9 +43,26 @@ export const STAGE_02_CONFIG: CampaignStageConfig = {
   ]
 };
 
+export const STAGE_03_CONFIG: CampaignStageConfig = {
+  id: 'stage03_sefaz_corridor',
+  stageNumber: 3,
+  sceneKey: 'Stage03Scene',
+  title: 'Fase 3: O Corredor da SEFAZ-BA — Autorização Fiscal',
+  mapKey: 'stage03_map',
+  defaultAtlasKey: 'stage03_arch_atlas',
+  sprintSeconds: 240,
+  nextSceneKey: null,
+  bossDisplayName: 'DONA FISCO',
+  bossMaxHp: 260,
+  zones: [
+    { id: 'z1', name: 'Zona 1: Recepção e Catracas', minX: 0, maxX: 2100 },
+    { id: 'z2', name: 'Zona 2: Sala de Certificação', minX: 2101, maxX: 4200 },
+    { id: 'z3', name: 'Zona 3: Gabinete Fiscal', minX: 4201, maxX: 6400 }
+  ]
+};
+
 /** Fases futuras: só o contrato, sem cena. */
 export const FUTURE_STAGE_SLOTS: ReadonlyArray<Pick<CampaignStageConfig, 'stageNumber' | 'title' | 'nextSceneKey'>> = [
-  { stageNumber: 3, title: 'Fase 3: Corredor da SEFAZ-BA', nextSceneKey: null },
   { stageNumber: 4, title: 'Fase 4: Data Center PRODEB', nextSceneKey: null },
   { stageNumber: 5, title: 'Fase 5: Portal das Registradoras', nextSceneKey: null },
   { stageNumber: 6, title: 'Fase 6: A Alavanca do Deploy', nextSceneKey: null }
@@ -81,7 +98,7 @@ export const CAMPAIGN_CLEAR_SLOTS: readonly CampaignClearSlot[] = [
     stageNumber: 3,
     title: 'O Corredor da SEFAZ-BA – Autorização Fiscal',
     bossName: 'DONA FISCO',
-    sceneKey: null,
+    sceneKey: 'Stage03Scene',
     finale: false
   },
   {

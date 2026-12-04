@@ -48,7 +48,7 @@
 ## R05-STAGE02-PLAYABLE — Fase 2 jogável *(Entregue; validação do PO pendente)*
 - Fase 2 **Invasão na Sala de Justiça / Time PLAC** em mapa modular contínuo `6400×720` (estações, corredor dos quadros, sala de guerra). O panorama não é o cenário.
 - Inimigos de gameplay Vírus de Memória e Null Pointer, João com demandas novas, teclados e notebooks como armas arremessáveis, chefão **Golem do Escopo Inchado** (soco, slam com salto, requisito não planejado).
-- Stage Clear da Fase 1 preserva herói, nome e pontuação e abre a Fase 2. Acesso de desenvolvimento `?devStage=2` (tecla `2` ou `autostart=1`) sem linha nova no menu. Fase 3 não implementada.
+- Stage Clear da Fase 1 preserva herói, nome e pontuação e abre a Fase 2. Acesso de desenvolvimento `?devStage=2` (tecla `2` ou `autostart=1`) sem linha nova no menu. O Stage Clear da Fase 2 passa a abrir a Fase 3.
 - Configuração reutilizável em `src/game/stages/campaignStageConfig.ts` (slots 3–6 sem cena). Balanceamento dos heróis inalterado.
 - **Assets essenciais ausentes (substitutos oficiais, sem redesenho):** `enemy_NullPointer_hound_sheet.png` e uma folha nomeada de Vírus de Memória. Usados `enemy_digital_serpent_sheet.png` e `enemy_digital_specter_sheet.png`. Ver `artifacts/R05-STAGE02-PLAYABLE/MISSING_ASSETS.json`.
 
@@ -78,9 +78,12 @@
 ## R04.05 *(proposta)* — HUD mobile redesenhado e Opções paginadas
 - HUD completo para telas pequenas; paginação das Opções (alvos < 44 px hoje em celular); possível redução do painel do Character Select para alvos 48–64 px.
 
-## Fase 3 + Zé da Infra *(Próxima rodada de conteúdo)*
-- A Fase 2 foi entregue em `R05-STAGE02-PLAYABLE`. Permanece a **Fase 3 (Corredor da SEFAZ-BA)** com a chefona **Dona Fisco** (`boss_03_dona_fisco_sheet.png`).
-- Integração de **Zé da Infra** (`npc_ze_da_infra_sheet.png`) e dos inimigos da Fase 3.
+## R05-STAGE03-PLAYABLE — Fase 3 jogável *(Entregue; validação do PO pendente; sem merge)*
+- Corredor da SEFAZ-BA em `Stage03Scene`: Recepção e Catracas, Sala de Certificação e Gabinete Fiscal. Mapa modular `6400×720`. O panorama não é o cenário.
+- Luciano negocia a RDM a pé. Não há blindado. Zé da Infra mantém a RTM fechada até o arquivo fiscal quebrar. Dona Fisco usa ondas de carimbos.
+- Stage Clear da Fase 2 abre a Fase 3 com herói, nome e pontuação. O fim da Fase 3 volta ao menu porque a Fase 4 não existe. `?devStage=3` não adiciona linha ao menu.
+- **Asset ausente:** folha de Auditor Corrompido. O sprite provisório é o HTTP 400 oficial, sem ser tratado como arte definitiva. A colunata de `stage03_parallax_far.png` não entra no interior. A folha de foreground chegou opaca e não foi usada.
+- A dívida visual do fundo e do parallax da Fase 2 continua aberta. Nenhuma rodada de acabamento visual foi aberta aqui. Atributos dos heróis inalterados.
 
 ## Fases 4, 5 e 6 + Chefão Final Apocalipse Zero-Day *(depois da Fase 3)*
 - Implementação das Fases 4 (*Data Center PRODEB* / **Mecha-Mainframe**), 5 (*Portal das Registradoras* / **Banco Parceiro**) e 6 (*A Alavanca do Deploy* / **Apocalipse Zero-Day**).

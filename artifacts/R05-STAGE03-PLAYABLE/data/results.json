@@ -1,0 +1,56 @@
+[
+  {
+    "id": "carlos-boot",
+    "name": "carlos entra na Fase 3",
+    "pass": true,
+    "detail": "estado=ZONE1_EXPLORE"
+  },
+  {
+    "id": "carlos-fisco",
+    "name": "carlos derrota Dona Fisco",
+    "pass": true,
+    "detail": "hp=60 x=6281 estados=ZONE1_EXPLORE,ZONE1_COMBAT,ZONE1_CLEARED,ZONE2_ENTRY,ZONE2_COMBAT,ZONE2_CLEARED,BOSS_INTRO,BOSS_FIGHT,BOSS_DEFEATED,STAGE_VICTORY,STAGE_COMPLETED"
+  },
+  {
+    "id": "carlos-vivo",
+    "name": "carlos não cai em game over",
+    "pass": true,
+    "detail": "hp=60 gameOver=false"
+  },
+  {
+    "id": "carlos-npcs",
+    "name": "carlos encontra Luciano e Zé sem blindado",
+    "pass": true,
+    "detail": "van=false npcMax=3370"
+  },
+  {
+    "id": "carlos-rtm",
+    "name": "carlos quebra o bloqueio de RTM",
+    "pass": true,
+    "detail": "rtm=true"
+  },
+  {
+    "id": "carlos-horizonte",
+    "name": "NPCs não entram na arena da Dona Fisco",
+    "pass": true,
+    "detail": "npcMax=3370"
+  },
+  {
+    "id": "carlos-console",
+    "name": "carlos sem exceção de runtime",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "id": "s3-clear",
+    "name": "Stage Clear da Fase 3 anuncia Dona Fisco e não aponta uma Fase 4 jogável",
+    "pass": true,
+    "detail": "fase=3 chefe=DONA FISCO proxima=null"
+  },
+  {
+    "id": "s3-menu",
+    "name": "A Fase 3 devolve ao menu com a campanha gravada",
+    "pass": true,
+    "detail": "campanha=2390 esperado=2390"
+  }
+]

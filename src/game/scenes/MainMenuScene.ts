@@ -161,9 +161,18 @@ export class MainMenuScene extends ArcadeUiScene {
       if (this.page !== 'main' || this.leaving || !isDevStageRequested(2)) return;
       this.startStage02Dev();
     });
+    this.input.keyboard?.on('keydown-THREE', () => {
+      if (this.page !== 'main' || this.leaving || !isDevStageRequested(3)) return;
+      this.startStage03Dev();
+    });
     if (isDevStageRequested(2) && isDevAutostart()) {
       this.time.delayedCall(350, () => {
         if (!this.leaving && this.page === 'main') this.startStage02Dev();
+      });
+    }
+    if (isDevStageRequested(3) && isDevAutostart()) {
+      this.time.delayedCall(350, () => {
+        if (!this.leaving && this.page === 'main') this.startStage03Dev();
       });
     }
   }
@@ -1176,6 +1185,16 @@ export class MainMenuScene extends ArcadeUiScene {
     arcadeAudio.play('startGame');
     arcadeAudio.stopMusic();
     this.transitionTo(SCENE_KEYS.STAGE_02, MENU_ANIMATION.CONFIRM_TRANSITION_MS);
+  }
+
+  private startStage03Dev(): void {
+    if (this.leaving) return;
+    const hero = devHeroFromQuery();
+    if (hero) sessionState.setSelectedHero(hero);
+    sessionState.armDevStage(3);
+    arcadeAudio.play('startGame');
+    arcadeAudio.stopMusic();
+    this.transitionTo(SCENE_KEYS.STAGE_03, MENU_ANIMATION.CONFIRM_TRANSITION_MS);
   }
 
   private startStageDirect(): void {

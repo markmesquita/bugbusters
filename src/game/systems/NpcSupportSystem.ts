@@ -147,12 +147,12 @@ export class NpcSupportSystem {
   }
 
   /** Estado de ciclo de vida atual de um NPC (null = nunca iniciado). */
-  public getState(id: 'joao' | 'renata' | 'luciano'): NpcLifecycleState | null {
+  public getState(id: 'joao' | 'renata' | 'luciano' | 'ze'): NpcLifecycleState | null {
     return this.lifecycle.get(id) ?? null;
   }
 
   /** Verdadeiro se o NPC já está saindo/saiu (libera eventos subsequentes sem sobrepor a cena). */
-  public hasFinishedPresenting(id: 'joao' | 'renata' | 'luciano'): boolean {
+  public hasFinishedPresenting(id: 'joao' | 'renata' | 'luciano' | 'ze'): boolean {
     const s = this.getState(id);
     return s === 'FAREWELL' || s === 'LEAVING' || s === 'COMPLETED';
   }
@@ -451,6 +451,91 @@ export class NpcSupportSystem {
       }
     };
     this.controllers.set('luciano', new NpcEventController(this.scene, spec, this.contextWithOthers('luciano'), this.logSink));
+    return true;
+  }
+
+  /**
+   * Fase 3: Luciano negocia a RDM a pé.
+   * Não chama o blindado e não usa a fala da Fase 1, que anuncia o veículo em trânsito.
+   */
+  public triggerLucianoNegotiation(opts: { designStandX: number; groundY: number; onCompleted?: () => void }): boolean {
+    if (this.controllers.has('luciano') || this.rdmStrikeActive) return false;
+    const spec: NpcEventSpec = {
+      id: 'luciano',
+      displayName: 'Luciano (Product Owner)',
+      atlasKey: 'npc_luciano_atlas',
+      animPrefix: 'npc_luciano',
+      idleFrame: 'idle_01',
+      renderScale: WORLD_CHARACTER_SCALES.npc_luciano.renderScale,
+      headHeightPx: 166,
+      accentColor: 0x38bdf8,
+      designStandX: opts.designStandX,
+      groundY: opts.groundY,
+      entrySide: 'auto',
+      entryAnim: 'walk',
+      walkSpeedPxPerSec: 220,
+      presentAnim: 'present_rdm',
+      activeAnim: 'clipboard',
+      farewellAnim: 'wave',
+      minStayMs: NPC_DWELL.lucianoMinStayMs,
+      postLastLineMs: NPC_DWELL.postLastLineMs,
+      farewellMs: NPC_DWELL.farewellMs,
+      lines: [
+        {
+          id: 'luciano_stage03_rdm',
+          text: '📋 LUCIANO (PO): "RDM em negociação na recepção. Neste corredor não entra blindado."',
+          origin: 'suggested',
+          anim: 'present_rdm'
+        }
+      ],
+      cues: [],
+      onCompleted: () => {
+        this.controllers.delete('luciano');
+        opts.onCompleted?.();
+      }
+    };
+    this.controllers.set('luciano', new NpcEventController(this.scene, spec, this.contextWithOthers('luciano'), this.logSink));
+    return true;
+  }
+
+  /** Fase 3: Zé da Infra anuncia o bloqueio de rede. A porta só abre quando o prop é destruído. */
+  public triggerZeNetworkBlock(opts: { designStandX: number; groundY: number; onCompleted?: () => void }): boolean {
+    if (this.controllers.has('ze')) return false;
+    const spec: NpcEventSpec = {
+      id: 'ze',
+      displayName: 'Zé da Infra',
+      atlasKey: 'npc_ze_infra_atlas',
+      animPrefix: 'npc_ze',
+      idleFrame: 'idle_01',
+      renderScale: WORLD_CHARACTER_SCALES.npc_ze_infra.renderScale,
+      headHeightPx: 166,
+      accentColor: 0x34d399,
+      designStandX: opts.designStandX,
+      groundY: opts.groundY,
+      entrySide: 'auto',
+      entryAnim: 'walk',
+      walkSpeedPxPerSec: 200,
+      presentAnim: 'clipboard',
+      activeAnim: 'idle',
+      farewellAnim: 'wave',
+      minStayMs: NPC_DWELL.lucianoMinStayMs,
+      postLastLineMs: NPC_DWELL.postLastLineMs,
+      farewellMs: NPC_DWELL.farewellMs,
+      lines: [
+        {
+          id: 'ze_stage03_rtm',
+          text: '🔌 ZÉ DA INFRA: "Rede fechada. Sem liberação de porta, a RTM não passa. Quebrem o bloqueio."',
+          origin: 'suggested',
+          anim: 'clipboard'
+        }
+      ],
+      cues: [],
+      onCompleted: () => {
+        this.controllers.delete('ze');
+        opts.onCompleted?.();
+      }
+    };
+    this.controllers.set('ze', new NpcEventController(this.scene, spec, this.contextWithOthers('ze'), this.logSink));
     return true;
   }
 

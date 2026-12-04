@@ -40,6 +40,11 @@
   - **Avaliação humana do Carlos** (mortes contra o chefe; sem problema de balanceamento comprovado; nenhuma alteração de balanceamento nesta etapa).
 - **Política de artefatos:** nas próximas rodadas, evitar versionar vídeos/screenshots grandes no Git; usar armazenamento externo e manter apenas manifestos (caminho, tamanho, hash) no repositório. Os artefatos já publicados permanecem.
 
+## STAGE02-BASELINE — Consolidação da Fase 2 em `main` *(tag `v0.3.0-stage02-baseline` em `9e7466a`)*
+- `main` avançou por fast-forward até `9e7466a`, sem force e sem reescrita de histórico.
+- **Dívida visual em aberto:** o fundo e o parallax da Fase 2 não têm homologação visual definitiva. O PO autorizou o merge com essa ressalva. O refinamento fica para uma rodada transversal, depois das seis fases jogáveis.
+- **Pendências preservadas:** validação em aparelho móvel físico, áudio definitivo, botões pequenos, falas sugeridas do Luciano, avaliação humana do Carlos contra chefes, e a validação de gameplay da Fase 2 pelo PO. Nenhuma delas se encerra nesta tag.
+
 ## R05-STAGE02-PLAYABLE — Fase 2 jogável *(Entregue; validação do PO pendente)*
 - Fase 2 **Invasão na Sala de Justiça / Time PLAC** em mapa modular contínuo `6400×720` (estações, corredor dos quadros, sala de guerra). O panorama não é o cenário.
 - Inimigos de gameplay Vírus de Memória e Null Pointer, João com demandas novas, teclados e notebooks como armas arremessáveis, chefão **Golem do Escopo Inchado** (soco, slam com salto, requisito não planejado).

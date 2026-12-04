@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { GAME_RESOLUTION } from '../config/constants';
+import { UI_COLORS } from '../config/uiConfig';
 import { getHeroProfile, HeroId } from '../config/heroesConfig';
 import { arcadeAudio } from '../systems/ArcadeAudio';
 import { effectiveCanvasScale, isPortraitViewport } from '../mobile/MobileEnvironment';
@@ -9,6 +10,7 @@ import {
   StageClearPlan
 } from '../stages/campaignStageConfig';
 
+const ARCADE_FONT = '"Courier New", Courier, monospace';
 const PRESENT_MS = 1200;
 const COUNTDOWN_MS = 10000;
 const RESIDUAL_GUARD_MS = 400;
@@ -97,51 +99,57 @@ export class StageClearOverlay {
     const H = GAME_RESOLUTION.HEIGHT;
     this.root = scene.add.container(0, 0).setDepth(DEPTH).setScrollFactor(0);
 
-    const dim = scene.add.rectangle(W / 2, H / 2, W, H, 0x07111f, 0.78);
-    this.panel = scene.add.rectangle(0, 0, 10, 10, 0x0c1b33, 0.94).setStrokeStyle(2, 0xf5c542, 0.95);
-    this.rule = scene.add.rectangle(0, 0, 10, 2, 0xf5c542, 1);
+    const dim = scene.add.rectangle(W / 2, H / 2, W, H, UI_COLORS.NAVY_DEEP, 0.78);
+    this.panel = scene.add.rectangle(0, 0, 10, 10, UI_COLORS.NAVY, 0.94).setStrokeStyle(2, UI_COLORS.GOLD, 0.95);
+    this.rule = scene.add.rectangle(0, 0, 10, 2, UI_COLORS.GOLD, 1);
 
     this.title = scene.add
       .text(0, 0, 'STAGE CLEAR', {
-        fontFamily: 'monospace',
+        fontFamily: ARCADE_FONT,
         fontStyle: 'bold',
-        color: '#f5c542'
+        color: UI_COLORS.TEXT_GOLD,
+        resolution: 2
       })
       .setOrigin(0.5);
 
     this.body = scene.add
       .text(0, 0, this.bodyCopy(), {
-        fontFamily: 'monospace',
-        color: '#f8fafc',
-        align: 'left'
+        fontFamily: ARCADE_FONT,
+        color: UI_COLORS.TEXT_WHITE,
+        align: 'left',
+        resolution: 2
       })
       .setOrigin(0, 0);
 
     this.bar = scene.add.graphics();
     this.countText = scene.add
       .text(0, 0, '10', {
-        fontFamily: 'monospace',
+        fontFamily: ARCADE_FONT,
         fontStyle: 'bold',
-        color: '#f5c542'
+        color: UI_COLORS.TEXT_GOLD,
+        resolution: 2
       })
       .setOrigin(0.5);
     this.holdText = scene.add
       .text(0, 0, '', {
-        fontFamily: 'monospace',
-        color: '#93c5fd'
+        fontFamily: ARCADE_FONT,
+        fontStyle: 'bold',
+        color: UI_COLORS.TEXT_BLUE,
+        resolution: 2
       })
       .setOrigin(0.5)
       .setVisible(false);
 
     this.button = scene.add
-      .rectangle(0, 0, 10, 10, 0xf5c542, 1)
-      .setStrokeStyle(2, 0xfff7d6, 1)
+      .rectangle(0, 0, 10, 10, UI_COLORS.GOLD, 1)
+      .setStrokeStyle(2, UI_COLORS.GOLD_SOFT, 1)
       .setInteractive({ useHandCursor: true });
     this.buttonLabel = scene.add
       .text(0, 0, 'CONTINUAR AGORA', {
-        fontFamily: 'monospace',
+        fontFamily: ARCADE_FONT,
         fontStyle: 'bold',
-        color: '#0c1b33'
+        color: '#0c1430',
+        resolution: 2
       })
       .setOrigin(0.5);
 
@@ -338,9 +346,9 @@ export class StageClearOverlay {
   private paintBar(): void {
     const fraction = this.phase === 'present' ? 1 : this.remainingMs / COUNTDOWN_MS;
     this.bar.clear();
-    this.bar.fillStyle(0x13284a, 1);
+    this.bar.fillStyle(UI_COLORS.BLUE_INSTITUTIONAL, 0.45);
     this.bar.fillRect(this.barX, this.barY, this.barW, 8);
-    this.bar.fillStyle(0xf5c542, 1);
+    this.bar.fillStyle(UI_COLORS.GOLD, 1);
     this.bar.fillRect(this.barX, this.barY, Math.max(0, this.barW * fraction), 8);
   }
 

@@ -1,7 +1,7 @@
 {
   "mapId": "stage02_justice_office",
   "stageNumber": 2,
-  "title": "Fase 2: Invasão na Sala de Justiça — Time PLAC",
+  "title": "Fase 2: Invas\u00e3o na Sala de Justi\u00e7a \u2014 Time PLAC",
   "version": "1.0.0-R05",
   "dimensions": {
     "viewportWidth": 1280,
@@ -11,7 +11,7 @@
     "targetScreensPerZone": 1.7,
     "targetScreensPerStage": 5.0,
     "recommendedExpandedWorldWidth": 6400,
-    "expansionNote": "Mapa modular contínuo 6400 px. Zona 1 0–2100, Zona 2 2100–4200, Zona 3 4200–6400. Panorama é referência e não é o cenário."
+    "expansionNote": "Mapa modular cont\u00ednuo 6400 px. Zona 1 0\u20132100, Zona 2 2100\u20134200, Zona 3 4200\u20136400. Panorama \u00e9 refer\u00eancia e n\u00e3o \u00e9 o cen\u00e1rio."
   },
   "playerSpawn": {
     "x": 180,
@@ -46,9 +46,10 @@
         "y": 8,
         "width": 3000,
         "height": 250,
-        "scrollFactorX": 0.28,
+        "scrollFactorX": 0.08,
         "depth": -96,
-        "repeat": false
+        "repeat": false,
+        "alpha": 0
       }
     ],
     "background": [],
@@ -95,7 +96,7 @@
     "architectureModules": [
       {
         "id": "wall_00",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_plain",
         "x": 70,
@@ -105,7 +106,7 @@
       },
       {
         "id": "wall_01",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_window",
         "x": 231,
@@ -115,7 +116,7 @@
       },
       {
         "id": "wall_02",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_window_wide",
         "x": 433,
@@ -125,7 +126,7 @@
       },
       {
         "id": "wall_03",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_arch",
         "x": 771,
@@ -135,7 +136,7 @@
       },
       {
         "id": "wall_04",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_cork",
         "x": 955,
@@ -145,7 +146,7 @@
       },
       {
         "id": "wall_05",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_plain",
         "x": 1119,
@@ -155,7 +156,7 @@
       },
       {
         "id": "wall_06",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_plain",
         "x": 1280,
@@ -165,7 +166,7 @@
       },
       {
         "id": "wall_07",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_window",
         "x": 1442,
@@ -175,7 +176,7 @@
       },
       {
         "id": "wall_08",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_window_wide",
         "x": 1644,
@@ -185,7 +186,7 @@
       },
       {
         "id": "wall_09",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_arch",
         "x": 1982,
@@ -195,7 +196,7 @@
       },
       {
         "id": "wall_10",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_cork",
         "x": 2166,
@@ -205,7 +206,7 @@
       },
       {
         "id": "wall_11",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_plain",
         "x": 2330,
@@ -215,7 +216,7 @@
       },
       {
         "id": "wall_12",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_window",
         "x": 2491,
@@ -225,7 +226,7 @@
       },
       {
         "id": "wall_13",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_window",
         "x": 2694,
@@ -235,7 +236,7 @@
       },
       {
         "id": "wall_14",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_window_wide",
         "x": 2896,
@@ -245,7 +246,7 @@
       },
       {
         "id": "wall_15",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_window",
         "x": 3233,
@@ -255,7 +256,7 @@
       },
       {
         "id": "wall_16",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_cork",
         "x": 3435,
@@ -265,7 +266,7 @@
       },
       {
         "id": "wall_17",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_plain",
         "x": 3599,
@@ -275,7 +276,7 @@
       },
       {
         "id": "wall_18",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_window",
         "x": 3761,
@@ -285,7 +286,7 @@
       },
       {
         "id": "wall_19",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_window",
         "x": 3963,
@@ -295,7 +296,7 @@
       },
       {
         "id": "wall_20",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_window_wide",
         "x": 4165,
@@ -305,7 +306,7 @@
       },
       {
         "id": "wall_21",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_arch",
         "x": 4503,
@@ -315,7 +316,7 @@
       },
       {
         "id": "wall_22",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_cork",
         "x": 4687,
@@ -325,7 +326,7 @@
       },
       {
         "id": "wall_23",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_plain",
         "x": 4851,
@@ -335,7 +336,7 @@
       },
       {
         "id": "wall_24",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_window_wide",
         "x": 5012,
@@ -345,7 +346,7 @@
       },
       {
         "id": "wall_25",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_window",
         "x": 5350,
@@ -355,7 +356,7 @@
       },
       {
         "id": "wall_26",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_window_wide",
         "x": 5552,
@@ -365,7 +366,7 @@
       },
       {
         "id": "wall_27",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_arch",
         "x": 5889,
@@ -375,7 +376,7 @@
       },
       {
         "id": "wall_28",
-        "label": "Módulo de parede da Sala de Justiça",
+        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_window_wide",
         "x": 6073,
@@ -557,9 +558,9 @@
       },
       {
         "id": "crate_z1",
-        "label": "crate_intact",
+        "label": "archive_intact",
         "atlasKey": "stage02_props_atlas",
-        "frame": "crate_intact",
+        "frame": "archive_intact",
         "x": 980,
         "groundY": 650,
         "scale": 0.6545,
@@ -571,13 +572,13 @@
         "blocksJump": false,
         "destructible": true,
         "destructibleFrames": [
-          "crate_intact",
-          "crate_cracked",
-          "crate_broken",
-          "crate_broken"
+          "archive_intact",
+          "archive_cracked",
+          "archive_broken",
+          "archive_broken"
         ],
         "maxHp": 3,
-        "debrisKind": "WOOD",
+        "debrisKind": "CARDBOARD",
         "category": "DESTRUCTIBLE",
         "dropItemType": "TECLADO"
       },
@@ -647,9 +648,9 @@
       },
       {
         "id": "crate_z2",
-        "label": "box_homolog",
+        "label": "archive_intact",
         "atlasKey": "stage02_props_atlas",
-        "frame": "box_homolog",
+        "frame": "archive_intact",
         "x": 3560,
         "groundY": 560,
         "scale": 0.7865,
@@ -661,13 +662,13 @@
         "blocksJump": false,
         "destructible": true,
         "destructibleFrames": [
-          "box_homolog",
-          "crate_cracked",
-          "crate_broken",
-          "crate_broken"
+          "archive_intact",
+          "archive_cracked",
+          "archive_broken",
+          "archive_broken"
         ],
         "maxHp": 3,
-        "debrisKind": "WOOD",
+        "debrisKind": "CARDBOARD",
         "category": "DESTRUCTIBLE",
         "dropItemType": "NOTEBOOK_PLAC"
       },
@@ -738,9 +739,9 @@
       },
       {
         "id": "crate_z3",
-        "label": "crate_intact",
+        "label": "archive_intact",
         "atlasKey": "stage02_props_atlas",
-        "frame": "crate_intact",
+        "frame": "archive_intact",
         "x": 5400,
         "groundY": 545,
         "scale": 0.6545,
@@ -752,13 +753,13 @@
         "blocksJump": false,
         "destructible": true,
         "destructibleFrames": [
-          "crate_intact",
-          "crate_cracked",
-          "crate_broken",
-          "crate_broken"
+          "archive_intact",
+          "archive_cracked",
+          "archive_broken",
+          "archive_broken"
         ],
         "maxHp": 3,
-        "debrisKind": "WOOD",
+        "debrisKind": "CARDBOARD",
         "category": "DESTRUCTIBLE",
         "dropItemType": "CAFE_EXPRESSO"
       },
@@ -802,7 +803,7 @@
         "maxX": 6376,
         "minY": 508,
         "maxY": 686,
-        "description": "Faixa contínua da Sala de Justiça"
+        "description": "Faixa cont\u00ednua da Sala de Justi\u00e7a"
       }
     ],
     "staticColliders": [
@@ -823,14 +824,14 @@
     "dynamicGates": [
       {
         "id": "gate_zone1_door",
-        "label": "Porta das Estações",
+        "label": "Porta das Esta\u00e7\u00f5es",
         "kind": "LEGACY_SPRITE",
         "atlasKey": "stage02_arch_atlas",
         "closedFrame": "door_double",
         "openFrame": "door_open",
         "x": 2100,
-        "groundY": 670,
-        "scale": 1.6794,
+        "groundY": 500,
+        "scale": 1.9084,
         "closedRect": {
           "x": 2072,
           "y": 500,
@@ -842,14 +843,14 @@
       },
       {
         "id": "gate_zone2_door",
-        "label": "Porta do Corredor Ágil",
+        "label": "Porta do Corredor \u00c1gil",
         "kind": "LEGACY_SPRITE",
         "atlasKey": "stage02_arch_atlas",
         "closedFrame": "door_double",
         "openFrame": "door_open",
         "x": 4200,
-        "groundY": 670,
-        "scale": 1.6794,
+        "groundY": 500,
+        "scale": 1.9084,
         "closedRect": {
           "x": 4172,
           "y": 500,
@@ -861,14 +862,14 @@
       },
       {
         "id": "gate_stage02_exit",
-        "label": "Saída da Sala de Guerra",
+        "label": "Sa\u00edda da Sala de Guerra",
         "kind": "LEGACY_SPRITE",
         "atlasKey": "stage02_arch_atlas",
         "closedFrame": "door_double",
         "openFrame": "door_open",
         "x": 6180,
-        "groundY": 670,
-        "scale": 1.6794,
+        "groundY": 500,
+        "scale": 1.9084,
         "closedRect": {
           "x": 6152,
           "y": 500,
@@ -882,14 +883,14 @@
     "groundHazards": [
       {
         "id": "cable_pit_z1",
-        "label": "Poço de cabos",
+        "label": "Po\u00e7o de cabos",
         "kind": "OPEN_MANHOLE",
         "category": "GROUND_HAZARD",
         "atlasKey": "stage02_props_atlas",
-        "frame": "crate_broken",
+        "frame": "floor_hatch",
         "x": 1100,
         "groundY": 660,
-        "scale": 0.35,
+        "scale": 0.9,
         "openingRect": {
           "x": 1072,
           "y": 646,
@@ -907,23 +908,23 @@
     "combatZones": [
       {
         "id": "z1",
-        "name": "Zona 1: Estações de Trabalho",
+        "name": "Zona 1: Esta\u00e7\u00f5es de Trabalho",
         "minX": 0,
         "maxX": 2100,
         "triggerX": 420,
         "gddEvents": [
-          "Vírus de Memória",
+          "V\u00edrus de Mem\u00f3ria",
           "Null Pointers"
         ]
       },
       {
         "id": "z2",
-        "name": "Zona 2: Corredor dos Quadros Ágeis",
+        "name": "Zona 2: Corredor dos Quadros \u00c1geis",
         "minX": 2101,
         "maxX": 4200,
         "triggerX": 2500,
         "gddEvents": [
-          "João",
+          "Jo\u00e3o",
           "teclados",
           "notebooks"
         ]
@@ -949,15 +950,7 @@
         "scale": 0.714,
         "depth": 502,
         "scrollFactorX": 1,
-        "alpha": 1,
-        "glass": {
-          "textureKey": "stage02_parallax_far_loop",
-          "x": 4,
-          "y": 4,
-          "w": 323,
-          "h": 201,
-          "scrollFactorX": 0.28
-        }
+        "alpha": 1
       },
       {
         "id": "opening_01",
@@ -968,15 +961,7 @@
         "scale": 0.711,
         "depth": 502,
         "scrollFactorX": 1,
-        "alpha": 1,
-        "glass": {
-          "textureKey": "stage02_parallax_far_loop",
-          "x": 5,
-          "y": 4,
-          "w": 204,
-          "h": 203,
-          "scrollFactorX": 0.28
-        }
+        "alpha": 1
       },
       {
         "id": "opening_02",
@@ -987,15 +972,7 @@
         "scale": 0.718,
         "depth": 502,
         "scrollFactorX": 1,
-        "alpha": 1,
-        "glass": {
-          "textureKey": "stage02_parallax_far_loop",
-          "x": 5,
-          "y": 4,
-          "w": 192,
-          "h": 201,
-          "scrollFactorX": 0.28
-        }
+        "alpha": 1
       },
       {
         "id": "opening_03",
@@ -1006,15 +983,7 @@
         "scale": 0.714,
         "depth": 502,
         "scrollFactorX": 1,
-        "alpha": 1,
-        "glass": {
-          "textureKey": "stage02_parallax_far_loop",
-          "x": 4,
-          "y": 4,
-          "w": 323,
-          "h": 201,
-          "scrollFactorX": 0.28
-        }
+        "alpha": 1
       },
       {
         "id": "opening_04",
@@ -1025,15 +994,7 @@
         "scale": 0.711,
         "depth": 502,
         "scrollFactorX": 1,
-        "alpha": 1,
-        "glass": {
-          "textureKey": "stage02_parallax_far_loop",
-          "x": 5,
-          "y": 4,
-          "w": 204,
-          "h": 203,
-          "scrollFactorX": 0.28
-        }
+        "alpha": 1
       },
       {
         "id": "opening_05",
@@ -1044,15 +1005,7 @@
         "scale": 0.718,
         "depth": 502,
         "scrollFactorX": 1,
-        "alpha": 1,
-        "glass": {
-          "textureKey": "stage02_parallax_far_loop",
-          "x": 5,
-          "y": 4,
-          "w": 192,
-          "h": 201,
-          "scrollFactorX": 0.28
-        }
+        "alpha": 1
       },
       {
         "id": "opening_06",
@@ -1063,15 +1016,7 @@
         "scale": 0.714,
         "depth": 502,
         "scrollFactorX": 1,
-        "alpha": 1,
-        "glass": {
-          "textureKey": "stage02_parallax_far_loop",
-          "x": 4,
-          "y": 4,
-          "w": 323,
-          "h": 201,
-          "scrollFactorX": 0.28
-        }
+        "alpha": 1
       },
       {
         "id": "opening_07",
@@ -1082,15 +1027,7 @@
         "scale": 0.711,
         "depth": 502,
         "scrollFactorX": 1,
-        "alpha": 1,
-        "glass": {
-          "textureKey": "stage02_parallax_far_loop",
-          "x": 5,
-          "y": 4,
-          "w": 204,
-          "h": 203,
-          "scrollFactorX": 0.28
-        }
+        "alpha": 1
       },
       {
         "id": "lamp_00",

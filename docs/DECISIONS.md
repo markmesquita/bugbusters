@@ -151,7 +151,11 @@
 - **Decisão:** Null Pointer e Vírus de Memória passam a sair das folhas oficiais, no mesmo atlas e com os mesmos atributos. O horizonte distante usa scroll 0,28 e não é repetido. Janelas, luminárias e vasos entram como camada própria, no scroll do mapa, com profundidade atrás do herói. Colunas, grades e oclusores baixos ficam no atlas e fora do caminho.
 - **Consequência:** Digital Serpent e Digital Specter deixam de representar esses inimigos. A Fase 3 não começa. O pacote dela permanece só como original.
 
+## ADR-038: Polish visual da Fase 2 (`R05-STAGE02-C4`)
+- **Decisão:** As portas de zona ficam na linha da parede, com a mesma colisão de antes. As janelas deixam o skyline repetido e passam a mostrar um entardecer liso. A quebra de props do escritório usa caixa de arquivo, não a caixa de madeira. Pausa, game over e Stage Clear compartilham o painel chanfrado do menu.
+- **Consequência:** Progressão, atributos, João, Luciano, blindado e a Fase 1 não mudam. A Fase 3 não começa.
+
 ## ADR-037: Stage Clear único para as seis fases (`R05-STAGE02-C3`)
 - **Decisão:** `StageClearOverlay` substitui o modal de vitória das Fases 1 e 2. A tipografia e a paleta são as do menu oficial. O catálogo traz título e chefão oficiais das seis fases. A contagem de 10 s começa depois da apresentação, congela em retrato ou aba oculta, e a transição ocorre uma vez. Enter, toque e gamepad avançam na hora, depois de ignorar o comando que ainda vinha da fase. A Fase 1 abre a Fase 2 com herói, nome e pontuação. Sem cena implementada, o destino é o menu e a campanha permanece. A Fase 6 encerra a campanha em vez de apontar uma fase seguinte.
-- **Consequência:** Pausa e game over continuam nos modais antigos. Combate, mapas, NPCs, parallax e atributos não mudam. As Fases 3 a 6 ainda não têm cena.
+- **Consequência:** Combate, mapas, NPCs e atributos não mudam. As Fases 3 a 6 ainda não têm cena. O desenho de pausa e game over foi unificado ao menu na C4.
 

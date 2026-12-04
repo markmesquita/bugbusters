@@ -1,0 +1,43 @@
+{
+  "play": {
+    "selectedHero": "mark",
+    "statesVisited": [
+      "ZONE1_EXPLORE",
+      "ZONE1_COMBAT",
+      "ZONE1_CLEARED",
+      "ZONE2_ENTRY",
+      "ZONE2_JOAO_EVENT",
+      "ZONE2_COMBAT",
+      "ZONE2_CLEARED",
+      "BOSS_INTRO",
+      "BOSS_FIGHT",
+      "BOSS_DEFEATED",
+      "STAGE_VICTORY",
+      "STAGE_COMPLETED"
+    ],
+    "zonesVisited": [
+      "Zona 1: Estações de Trabalho",
+      "Zona 2: Corredor dos Quadros Ágeis",
+      "Zona 3: Sala de Guerra"
+    ],
+    "maxHeroX": 6286,
+    "minHeroY": 539,
+    "maxHeroY": 648,
+    "joaoSeen": true,
+    "bossSeen": true,
+    "bossSlamSeen": true,
+    "bossThrowSeen": true,
+    "bossDefeated": true,
+    "victoryReached": true,
+    "gameOver": false,
+    "textOrientationOk": true,
+    "weaponCollected": true,
+    "destructibleBroken": true,
+    "cameraLocked": true,
+    "finalScore": 11120,
+    "finalHp": 61,
+    "camSamples": [],
+    "elapsedWallSec": 45.3
+  },
+  "endErrors": []
+}

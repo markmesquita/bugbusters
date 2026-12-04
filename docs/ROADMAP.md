@@ -58,6 +58,10 @@
 - Horizonte distante em scroll 0,28, sem repetir. Janelas, luminárias e vasos no scroll do mapa, atrás do herói.
 - Mapa, atributos e as correções de João, Luciano e blindado permanecem. A Fase 3 não começa.
 
+## R05-STAGE02-C4-VISUAL-POLISH — apresentação da Fase 2 *(Entregue; validação do PO pendente)*
+- Portas na parede, janelas sem skyline repetido e quebra com caixa de arquivo.
+- Pausa, game over e Stage Clear no mesmo painel do menu. Sem mudança de campanha e sem Fase 3.
+
 ## R05-STAGE02-C3-STAGE-CLEAR — Stage Clear compartilhado *(Entregue; validação do PO pendente)*
 - Um overlay só, nas Fases 1 e 2, com a tipografia do menu e a ficha das Fases 3 a 6 pronta. A Fase 6 encerra a campanha.
 - Dados da sessão real, vitória do herói, contagem de 10 s e um único avanço. Sem fase nova, a campanha fica salva e o menu abre.

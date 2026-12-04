@@ -1655,6 +1655,102 @@
         "x": 0.5,
         "y": 1.0
       }
+    },
+    "archive_intact": {
+      "frame": {
+        "x": 4,
+        "y": 597,
+        "w": 105,
+        "h": 89
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 105,
+        "h": 89
+      },
+      "sourceSize": {
+        "w": 105,
+        "h": 89
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "archive_cracked": {
+      "frame": {
+        "x": 115,
+        "y": 597,
+        "w": 105,
+        "h": 89
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 105,
+        "h": 89
+      },
+      "sourceSize": {
+        "w": 105,
+        "h": 89
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "archive_broken": {
+      "frame": {
+        "x": 226,
+        "y": 597,
+        "w": 129,
+        "h": 48
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 129,
+        "h": 48
+      },
+      "sourceSize": {
+        "w": 129,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "floor_hatch": {
+      "frame": {
+        "x": 361,
+        "y": 597,
+        "w": 88,
+        "h": 36
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 36
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 36
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
     }
   },
   "meta": {
@@ -1662,7 +1758,7 @@
     "image": "stage02_props_atlas.png",
     "size": {
       "w": 1989,
-      "h": 589
+      "h": 694
     },
     "scale": "1"
   }

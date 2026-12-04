@@ -12,7 +12,7 @@ export type CollectibleItemType =
   | 'TECLADO'
   | 'NOTEBOOK_PLAC';
 
-export type PropDebrisKind = 'WOOD' | 'METAL' | 'HYDRANT';
+export type PropDebrisKind = 'WOOD' | 'METAL' | 'HYDRANT' | 'CARDBOARD';
 
 /** Estados lógicos de um prop DESTRUCTIBLE (R03-C3). */
 export type PropDamageState = 'INTACT' | 'CRACKED' | 'DAMAGED' | 'DESTROYED';
@@ -66,7 +66,8 @@ const DEFAULT_PROP_MAX_HP = 3;
 const DEBRIS_COLORS: Record<PropDebrisKind, number[]> = {
   WOOD: [0xc98a3d, 0xe0a458, 0x8a5a24],
   METAL: [0xcbd5e1, 0x94a3b8, 0x475569],
-  HYDRANT: [0xdc2626, 0xb91c1c, 0x94a3b8]
+  HYDRANT: [0xdc2626, 0xb91c1c, 0x94a3b8],
+  CARDBOARD: [0xc4a574, 0xdfc59a, 0x8d6a43]
 };
 
 /**

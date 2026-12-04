@@ -1,0 +1,4 @@
+
+> bugbusters-game@0.2.0 typecheck /Users/markmesquita/Sites/bugbusters
+> tsc --noEmit
+

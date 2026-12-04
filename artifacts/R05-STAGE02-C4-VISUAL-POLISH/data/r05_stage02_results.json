@@ -1,0 +1,190 @@
+{
+  "generatedAt": "2026-12-04T03:39:20.710Z",
+  "port": 5198,
+  "results": [
+    {
+      "id": "roberio-boot",
+      "name": "roberio entra na Fase 2",
+      "pass": true,
+      "detail": "estado=ZONE1_EXPLORE heroi=roberio"
+    },
+    {
+      "id": "roberio-victory",
+      "name": "roberio conclui a Fase 2",
+      "pass": true,
+      "detail": "t=47.3s hp=67 score=9899 estados=ZONE1_EXPLORE,ZONE1_COMBAT,ZONE1_CLEARED,ZONE2_ENTRY,ZONE2_JOAO_EVENT,ZONE2_COMBAT,ZONE2_CLEARED,BOSS_INTRO,BOSS_FIGHT,BOSS_DEFEATED,STAGE_VICTORY,STAGE_COMPLETED"
+    },
+    {
+      "id": "roberio-golem",
+      "name": "roberio derrota o Golem",
+      "pass": true,
+      "detail": "slam=true throw=true"
+    },
+    {
+      "id": "roberio-joao",
+      "name": "roberio encontra o Jo\u00e3o",
+      "pass": true,
+      "detail": "ZONE2_ENTRY,ZONE2_JOAO_EVENT,ZONE2_COMBAT,ZONE2_CLEARED"
+    },
+    {
+      "id": "roberio-text",
+      "name": "roberio textos ambientais sem espelhamento",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "roberio-destruct",
+      "name": "roberio quebra ao menos um destrut\u00edvel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "roberio-weapon",
+      "name": "roberio coleta teclado ou notebook",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "roberio-camera",
+      "name": "roberio c\u00e2mera trava a arena durante o combate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "roberio-collision",
+      "name": "roberio permanece na faixa caminh\u00e1vel",
+      "pass": true,
+      "detail": "y=529..648 xMax=6280"
+    },
+    {
+      "id": "roberio-console",
+      "name": "roberio sem exce\u00e7\u00e3o de runtime",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "carlos-boot",
+      "name": "carlos entra na Fase 2",
+      "pass": true,
+      "detail": "estado=ZONE1_EXPLORE heroi=carlos"
+    },
+    {
+      "id": "carlos-victory",
+      "name": "carlos conclui a Fase 2",
+      "pass": false,
+      "detail": "t=34.7s hp=0 score=4752 estados=ZONE1_EXPLORE,ZONE1_COMBAT,ZONE1_CLEARED,ZONE2_ENTRY,ZONE2_JOAO_EVENT,ZONE2_COMBAT,ZONE2_CLEARED,BOSS_INTRO,BOSS_FIGHT"
+    },
+    {
+      "id": "carlos-golem",
+      "name": "carlos derrota o Golem",
+      "pass": false,
+      "detail": "slam=true throw=true"
+    },
+    {
+      "id": "carlos-joao",
+      "name": "carlos encontra o Jo\u00e3o",
+      "pass": true,
+      "detail": "ZONE2_ENTRY,ZONE2_JOAO_EVENT,ZONE2_COMBAT,ZONE2_CLEARED"
+    },
+    {
+      "id": "carlos-text",
+      "name": "carlos textos ambientais sem espelhamento",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "carlos-destruct",
+      "name": "carlos quebra ao menos um destrut\u00edvel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "carlos-weapon",
+      "name": "carlos coleta teclado ou notebook",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "carlos-camera",
+      "name": "carlos c\u00e2mera trava a arena durante o combate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "carlos-collision",
+      "name": "carlos permanece na faixa caminh\u00e1vel",
+      "pass": true,
+      "detail": "y=530..650 xMax=5475"
+    },
+    {
+      "id": "carlos-console",
+      "name": "carlos sem exce\u00e7\u00e3o de runtime",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mark-boot",
+      "name": "mark entra na Fase 2",
+      "pass": true,
+      "detail": "estado=ZONE1_EXPLORE heroi=mark"
+    },
+    {
+      "id": "mark-victory",
+      "name": "mark conclui a Fase 2",
+      "pass": true,
+      "detail": "t=45.3s hp=61 score=11120 estados=ZONE1_EXPLORE,ZONE1_COMBAT,ZONE1_CLEARED,ZONE2_ENTRY,ZONE2_JOAO_EVENT,ZONE2_COMBAT,ZONE2_CLEARED,BOSS_INTRO,BOSS_FIGHT,BOSS_DEFEATED,STAGE_VICTORY,STAGE_COMPLETED"
+    },
+    {
+      "id": "mark-golem",
+      "name": "mark derrota o Golem",
+      "pass": true,
+      "detail": "slam=true throw=true"
+    },
+    {
+      "id": "mark-joao",
+      "name": "mark encontra o Jo\u00e3o",
+      "pass": true,
+      "detail": "ZONE2_ENTRY,ZONE2_JOAO_EVENT,ZONE2_COMBAT,ZONE2_CLEARED"
+    },
+    {
+      "id": "mark-text",
+      "name": "mark textos ambientais sem espelhamento",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mark-destruct",
+      "name": "mark quebra ao menos um destrut\u00edvel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mark-weapon",
+      "name": "mark coleta teclado ou notebook",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mark-camera",
+      "name": "mark c\u00e2mera trava a arena durante o combate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mark-collision",
+      "name": "mark permanece na faixa caminh\u00e1vel",
+      "pass": true,
+      "detail": "y=539..648 xMax=6286"
+    },
+    {
+      "id": "mark-console",
+      "name": "mark sem exce\u00e7\u00e3o de runtime",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "pass": false,
+  "failCount": 2,
+  "carlosRetries": 3,
+  "note": "Rob\u00e9rio e Mark concluiram. Carlos morreu no Golem nas tr\u00eas tentativas do autoplay, sem altera\u00e7\u00e3o de atributo."
+}

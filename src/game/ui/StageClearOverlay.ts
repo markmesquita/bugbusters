@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { GAME_RESOLUTION } from '../config/constants';
 import { UI_COLORS } from '../config/uiConfig';
+import { paintArcadePlate } from './ArcadeOverlayPanel';
 import { getHeroProfile, HeroId } from '../config/heroesConfig';
 import { arcadeAudio } from '../systems/ArcadeAudio';
 import { effectiveCanvasScale, isPortraitViewport } from '../mobile/MobileEnvironment';
@@ -84,6 +85,7 @@ export class StageClearOverlay {
   private barW = 0;
   private laidScale = -1;
   private panel!: Phaser.GameObjects.Rectangle;
+  private plate!: Phaser.GameObjects.Graphics;
   private rule!: Phaser.GameObjects.Rectangle;
   private hero!: Phaser.GameObjects.Sprite;
   private body!: Phaser.GameObjects.Text;
@@ -100,7 +102,8 @@ export class StageClearOverlay {
     this.root = scene.add.container(0, 0).setDepth(DEPTH).setScrollFactor(0);
 
     const dim = scene.add.rectangle(W / 2, H / 2, W, H, UI_COLORS.NAVY_DEEP, 0.78);
-    this.panel = scene.add.rectangle(0, 0, 10, 10, UI_COLORS.NAVY, 0.94).setStrokeStyle(2, UI_COLORS.GOLD, 0.95);
+    this.panel = scene.add.rectangle(0, 0, 10, 10, UI_COLORS.NAVY, 0).setVisible(false);
+    this.plate = scene.add.graphics();
     this.rule = scene.add.rectangle(0, 0, 10, 2, UI_COLORS.GOLD, 1);
 
     this.title = scene.add
@@ -169,6 +172,7 @@ export class StageClearOverlay {
     this.root.add([
       dim,
       this.panel,
+      this.plate,
       this.rule,
       this.hero,
       this.title,
@@ -315,6 +319,7 @@ export class StageClearOverlay {
     const panelY = H / 2 + (compact ? 8 : 0);
 
     this.panel.setPosition(panelX, panelY).setSize(panelW, panelH);
+    paintArcadePlate(this.plate, panelX - panelW / 2, panelY - panelH / 2, panelW, panelH);
     this.rule.setPosition(panelX, panelY - panelH / 2 + (compact ? 92 : 108)).setSize(panelW - 64, 2);
 
     this.hero.setPosition(compact ? 150 : 230, compact ? 500 : 560);

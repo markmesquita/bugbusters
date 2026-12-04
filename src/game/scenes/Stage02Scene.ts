@@ -15,6 +15,7 @@ import { ArenaBoundsController } from '../systems/ArenaBoundsController';
 import { sessionState } from '../systems/SessionStateSystem';
 import { settingsStore } from '../systems/SettingsStore';
 import { StageMapSystem } from '../systems/StageMapSystem';
+import { presentArcadeModal } from '../ui/ArcadeOverlayPanel';
 import { TopBarUI } from '../ui/TopBarUI';
 import { StageClearOverlay } from '../ui/StageClearOverlay';
 import { VirtualPadOverlay } from '../ui/VirtualPadOverlay';
@@ -310,51 +311,7 @@ export class Stage02Scene extends Phaser.Scene {
     lines: string[],
     buttons: Array<{ label: string; color: number; action: () => void }>
   ): void {
-    const W = GAME_RESOLUTION.WIDTH;
-    const H = GAME_RESOLUTION.HEIGHT;
-    this.overlayContainer.removeAll(true);
-    this.overlayContainer.setVisible(true);
-    this.modalButtonRects = [];
-    const scale = this.scale.displaySize.width / W;
-    const touchLayout = isTouchPrimaryDevice() || scale < 0.9;
-    const cardW = touchLayout ? 1160 : 780;
-    const cardH = touchLayout ? 700 : 460;
-    const cardTop = H / 2 - cardH / 2;
-    const bh = touchLayout ? Math.min(96, Math.max(52, Math.ceil(48 / Math.max(scale, 0.01)))) : 36;
-    const pitch = touchLayout ? bh + 10 : 46;
-    const bw = touchLayout ? 800 : 520;
-    const backdrop = this.add.rectangle(W / 2, H / 2, W, H, 0x090d16, 0.85).setInteractive();
-    const card = this.add.rectangle(W / 2, H / 2, cardW, cardH, 0x0f172a, 0.97).setStrokeStyle(3, 0xfacc15, 1);
-    const titleTxt = this.add
-      .text(W / 2, touchLayout ? cardTop + 44 : H / 2 - 175, header, {
-        fontFamily: 'monospace',
-        fontSize: `${touchLayout ? 32 : 22}px`,
-        color: headerColor,
-        fontStyle: 'bold'
-      })
-      .setOrigin(0.5);
-    const bodyTxt = this.add
-      .text(W / 2, touchLayout ? cardTop + 150 : H / 2 - 80, lines.join('\n'), {
-        fontFamily: 'monospace',
-        fontSize: `${touchLayout ? 20 : 14}px`,
-        color: '#f8fafc',
-        align: 'center',
-        lineSpacing: 8
-      })
-      .setOrigin(0.5);
-    [backdrop, card, titleTxt, bodyTxt].forEach((o) => o.setScrollFactor(0));
-    this.overlayContainer.add([backdrop, card, titleTxt, bodyTxt]);
-    const btnY0 = touchLayout ? cardTop + 250 + bh / 2 : H / 2 + 30;
-    buttons.forEach((btn, idx) => {
-      const by = btnY0 + idx * pitch;
-      const bRect = this.add.rectangle(W / 2, by, bw, bh, btn.color, 0.94).setStrokeStyle(1.5, 0xf8fafc, 0.85).setInteractive({ useHandCursor: true });
-      const bTxt = this.add.text(W / 2, by, btn.label, { fontFamily: 'monospace', fontSize: `${touchLayout ? 22 : 14}px`, color: '#ffffff', fontStyle: 'bold' }).setOrigin(0.5);
-      bRect.on('pointerdown', btn.action);
-      bRect.setScrollFactor(0);
-      bTxt.setScrollFactor(0);
-      this.modalButtonRects.push({ label: btn.label, x: W / 2, y: by, w: bw, h: bh });
-      this.overlayContainer.add([bRect, bTxt]);
-    });
+    presentArcadeModal(this, this.overlayContainer, this.modalButtonRects, header, headerColor, lines, buttons);
   }
 
   private togglePause(open: boolean): void {

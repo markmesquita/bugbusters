@@ -199,6 +199,7 @@ export interface StageMapData {
       depth: number;
       /** false = uma imagem só. Fundo sem emenda não pode repetir. */
       repeat?: boolean;
+      alpha?: number;
     }>;
     background: Array<{
       id: string;
@@ -326,7 +327,8 @@ export class StageMapSystem {
           .image(par.x, par.y, par.textureKey)
           .setOrigin(0, 0)
           .setScrollFactor(par.scrollFactorX, 0)
-          .setDepth(par.depth);
+          .setDepth(par.depth)
+          .setAlpha(par.alpha ?? 1);
         const tex = this.scene.textures.get(par.textureKey).getSourceImage() as { width: number; height: number };
         const scale = par.height > 0 && tex.height > 0 ? par.height / tex.height : 1;
         image.setScale(scale);

@@ -1,0 +1,22 @@
+{
+  "stage": 3,
+  "status": "source_art_pending_pipeline_and_PO_validation",
+  "files": [
+    {
+      "file": "stage03_parallax_far.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "sha256": "2d93ffd1cfd22c3a6cdfb602e327a82237490ed0f3d57c8c853fb5b5bee58b27",
+      "bytes": 1573214
+    },
+    {
+      "file": "stage03_foreground_sheet.png",
+      "width": 1774,
+      "height": 887,
+      "mode": "RGB",
+      "sha256": "3b35aaccbc11be13aeca27c7c4511c7166e618d432acd60d4171c15b9d8a2902",
+      "bytes": 2048740
+    }
+  ]
+}

@@ -197,6 +197,8 @@ export interface StageMapData {
       height: number;
       scrollFactorX: number;
       depth: number;
+      /** false = uma imagem só. Fundo sem emenda não pode repetir. */
+      repeat?: boolean;
     }>;
     background: Array<{
       id: string;
@@ -234,6 +236,17 @@ export interface StageMapData {
       x: number;
       y: number;
       scale: number;
+      depth?: number;
+      scrollFactorX?: number;
+      alpha?: number;
+      glass?: {
+        textureKey: string;
+        x: number;
+        y: number;
+        w: number;
+        h: number;
+        scrollFactorX: number;
+      };
     }>;
     walkableBands: WalkableBand[];
     /**
@@ -253,6 +266,12 @@ export class StageMapSystem {
   public readonly props: StagePropEntity[] = [];
   public readonly gates = new Map<string, DynamicGateInstance>();
   public readonly groundHazards: GroundHazardSpec[] = [];
+
+  private readonly distantOpenings: Array<{
+    tile: Phaser.GameObjects.TileSprite;
+    scrollFactorX: number;
+    biasX: number;
+  }> = [];
 
   private readonly scene: Phaser.Scene;
   private readonly debugGraphics: Phaser.GameObjects.Graphics;
@@ -301,7 +320,17 @@ export class StageMapSystem {
 
     // 2. Camadas de Parallax Contínuas (Céu entardecer + Horizonte urbano arborizado)
     for (const par of this.mapData.layers.parallax ?? []) {
-      if (this.scene.textures.exists(par.textureKey)) {
+      if (!this.scene.textures.exists(par.textureKey)) continue;
+      if (par.repeat === false) {
+        const image = this.scene.add
+          .image(par.x, par.y, par.textureKey)
+          .setOrigin(0, 0)
+          .setScrollFactor(par.scrollFactorX, 0)
+          .setDepth(par.depth);
+        const tex = this.scene.textures.get(par.textureKey).getSourceImage() as { width: number; height: number };
+        const scale = par.height > 0 && tex.height > 0 ? par.height / tex.height : 1;
+        image.setScale(scale);
+      } else {
         this.scene.add
           .tileSprite(par.x, par.y, par.width, par.height, par.textureKey)
           .setOrigin(0, 0)
@@ -467,14 +496,37 @@ export class StageMapSystem {
 
     // 10. Camada de Foreground (OCCLUDER contínuo inferior)
     for (const fg of this.mapData.layers.foreground ?? []) {
-      if (this.scene.textures.exists(fg.atlasKey)) {
-        this.scene.add
-          .image(fg.x, fg.y, fg.atlasKey, fg.frame)
-          .setOrigin(0.5, 1.0)
-          .setScale(fg.scale)
-          .setAlpha(0.95)
-          .setDepth(950);
+      if (!this.scene.textures.exists(fg.atlasKey)) continue;
+      const depth = fg.depth ?? 950;
+      const frame = this.scene.textures.getFrame(fg.atlasKey, fg.frame);
+      if (fg.glass && this.scene.textures.exists(fg.glass.textureKey) && frame) {
+        const scale = fg.scale;
+        const glass = fg.glass;
+        const left = fg.x - (frame.width * scale) / 2 + glass.x * scale;
+        const top = fg.y - frame.height * scale + glass.y * scale;
+        const tile = this.scene.add
+          .tileSprite(left, top, Math.max(4, glass.w * scale), Math.max(4, glass.h * scale), glass.textureKey)
+          .setOrigin(0, 0)
+          .setScrollFactor(fg.scrollFactorX ?? 1, 1)
+          .setDepth(depth - 1);
+        tile.tilePositionY = 80;
+        this.distantOpenings.push({ tile, scrollFactorX: glass.scrollFactorX, biasX: fg.x * 0.35 });
       }
+      this.scene.add
+        .image(fg.x, fg.y, fg.atlasKey, fg.frame)
+        .setOrigin(0.5, 1.0)
+        .setScale(fg.scale)
+        .setAlpha(fg.alpha ?? 1)
+        .setScrollFactor(fg.scrollFactorX ?? 1, 1)
+        .setDepth(depth);
+    }
+  }
+
+  /** Desloca o horizonte dentro das janelas. O caixilho permanece no scroll do mapa. */
+  public syncDistantOpenings(scrollX: number): void {
+    for (const opening of this.distantOpenings) {
+      const drift = 1 - opening.scrollFactorX;
+      opening.tile.tilePositionX = scrollX * drift + opening.biasX;
     }
   }
 

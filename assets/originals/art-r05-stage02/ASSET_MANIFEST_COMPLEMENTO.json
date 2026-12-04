@@ -1,0 +1,38 @@
+{
+  "stage": 2,
+  "status": "source_art_pending_pipeline_and_PO_validation",
+  "files": [
+    {
+      "file": "stage02_parallax_far.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "sha256": "db7edd081aaa47a544a6262bde00b973b7ee64e4ae469a883c739b0639e9fb56",
+      "bytes": 1372495
+    },
+    {
+      "file": "stage02_foreground_sheet.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "sha256": "5c0f461fc694be03f389a6233a7af7a5544e01832a8e82f92154637cefd469ea",
+      "bytes": 1736506
+    },
+    {
+      "file": "enemy_NullPointer_hound_sheet.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "sha256": "32303261639c31fd654a1f4a1c31fc4877095fd01ada325ea716cd5155bf54fe",
+      "bytes": 2192743
+    },
+    {
+      "file": "enemy_memory_virus_sheet.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "sha256": "62e5ed24073b0408442b9286146e065d9dddadb7409cf1dab2d159335691f09d",
+      "bytes": 1664429
+    }
+  ]
+}

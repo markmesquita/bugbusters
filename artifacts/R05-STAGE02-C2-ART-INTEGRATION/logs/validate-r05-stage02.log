@@ -1,0 +1,12 @@
+2026-12-04T02:03:54.646Z 
+=== Fase 2 completa: roberio ===
+2026-12-04T02:04:00.162Z OK roberio-boot roberio entra na Fase 2 — estado=ZONE1_EXPLORE heroi=roberio
+2026-12-04T02:04:45.047Z OK roberio-victory roberio conclui a Fase 2 — t=44.6s hp=76 score=9954 estados=ZONE1_EXPLORE,ZONE1_COMBAT,ZONE1_CLEARED,ZONE2_ENTRY,ZONE2_JOAO_EVENT,ZONE2_COMBAT,ZONE2_CLEARED,BOSS_INTRO,BOSS_FIGHT,BOSS_DEFEATED,STAGE_VICTORY,STAGE_COMPLETED
+2026-12-04T02:04:45.047Z OK roberio-golem roberio derrota o Golem — slam=true throw=true
+2026-12-04T02:04:45.047Z OK roberio-joao roberio encontra o João — ZONE2_ENTRY,ZONE2_JOAO_EVENT,ZONE2_COMBAT,ZONE2_CLEARED
+2026-12-04T02:04:45.047Z OK roberio-text roberio textos ambientais sem espelhamento
+2026-12-04T02:04:45.047Z OK roberio-destruct roberio quebra ao menos um destrutível
+2026-12-04T02:04:45.047Z OK roberio-weapon roberio coleta teclado ou notebook
+2026-12-04T02:04:45.047Z OK roberio-camera roberio câmera trava a arena durante o combate
+2026-12-04T02:04:45.047Z OK roberio-collision roberio permanece na faixa caminhável — y=537..648 xMax=6286
+2026-12-04T02:04:45.047Z OK roberio-console roberio sem exceção de runtime

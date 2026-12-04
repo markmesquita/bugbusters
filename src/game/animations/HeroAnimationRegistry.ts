@@ -287,10 +287,14 @@ export function registerCharacterAnimations(
   for (const row of rows) {
     const animKey = `${prefixKey}:${row.name}`;
     if (scene.anims.exists(animKey)) continue;
-    const frames = [1, 2, 3, 4, 5, 6].map((i) => ({
-      key: atlasKey,
-      frame: `${row.name}_${i.toString().padStart(2, '0')}`
-    }));
+    const texture = scene.textures.get(atlasKey);
+    const frames: Array<{ key: string; frame: string }> = [];
+    for (let i = 1; i <= 8; i += 1) {
+      const frame = `${row.name}_${i.toString().padStart(2, '0')}`;
+      if (!texture.has(frame)) break;
+      frames.push({ key: atlasKey, frame });
+    }
+    if (frames.length === 0) continue;
     scene.anims.create({
       key: animKey,
       frames,

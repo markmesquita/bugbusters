@@ -53,6 +53,11 @@
 - O blindado da PLAC usa a faixa da rua (`laneY` 656). A Fase 2 não tem percurso veicular.
 - Folhas oficiais do Null Pointer, do Vírus de Memória e do parallax complementar continuam pendentes. A integração é troca de arquivo ou nova camada, sem reconstruir o mapa.
 
+## R05-STAGE02-C2-ART-INTEGRATION — folhas oficiais e camadas *(Entregue; validação do PO pendente)*
+- Null Pointer e Vírus de Memória usam as folhas novas. Serpent e Specter saem desses papéis.
+- Horizonte distante em scroll 0,28, sem repetir. Janelas, luminárias e vasos no scroll do mapa, atrás do herói.
+- Mapa, atributos e as correções de João, Luciano e blindado permanecem. A Fase 3 não começa.
+
 ## R04.05 *(proposta)* — HUD mobile redesenhado e Opções paginadas
 - HUD completo para telas pequenas; paginação das Opções (alvos < 44 px hoje em celular); possível redução do painel do Character Select para alvos 48–64 px.
 

@@ -789,25 +789,35 @@ def main():
         os.makedirs(d, exist_ok=True)
     prop_meta, arch_meta, text_fixes = extract_environment()
     extract_floors_and_ceiling()
-    process_character(
-        os.path.join(ART_R03, "enemy_digital_specter_sheet.png"),
-        ["idle", "walk", "run", "attack2", "attack1", "hurt", "glitch", "defeat"],
-        os.path.join(OUT_ENEMY, "enemy_memory_virus_atlas.png"),
-        os.path.join(OUT_ENEMY, "enemy_memory_virus_atlas.json"),
-    )
-    process_character(
-        os.path.join(ART_R03, "enemy_digital_serpent_sheet.png"),
-        ["idle", "walk", "run", "attack1", "rear", "attack2", "hurt", "defeat"],
-        os.path.join(OUT_ENEMY, "enemy_null_pointer_atlas.png"),
-        os.path.join(OUT_ENEMY, "enemy_null_pointer_atlas.json"),
-    )
+    # Null Pointer, Vírus e camadas novas pertencem a scripts/process-assets-r05-c2.py.
+    c2_virus = os.path.join(OUT_ENEMY, "enemy_memory_virus_atlas.json")
+    c2_owns_enemies = os.path.exists(c2_virus) and "bugbusters-r05-c2" in open(c2_virus, encoding="utf-8").read()
+    if c2_owns_enemies:
+        print("[OK] Atlas oficiais da C2 preservados")
+    else:
+        process_character(
+            os.path.join(ART_R03, "enemy_digital_specter_sheet.png"),
+            ["idle", "walk", "run", "attack2", "attack1", "hurt", "glitch", "defeat"],
+            os.path.join(OUT_ENEMY, "enemy_memory_virus_atlas.png"),
+            os.path.join(OUT_ENEMY, "enemy_memory_virus_atlas.json"),
+        )
+        process_character(
+            os.path.join(ART_R03, "enemy_digital_serpent_sheet.png"),
+            ["idle", "walk", "run", "attack1", "rear", "attack2", "hurt", "defeat"],
+            os.path.join(OUT_ENEMY, "enemy_null_pointer_atlas.png"),
+            os.path.join(OUT_ENEMY, "enemy_null_pointer_atlas.json"),
+        )
     process_character(
         os.path.join(ART_R03, "boss_02_golem_escopo_sheet.png"),
         ["idle", "walk", "run", "punch", "slam", "throw", "hurt", "defeat"],
         os.path.join(OUT_BOSS, "boss_golem_escopo_atlas.png"),
         os.path.join(OUT_BOSS, "boss_golem_escopo_atlas.json"),
     )
-    build_map(prop_meta, arch_meta)
+    map_text = open(OUT_MAP, encoding="utf-8").read() if os.path.exists(OUT_MAP) else ""
+    if "skyline_far" in map_text:
+        print("[OK] Mapa da Fase 2 preservado (camadas da C2)")
+    else:
+        build_map(prop_meta, arch_meta)
 
     missing = {
         "missingOfficialFiles": [

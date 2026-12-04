@@ -125,6 +125,8 @@ export class PreloadScene extends Phaser.Scene {
 
     this.load.json('stage01_map', 'assets/maps/stage01_map.json');
     this.load.json('stage02_map', 'assets/maps/stage02_map.json');
+    this.load.image('stage02_parallax_far', 'assets/processed/r05/stage02/stage02_parallax_far.png');
+    this.load.image('stage02_parallax_far_loop', 'assets/processed/r05/stage02/stage02_parallax_far_loop.png');
     this.load.image('stage02_ceiling', 'assets/processed/r05/stage02/stage02_ceiling.png');
     this.load.image('stage02_wall_wash', 'assets/processed/r05/stage02/stage02_wall_wash.png');
     this.load.image('stage02_floor_carpet', 'assets/processed/r05/stage02/stage02_floor_carpet.png');
@@ -134,6 +136,11 @@ export class PreloadScene extends Phaser.Scene {
       'stage02_arch_atlas',
       'assets/processed/r05/stage02/stage02_arch_atlas.png',
       'assets/processed/r05/stage02/stage02_arch_atlas.json'
+    );
+    this.load.atlas(
+      'stage02_foreground_atlas',
+      'assets/processed/r05/stage02/stage02_foreground_atlas.png',
+      'assets/processed/r05/stage02/stage02_foreground_atlas.json'
     );
     this.load.atlas(
       'stage02_props_atlas',
@@ -274,9 +281,7 @@ export class PreloadScene extends Phaser.Scene {
       { name: 'walk', fps: 11, repeat: -1 },
       { name: 'run', fps: 13, repeat: -1 },
       { name: 'attack1', fps: 14, repeat: 0 },
-      { name: 'attack2', fps: 12, repeat: 0 },
       { name: 'hurt', fps: 12, repeat: 0 },
-      { name: 'glitch', fps: 10, repeat: 0 },
       { name: 'defeat', fps: 10, repeat: 0 }
     ]);
     registerCharacterAnimations(this, 'enemy_null_pointer_atlas', 'enemy_null', [
@@ -284,8 +289,6 @@ export class PreloadScene extends Phaser.Scene {
       { name: 'walk', fps: 10, repeat: -1 },
       { name: 'run', fps: 13, repeat: -1 },
       { name: 'attack1', fps: 13, repeat: 0 },
-      { name: 'attack2', fps: 13, repeat: 0 },
-      { name: 'rear', fps: 10, repeat: 0 },
       { name: 'hurt', fps: 12, repeat: 0 },
       { name: 'defeat', fps: 10, repeat: 0 }
     ]);

@@ -147,3 +147,7 @@
 - **Decisão:** O blindado não usa `hero.groundY`. A Fase 1 declara `vehiclePaths` com rodas em `laneY` 656 (rua) e o Luciano a pé em `sidewalkY` 498. Obstáculos altos e portões fechados cortam o trecho. O alcance do atropelamento acompanha essa faixa.
 - **Consequência:** Fases sem `vehiclePaths` não recebem suporte veicular.
 
+## ADR-036: Complemento artístico da Fase 2 entra sem reconstruir o mapa (`R05-C2`)
+- **Decisão:** Null Pointer e Vírus de Memória passam a sair das folhas oficiais, no mesmo atlas e com os mesmos atributos. O horizonte distante usa scroll 0,28 e não é repetido. Janelas, luminárias e vasos entram como camada própria, no scroll do mapa, com profundidade atrás do herói. Colunas, grades e oclusores baixos ficam no atlas e fora do caminho.
+- **Consequência:** Digital Serpent e Digital Specter deixam de representar esses inimigos. A Fase 3 não começa. O pacote dela permanece só como original.
+

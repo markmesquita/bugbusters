@@ -38,6 +38,17 @@
         "height": 280,
         "scrollFactorX": 0.42,
         "depth": -70
+      },
+      {
+        "id": "skyline_far",
+        "textureKey": "stage02_parallax_far",
+        "x": 0,
+        "y": 8,
+        "width": 3000,
+        "height": 250,
+        "scrollFactorX": 0.28,
+        "depth": -96,
+        "repeat": false
       }
     ],
     "background": [],
@@ -927,26 +938,365 @@
           "Golem do Escopo Inchado"
         ]
       }
+    ],
+    "foreground": [
+      {
+        "id": "opening_00",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "window_08",
+        "x": 420,
+        "y": 468,
+        "scale": 0.714,
+        "depth": 502,
+        "scrollFactorX": 1,
+        "alpha": 1,
+        "glass": {
+          "textureKey": "stage02_parallax_far_loop",
+          "x": 4,
+          "y": 4,
+          "w": 323,
+          "h": 201,
+          "scrollFactorX": 0.28
+        }
+      },
+      {
+        "id": "opening_01",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "window_09",
+        "x": 1100,
+        "y": 468,
+        "scale": 0.711,
+        "depth": 502,
+        "scrollFactorX": 1,
+        "alpha": 1,
+        "glass": {
+          "textureKey": "stage02_parallax_far_loop",
+          "x": 5,
+          "y": 4,
+          "w": 204,
+          "h": 203,
+          "scrollFactorX": 0.28
+        }
+      },
+      {
+        "id": "opening_02",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "window_10",
+        "x": 1750,
+        "y": 468,
+        "scale": 0.718,
+        "depth": 502,
+        "scrollFactorX": 1,
+        "alpha": 1,
+        "glass": {
+          "textureKey": "stage02_parallax_far_loop",
+          "x": 5,
+          "y": 4,
+          "w": 192,
+          "h": 201,
+          "scrollFactorX": 0.28
+        }
+      },
+      {
+        "id": "opening_03",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "window_08",
+        "x": 2600,
+        "y": 468,
+        "scale": 0.714,
+        "depth": 502,
+        "scrollFactorX": 1,
+        "alpha": 1,
+        "glass": {
+          "textureKey": "stage02_parallax_far_loop",
+          "x": 4,
+          "y": 4,
+          "w": 323,
+          "h": 201,
+          "scrollFactorX": 0.28
+        }
+      },
+      {
+        "id": "opening_04",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "window_09",
+        "x": 3300,
+        "y": 468,
+        "scale": 0.711,
+        "depth": 502,
+        "scrollFactorX": 1,
+        "alpha": 1,
+        "glass": {
+          "textureKey": "stage02_parallax_far_loop",
+          "x": 5,
+          "y": 4,
+          "w": 204,
+          "h": 203,
+          "scrollFactorX": 0.28
+        }
+      },
+      {
+        "id": "opening_05",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "window_10",
+        "x": 4550,
+        "y": 468,
+        "scale": 0.718,
+        "depth": 502,
+        "scrollFactorX": 1,
+        "alpha": 1,
+        "glass": {
+          "textureKey": "stage02_parallax_far_loop",
+          "x": 5,
+          "y": 4,
+          "w": 192,
+          "h": 201,
+          "scrollFactorX": 0.28
+        }
+      },
+      {
+        "id": "opening_06",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "window_08",
+        "x": 5300,
+        "y": 468,
+        "scale": 0.714,
+        "depth": 502,
+        "scrollFactorX": 1,
+        "alpha": 1,
+        "glass": {
+          "textureKey": "stage02_parallax_far_loop",
+          "x": 4,
+          "y": 4,
+          "w": 323,
+          "h": 201,
+          "scrollFactorX": 0.28
+        }
+      },
+      {
+        "id": "opening_07",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "window_09",
+        "x": 5900,
+        "y": 468,
+        "scale": 0.711,
+        "depth": 502,
+        "scrollFactorX": 1,
+        "alpha": 1,
+        "glass": {
+          "textureKey": "stage02_parallax_far_loop",
+          "x": 5,
+          "y": 4,
+          "w": 204,
+          "h": 203,
+          "scrollFactorX": 0.28
+        }
+      },
+      {
+        "id": "lamp_00",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "lamp_04",
+        "x": 280,
+        "y": 118,
+        "scale": 0.486,
+        "depth": 80,
+        "scrollFactorX": 1,
+        "alpha": 1
+      },
+      {
+        "id": "lamp_01",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "lamp_05",
+        "x": 1000,
+        "y": 118,
+        "scale": 0.491,
+        "depth": 80,
+        "scrollFactorX": 1,
+        "alpha": 1
+      },
+      {
+        "id": "lamp_02",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "lamp_06",
+        "x": 1720,
+        "y": 118,
+        "scale": 0.46,
+        "depth": 80,
+        "scrollFactorX": 1,
+        "alpha": 1
+      },
+      {
+        "id": "lamp_03",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "lamp_07",
+        "x": 2440,
+        "y": 118,
+        "scale": 0.46,
+        "depth": 80,
+        "scrollFactorX": 1,
+        "alpha": 1
+      },
+      {
+        "id": "lamp_04",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "lamp_04",
+        "x": 3160,
+        "y": 118,
+        "scale": 0.486,
+        "depth": 80,
+        "scrollFactorX": 1,
+        "alpha": 1
+      },
+      {
+        "id": "lamp_05",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "lamp_05",
+        "x": 3880,
+        "y": 118,
+        "scale": 0.491,
+        "depth": 80,
+        "scrollFactorX": 1,
+        "alpha": 1
+      },
+      {
+        "id": "lamp_06",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "lamp_06",
+        "x": 4600,
+        "y": 118,
+        "scale": 0.46,
+        "depth": 80,
+        "scrollFactorX": 1,
+        "alpha": 1
+      },
+      {
+        "id": "lamp_07",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "lamp_07",
+        "x": 5320,
+        "y": 118,
+        "scale": 0.46,
+        "depth": 80,
+        "scrollFactorX": 1,
+        "alpha": 1
+      },
+      {
+        "id": "lamp_08",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "lamp_04",
+        "x": 6040,
+        "y": 118,
+        "scale": 0.486,
+        "depth": 80,
+        "scrollFactorX": 1,
+        "alpha": 1
+      },
+      {
+        "id": "plant_00",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "plant_18",
+        "x": 360,
+        "y": 498,
+        "scale": 0.564,
+        "depth": 498,
+        "scrollFactorX": 1,
+        "alpha": 1
+      },
+      {
+        "id": "plant_01",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "plant_19",
+        "x": 980,
+        "y": 498,
+        "scale": 0.601,
+        "depth": 498,
+        "scrollFactorX": 1,
+        "alpha": 1
+      },
+      {
+        "id": "plant_02",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "plant_23",
+        "x": 1680,
+        "y": 498,
+        "scale": 0.868,
+        "depth": 498,
+        "scrollFactorX": 1,
+        "alpha": 1
+      },
+      {
+        "id": "plant_03",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "plant_18",
+        "x": 2480,
+        "y": 498,
+        "scale": 0.564,
+        "depth": 498,
+        "scrollFactorX": 1,
+        "alpha": 1
+      },
+      {
+        "id": "plant_04",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "plant_19",
+        "x": 3080,
+        "y": 498,
+        "scale": 0.601,
+        "depth": 498,
+        "scrollFactorX": 1,
+        "alpha": 1
+      },
+      {
+        "id": "plant_05",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "plant_23",
+        "x": 3920,
+        "y": 498,
+        "scale": 0.868,
+        "depth": 498,
+        "scrollFactorX": 1,
+        "alpha": 1
+      },
+      {
+        "id": "plant_06",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "plant_18",
+        "x": 5050,
+        "y": 498,
+        "scale": 0.564,
+        "depth": 498,
+        "scrollFactorX": 1,
+        "alpha": 1
+      },
+      {
+        "id": "plant_07",
+        "atlasKey": "stage02_foreground_atlas",
+        "frame": "plant_19",
+        "x": 5750,
+        "y": 498,
+        "scale": 0.601,
+        "depth": 498,
+        "scrollFactorX": 1,
+        "alpha": 1
+      }
     ]
   },
   "pendingArt": [
     {
       "slot": "enemy_null_pointer_atlas",
-      "status": "awaiting_official_sheet",
-      "replacesFileOnly": true,
-      "note": "Trocar o png/json do atlas no lugar. Não reconstruir o mapa."
+      "status": "integrated_r05_c2",
+      "source": "assets/originals/art-r05-stage02/enemy_NullPointer_hound_sheet.png"
     },
     {
       "slot": "enemy_memory_virus_atlas",
-      "status": "awaiting_official_sheet",
-      "replacesFileOnly": true,
-      "note": "Trocar o png/json do atlas no lugar. Não reconstruir o mapa."
+      "status": "integrated_r05_c2",
+      "source": "assets/originals/art-r05-stage02/enemy_memory_virus_sheet.png"
     },
     {
       "slot": "parallax",
-      "status": "awaiting_complementary_layers",
-      "replacesFileOnly": false,
-      "note": "Quando a arte chegar, acrescentar entradas em layers.parallax. O miolo modular permanece."
+      "status": "integrated_r05_c2",
+      "source": "assets/originals/art-r05-stage02/stage02_parallax_far.png",
+      "scrollFactorX": 0.28
     }
   ]
 }

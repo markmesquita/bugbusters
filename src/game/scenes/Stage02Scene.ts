@@ -828,6 +828,7 @@ export class Stage02Scene extends Phaser.Scene {
     this.processCombat(dt);
     this.updateProgression();
     this.updateCamera(false);
+    this.mapSystem.syncDistantOpenings(this.cameras.main.scrollX);
     const emergency = this.npcSupport.updateEmergency(Math.min(deltaMs, 100), {
       hp: this.hero.hp,
       maxHp: this.hero.maxHp,

@@ -1,0 +1,240 @@
+{
+  "nullPointer": {
+    "file": "enemy_null_pointer_atlas.png",
+    "frames": {
+      "idle": 6,
+      "walk": 6,
+      "run": 6,
+      "attack1": 6,
+      "hurt": 4,
+      "defeat": 6
+    },
+    "canvas": [
+      266,
+      170
+    ],
+    "uniformScale": 1.0233,
+    "opaqueFraction": 0.2626,
+    "fullyTransparent": false
+  },
+  "memoryVirus": {
+    "file": "enemy_memory_virus_atlas.png",
+    "frames": {
+      "idle": 3,
+      "walk": 6,
+      "run": 6,
+      "attack1": 6,
+      "hurt": 4,
+      "defeat": 6
+    },
+    "canvas": [
+      214,
+      138
+    ],
+    "uniformScale": 0.8551,
+    "opaqueFraction": 0.2071,
+    "fullyTransparent": false
+  },
+  "parallax": {
+    "cropHeight": 584,
+    "width": 1672,
+    "loopWidth": 3344
+  },
+  "foregroundFrames": {
+    "fg_00": {
+      "w": 145,
+      "h": 347,
+      "glass": false
+    },
+    "fg_01": {
+      "w": 137,
+      "h": 355,
+      "glass": false
+    },
+    "fg_02": {
+      "w": 137,
+      "h": 355,
+      "glass": false
+    },
+    "fg_03": {
+      "w": 139,
+      "h": 355,
+      "glass": false
+    },
+    "lamp_04": {
+      "w": 222,
+      "h": 107,
+      "glass": false
+    },
+    "lamp_05": {
+      "w": 192,
+      "h": 106,
+      "glass": false
+    },
+    "lamp_06": {
+      "w": 72,
+      "h": 113,
+      "glass": false
+    },
+    "lamp_07": {
+      "w": 72,
+      "h": 113,
+      "glass": false
+    },
+    "window_08": {
+      "w": 330,
+      "h": 210,
+      "glass": true
+    },
+    "window_09": {
+      "w": 213,
+      "h": 211,
+      "glass": true
+    },
+    "window_10": {
+      "w": 202,
+      "h": 209,
+      "glass": true
+    },
+    "fg_11": {
+      "w": 140,
+      "h": 184,
+      "glass": false
+    },
+    "fg_12": {
+      "w": 285,
+      "h": 176,
+      "glass": false
+    },
+    "fg_13": {
+      "w": 338,
+      "h": 177,
+      "glass": false
+    },
+    "fg_14": {
+      "w": 239,
+      "h": 170,
+      "glass": false
+    },
+    "fg_15": {
+      "w": 175,
+      "h": 170,
+      "glass": false
+    },
+    "fg_16": {
+      "w": 184,
+      "h": 112,
+      "glass": false
+    },
+    "fg_17": {
+      "w": 37,
+      "h": 148,
+      "glass": false
+    },
+    "plant_18": {
+      "w": 93,
+      "h": 163,
+      "glass": false
+    },
+    "plant_19": {
+      "w": 151,
+      "h": 153,
+      "glass": false
+    },
+    "fg_20": {
+      "w": 223,
+      "h": 101,
+      "glass": false
+    },
+    "fg_21": {
+      "w": 236,
+      "h": 99,
+      "glass": false
+    },
+    "fg_22": {
+      "w": 279,
+      "h": 118,
+      "glass": false
+    },
+    "plant_23": {
+      "w": 77,
+      "h": 106,
+      "glass": false
+    },
+    "fg_24": {
+      "w": 234,
+      "h": 91,
+      "glass": false
+    },
+    "fg_25": {
+      "w": 304,
+      "h": 224,
+      "glass": false
+    },
+    "fg_26": {
+      "w": 298,
+      "h": 210,
+      "glass": false
+    },
+    "fg_27": {
+      "w": 420,
+      "h": 145,
+      "glass": false
+    },
+    "fg_28": {
+      "w": 409,
+      "h": 129,
+      "glass": false
+    }
+  },
+  "kinds": {
+    "fg_00": "skip",
+    "fg_01": "skip",
+    "fg_02": "skip",
+    "fg_03": "skip",
+    "lamp_04": "lamp",
+    "lamp_05": "lamp",
+    "lamp_06": "lamp",
+    "lamp_07": "lamp",
+    "window_08": "window",
+    "window_09": "window",
+    "window_10": "window",
+    "fg_11": "skip",
+    "fg_12": "skip",
+    "fg_13": "skip",
+    "fg_14": "skip",
+    "fg_15": "skip",
+    "fg_16": "skip",
+    "fg_17": "skip",
+    "plant_18": "plant",
+    "plant_19": "plant",
+    "fg_20": "skip",
+    "fg_21": "skip",
+    "fg_22": "skip",
+    "plant_23": "plant",
+    "fg_24": "skip",
+    "fg_25": "skip",
+    "fg_26": "skip",
+    "fg_27": "skip",
+    "fg_28": "skip"
+  },
+  "placement": {
+    "windows": [
+      "window_08",
+      "window_09",
+      "window_10"
+    ],
+    "lamps": [
+      "lamp_04",
+      "lamp_05",
+      "lamp_06",
+      "lamp_07"
+    ],
+    "plants": [
+      "plant_18",
+      "plant_19",
+      "plant_23"
+    ],
+    "placed": 25
+  }
+}

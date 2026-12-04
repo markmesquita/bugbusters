@@ -68,12 +68,12 @@ Processados por `scripts/process-assets-r05-stage02.py` a partir de `assets/orig
 
 | Uso | Chave Phaser | Origem | Observação |
 |---|---|---|---|
-| Vírus de Memória | `enemy_memory_virus_atlas` | `art-r03/enemy_digital_specter_sheet.png` | Folha nomeada de vírus ausente. Sem redesenho. |
-| Null Pointer | `enemy_null_pointer_atlas` | `art-r03/enemy_digital_serpent_sheet.png` | `enemy_NullPointer_hound_sheet.png` ausente. Sem redesenho. |
+| Vírus de Memória | `enemy_memory_virus_atlas` | `art-r05-stage02/enemy_memory_virus_sheet.png` | Folha oficial. Idle 3, walk/run/attack 6, hurt 4, death 6. |
+| Null Pointer | `enemy_null_pointer_atlas` | `art-r05-stage02/enemy_NullPointer_hound_sheet.png` | Folha oficial. 6/6/6/6/4/6. |
 | Golem do Escopo | `boss_golem_escopo_atlas` | `art-r03/boss_02_golem_escopo_sheet.png` | Folha oficial do chefão. |
 | Cenário modular | `stage02_arch_atlas`, `stage02_props_atlas`, pisos e teto | `art-r05-stage02/` | Panorama é só referência. Textos corrigidos na arte processada. |
 
-Ainda sem arte oficial, e sem substituto novo: folha do Null Pointer, folha do Vírus de Memória e camadas extras de parallax. O mapa da Fase 2 lista esses slots em `pendingArt`. Quando os arquivos chegarem, troca-se o atlas no lugar ou acrescenta-se uma entrada em `layers.parallax`. O miolo do mapa não é regerado.
+Null Pointer e Vírus de Memória usam as folhas oficiais da C2. O horizonte `stage02_parallax_far.png` entra com scroll 0,28, sem repetir a imagem, e aparece nas janelas. Luminárias e vasos do `stage02_foreground_sheet.png` ficam no scroll do mapa, atrás do herói. O miolo do mapa não foi regerado. O complemento da Fase 3 permanece em `assets/originals/art-r05-stage03/` sem implementação.
 
 ---
 

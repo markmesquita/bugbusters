@@ -126,4 +126,5 @@ A seleção de herói abre `Stage02Scene` somente quando `sessionState.pendingSt
 - Escala de referência inalterada: Robério = 172 px = 1 U. Heróis, inimigos e o Golem usam as folhas oficiais já existentes.
 - Telemetria: `window.__BUGBUSTERS_STAGE02__.getState()` (progressão, portões, texto, destrutíveis, João, Golem).
 - NPCs: `markGameplayClear` separa o fim do combate da despedida. O mapa pode declarar `layers.vehiclePaths`. Sem essa faixa, `triggerLucianoRdmArmoredStrike` não cria Luciano nem blindado. A emergência provisória está em `config/lucianoSupportConfig.ts`.
+- Fase 2: Null Pointer e Vírus de Memória leem os atlas oficiais. `layers.parallax` com `repeat: false` não repete o horizonte. `layers.foreground` pode trazer vidro com parallax próprio e profundidade atrás do herói.
 

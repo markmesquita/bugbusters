@@ -228,7 +228,8 @@ export class Stage02Scene extends Phaser.Scene {
       arenaMinX: this.camMinX,
       arenaMaxX: this.camMaxX,
       walkRange: (x: number) => this.mapSystem.getWalkableYRangeAtX(x),
-      otherNpcXs: []
+      otherNpcXs: [],
+      eventHorizonX: 4140
     };
   }
 
@@ -748,6 +749,7 @@ export class Stage02Scene extends Phaser.Scene {
         stageClear: this.stageClear?.snapshot() ?? null,
         pauseOpen: this.pauseOpen,
         joao: this.npcSupport.getState('joao'),
+        npcEvents: this.npcSupport.getTelemetry(this.cameras.main.scrollX, GAME_RESOLUTION.WIDTH),
         joaoMechanicsDone: this.npcSupport.joaoMechanicsDone,
         joaoGameplayClear: this.npcSupport.joaoGameplayClear,
         joaoStateAtGameplayRelease: this.npcSupport.joaoStateAtGameplayRelease,

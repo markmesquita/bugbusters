@@ -1,7 +1,7 @@
 {
   "mapId": "stage02_justice_office",
   "stageNumber": 2,
-  "title": "Fase 2: Invas\u00e3o na Sala de Justi\u00e7a \u2014 Time PLAC",
+  "title": "Fase 2: Invasão na Sala de Justiça — Time PLAC",
   "version": "1.0.0-R05",
   "dimensions": {
     "viewportWidth": 1280,
@@ -11,7 +11,7 @@
     "targetScreensPerZone": 1.7,
     "targetScreensPerStage": 5.0,
     "recommendedExpandedWorldWidth": 6400,
-    "expansionNote": "Mapa modular cont\u00ednuo 6400 px. Zona 1 0\u20132100, Zona 2 2100\u20134200, Zona 3 4200\u20136400. Panorama \u00e9 refer\u00eancia e n\u00e3o \u00e9 o cen\u00e1rio."
+    "expansionNote": "Mapa modular contínuo 6400 px. Zona 1 0–2100, Zona 2 2100–4200, Zona 3 4200–6400. Panorama é referência e não é o cenário."
   },
   "playerSpawn": {
     "x": 180,
@@ -96,382 +96,332 @@
     "architectureModules": [
       {
         "id": "wall_00",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Estação de trabalho",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_plain",
-        "x": 70,
+        "x": 123.9,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_01",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Estação de trabalho",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_window",
-        "x": 231,
+        "x": 313.6,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_02",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Estação de trabalho",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "wall_window_wide",
-        "x": 433,
+        "frame": "wall_plain",
+        "x": 503.3,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_03",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Estação de trabalho",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "wall_arch",
-        "x": 771,
+        "frame": "wall_cork",
+        "x": 671.8,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_04",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Estação de trabalho",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "wall_cork",
-        "x": 955,
+        "frame": "wall_plain",
+        "x": 840.3,
         "groundY": 500,
-        "scale": 1.5244,
+        "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_05",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Estação de trabalho",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "wall_plain",
-        "x": 1119,
+        "frame": "wall_window",
+        "x": 1030.0,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_06",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Estação de trabalho",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_plain",
-        "x": 1280,
+        "x": 1219.7,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_07",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Estação de trabalho",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "wall_window",
-        "x": 1442,
+        "frame": "wall_cork",
+        "x": 1388.2,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_08",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Estação de trabalho",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "wall_window_wide",
-        "x": 1644,
+        "frame": "wall_plain",
+        "x": 1556.7,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_09",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Estação de trabalho",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "wall_arch",
-        "x": 1982,
+        "frame": "wall_window",
+        "x": 1746.4,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_10",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Estação de trabalho",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "wall_cork",
-        "x": 2166,
+        "frame": "wall_plain",
+        "x": 1903.7,
         "groundY": 500,
-        "scale": 1.5244,
+        "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_11",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Corredor envidraçado",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_plain",
-        "x": 2330,
+        "x": 2297.9,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_12",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Corredor envidraçado",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_window",
-        "x": 2491,
+        "x": 2487.6,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_13",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Corredor envidraçado",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "wall_window",
-        "x": 2694,
+        "frame": "wall_plain",
+        "x": 2677.3,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_14",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Corredor envidraçado",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "wall_window_wide",
-        "x": 2896,
+        "frame": "wall_window",
+        "x": 2867.0,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_15",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Corredor envidraçado",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "wall_window",
-        "x": 3233,
+        "frame": "wall_plain",
+        "x": 3056.7,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_16",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Corredor envidraçado",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "wall_cork",
-        "x": 3435,
+        "frame": "wall_window",
+        "x": 3246.4,
         "groundY": 500,
-        "scale": 1.5244,
+        "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_17",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Corredor envidraçado",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_plain",
-        "x": 3599,
+        "x": 3436.1,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_18",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Corredor envidraçado",
         "atlasKey": "stage02_arch_atlas",
         "frame": "wall_window",
-        "x": 3761,
+        "x": 3625.8,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_19",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Corredor envidraçado",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "wall_window",
-        "x": 3963,
+        "frame": "wall_plain",
+        "x": 3815.5,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_20",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Corredor envidraçado",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "wall_window_wide",
-        "x": 4165,
+        "frame": "wall_plain",
+        "x": 3983.3,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_21",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Corredor envidraçado",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "wall_arch",
-        "x": 4503,
+        "frame": "wall_plain",
+        "x": 4003.7,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_22",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Sala de guerra",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "wall_cork",
-        "x": 4687,
+        "frame": "wall_plain",
+        "x": 4397.9,
         "groundY": 500,
-        "scale": 1.5244,
+        "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_23",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Sala de guerra",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "wall_plain",
-        "x": 4851,
+        "frame": "wall_cork",
+        "x": 4566.4,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_24",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Sala de guerra",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "wall_window_wide",
-        "x": 5012,
+        "frame": "wall_plain",
+        "x": 4734.9,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_25",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Sala de guerra",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "wall_window",
-        "x": 5350,
+        "frame": "wall_arch",
+        "x": 4914.8,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_26",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Sala de guerra",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "wall_window_wide",
-        "x": 5552,
+        "frame": "wall_plain",
+        "x": 5094.7,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_27",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Sala de guerra",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "wall_arch",
-        "x": 5889,
+        "frame": "wall_window",
+        "x": 5284.4,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
         "id": "wall_28",
-        "label": "M\u00f3dulo de parede da Sala de Justi\u00e7a",
+        "label": "Sala de guerra",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "wall_window_wide",
-        "x": 6073,
+        "frame": "wall_plain",
+        "x": 5474.1,
         "groundY": 500,
         "scale": 1.5152,
         "flipX": false
       },
       {
-        "id": "sign_z1",
-        "label": "sign_bugbusters",
+        "id": "wall_29",
+        "label": "Sala de guerra",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "sign_bugbusters",
-        "x": 360,
-        "groundY": 470,
-        "scale": 1.0263,
-        "flipX": false
-      },
-      {
-        "id": "board_z2_a",
-        "label": "board_kanban",
-        "atlasKey": "stage02_arch_atlas",
-        "frame": "board_kanban",
-        "x": 2500,
-        "groundY": 490,
-        "scale": 1.2264,
-        "flipX": false
-      },
-      {
-        "id": "board_z2_b",
-        "label": "board_quadros",
-        "atlasKey": "stage02_arch_atlas",
-        "frame": "board_quadros",
-        "x": 2920,
-        "groundY": 490,
-        "scale": 1.1321,
-        "flipX": false
-      },
-      {
-        "id": "dir_z2",
-        "label": "sign_directory",
-        "atlasKey": "stage02_arch_atlas",
-        "frame": "sign_directory",
-        "x": 3340,
-        "groundY": 470,
-        "scale": 1.0476,
-        "flipX": false
-      },
-      {
-        "id": "board_z3",
-        "label": "board_war_room",
-        "atlasKey": "stage02_arch_atlas",
-        "frame": "board_war_room",
-        "x": 4700,
-        "groundY": 490,
-        "scale": 1.215,
-        "flipX": false
-      },
-      {
-        "id": "board_z3_w",
-        "label": "board_whiteboard",
-        "atlasKey": "stage02_arch_atlas",
-        "frame": "board_whiteboard",
-        "x": 5200,
-        "groundY": 490,
-        "scale": 1.1215,
-        "flipX": false
-      },
-      {
-        "id": "shelf_z2",
-        "label": "shelf_books",
-        "atlasKey": "stage02_arch_atlas",
-        "frame": "shelf_books",
-        "x": 3680,
+        "frame": "wall_cork",
+        "x": 5642.6,
         "groundY": 500,
-        "scale": 1.6393,
+        "scale": 1.5152,
         "flipX": false
       },
       {
-        "id": "server_z3",
-        "label": "server_rack",
+        "id": "wall_30",
+        "label": "Sala de guerra",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "server_rack",
-        "x": 4500,
+        "frame": "wall_plain",
+        "x": 5811.1,
         "groundY": 500,
-        "scale": 1.5672,
+        "scale": 1.5152,
         "flipX": false
       },
       {
-        "id": "server_z3b",
-        "label": "server_wide",
+        "id": "wall_31",
+        "label": "Sala de guerra",
         "atlasKey": "stage02_arch_atlas",
-        "frame": "server_wide",
-        "x": 6020,
+        "frame": "wall_plain",
+        "x": 5978.9,
         "groundY": 500,
-        "scale": 1.5672,
+        "scale": 1.5152,
+        "flipX": false
+      },
+      {
+        "id": "wall_32",
+        "label": "Sala de guerra",
+        "atlasKey": "stage02_arch_atlas",
+        "frame": "wall_plain",
+        "x": 6376.3,
+        "groundY": 500,
+        "scale": 1.5152,
         "flipX": false
       }
     ],
@@ -803,7 +753,7 @@
         "maxX": 6376,
         "minY": 508,
         "maxY": 686,
-        "description": "Faixa cont\u00ednua da Sala de Justi\u00e7a"
+        "description": "Faixa contínua da Sala de Justiça"
       }
     ],
     "staticColliders": [
@@ -824,11 +774,11 @@
     "dynamicGates": [
       {
         "id": "gate_zone1_door",
-        "label": "Porta das Esta\u00e7\u00f5es",
+        "label": "Porta das Estações",
         "kind": "LEGACY_SPRITE",
         "atlasKey": "stage02_arch_atlas",
         "closedFrame": "door_double",
-        "openFrame": "door_open",
+        "openFrame": "door_double",
         "x": 2100,
         "groundY": 500,
         "scale": 1.9084,
@@ -839,15 +789,16 @@
           "h": 190
         },
         "blocksJump": true,
-        "initialOpen": false
+        "initialOpen": false,
+        "openAlpha": 0
       },
       {
         "id": "gate_zone2_door",
-        "label": "Porta do Corredor \u00c1gil",
+        "label": "Porta do Corredor Ágil",
         "kind": "LEGACY_SPRITE",
         "atlasKey": "stage02_arch_atlas",
         "closedFrame": "door_double",
-        "openFrame": "door_open",
+        "openFrame": "door_double",
         "x": 4200,
         "groundY": 500,
         "scale": 1.9084,
@@ -858,15 +809,16 @@
           "h": 190
         },
         "blocksJump": true,
-        "initialOpen": false
+        "initialOpen": false,
+        "openAlpha": 0
       },
       {
         "id": "gate_stage02_exit",
-        "label": "Sa\u00edda da Sala de Guerra",
+        "label": "Saída da Sala de Guerra",
         "kind": "LEGACY_SPRITE",
         "atlasKey": "stage02_arch_atlas",
         "closedFrame": "door_double",
-        "openFrame": "door_open",
+        "openFrame": "door_double",
         "x": 6180,
         "groundY": 500,
         "scale": 1.9084,
@@ -877,13 +829,14 @@
           "h": 190
         },
         "blocksJump": true,
-        "initialOpen": false
+        "initialOpen": false,
+        "openAlpha": 0
       }
     ],
     "groundHazards": [
       {
         "id": "cable_pit_z1",
-        "label": "Po\u00e7o de cabos",
+        "label": "Poço de cabos",
         "kind": "OPEN_MANHOLE",
         "category": "GROUND_HAZARD",
         "atlasKey": "stage02_props_atlas",
@@ -908,23 +861,23 @@
     "combatZones": [
       {
         "id": "z1",
-        "name": "Zona 1: Esta\u00e7\u00f5es de Trabalho",
+        "name": "Zona 1: Estações de Trabalho",
         "minX": 0,
         "maxX": 2100,
         "triggerX": 420,
         "gddEvents": [
-          "V\u00edrus de Mem\u00f3ria",
+          "Vírus de Memória",
           "Null Pointers"
         ]
       },
       {
         "id": "z2",
-        "name": "Zona 2: Corredor dos Quadros \u00c1geis",
+        "name": "Zona 2: Corredor dos Quadros Ágeis",
         "minX": 2101,
         "maxX": 4200,
         "triggerX": 2500,
         "gddEvents": [
-          "Jo\u00e3o",
+          "João",
           "teclados",
           "notebooks"
         ]
@@ -941,94 +894,6 @@
       }
     ],
     "foreground": [
-      {
-        "id": "opening_00",
-        "atlasKey": "stage02_foreground_atlas",
-        "frame": "window_08",
-        "x": 420,
-        "y": 468,
-        "scale": 0.714,
-        "depth": 502,
-        "scrollFactorX": 1,
-        "alpha": 1
-      },
-      {
-        "id": "opening_01",
-        "atlasKey": "stage02_foreground_atlas",
-        "frame": "window_09",
-        "x": 1100,
-        "y": 468,
-        "scale": 0.711,
-        "depth": 502,
-        "scrollFactorX": 1,
-        "alpha": 1
-      },
-      {
-        "id": "opening_02",
-        "atlasKey": "stage02_foreground_atlas",
-        "frame": "window_10",
-        "x": 1750,
-        "y": 468,
-        "scale": 0.718,
-        "depth": 502,
-        "scrollFactorX": 1,
-        "alpha": 1
-      },
-      {
-        "id": "opening_03",
-        "atlasKey": "stage02_foreground_atlas",
-        "frame": "window_08",
-        "x": 2600,
-        "y": 468,
-        "scale": 0.714,
-        "depth": 502,
-        "scrollFactorX": 1,
-        "alpha": 1
-      },
-      {
-        "id": "opening_04",
-        "atlasKey": "stage02_foreground_atlas",
-        "frame": "window_09",
-        "x": 3300,
-        "y": 468,
-        "scale": 0.711,
-        "depth": 502,
-        "scrollFactorX": 1,
-        "alpha": 1
-      },
-      {
-        "id": "opening_05",
-        "atlasKey": "stage02_foreground_atlas",
-        "frame": "window_10",
-        "x": 4550,
-        "y": 468,
-        "scale": 0.718,
-        "depth": 502,
-        "scrollFactorX": 1,
-        "alpha": 1
-      },
-      {
-        "id": "opening_06",
-        "atlasKey": "stage02_foreground_atlas",
-        "frame": "window_08",
-        "x": 5300,
-        "y": 468,
-        "scale": 0.714,
-        "depth": 502,
-        "scrollFactorX": 1,
-        "alpha": 1
-      },
-      {
-        "id": "opening_07",
-        "atlasKey": "stage02_foreground_atlas",
-        "frame": "window_09",
-        "x": 5900,
-        "y": 468,
-        "scale": 0.711,
-        "depth": 502,
-        "scrollFactorX": 1,
-        "alpha": 1
-      },
       {
         "id": "lamp_00",
         "atlasKey": "stage02_foreground_atlas",

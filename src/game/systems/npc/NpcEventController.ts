@@ -101,6 +101,11 @@ export interface NpcEventContext {
   walkRange: (x: number) => { minY: number; maxY: number };
   /** X de outros NPCs em cena (para não sobrepor). */
   otherNpcXs: number[];
+  /**
+   * Limite da zona de evento. A arena de chefão fica além deste X.
+   * O NPC não atravessa a linha e se retira para o lado de onde veio.
+   */
+  eventHorizonX?: number;
 }
 
 export interface NpcLogEntry {
@@ -115,7 +120,6 @@ const STAND_MARGIN_LEFT = 330;
 const STAND_MARGIN_RIGHT = 250;
 const MIN_HERO_DISTANCE_PX = 190;
 const ENTER_WATCHDOG_MS = 9000;
-const LEAVE_WATCHDOG_MS = 9000;
 const APPROACH_PAUSE_MS = 450;
 
 interface PlannedLine {
@@ -151,6 +155,8 @@ export class NpcEventController {
   private earlyExit = false;
   /** O jogador já pode seguir. A despedida começa assim que as mecânicas (cues) tiverem disparado. */
   private gameplayReleased = false;
+  /** -1 sai para a esquerda, longe da arena. Nunca empurra o NPC para o chefão. */
+  private exitDir: -1 | 1 = -1;
   private done = false;
   private currentAnimKey = '';
   public readonly displayedLines: Array<{ id: string; text: string; startedAtMs: number; durationMs: number }> = [];
@@ -179,11 +185,13 @@ export class NpcEventController {
     // Posição de apresentação e lado de entrada (compatíveis com janela visível e área caminhável)
     this.y = this.clampLaneY(spec.groundY, spec.designStandX, ctx);
     this.standX = this.computeStandX(ctx);
+    if (ctx.eventHorizonX !== undefined) this.standX = Math.min(this.standX, ctx.eventHorizonX - 72);
     this.entrySide = this.chooseEntrySide(ctx);
     this.x =
       this.entrySide === 1
         ? ctx.scrollX + ctx.viewportW + OFFSCREEN_MARGIN_PX
         : ctx.scrollX - OFFSCREEN_MARGIN_PX;
+    if (ctx.eventHorizonX !== undefined) this.x = Math.min(this.x, ctx.eventHorizonX - 72);
     this.facing = this.entrySide === 1 ? -1 : 1;
 
     const depth = DepthSystem.computeDepthFromGroundY(this.y, 10);
@@ -292,11 +300,10 @@ export class NpcEventController {
     this.stateMs += dtMs;
     if (this.presentingMs >= 0) this.presentingMs += dtMs;
 
-    // Mantém a posição de apresentação dentro da janela e da arena mesmo se a câmera/limites mudarem.
-    if (this.state !== 'LEAVING' && this.state !== 'COMPLETED') {
-      const lo = Math.max(ctx.scrollX + STAND_MARGIN_LEFT - 60, ctx.arenaMinX + 60);
-      const hi = Math.min(ctx.scrollX + ctx.viewportW - STAND_MARGIN_RIGHT + 60, ctx.arenaMaxX - 60);
-      if (hi > lo) this.standX = Phaser.Math.Clamp(this.standX, lo, hi);
+    // A posição de fala fica na zona do evento. A câmera não arrasta o NPC até a arena.
+    this.enforceHorizon(ctx);
+    if (this.heroReachedHorizon(ctx) && this.state !== 'FAREWELL' && this.state !== 'LEAVING' && this.state !== 'COMPLETED') {
+      this.withdraw(ctx);
     }
 
     switch (this.state) {
@@ -317,12 +324,7 @@ export class NpcEventController {
       case 'FAREWELL':
         this.updateDialogue(dtMs, ctx);
         this.updateCues(ctx);
-        if (this.stateMs >= this.spec.farewellMs) {
-          this.setState('LEAVING');
-          this.facing = this.entrySide;
-          this.applyFacing();
-          this.playAnim(this.spec.entryAnim);
-        }
+        if (this.stateMs >= this.spec.farewellMs || this.slippingOff(ctx)) this.beginLeaving();
         break;
       case 'LEAVING':
         this.updateLeaving(dtMs, ctx);
@@ -438,15 +440,16 @@ export class NpcEventController {
     if (offscreen) {
       for (const cue of this.spec.cues) if (!this.firedCues.has(cue.id)) this.fireCue(cue, ctx);
       this.log('left_behind');
-      this.beginFarewell();
+      this.exitDir = this.chooseExitDirection(ctx);
+      this.beginLeaving();
       return;
     }
 
     const cuesOk = this.spec.cues.every((c) => this.firedCues.has(c.id));
     if (!cuesOk) return;
 
-    if (this.gameplayReleased) {
-      this.beginFarewell();
+    if (this.gameplayReleased || (this.cuesDone() && this.slippingOff(ctx))) {
+      this.beginFarewell(ctx);
       return;
     }
 
@@ -454,23 +457,91 @@ export class NpcEventController {
     if (!linesDone) return;
     const postOk = this.presentingMs >= this.linesDoneAtPresentingMs + this.spec.postLastLineMs;
     const stayOk = this.presentingMs >= this.spec.minStayMs || this.earlyExit;
-    if (postOk && stayOk) this.beginFarewell();
+    if (postOk && stayOk) this.beginFarewell(ctx);
   }
 
-  private beginFarewell(): void {
+  private beginFarewell(ctx: NpcEventContext): void {
     if (this.state !== 'PRESENTING' && this.state !== 'ACTIVE') return;
+    this.exitDir = this.chooseExitDirection(ctx);
+    this.setState('FAREWELL');
+    this.playAnim(this.spec.farewellAnim);
+  }
+
+  private beginLeaving(): void {
+    if (this.state === 'LEAVING' || this.done) return;
+    this.setState('LEAVING');
+    this.facing = this.exitDir;
+    this.applyFacing();
+    this.playAnim(this.spec.entryAnim);
+  }
+
+  /** A arena fica à direita desta linha. A saída visível volta pelo corredor. */
+  private chooseExitDirection(ctx: NpcEventContext): -1 | 1 {
+    if (ctx.eventHorizonX !== undefined) return -1;
+    if (ctx.heroX > this.x) return -1;
+    if (ctx.heroX < this.x) return 1;
+    return this.entrySide === 1 ? -1 : 1;
+  }
+
+  private heroReachedHorizon(ctx: NpcEventContext): boolean {
+    return ctx.eventHorizonX !== undefined && ctx.heroX >= ctx.eventHorizonX - 320;
+  }
+
+  private enforceHorizon(ctx: NpcEventContext): void {
+    const limit = ctx.eventHorizonX;
+    if (limit === undefined) return;
+    const maxX = limit - 72;
+    if (this.standX > maxX) this.standX = maxX;
+    if (this.x > maxX) {
+      this.x = maxX;
+      this.exitDir = -1;
+      this.facing = -1;
+      this.applyFacing();
+    }
+  }
+
+  private cuesDone(): boolean {
+    return this.spec.cues.every((c) => this.firedCues.has(c.id));
+  }
+
+  /** O herói já passou e o NPC está na borda de saída, ainda visível. */
+  private slippingOff(ctx: NpcEventContext): boolean {
+    const screenX = this.x - ctx.scrollX;
+    return ctx.heroX > this.x + 140 && screenX < 220 && screenX > -30;
+  }
+
+  /**
+   * Encerra o ciclo antes da arena. Dispara as mecânicas que ainda faltam
+   * e começa a despedida no lugar, sem teletransportar o NPC.
+   */
+  private withdraw(ctx: NpcEventContext): void {
+    if (this.presentingMs < 0) this.presentingMs = 0;
+    for (const cue of this.spec.cues) {
+      if (!this.firedCues.has(cue.id)) this.fireCue(cue, ctx);
+    }
+    this.exitDir = -1;
+    this.log('zone_exit', `horizon=${ctx.eventHorizonX ?? '-'}`);
+    if (this.state === 'PRESENTING' || this.state === 'ACTIVE') {
+      this.setState('FAREWELL');
+      this.playAnim(this.spec.farewellAnim);
+      return;
+    }
     this.setState('FAREWELL');
     this.playAnim(this.spec.farewellAnim);
   }
 
   private updateLeaving(dtMs: number, ctx: NpcEventContext): void {
     this.bubble.update(dtMs, this.x, this.y - this.spec.headHeightPx, ctx.scrollX);
-    const step = (this.spec.walkSpeedPxPerSec * dtMs) / 1000;
-    this.x += this.entrySide * step;
+    const boost = this.stateMs > 4200 ? 1.9 : 1;
+    const step = (this.spec.walkSpeedPxPerSec * boost * dtMs) / 1000;
+    this.facing = this.exitDir;
+    this.applyFacing();
+    this.x += this.exitDir * step;
+    this.enforceHorizon(ctx);
     const off =
       this.x < ctx.scrollX - OFFSCREEN_MARGIN_PX - 20 ||
       this.x > ctx.scrollX + ctx.viewportW + OFFSCREEN_MARGIN_PX + 20;
-    if (off || this.stateMs >= LEAVE_WATCHDOG_MS) this.finish();
+    if (off) this.finish();
   }
 
   private finish(): void {
@@ -518,6 +589,7 @@ export class NpcEventController {
       firedCues: [...this.firedCues],
       earlyExit: this.earlyExit,
       gameplayReleased: this.gameplayReleased,
+      exitDir: this.exitDir,
       plan: this.plan.map((p) => ({ id: p.line.id, chars: Array.from(p.text).length, durationMs: p.durationMs }))
     };
   }

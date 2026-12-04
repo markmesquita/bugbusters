@@ -107,7 +107,7 @@ Cada fase é dividida em **3 Zonas de Combate** (com progressão de tela estilo 
 * **Áudio:** efeitos e música provisória sintetizados em runtime (sem arquivos comerciais); a identidade musical definitiva ainda não foi decidida.
 
 ## 8. Política de NPCs de Evento e Diálogos (R03-C4)
-- NPCs de evento (João, Renata, Luciano e os de fases futuras) **entram caminhando**, apresentam-se, interagem, **despedem-se e saem caminhando**; nunca surgem/somem abruptamente nem bloqueiam o herói.
+- NPCs de evento (João, Renata, Luciano e os de fases futuras) **entram caminhando**, apresentam-se, interagem, **despedem-se e saem caminhando**; nunca surgem/somem abruptamente nem bloqueiam o herói. A posição de fala fica na zona do evento. Ao se aproximar da arena de chefão, o NPC encerra o ciclo, acena e volta pelo corredor. Não atravessa a arena e não é apagado enquanto ainda está visível. As mecânicas (balões, café, blindado) continuam as mesmas.
 - **Tempo de leitura:** mínimo 5 s por mensagem; 12 caracteres/s + 1 s de margem; teto 12 s (mensagens longas são segmentadas sem perder conteúdo); intervalo de 0,8 s; nova mensagem nunca apaga a anterior antes do tempo. Permanência mínima: Renata 20 s, João 25 s, Luciano 20 s e ≥ 5 s após a última fala (a entrada não conta).
 - **Renata:** recompensa única (Café Expresso, +35% HP) + suporte do Agile Master, sem deslocar a câmera. **João:** brincadeiras de mudança de escopo, Balões de Escopo (atordoam), ondas extras (duração narrativa separada da mecânica; sem mudança de balanceamento). **Luciano:** entra → contexto → autorização RDM → Rádio RDM → Blindado PLAC → suporte → conclusão → saída; sem duplicação e sem bloquear progressão.
 - Falas novas dependem de aprovação do PO; propostas ficam registradas e desativadas.

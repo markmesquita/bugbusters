@@ -357,7 +357,8 @@ export class Stage01Scene extends Phaser.Scene {
       arenaMinX: this.camMinX,
       arenaMaxX: this.camMaxX,
       walkRange: (x: number) => this.mapSystem.getWalkableYRangeAtX(x),
-      otherNpcXs: []
+      otherNpcXs: [],
+      eventHorizonX: 4760
     };
   }
 

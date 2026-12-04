@@ -77,6 +77,11 @@ export interface DynamicGateSpec {
   interactionZoneRect?: { x: number; y: number; w: number; h: number };
   blocksJump?: boolean;
   initialOpen: boolean;
+  /**
+   * Porta institucional da Fase 2: 0 esconde a folha ao abrir e revela o vão da parede.
+   * A colisão continua no `closedRect`. Não troca o sprite por uma folha mais estreita.
+   */
+  openAlpha?: number;
 }
 
 export interface VehiclePathSpec {
@@ -471,13 +476,15 @@ export class StageMapSystem {
           movingSprite.setAlpha(gateSpec.initialOpen ? 0.0 : 1.0);
         }
       } else {
-        const frame = gateSpec.initialOpen ? gateSpec.openFrame : gateSpec.closedFrame;
+        const frame =
+          gateSpec.initialOpen && gateSpec.openAlpha !== 0 ? gateSpec.openFrame : gateSpec.closedFrame;
         const depth = DepthSystem.computeDepthFromGroundY(gateSpec.groundY, 12);
         movingSprite = this.scene.add
           .sprite(gateSpec.x, gateSpec.groundY, gateSpec.atlasKey, frame)
           .setOrigin(0.5, 1.0)
           .setScale(gateSpec.scale)
           .setDepth(depth);
+        if (gateSpec.initialOpen && gateSpec.openAlpha === 0) movingSprite.setAlpha(0);
       }
 
       this.gates.set(gateSpec.id, {
@@ -630,6 +637,36 @@ export class StageMapSystem {
         });
         return;
       }
+    }
+
+    // Porta da Fase 2: a mesma folha some e o vão da parede fica visível. A colisão não muda.
+    if (gate.spec.openAlpha === 0) {
+      if (immediate) {
+        gate.state = open ? 'OPEN' : 'CLOSED';
+        gate.isOpen = open;
+        gate.sprite.setFrame(gate.spec.closedFrame);
+        gate.sprite.setAlpha(open ? 0 : 1);
+        updateDebugLabel();
+        return;
+      }
+      if ((open && gate.state === 'OPEN') || (!open && gate.state === 'CLOSED')) return;
+      gate.state = open ? 'OPENING' : 'CLOSING';
+      gate.isOpen = false;
+      gate.sprite.setFrame(gate.spec.closedFrame);
+      updateDebugLabel();
+      gate.transitionTween = this.scene.tweens.add({
+        targets: gate.sprite,
+        alpha: open ? 0 : 1,
+        duration: open ? 320 : 260,
+        ease: 'Sine.easeInOut',
+        onComplete: () => {
+          gate.state = open ? 'OPEN' : 'CLOSED';
+          gate.isOpen = open;
+          gate.sprite.setAlpha(open ? 0 : 1);
+          updateDebugLabel();
+        }
+      });
+      return;
     }
 
     // Fallback legado

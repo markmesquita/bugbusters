@@ -1,0 +1,398 @@
+{
+  "summary": {
+    "maxX": 2274,
+    "states": [
+      "ENTERING",
+      "APPROACHING"
+    ],
+    "samples": 24
+  },
+  "rows": [
+    {
+      "heroX": 3200,
+      "npc": {
+        "id": "luciano",
+        "state": "ENTERING",
+        "x": 1927,
+        "y": 498,
+        "screenX": -717,
+        "onScreen": false,
+        "entrySide": "left",
+        "standX": 2274,
+        "presentingMs": -1,
+        "lineIdx": -1,
+        "bubbleText": "",
+        "bubbleRect": null,
+        "displayedLines": [],
+        "firedCues": [],
+        "earlyExit": false,
+        "gameplayReleased": false,
+        "exitDir": -1,
+        "plan": [
+          {
+            "id": "luciano_1",
+            "chars": 67,
+            "durationMs": 6583
+          }
+        ]
+      },
+      "van": {
+        "laneY": 656,
+        "startX": 2138,
+        "endX": 3644,
+        "sidewalkY": 498,
+        "spawned": false
+      }
+    },
+    {
+      "heroX": 3200,
+      "npc": {
+        "id": "luciano",
+        "state": "ENTERING",
+        "x": 2040,
+        "y": 498,
+        "screenX": -619,
+        "onScreen": false,
+        "entrySide": "left",
+        "standX": 2274,
+        "presentingMs": -1,
+        "lineIdx": -1,
+        "bubbleText": "",
+        "bubbleRect": null,
+        "displayedLines": [],
+        "firedCues": [],
+        "earlyExit": false,
+        "gameplayReleased": false,
+        "exitDir": -1,
+        "plan": [
+          {
+            "id": "luciano_1",
+            "chars": 67,
+            "durationMs": 6583
+          }
+        ]
+      },
+      "van": {
+        "laneY": 656,
+        "startX": 2138,
+        "endX": 3644,
+        "sidewalkY": 498,
+        "spawned": false
+      }
+    },
+    {
+      "heroX": 3200,
+      "npc": {
+        "id": "luciano",
+        "state": "ENTERING",
+        "x": 2151,
+        "y": 498,
+        "screenX": -508,
+        "onScreen": false,
+        "entrySide": "left",
+        "standX": 2274,
+        "presentingMs": -1,
+        "lineIdx": -1,
+        "bubbleText": "",
+        "bubbleRect": null,
+        "displayedLines": [],
+        "firedCues": [],
+        "earlyExit": false,
+        "gameplayReleased": false,
+        "exitDir": -1,
+        "plan": [
+          {
+            "id": "luciano_1",
+            "chars": 67,
+            "durationMs": 6583
+          }
+        ]
+      },
+      "van": {
+        "laneY": 656,
+        "startX": 2138,
+        "endX": 3644,
+        "sidewalkY": 498,
+        "spawned": false
+      }
+    },
+    {
+      "heroX": 3200,
+      "npc": {
+        "id": "luciano",
+        "state": "ENTERING",
+        "x": 2268,
+        "y": 498,
+        "screenX": -391,
+        "onScreen": false,
+        "entrySide": "left",
+        "standX": 2274,
+        "presentingMs": -1,
+        "lineIdx": -1,
+        "bubbleText": "",
+        "bubbleRect": null,
+        "displayedLines": [],
+        "firedCues": [],
+        "earlyExit": false,
+        "gameplayReleased": false,
+        "exitDir": -1,
+        "plan": [
+          {
+            "id": "luciano_1",
+            "chars": 67,
+            "durationMs": 6583
+          }
+        ]
+      },
+      "van": {
+        "laneY": 656,
+        "startX": 2138,
+        "endX": 3644,
+        "sidewalkY": 498,
+        "spawned": false
+      }
+    },
+    {
+      "heroX": 3200,
+      "npc": {
+        "id": "luciano",
+        "state": "APPROACHING",
+        "x": 2274,
+        "y": 498,
+        "screenX": -385,
+        "onScreen": false,
+        "entrySide": "left",
+        "standX": 2274,
+        "presentingMs": -1,
+        "lineIdx": -1,
+        "bubbleText": "",
+        "bubbleRect": null,
+        "displayedLines": [],
+        "firedCues": [],
+        "earlyExit": false,
+        "gameplayReleased": false,
+        "exitDir": -1,
+        "plan": [
+          {
+            "id": "luciano_1",
+            "chars": 67,
+            "durationMs": 6583
+          }
+        ]
+      },
+      "van": {
+        "laneY": 656,
+        "startX": 2138,
+        "endX": 3644,
+        "sidewalkY": 498,
+        "spawned": false
+      }
+    },
+    {
+      "heroX": 3200,
+      "npc": null,
+      "van": {
+        "active": true,
+        "x": 2243,
+        "laneY": 656,
+        "reachY": 32
+      }
+    },
+    {
+      "heroX": 5050,
+      "npc": null,
+      "van": {
+        "active": true,
+        "x": 2680,
+        "laneY": 656,
+        "reachY": 32
+      }
+    },
+    {
+      "heroX": 5050,
+      "npc": null,
+      "van": {
+        "active": true,
+        "x": 3384,
+        "laneY": 656,
+        "reachY": 32
+      }
+    },
+    {
+      "heroX": 5050,
+      "npc": null,
+      "van": {
+        "laneY": 656,
+        "startX": 2138,
+        "endX": 3644,
+        "sidewalkY": 498,
+        "spawned": true
+      }
+    },
+    {
+      "heroX": 5050,
+      "npc": null,
+      "van": {
+        "laneY": 656,
+        "startX": 2138,
+        "endX": 3644,
+        "sidewalkY": 498,
+        "spawned": true
+      }
+    },
+    {
+      "heroX": 5050,
+      "npc": null,
+      "van": {
+        "laneY": 656,
+        "startX": 2138,
+        "endX": 3644,
+        "sidewalkY": 498,
+        "spawned": true
+      }
+    },
+    {
+      "heroX": 5050,
+      "npc": null,
+      "van": {
+        "laneY": 656,
+        "startX": 2138,
+        "endX": 3644,
+        "sidewalkY": 498,
+        "spawned": true
+      }
+    },
+    {
+      "heroX": 5050,
+      "npc": null,
+      "van": {
+        "laneY": 656,
+        "startX": 2138,
+        "endX": 3644,
+        "sidewalkY": 498,
+        "spawned": true
+      }
+    },
+    {
+      "heroX": 5050,
+      "npc": null,
+      "van": {
+        "laneY": 656,
+        "startX": 2138,
+        "endX": 3644,
+        "sidewalkY": 498,
+        "spawned": true
+      }
+    },
+    {
+      "heroX": 5050,
+      "npc": null,
+      "van": {
+        "laneY": 656,
+        "startX": 2138,
+        "endX": 3644,
+        "sidewalkY": 498,
+        "spawned": true
+      }
+    },
+    {
+      "heroX": 5050,
+      "npc": null,
+      "van": {
+        "laneY": 656,
+        "startX": 2138,
+        "endX": 3644,
+        "sidewalkY": 498,
+        "spawned": true
+      }
+    },
+    {
+      "heroX": 5050,
+      "npc": null,
+      "van": {
+        "laneY": 656,
+        "startX": 2138,
+        "endX": 3644,
+        "sidewalkY": 498,
+        "spawned": true
+      }
+    },
+    {
+      "heroX": 5050,
+      "npc": null,
+      "van": {
+        "laneY": 656,
+        "startX": 2138,
+        "endX": 3644,
+        "sidewalkY": 498,
+        "spawned": true
+      }
+    },
+    {
+      "heroX": 5050,
+      "npc": null,
+      "van": {
+        "laneY": 656,
+        "startX": 2138,
+        "endX": 3644,
+        "sidewalkY": 498,
+        "spawned": true
+      }
+    },
+    {
+      "heroX": 5050,
+      "npc": null,
+      "van": {
+        "laneY": 656,
+        "startX": 2138,
+        "endX": 3644,
+        "sidewalkY": 498,
+        "spawned": true
+      }
+    },
+    {
+      "heroX": 5050,
+      "npc": null,
+      "van": {
+        "laneY": 656,
+        "startX": 2138,
+        "endX": 3644,
+        "sidewalkY": 498,
+        "spawned": true
+      }
+    },
+    {
+      "heroX": 5050,
+      "npc": null,
+      "van": {
+        "laneY": 656,
+        "startX": 2138,
+        "endX": 3644,
+        "sidewalkY": 498,
+        "spawned": true
+      }
+    },
+    {
+      "heroX": 5050,
+      "npc": null,
+      "van": {
+        "laneY": 656,
+        "startX": 2138,
+        "endX": 3644,
+        "sidewalkY": 498,
+        "spawned": true
+      }
+    },
+    {
+      "heroX": 5050,
+      "npc": null,
+      "van": {
+        "laneY": 656,
+        "startX": 2138,
+        "endX": 3644,
+        "sidewalkY": 498,
+        "spawned": true
+      }
+    }
+  ]
+}

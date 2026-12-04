@@ -58,6 +58,10 @@
 - Horizonte distante em scroll 0,28, sem repetir. Janelas, luminárias e vasos no scroll do mapa, atrás do herói.
 - Mapa, atributos e as correções de João, Luciano e blindado permanecem. A Fase 3 não começa.
 
+## R05-STAGE02-C5-ARCHITECTURE-NPC-LIFECYCLE — parede e saída dos NPCs *(Entregue; validação do PO pendente)*
+- Parede contínua por zona e vidro sem skyline. Portas no vão, não sobre o módulo.
+- João, Renata e Luciano se retiram antes da arena do chefão e saem caminhando. Sem Fase 3.
+
 ## R05-STAGE02-C4-VISUAL-POLISH — apresentação da Fase 2 *(Entregue; validação do PO pendente)*
 - Portas na parede, janelas sem skyline repetido e quebra com caixa de arquivo.
 - Pausa, game over e Stage Clear no mesmo painel do menu. Sem mudança de campanha e sem Fase 3.

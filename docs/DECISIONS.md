@@ -151,6 +151,10 @@
 - **Decisão:** Null Pointer e Vírus de Memória passam a sair das folhas oficiais, no mesmo atlas e com os mesmos atributos. O horizonte distante usa scroll 0,28 e não é repetido. Janelas, luminárias e vasos entram como camada própria, no scroll do mapa, com profundidade atrás do herói. Colunas, grades e oclusores baixos ficam no atlas e fora do caminho.
 - **Consequência:** Digital Serpent e Digital Specter deixam de representar esses inimigos. A Fase 3 não começa. O pacote dela permanece só como original.
 
+## ADR-039: Parede contínua e saída de NPC antes da arena (`R05-STAGE02-C5`)
+- **Decisão:** A parede da Fase 2 é uma sequência encostada por zona (estação, corredor envidraçado, sala de guerra). As portas ocupam um vão e somem ao abrir, sem trocar por uma folha mais estreita. O vidro é entardecer liso, sem skyline e sem janela flutuante na frente da cena. `eventHorizonX` (Fase 1: 4760, Fase 2: 4140) impede João, Renata e Luciano de entrar na arena. A saída é caminhando para trás e o sprite só sai quando deixa a tela.
+- **Consequência:** Colisão, atributos, Golem, Stage Clear e a progressão não mudam. A Fase 3 não começa.
+
 ## ADR-038: Polish visual da Fase 2 (`R05-STAGE02-C4`)
 - **Decisão:** As portas de zona ficam na linha da parede, com a mesma colisão de antes. As janelas deixam o skyline repetido e passam a mostrar um entardecer liso. A quebra de props do escritório usa caixa de arquivo, não a caixa de madeira. Pausa, game over e Stage Clear compartilham o painel chanfrado do menu.
 - **Consequência:** Progressão, atributos, João, Luciano, blindado e a Fase 1 não mudam. A Fase 3 não começa.

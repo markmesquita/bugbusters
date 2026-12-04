@@ -1,0 +1,67 @@
+{
+  "ok2": true,
+  "ok1": true,
+  "report": {
+    "stage2": {
+      "heroX": 4672,
+      "bossSeen": true,
+      "joaoSeen": true,
+      "npcs": {
+        "joao": {
+          "maxX": 3368,
+          "states": [
+            "ENTERING",
+            "APPROACHING",
+            "PRESENTING",
+            "LEAVING"
+          ],
+          "onScreenInArena": false
+        }
+      },
+      "gameOver": false
+    },
+    "stage1": {
+      "heroX": 5000,
+      "bossSeen": true,
+      "joaoSeen": true,
+      "renataSeen": true,
+      "npcs": {
+        "joao": {
+          "maxX": 3240,
+          "states": [
+            "ENTERING",
+            "APPROACHING",
+            "PRESENTING",
+            "ACTIVE",
+            "FAREWELL",
+            "LEAVING"
+          ],
+          "onScreenInArena": false
+        },
+        "renata": {
+          "maxX": 3542,
+          "states": [
+            "ENTERING",
+            "APPROACHING",
+            "PRESENTING",
+            "LEAVING"
+          ],
+          "onScreenInArena": false
+        }
+      },
+      "gameOver": false,
+      "states": [
+        "ZONE1_EXPLORE",
+        "ZONE1_COMBAT",
+        "ZONE1_CLEARED",
+        "ZONE2_ENTRY",
+        "ZONE2_JOAO_EVENT",
+        "ZONE2_COMBAT",
+        "ZONE2_RENATA_SUPPORT",
+        "ZONE3_UNLOCKED",
+        "ZONE3_ARENA_ENTRY",
+        "BOSS_INTRO"
+      ]
+    }
+  }
+}

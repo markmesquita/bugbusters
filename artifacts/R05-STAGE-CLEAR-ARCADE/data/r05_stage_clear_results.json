@@ -1,0 +1,80 @@
+{
+  "generatedAt": "2026-12-04T02:22:43.383Z",
+  "port": 5199,
+  "results": [
+    {
+      "id": "s1-clear",
+      "name": "Fase 1 chega ao Stage Clear",
+      "pass": true,
+      "detail": "hp=117 score=11496"
+    },
+    {
+      "id": "s1-dados",
+      "name": "Overlay usa a sessão real e a próxima fase oficial",
+      "pass": true,
+      "detail": "score=11496 inimigos=18 tempo=52124.18000000709 botao=56 guard=1"
+    },
+    {
+      "id": "s1-gamepad-guarda",
+      "name": "Confirmação do gamepad no comando residual não avança",
+      "pass": true,
+      "detail": "guard=1"
+    },
+    {
+      "id": "s1-uma-vez",
+      "name": "Toque avança uma vez; segundo toque, Enter e gamepad não repetem",
+      "pass": true,
+      "detail": "fontes=1:touch"
+    },
+    {
+      "id": "s1-sessao",
+      "name": "Fase 2 abre com herói, nome e pontuação",
+      "pass": true,
+      "detail": "heroi=roberio nome=PLAC score=11496 campanha=11496"
+    },
+    {
+      "id": "s2-clear",
+      "name": "Fase 2 chega ao Stage Clear",
+      "pass": true,
+      "detail": "hp=76 score=21265"
+    },
+    {
+      "id": "s2-dados",
+      "name": "Fase 2 mostra o chefão, a pontuação acumulada e o título oficial da Fase 3 sem cena",
+      "pass": true,
+      "detail": "score=21265 inimigos=13 tempo=47915.33999999756"
+    },
+    {
+      "id": "s2-pausa",
+      "name": "Contagem congela em retrato",
+      "pass": true,
+      "detail": "antes=9933.529999995231 retrato=9782.839999997615 pausado=true"
+    },
+    {
+      "id": "s2-oculto",
+      "name": "Contagem congela com a aplicação oculta",
+      "pass": true,
+      "detail": "antes=9480.07000000477 oculto=9480.07000000477 pausado=true"
+    },
+    {
+      "id": "s2-auto",
+      "name": "A contagem avança sozinha, uma vez, para o menu",
+      "pass": true,
+      "detail": "fontes=1:touch,2:auto cenas=MainMenuScene"
+    },
+    {
+      "id": "s2-sessao",
+      "name": "A campanha permanece e a Fase 3 não é armada",
+      "pass": true,
+      "detail": "campanha=21265 esperado=21265 fase=2 nome=PLAC"
+    },
+    {
+      "id": "s2-residual",
+      "name": "Enter e gamepad depois do avanço não disparam outra transição",
+      "pass": true,
+      "detail": "count=2 cenas=MainMenuScene"
+    }
+  ],
+  "pass": true,
+  "failCount": 0
+}

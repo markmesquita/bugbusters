@@ -27,7 +27,8 @@ export type SfxName =
   | 'propBreak'
   | 'previewAttack'
   | 'previewSpecial'
-  | 'countTick';
+  | 'countTick'
+  | 'victory';
 
 interface ToneSpec {
   type: OscillatorType;
@@ -256,6 +257,14 @@ class ArcadeAudioSystem {
         break;
       case 'countTick':
         this.tone(bus, t, { type: 'square', freq: 880, start: 0, duration: 0.08, gain: 0.09 });
+        break;
+      case 'victory':
+        [392, 523.25, 659.25, 783.99, 1046.5].forEach((f, i) =>
+          this.tone(bus, t, { type: 'square', freq: f, start: 0.05 + i * 0.09, duration: 0.22, gain: 0.08 })
+        );
+        this.tone(bus, t, { type: 'triangle', freq: 196, freqEnd: 392, start: 0, duration: 0.9, gain: 0.1, attack: 0.04 });
+        this.tone(bus, t, { type: 'sine', freq: 1568, start: 0.48, duration: 0.35, gain: 0.05 });
+        this.noise(bus, t, 0.02, 0.45, 0.05, 700, 6400);
         break;
       case 'propHit':
         // Impacto seco em madeira/metal (R03-C3)

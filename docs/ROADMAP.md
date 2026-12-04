@@ -58,6 +58,10 @@
 - Horizonte distante em scroll 0,28, sem repetir. Janelas, luminárias e vasos no scroll do mapa, atrás do herói.
 - Mapa, atributos e as correções de João, Luciano e blindado permanecem. A Fase 3 não começa.
 
+## R05-STAGE-CLEAR-ARCADE — Stage Clear compartilhado *(Entregue; validação do PO pendente)*
+- Um overlay só, nas Fases 1 e 2, com a ficha das Fases 3 a 6 pronta. A Fase 6 encerra a campanha.
+- Dados da sessão real, vitória do herói, contagem de 10 s e um único avanço. Sem fase nova, a campanha fica salva e o menu abre.
+
 ## R04.05 *(proposta)* — HUD mobile redesenhado e Opções paginadas
 - HUD completo para telas pequenas; paginação das Opções (alvos < 44 px hoje em celular); possível redução do painel do Character Select para alvos 48–64 px.
 

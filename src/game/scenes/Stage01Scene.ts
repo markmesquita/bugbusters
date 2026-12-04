@@ -24,6 +24,7 @@ import { ArenaBoundsController, ensureHeroInViewport } from '../systems/ArenaBou
 import { sessionState } from '../systems/SessionStateSystem';
 import { StageMapSystem } from '../systems/StageMapSystem';
 import { TopBarUI } from '../ui/TopBarUI';
+import { StageClearOverlay } from '../ui/StageClearOverlay';
 import { VirtualPadOverlay } from '../ui/VirtualPadOverlay';
 import {
   isCompactViewport,
@@ -91,6 +92,7 @@ export class Stage01Scene extends Phaser.Scene {
   private maxCombo = 0;
   private comboResetTimerMs = 0;
   private defeatedEnemiesCount = 0;
+  private gameplayMs = 0;
   private sprintRemainingSec = 220; // Faixa arcade ~3m40s (GDD 3-5 min por fase)
   private sprintFreezeRemainingMs = 0;
 
@@ -112,6 +114,8 @@ export class Stage01Scene extends Phaser.Scene {
   private overlayContainer!: Phaser.GameObjects.Container;
   private pauseOpen = false;
   private victoryOpen = false;
+  private stageClear: StageClearOverlay | null = null;
+  private clearHandedOff = false;
   private gameOverOpen = false;
 
   // Modo Debug explícito (desativado por padrão)
@@ -148,6 +152,9 @@ export class Stage01Scene extends Phaser.Scene {
     this.pauseOpen = false;
     this.victoryOpen = false;
     this.gameOverOpen = false;
+    this.stageClear = null;
+    this.clearHandedOff = false;
+    this.gameplayMs = 0;
 
     this.enemies = [];
     this.boss = null;
@@ -276,7 +283,7 @@ export class Stage01Scene extends Phaser.Scene {
     });
     this.input.keyboard?.on('keydown-ENTER', () => {
       if (this.victoryOpen) {
-        this.advanceToStage02();
+        this.stageClear?.requestContinue('keyboard');
       } else if (this.gameOverOpen) {
         this.restartStageCleanly();
       } else if (this.pauseOpen) {
@@ -303,6 +310,8 @@ export class Stage01Scene extends Phaser.Scene {
       this.virtualPad.destroy();
       this.mapSystem.destroy();
       this.npcSupport.destroy();
+      this.stageClear?.destroy();
+      this.stageClear = null;
       this.hero.destroy();
       this.enemies.forEach((e) => e.destroy());
       this.boss?.destroy();
@@ -461,7 +470,9 @@ export class Stage01Scene extends Phaser.Scene {
         pauseOpen: this.pauseOpen,
         modalButtons: this.modalButtonRects,
         victoryOpen: this.victoryOpen,
-        gameOverOpen: this.gameOverOpen
+        gameOverOpen: this.gameOverOpen,
+        gameplayMs: this.gameplayMs,
+        stageClear: this.stageClear?.snapshot() ?? null
       }),
       getTextOrientationAudit: () => {
         // Percorre TODA a árvore de display (inclusive containers) e mede a transformação de mundo de cada Text.
@@ -775,23 +786,18 @@ export class Stage01Scene extends Phaser.Scene {
     this.virtualPad?.releaseAll();
     const timeBonus = Math.round(this.sprintRemainingSec) * 10;
     this.score += timeBonus;
-
-    this.renderModalOverlay(
-      '🏆 FASE 1 CONCLUÍDA — SPRINT SALVA!',
-      '#facc15',
-      [
-        `Capitão Timeout derrotado na Portaria da PRODEB — Sistema PLAC protegido!`,
-        `Herói: ${this.hero.profile.name} | HP Final: ${this.hero.hp}/${this.hero.maxHp}`,
-        `Inimigos Contidos: ${this.defeatedEnemiesCount} | Combo Máximo: ${this.maxCombo}x`,
-        `Tempo Restante da Sprint: ${Math.ceil(this.sprintRemainingSec)}s (+${timeBonus} pts de bônus)`,
-        `PONTUAÇÃO FINAL DA FASE 1: ${this.score} PONTOS`
-      ],
-      [
-        { label: '▶ AVANÇAR PARA A FASE 2 (ENTER)', color: 0x16a34a, action: () => this.advanceToStage02() },
-        { label: '↻ JOGAR FASE 1 NOVAMENTE (R)', color: 0x0284c7, action: () => this.restartStageCleanly() },
-        { label: '⇄ SELECIONAR OUTRO HERÓI (C)', color: 0xca8a04, action: () => this.advanceHeroSelect() },
-        { label: '⌂ VOLTAR AO MENU PRINCIPAL (M)', color: 0x475569, action: () => this.scene.start(SCENE_KEYS.MAIN_MENU) }
-      ]
+    sessionState.noteStageClear(this.score, 1);
+    this.stageClear?.destroy();
+    this.stageClear = new StageClearOverlay(
+      this,
+      {
+        stageNumber: 1,
+        score: this.score,
+        defeatedEnemies: this.defeatedEnemiesCount,
+        gameplayMs: this.gameplayMs,
+        heroId: this.hero.profile.id
+      },
+      () => this.advanceToStage02()
     );
   }
 
@@ -906,9 +912,13 @@ export class Stage01Scene extends Phaser.Scene {
     this.scene.restart();
   }
 
-  /** Preserva herói, identificação e pontuação e abre a Fase 2. */
+  /** Preserva herói, identificação e pontuação e abre a Fase 2. Uma vez só. */
   private advanceToStage02(): void {
-    sessionState.noteStageClear(this.score);
+    if (this.clearHandedOff) return;
+    this.clearHandedOff = true;
+    this.stageClear?.destroy();
+    this.stageClear = null;
+    sessionState.noteStageClear(this.score, 1);
     this.scene.start(SCENE_KEYS.STAGE_02);
   }
 
@@ -1987,6 +1997,12 @@ export class Stage01Scene extends Phaser.Scene {
       return;
     }
 
+    if (!this.pauseOpen && !this.victoryOpen && !this.gameOverOpen) {
+      this.gameplayMs += Math.min(deltaMs, 100);
+    }
+    if (this.victoryOpen) {
+      this.stageClear?.update(deltaMs, snap.justPressed.has('CONFIRM'));
+    }
     if (this.pauseOpen || this.victoryOpen || this.gameOverOpen) {
       return;
     }

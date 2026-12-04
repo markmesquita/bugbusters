@@ -16,13 +16,14 @@ import { sessionState } from '../systems/SessionStateSystem';
 import { settingsStore } from '../systems/SettingsStore';
 import { StageMapSystem } from '../systems/StageMapSystem';
 import { TopBarUI } from '../ui/TopBarUI';
+import { StageClearOverlay } from '../ui/StageClearOverlay';
 import { VirtualPadOverlay } from '../ui/VirtualPadOverlay';
 import {
   isTouchPrimaryDevice,
   resolveTouchControlsVisible,
   subscribeMobileLifecycle
 } from '../mobile/MobileEnvironment';
-import { STAGE_02_CONFIG } from '../stages/campaignStageConfig';
+import { nextImplementedSceneKey, STAGE_02_CONFIG } from '../stages/campaignStageConfig';
 
 export type Stage02ProgressionState =
   | 'STAGE_START'
@@ -77,6 +78,7 @@ export class Stage02Scene extends Phaser.Scene {
   private maxCombo = 0;
   private comboResetTimerMs = 0;
   private defeatedEnemiesCount = 0;
+  private gameplayMs = 0;
   private sprintRemainingSec: number = STAGE_02_CONFIG.sprintSeconds;
   private camMinX = 0;
   private camMaxX = 1900;
@@ -91,6 +93,8 @@ export class Stage02Scene extends Phaser.Scene {
   private overlayContainer!: Phaser.GameObjects.Container;
   private pauseOpen = false;
   private victoryOpen = false;
+  private stageClear: StageClearOverlay | null = null;
+  private clearHandedOff = false;
   private gameOverOpen = false;
   private debugOverlayEnabled = false;
   private modalButtonRects: Array<{ label: string; x: number; y: number; w: number; h: number }> = [];
@@ -104,6 +108,9 @@ export class Stage02Scene extends Phaser.Scene {
     this.pauseOpen = false;
     this.victoryOpen = false;
     this.gameOverOpen = false;
+    this.stageClear = null;
+    this.clearHandedOff = false;
+    this.gameplayMs = 0;
     this.enemies = [];
     this.boss = null;
     this.projectiles = [];
@@ -182,7 +189,7 @@ export class Stage02Scene extends Phaser.Scene {
       if (this.pauseOpen || this.victoryOpen || this.gameOverOpen) this.scene.start(SCENE_KEYS.MAIN_MENU);
     });
     this.input.keyboard?.on('keydown-ENTER', () => {
-      if (this.victoryOpen) this.backToMenu();
+      if (this.victoryOpen) this.stageClear?.requestContinue('keyboard');
       else if (this.gameOverOpen) this.scene.restart();
       else if (this.pauseOpen) this.togglePause(false);
       else if (this.progressionState === 'STAGE_VICTORY') this.completeStage();
@@ -196,6 +203,8 @@ export class Stage02Scene extends Phaser.Scene {
     );
     this.exposeHook();
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.stageClear?.destroy();
+      this.stageClear = null;
       this.inputAdapter.destroy();
       this.topBar?.destroy();
       this.virtualPad?.destroy();
@@ -380,22 +389,29 @@ export class Stage02Scene extends Phaser.Scene {
     this.virtualPad?.releaseAll();
     const bonus = Math.round(this.sprintRemainingSec) * 10;
     this.score += bonus;
-    sessionState.noteStageClear(this.score);
-    this.renderModal(
-      '🏆 FASE 2 CONCLUÍDA — SALA DE JUSTIÇA LIBERADA',
-      '#facc15',
-      [
-        'O Golem do Escopo Inchado foi contido. O sistema PLAC segue de pé.',
-        `Herói: ${this.hero.profile.name} | HP ${this.hero.hp}/${this.hero.maxHp}`,
-        `Inimigos contidos: ${this.defeatedEnemiesCount} | Combo ${this.maxCombo}x`,
-        `Bônus de tempo: +${bonus} | PONTUAÇÃO: ${this.score}`,
-        'A Fase 3 ainda não está nesta rodada.'
-      ],
-      [
-        { label: '↻ JOGAR FASE 2 DE NOVO (R)', color: 0x16a34a, action: () => this.scene.restart() },
-        { label: '⌂ MENU PRINCIPAL (ENTER / M)', color: 0x475569, action: () => this.backToMenu() }
-      ]
+    sessionState.noteStageClear(this.score, 2);
+    this.stageClear?.destroy();
+    this.stageClear = new StageClearOverlay(
+      this,
+      {
+        stageNumber: 2,
+        score: this.score,
+        defeatedEnemies: this.defeatedEnemiesCount,
+        gameplayMs: this.gameplayMs,
+        heroId: this.hero.profile.id
+      },
+      () => this.continueAfterClear()
     );
+  }
+
+  /** Mantém a campanha. Não abre a Fase 3 enquanto ela não existir. */
+  private continueAfterClear(): void {
+    if (this.clearHandedOff) return;
+    this.clearHandedOff = true;
+    this.stageClear?.destroy();
+    this.stageClear = null;
+    const nextKey = nextImplementedSceneKey(2);
+    this.scene.start(nextKey ?? SCENE_KEYS.MAIN_MENU);
   }
 
   private backToMenu(): void {
@@ -771,6 +787,8 @@ export class Stage02Scene extends Phaser.Scene {
         destructibles: this.mapSystem.getDestructibleStates(),
         victoryOpen: this.victoryOpen,
         gameOverOpen: this.gameOverOpen,
+        gameplayMs: this.gameplayMs,
+        stageClear: this.stageClear?.snapshot() ?? null,
         pauseOpen: this.pauseOpen,
         joao: this.npcSupport.getState('joao'),
         joaoMechanicsDone: this.npcSupport.joaoMechanicsDone,
@@ -800,6 +818,12 @@ export class Stage02Scene extends Phaser.Scene {
     if (snap.justPressed.has('PAUSE')) {
       if (!this.victoryOpen && !this.gameOverOpen) this.togglePause(!this.pauseOpen);
       return;
+    }
+    if (!this.pauseOpen && !this.victoryOpen && !this.gameOverOpen) {
+      this.gameplayMs += Math.min(deltaMs, 100);
+    }
+    if (this.victoryOpen) {
+      this.stageClear?.update(deltaMs, snap.justPressed.has('CONFIRM'));
     }
     if (this.pauseOpen || this.victoryOpen || this.gameOverOpen) return;
 

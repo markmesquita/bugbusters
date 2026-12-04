@@ -34,6 +34,7 @@
 
 - **Rodada `R05-STAGE02-C1-NPC-GAMEPLAY`:** João não segura a progressão pela despedida; Luciano tem emergência provisória; o blindado usa a faixa da rua. Evidências em `artifacts/R05-STAGE02-C1-NPC-GAMEPLAY/`. Sem Fase 3 e sem mudança de atributo de herói.
 - **Rodada `R05-STAGE02-C2-ART-INTEGRATION`:** atlas oficiais de Null Pointer e Vírus de Memória, horizonte e foreground sem reconstruir o mapa. Evidências em `artifacts/R05-STAGE02-C2-ART-INTEGRATION/`. A Fase 3 continua só em `assets/originals/art-r05-stage03/`.
+- **Rodada `R05-STAGE-CLEAR-ARCADE`:** `StageClearOverlay` no lugar do modal de vitória. A Fase 1 segue para a Fase 2; a Fase 2 volta ao menu sem apagar a campanha e sem abrir a Fase 3. Evidências em `artifacts/R05-STAGE-CLEAR-ARCADE/`.
 
 ---
 

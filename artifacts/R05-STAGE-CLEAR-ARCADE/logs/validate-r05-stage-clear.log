@@ -1,0 +1,16 @@
+
+=== Fase 1: toque, duplo acionamento, sessão ===
+OK s1-clear Fase 1 chega ao Stage Clear — hp=117 score=11496
+OK s1-dados Overlay usa a sessão real e a próxima fase oficial — score=11496 inimigos=18 tempo=52124.18000000709 botao=56 guard=1
+OK s1-gamepad-guarda Confirmação do gamepad no comando residual não avança — guard=1
+OK s1-uma-vez Toque avança uma vez; segundo toque, Enter e gamepad não repetem — fontes=1:touch
+OK s1-sessao Fase 2 abre com herói, nome e pontuação — heroi=roberio nome=PLAC score=11496 campanha=11496
+
+=== Fase 2: pausa, contagem automática, sem Fase 3 ===
+OK s2-clear Fase 2 chega ao Stage Clear — hp=76 score=21265
+OK s2-dados Fase 2 mostra o chefão, a pontuação acumulada e o título oficial da Fase 3 sem cena — score=21265 inimigos=13 tempo=47915.33999999756
+OK s2-pausa Contagem congela em retrato — antes=9933.529999995231 retrato=9782.839999997615 pausado=true
+OK s2-oculto Contagem congela com a aplicação oculta — antes=9480.07000000477 oculto=9480.07000000477 pausado=true
+OK s2-auto A contagem avança sozinha, uma vez, para o menu — fontes=1:touch,2:auto cenas=MainMenuScene
+OK s2-sessao A campanha permanece e a Fase 3 não é armada — campanha=21265 esperado=21265 fase=2 nome=PLAC
+OK s2-residual Enter e gamepad depois do avanço não disparam outra transição — count=2 cenas=MainMenuScene

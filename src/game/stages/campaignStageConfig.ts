@@ -50,3 +50,91 @@ export const FUTURE_STAGE_SLOTS: ReadonlyArray<Pick<CampaignStageConfig, 'stageN
   { stageNumber: 5, title: 'Fase 5: Portal das Registradoras', nextSceneKey: null },
   { stageNumber: 6, title: 'Fase 6: A Alavanca do Deploy', nextSceneKey: null }
 ];
+
+export type CampaignStageNumber = 1 | 2 | 3 | 4 | 5 | 6;
+
+/** Títulos e chefões oficiais do GDD. `sceneKey` só existe nas fases já jogáveis. */
+export interface CampaignClearSlot {
+  stageNumber: CampaignStageNumber;
+  title: string;
+  bossName: string;
+  sceneKey: string | null;
+  finale: boolean;
+}
+
+export const CAMPAIGN_CLEAR_SLOTS: readonly CampaignClearSlot[] = [
+  {
+    stageNumber: 1,
+    title: 'A Rua do Escritório & A Paz do Lado de Fora',
+    bossName: 'CAPITÃO TIMEOUT',
+    sceneKey: 'Stage01Scene',
+    finale: false
+  },
+  {
+    stageNumber: 2,
+    title: 'Invasão na Sala de Justiça – Time PLAC',
+    bossName: 'GOLEM DO ESCOPO INCHADO',
+    sceneKey: 'Stage02Scene',
+    finale: false
+  },
+  {
+    stageNumber: 3,
+    title: 'O Corredor da SEFAZ-BA – Autorização Fiscal',
+    bossName: 'DONA FISCO',
+    sceneKey: null,
+    finale: false
+  },
+  {
+    stageNumber: 4,
+    title: 'Data Center & Infraestrutura da PRODEB',
+    bossName: 'MECHA-MAINFRAME SOBRECARREGADO',
+    sceneKey: null,
+    finale: false
+  },
+  {
+    stageNumber: 5,
+    title: 'O Portal das Registradoras – Núclea, CERC e B3',
+    bossName: 'O GÊNIO CORROMPIDO',
+    sceneKey: null,
+    finale: false
+  },
+  {
+    stageNumber: 6,
+    title: 'A Alavanca do Deploy & O Crédito na Conta',
+    bossName: 'APOCALIPSE ZERO-DAY',
+    sceneKey: null,
+    finale: true
+  }
+];
+
+export interface StageClearPlan {
+  stageNumber: CampaignStageNumber;
+  stageTitle: string;
+  bossName: string;
+  finale: boolean;
+  next: { stageNumber: CampaignStageNumber; title: string; sceneKey: string | null } | null;
+}
+
+export function describeStageClear(stageNumber: CampaignStageNumber): StageClearPlan {
+  const slot = CAMPAIGN_CLEAR_SLOTS.find((item) => item.stageNumber === stageNumber);
+  if (!slot) {
+    throw new Error(`Fase ${stageNumber} fora do catálogo da campanha`);
+  }
+  const following = slot.finale
+    ? undefined
+    : CAMPAIGN_CLEAR_SLOTS.find((item) => item.stageNumber === ((stageNumber + 1) as CampaignStageNumber));
+  return {
+    stageNumber: slot.stageNumber,
+    stageTitle: slot.title,
+    bossName: slot.bossName,
+    finale: slot.finale,
+    next: following
+      ? { stageNumber: following.stageNumber, title: following.title, sceneKey: following.sceneKey }
+      : null
+  };
+}
+
+/** Cena da próxima fase, ou `null` quando ela ainda não existe ou a campanha encerrou. */
+export function nextImplementedSceneKey(stageNumber: CampaignStageNumber): string | null {
+  return describeStageClear(stageNumber).next?.sceneKey ?? null;
+}

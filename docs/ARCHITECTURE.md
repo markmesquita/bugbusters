@@ -92,7 +92,7 @@ bugbusters_game/
 Boot → Preload → Intro → Title → MainMenu (páginas) → CharacterSelect → Stage01 → Stage02
 ```
 
-A seleção de herói abre `Stage02Scene` somente quando `sessionState.pendingStage === 2` (Stage Clear da Fase 1). Uma partida nova zera a campanha e volta à Fase 1. `?devStage=2` arma a Fase 2 sem passar pelo Character Select e sem criar linha no menu.
+A seleção de herói abre `Stage02Scene` somente quando `sessionState.pendingStage === 2` (Stage Clear da Fase 1). Uma partida nova zera a campanha e volta à Fase 1. `?devStage=2` arma a Fase 2 sem passar pelo Character Select e sem criar linha no menu. O fim de fase usa `StageClearOverlay`: a contagem não avança em retrato ou com a aba oculta, e `noteStageClear` só aponta `pendingStage` para uma cena que já existe.
 
 - `ArcadeUiScene` (base abstrata) centraliza: `InputAdapter` (único ponto de entrada), `pollInput()`, `addCleanup()` (listeners/timers removidos no `SHUTDOWN`), bloqueio de entrada herdada (`inputLockMs`), `transitionTo()` com guarda `leaving` (sem confirmação dupla) e overlay CRT.
 - `MainMenuScene` é uma única cena com páginas (`main`, `start`, `multi`, `ranking`, `options`, `controls`, `credits`); a identificação usa `<input>` DOM (`dom.createContainer: true`) — `keydown` interrompe a propagação, `keyup` não.

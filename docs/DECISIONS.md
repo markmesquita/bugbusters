@@ -151,3 +151,7 @@
 - **Decisão:** Null Pointer e Vírus de Memória passam a sair das folhas oficiais, no mesmo atlas e com os mesmos atributos. O horizonte distante usa scroll 0,28 e não é repetido. Janelas, luminárias e vasos entram como camada própria, no scroll do mapa, com profundidade atrás do herói. Colunas, grades e oclusores baixos ficam no atlas e fora do caminho.
 - **Consequência:** Digital Serpent e Digital Specter deixam de representar esses inimigos. A Fase 3 não começa. O pacote dela permanece só como original.
 
+## ADR-037: Stage Clear único para as seis fases (`R05-STAGE-CLEAR-ARCADE`)
+- **Decisão:** `StageClearOverlay` substitui o modal de vitória das Fases 1 e 2. O catálogo traz título e chefão oficiais das seis fases. A contagem de 10 s começa depois da apresentação, congela em retrato ou aba oculta, e a transição ocorre uma vez. A Fase 1 abre a Fase 2 com herói, nome e pontuação. Sem cena implementada, o destino é o menu e a campanha permanece. A Fase 6 encerra a campanha em vez de apontar uma fase seguinte.
+- **Consequência:** Pausa e game over continuam nos modais antigos. Combate, mapas e atributos não mudam. As Fases 3 a 6 ainda não têm cena.
+

@@ -1,0 +1,12 @@
+{
+  "buttonCssH": 48.20833333333333,
+  "score": 9850,
+  "sources": [
+    "2:gamepad"
+  ],
+  "campaignScore": 9850,
+  "pendingStage": 2,
+  "scenes": [
+    "MainMenuScene"
+  ]
+}

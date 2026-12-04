@@ -1,4 +1,5 @@
 import { HeroId } from '../config/heroesConfig';
+import { CampaignStageNumber, nextImplementedSceneKey } from '../stages/campaignStageConfig';
 
 export interface SessionState {
   playerName: string;
@@ -39,10 +40,20 @@ class SessionStateStore {
     this.state.pendingStage = 1;
   }
 
-  /** Stage Clear da Fase 1: preserva herói, nome e pontuação e libera a Fase 2. */
-  public noteStageClear(score: number): void {
-    this.state.campaignScore = score;
-    this.state.pendingStage = 2;
+  /**
+   * Grava a pontuação da fase concluída.
+   * Só avança `pendingStage` quando a próxima fase já tem cena. A Fase 6 não aponta para uma fase 7.
+   */
+  public noteStageClear(score: number, clearedStage: CampaignStageNumber = 1): void {
+    this.state.campaignScore = Math.max(0, Math.round(score));
+    const nextKey = nextImplementedSceneKey(clearedStage);
+    if (nextKey === 'Stage02Scene') {
+      this.state.pendingStage = 2;
+    } else if (nextKey === 'Stage01Scene') {
+      this.state.pendingStage = 1;
+    }
+    const bag = globalThis as { __BUGBUSTERS_SESSION__?: SessionState };
+    bag.__BUGBUSTERS_SESSION__ = { ...this.state };
   }
 
   /** Acesso de desenvolvimento direto à Fase 2 (não altera o menu homologado). */

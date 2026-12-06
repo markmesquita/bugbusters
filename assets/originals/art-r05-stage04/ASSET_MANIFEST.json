@@ -1,0 +1,283 @@
+{
+  "stage": 4,
+  "status": "SOURCE_ASSETS_PARTIAL_VISUAL_VALIDATION_PENDING",
+  "files": [
+    {
+      "path": "assets/originals/art-r05-stage04/README.md",
+      "bytes": 3706,
+      "sha256": "1ecdf92e788a897e7149a1758c963a9f26e7984d6568c63806831fb2db9069d9"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/character_sources/enemies_group2_sheet.png.jpeg",
+      "bytes": 2445063,
+      "sha256": "ee84fb96b1a339884d10e6f460aa6c9584203b2ee1d223ff173308b4c72c0ca1",
+      "width": 2048,
+      "height": 2048,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/character_sources/enemy_http_500_drone_sheet.png",
+      "bytes": 933133,
+      "sha256": "1327c4d916cd60e9ca23fb38719e2b0da2b6b311a9b245d9d43eca004ab516f0",
+      "width": 2048,
+      "height": 509,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/character_sources/mecha_mainframe_sheet.png.jpeg",
+      "bytes": 3432224,
+      "sha256": "3f8e337e3aae65fbcf87ba9fd9fe31d54a8a911e32bbd0280e1d5909c2988823",
+      "width": 2048,
+      "height": 2048,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/character_sources/ze_infra_sheet.png.jpeg",
+      "bytes": 2318298,
+      "sha256": "3ad5fb34af5bccbe3aace8b6573d9c318ccfadb51d3d47f002ec7b0f65c1bac6",
+      "width": 2048,
+      "height": 2048,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/modules/wall_01.png",
+      "bytes": 177642,
+      "sha256": "dde1bee62d7847e013db5abed168dd504806a802560b620c2cd5d9217e209db2",
+      "width": 566,
+      "height": 191,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/modules/wall_02.png",
+      "bytes": 166981,
+      "sha256": "bea476365778d18d6b14bb75ca723b2ccc3a6d8cf8e62a1cc22c769e4b8a5d71",
+      "width": 524,
+      "height": 191,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/modules/wall_03.png",
+      "bytes": 174988,
+      "sha256": "8134c34a3e2d90d44f3313447809f1da371c54cb0fa6e5fb1aaaa846ed4e7bd1",
+      "width": 550,
+      "height": 191,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/modules/wall_04.png",
+      "bytes": 172703,
+      "sha256": "e3868ab13ea3a8f2956540a35c861bc0c8aefd46bb1a515fb8436097b9c60d6f",
+      "width": 532,
+      "height": 191,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/modules/wall_05.png",
+      "bytes": 131186,
+      "sha256": "3cdcb0bfa193b77170260eff7e82ea5ae1ff7e6d9d879094bc386b2081d51481",
+      "width": 478,
+      "height": 179,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/modules/wall_06.png",
+      "bytes": 136505,
+      "sha256": "5893d56bf01b603d4e732aedfabc5c80cc79891249e5e7a9b63f04f37abf04c8",
+      "width": 483,
+      "height": 179,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/modules/wall_07.png",
+      "bytes": 135985,
+      "sha256": "611d9b10e5122eaee20bde34ffa8b1e70779347d5828daed83a50250843507b8",
+      "width": 483,
+      "height": 179,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/modules/wall_08.png",
+      "bytes": 131609,
+      "sha256": "d0a490cfa820feefad9f37793aa1125acc153b2cbc338248e70577a1dbdff54d",
+      "width": 456,
+      "height": 179,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/modules/wall_09.png",
+      "bytes": 78543,
+      "sha256": "ff39459ffd148b2ad467f191262f3e5b7a54f0396b7aff3ed894fd7415f441a7",
+      "width": 272,
+      "height": 179,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/modules/wall_10.png",
+      "bytes": 163129,
+      "sha256": "b5c40bf42fe917dd454be6ce331e855c46c17206e62278f956ed30a8622b8eff",
+      "width": 540,
+      "height": 181,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/modules/wall_11.png",
+      "bytes": 177821,
+      "sha256": "52cb9d30b57a1987a916f0e05a21c0d272ff1ac71b447ffadbb47e93711e219d",
+      "width": 545,
+      "height": 181,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/modules/wall_12.png",
+      "bytes": 182060,
+      "sha256": "836cda090a8a43a90f230f9ad48a93d2e716cc8ae54aa29165da0d92717ad449",
+      "width": 548,
+      "height": 181,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/modules/wall_13.png",
+      "bytes": 165662,
+      "sha256": "d83d04e4f033ddc6cb9324793b14e0f9ef08f6ddc2ffc7d20b0c7765f9b6ad1e",
+      "width": 539,
+      "height": 181,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/stage04_background_architecture_z1.png",
+      "bytes": 690325,
+      "sha256": "0ea1d07c52cecb6b98e759fb88718e223c4e5477e301b033adb012b54587b2c6",
+      "width": 2172,
+      "height": 191,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/stage04_background_architecture_z2.png",
+      "bytes": 612489,
+      "sha256": "32a122d0e73e2573c07af5d5864661d0871aee03812be5cb22fc89131b6bff53",
+      "width": 2172,
+      "height": 179,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/stage04_background_architecture_z3.png",
+      "bytes": 688456,
+      "sha256": "77887075fc4e9c7fc6e525bc1471e1768d482e543790dec9229507b8766d32d9",
+      "width": 2172,
+      "height": 181,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/stage04_breakable_homologacao_sheet.png",
+      "bytes": 136828,
+      "sha256": "d30ceb7f54d0ae16d6776099768a92006b24c3f069c1cc4845b7187356e53c23",
+      "width": 526,
+      "height": 177,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/stage04_breakable_rack_sheet.png",
+      "bytes": 139755,
+      "sha256": "11eac4a2b6dbce946e309f80365552344ac7d0c759821aeeec485e33d75f22fe",
+      "width": 427,
+      "height": 217,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/stage04_electrical_cabinet_sheet.png",
+      "bytes": 139192,
+      "sha256": "dd5a16d3b6646635f28a42be8082e9d7e6ef6c2a68c2f4f08a57a034bb0750dc",
+      "width": 482,
+      "height": 204,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/stage04_firewall_vfx_sheet.png",
+      "bytes": 56160,
+      "sha256": "0bde0ae59db253c592c36c980012f60aa4ea3d07341a7c056d58358a6c695fe4",
+      "width": 392,
+      "height": 129,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/stage04_floor_z1.png",
+      "bytes": 173490,
+      "sha256": "16ee5267b4bc2c3d405e05de363ef4d9b640ae29fe0c2cfedadd03d86bf345ff",
+      "width": 2172,
+      "height": 48,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/stage04_floor_z2.png",
+      "bytes": 119135,
+      "sha256": "91adfc4338961b3cf4e551e15583b7c6ac8e4410286fca63b2c4a0df681e7a1d",
+      "width": 2172,
+      "height": 45,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/stage04_floor_z3.png",
+      "bytes": 154961,
+      "sha256": "0ae93adff6ae369d3a5778f9c0028fc2ee04452c6eb028e2c3648eb5313e9953",
+      "width": 2172,
+      "height": 48,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/stage04_foreground_sheet.png",
+      "bytes": 109242,
+      "sha256": "9b03dcbf2f8be70737075458f17e2904a26a63e8ce818e21924be799f83b824e",
+      "width": 638,
+      "height": 151,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/stage04_original_sheet.png",
+      "bytes": 2233226,
+      "sha256": "029d04f12159e1ad799ab94d98629d912e1601f68b256fa29528eb55763e7739",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/stage04_parallax_far_z1.png",
+      "bytes": 115097,
+      "sha256": "e6e749092dea3546c62f119601983183825915d4928960e113baa801cd65fb9e",
+      "width": 248,
+      "height": 239,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/stage04_parallax_far_z2.png",
+      "bytes": 78850,
+      "sha256": "ce289034f69043130a8d053cead1a0ff042f4fa89db6377c28086cad9c724969",
+      "width": 724,
+      "height": 70,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/stage04_parallax_far_z3.png",
+      "bytes": 84704,
+      "sha256": "434c23132850e9cf6c6b585216072b61aa8d13550ceff94710f5b4060c1dc528",
+      "width": 724,
+      "height": 73,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/stage04_props_sheet.png",
+      "bytes": 843884,
+      "sha256": "a50fc81c462b91cac615bbb7ca62e3ab783032a69d6a46b1c7568a1c7b56be29",
+      "width": 1618,
+      "height": 446,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage04/stage04_reference_panorama.png",
+      "bytes": 2535035,
+      "sha256": "c6e4e508755734dabfd5722e458bc70df255a86c91db9a2da31fb10fa6b6cf5d",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB"
+    }
+  ]
+}

@@ -1,0 +1,444 @@
+{
+  "stage": 6,
+  "status": "PARTIAL",
+  "files": [
+    {
+      "file": "ASSET_GAPS.md",
+      "bytes": 723,
+      "sha256": "05aec75db572e19e6d0f184e98debaa003372ca67959142e780e7df1e267cfc7",
+      "description": "Documentação de integração"
+    },
+    {
+      "file": "CURSOR_INTEGRATION.md",
+      "bytes": 1106,
+      "sha256": "683d170c8a00f4defb3dbc92506f3ba2b3da1ee4f34b3e9ffd978e9796f72a4f",
+      "description": "Documentação de integração"
+    },
+    {
+      "file": "PARALLAX_SPEC.md",
+      "bytes": 512,
+      "sha256": "7b26beb62e1bfbed9121bca58f7dbefe109d515bf430267c7d3370af693d6a3f",
+      "description": "Documentação de integração"
+    },
+    {
+      "file": "README.md",
+      "bytes": 2707,
+      "sha256": "f17f35142ab4d72a0edb7b445cb8db2a590cabcfa66e86bbd8ad142805a697d9",
+      "description": "Documentação de integração"
+    },
+    {
+      "file": "character_sources/enemies_group2_sheet.png.jpeg",
+      "bytes": 2445063,
+      "sha256": "ee84fb96b1a339884d10e6f460aa6c9584203b2ee1d223ff173308b4c72c0ca1",
+      "description": "Reuso byte a byte do pacote Fase 4; conferir função no GDD e recortar/limpar antes de atlas.",
+      "width": 2048,
+      "height": 2048,
+      "mode": "RGB"
+    },
+    {
+      "file": "character_sources/enemy_http_500_drone_sheet.png",
+      "bytes": 933133,
+      "sha256": "1327c4d916cd60e9ca23fb38719e2b0da2b6b311a9b245d9d43eca004ab516f0",
+      "description": "Reuso byte a byte do pacote Fase 4; conferir função no GDD e recortar/limpar antes de atlas.",
+      "width": 2048,
+      "height": 509,
+      "mode": "RGB"
+    },
+    {
+      "file": "character_sources/ze_infra_sheet.png.jpeg",
+      "bytes": 2318298,
+      "sha256": "3ad5fb34af5bccbe3aace8b6573d9c318ccfadb51d3d47f002ec7b0f65c1bac6",
+      "description": "Reuso byte a byte do pacote Fase 4; conferir função no GDD e recortar/limpar antes de atlas.",
+      "width": 2048,
+      "height": 2048,
+      "mode": "RGB"
+    },
+    {
+      "file": "concepts/stage06_deploy_reference.png",
+      "bytes": 2682180,
+      "sha256": "4543246e56f7d387c05d1b09a1623e27dd9f958e7d5662b238892659cf9b343c",
+      "description": "Referência alternativa de encerramento; marcas e textos não oficiais.",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB"
+    },
+    {
+      "file": "concepts/stage06_finale_reference.png",
+      "bytes": 2636049,
+      "sha256": "d58712078218ca5ea50bd73b34e466dd7dda609063c53d7fdfd1c1be8ca2227a",
+      "description": "Referência narrativa com textos e marcas conceituais; não usar diretamente em runtime.",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB"
+    },
+    {
+      "file": "concepts/stage06_rtm_reference.png",
+      "bytes": 2685277,
+      "sha256": "a754259c7ca15afeabaf7057f3decdc08220a1e256d53d608306e97add3fc205",
+      "description": "Referência alternativa de RTM; símbolos institucionais não homologados.",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB"
+    },
+    {
+      "file": "finale/stage06_countdown_reference.png",
+      "bytes": 60289,
+      "sha256": "6b1b04c794f09bab4686a6d1051b6b5dcbe471bfb236a0dbeb3a43545364b4ae",
+      "description": "Referência de composição do contador; implementar texto dinâmico, não usar número fixo.",
+      "width": 290,
+      "height": 115,
+      "mode": "RGB"
+    },
+    {
+      "file": "finale/stage06_credit_panel_reference.png",
+      "bytes": 60204,
+      "sha256": "3692103c387d3cd6e74dd58541c7899af0283c615b4ab75663b6f85da03c9ff5",
+      "description": "Referência do indicador de crédito; aplicar somente depois do sucesso.",
+      "width": 280,
+      "height": 128,
+      "mode": "RGB"
+    },
+    {
+      "file": "finale/stage06_winged_coin_reference.png",
+      "bytes": 47599,
+      "sha256": "6569a67afc00104f6ff7aeb26353a8943b5d320eaee74d540c8fa2e2eea84742",
+      "description": "Referência narrativa; usar atlas original da Moeda Alada em gameplay.",
+      "width": 234,
+      "height": 110,
+      "mode": "RGB"
+    },
+    {
+      "file": "modules/wall_z1_01.png",
+      "bytes": 136864,
+      "sha256": "0c47058bf31ee1e28072e3691133c58aa89c34a85229be84455f53db18847707",
+      "description": "Recorte modular auxiliar; não seamless garantido; z3 não inclui alavanca principal.",
+      "width": 430,
+      "height": 170,
+      "mode": "RGB"
+    },
+    {
+      "file": "modules/wall_z1_02.png",
+      "bytes": 132994,
+      "sha256": "73775ead80ed24c09983ff22c9c856cad2375a210349019d82f9b93c566f2b56",
+      "description": "Recorte modular auxiliar; não seamless garantido; z3 não inclui alavanca principal.",
+      "width": 420,
+      "height": 170,
+      "mode": "RGB"
+    },
+    {
+      "file": "modules/wall_z1_03.png",
+      "bytes": 133757,
+      "sha256": "0614e40aa4ccdc8838af074e7b42c519e002729f2b6732c312781341767b04af",
+      "description": "Recorte modular auxiliar; não seamless garantido; z3 não inclui alavanca principal.",
+      "width": 430,
+      "height": 170,
+      "mode": "RGB"
+    },
+    {
+      "file": "modules/wall_z1_04.png",
+      "bytes": 129964,
+      "sha256": "d860d25ad518aca552fae5c5402421ebc0db04201af7fb34c00bd1d1c93102a8",
+      "description": "Recorte modular auxiliar; não seamless garantido; z3 não inclui alavanca principal.",
+      "width": 420,
+      "height": 170,
+      "mode": "RGB"
+    },
+    {
+      "file": "modules/wall_z1_05.png",
+      "bytes": 154485,
+      "sha256": "c15e16c02ceff373137acddc9bbba9ec746241ca44c79053194ed2eb28b12c7c",
+      "description": "Recorte modular auxiliar; não seamless garantido; z3 não inclui alavanca principal.",
+      "width": 472,
+      "height": 170,
+      "mode": "RGB"
+    },
+    {
+      "file": "modules/wall_z2_01.png",
+      "bytes": 129726,
+      "sha256": "398732b12384d1cca27ab56ca8bee408a684718005ad670d949a75d06bfd4c4e",
+      "description": "Recorte modular auxiliar; não seamless garantido; z3 não inclui alavanca principal.",
+      "width": 430,
+      "height": 159,
+      "mode": "RGB"
+    },
+    {
+      "file": "modules/wall_z2_02.png",
+      "bytes": 119972,
+      "sha256": "b5080e1974ebdfbe5f01d331379721ca02228138bf99b3fff8653b3fd416c178",
+      "description": "Recorte modular auxiliar; não seamless garantido; z3 não inclui alavanca principal.",
+      "width": 420,
+      "height": 159,
+      "mode": "RGB"
+    },
+    {
+      "file": "modules/wall_z2_03.png",
+      "bytes": 121257,
+      "sha256": "816c51a9a4aa58e865d47437a0e421fef4d1455a8c960dfa1ef23907bbf31ca1",
+      "description": "Recorte modular auxiliar; não seamless garantido; z3 não inclui alavanca principal.",
+      "width": 430,
+      "height": 159,
+      "mode": "RGB"
+    },
+    {
+      "file": "modules/wall_z2_04.png",
+      "bytes": 121565,
+      "sha256": "4e5006f56679a4c714fc925b101c5a78ce53716bbb14c2ee06f84ebc8c6e8ac0",
+      "description": "Recorte modular auxiliar; não seamless garantido; z3 não inclui alavanca principal.",
+      "width": 420,
+      "height": 159,
+      "mode": "RGB"
+    },
+    {
+      "file": "modules/wall_z2_05.png",
+      "bytes": 137062,
+      "sha256": "1e7a61ad04b1dae40aa8fd394b3d7277973fd809b166f98c28bd7375cafe7cde",
+      "description": "Recorte modular auxiliar; não seamless garantido; z3 não inclui alavanca principal.",
+      "width": 472,
+      "height": 159,
+      "mode": "RGB"
+    },
+    {
+      "file": "modules/wall_z3_01.png",
+      "bytes": 85607,
+      "sha256": "e8997fb9a771715808565712db1374a8c81265b541f74afb1c975e79bb23be90",
+      "description": "Recorte modular auxiliar; não seamless garantido; z3 não inclui alavanca principal.",
+      "width": 280,
+      "height": 159,
+      "mode": "RGB"
+    },
+    {
+      "file": "modules/wall_z3_02.png",
+      "bytes": 104674,
+      "sha256": "a5f73b520feec4bd3c083590baaa3d2c5947f6c3fe2e02ceaf58b62a5d5ff85b",
+      "description": "Recorte modular auxiliar; não seamless garantido; z3 não inclui alavanca principal.",
+      "width": 350,
+      "height": 159,
+      "mode": "RGB"
+    },
+    {
+      "file": "modules/wall_z3_03.png",
+      "bytes": 131012,
+      "sha256": "2996e42921cff335a0ad8f6b0bbed1f7811c810845f8501010235e8dbd98210a",
+      "description": "Recorte modular auxiliar; não seamless garantido; z3 não inclui alavanca principal.",
+      "width": 420,
+      "height": 159,
+      "mode": "RGB"
+    },
+    {
+      "file": "modules/wall_z3_04.png",
+      "bytes": 117764,
+      "sha256": "091ed61cf5be0473223a0db397bc9e3670fd5f2d6db276494955326082817f5b",
+      "description": "Recorte modular auxiliar; não seamless garantido; z3 não inclui alavanca principal.",
+      "width": 380,
+      "height": 159,
+      "mode": "RGB"
+    },
+    {
+      "file": "modules/wall_z3_05.png",
+      "bytes": 106107,
+      "sha256": "422c82e119231d9949cf3daa01ef4b1d07399a563b173f887813906e435fd755",
+      "description": "Recorte modular auxiliar; não seamless garantido; z3 não inclui alavanca principal.",
+      "width": 352,
+      "height": 159,
+      "mode": "RGB"
+    },
+    {
+      "file": "reused_stage04/stage04_breakable_homologacao_sheet.png",
+      "bytes": 136828,
+      "sha256": "d30ceb7f54d0ae16d6776099768a92006b24c3f069c1cc4845b7187356e53c23",
+      "description": "Reuso byte a byte do pacote Fase 4; conferir função no GDD e recortar/limpar antes de atlas.",
+      "width": 526,
+      "height": 177,
+      "mode": "RGB"
+    },
+    {
+      "file": "reused_stage04/stage04_breakable_rack_sheet.png",
+      "bytes": 139755,
+      "sha256": "11eac4a2b6dbce946e309f80365552344ac7d0c759821aeeec485e33d75f22fe",
+      "description": "Reuso byte a byte do pacote Fase 4; conferir função no GDD e recortar/limpar antes de atlas.",
+      "width": 427,
+      "height": 217,
+      "mode": "RGB"
+    },
+    {
+      "file": "reused_stage04/stage04_electrical_cabinet_sheet.png",
+      "bytes": 139192,
+      "sha256": "dd5a16d3b6646635f28a42be8082e9d7e6ef6c2a68c2f4f08a57a034bb0750dc",
+      "description": "Reuso byte a byte do pacote Fase 4; conferir função no GDD e recortar/limpar antes de atlas.",
+      "width": 482,
+      "height": 204,
+      "mode": "RGB"
+    },
+    {
+      "file": "reused_stage04/stage04_firewall_vfx_sheet.png",
+      "bytes": 56160,
+      "sha256": "0bde0ae59db253c592c36c980012f60aa4ea3d07341a7c056d58358a6c695fe4",
+      "description": "Reuso byte a byte do pacote Fase 4; conferir função no GDD e recortar/limpar antes de atlas.",
+      "width": 392,
+      "height": 129,
+      "mode": "RGB"
+    },
+    {
+      "file": "reused_stage04/stage04_foreground_sheet.png",
+      "bytes": 109242,
+      "sha256": "9b03dcbf2f8be70737075458f17e2904a26a63e8ce818e21924be799f83b824e",
+      "description": "Reuso byte a byte do pacote Fase 4; conferir função no GDD e recortar/limpar antes de atlas.",
+      "width": 638,
+      "height": 151,
+      "mode": "RGB"
+    },
+    {
+      "file": "reused_stage04/stage04_props_sheet.png",
+      "bytes": 843884,
+      "sha256": "a50fc81c462b91cac615bbb7ca62e3ab783032a69d6a46b1c7568a1c7b56be29",
+      "description": "Reuso byte a byte do pacote Fase 4; conferir função no GDD e recortar/limpar antes de atlas.",
+      "width": 1618,
+      "height": 446,
+      "mode": "RGB"
+    },
+    {
+      "file": "reused_stage05/stage05_parallax_far.png",
+      "bytes": 177355,
+      "sha256": "7f8074b938ef92bd67c8d645c4d37a477b2005d2134c6160a276ebb38ac43d52",
+      "description": "Alternativa mais larga para tempestade digital, reaproveitada da Fase 5; não seamless certificado.",
+      "width": 817,
+      "height": 152,
+      "mode": "RGB"
+    },
+    {
+      "file": "stage06_background_architecture_z1.png",
+      "bytes": 687255,
+      "sha256": "65734483f848a1217d707d60423019a74a972086566980a4360947ca8a345215",
+      "description": "Faixa arquitetônica original opaca; contém elementos incorporados; recortar/montar módulos para gameplay.",
+      "width": 2172,
+      "height": 170,
+      "mode": "RGB"
+    },
+    {
+      "file": "stage06_background_architecture_z1_masked_candidate.png",
+      "bytes": 786769,
+      "sha256": "5a4e704e19dd50b64c172488029f938d505f288822a0094be9bfa2ba80438664",
+      "description": "Arquitetura RGBA com aberturas candidatas; testar contra parallax, ampliar/revisar máscaras antes da homologação.",
+      "width": 2172,
+      "height": 170,
+      "mode": "RGBA"
+    },
+    {
+      "file": "stage06_background_architecture_z2.png",
+      "bytes": 626897,
+      "sha256": "1d338feb7ff63a1474274dc7047422081c30b7281b6e4e94682f4c65f15cfb42",
+      "description": "Faixa arquitetônica original opaca; contém elementos incorporados; recortar/montar módulos para gameplay.",
+      "width": 2172,
+      "height": 159,
+      "mode": "RGB"
+    },
+    {
+      "file": "stage06_background_architecture_z3.png",
+      "bytes": 663989,
+      "sha256": "eb2820a3e2773e3dd37bf1d60d2c79a06090f78bcaf3680b5b8b4bf769d14914",
+      "description": "Faixa arquitetônica original opaca; contém elementos incorporados; recortar/montar módulos para gameplay.",
+      "width": 2172,
+      "height": 159,
+      "mode": "RGB"
+    },
+    {
+      "file": "stage06_console_reference.png",
+      "bytes": 41436,
+      "sha256": "87e8a7db46983175150b79943312186605f6ae50f839c0d6d256be493ac77153",
+      "description": "Console e painel de referência; fundo incorporado.",
+      "width": 170,
+      "height": 128,
+      "mode": "RGB"
+    },
+    {
+      "file": "stage06_deploy_lever_candidate.png",
+      "bytes": 113796,
+      "sha256": "b1f60835ad5a273dcf7c1951168143e03391814a4408b6a610fc1f10532cb72d",
+      "description": "Recorte RGBA aproximado, estado único, com possíveis resíduos de fundo. Não é animação; separar base, haste e manopla antes de uso.",
+      "width": 305,
+      "height": 165,
+      "mode": "RGBA"
+    },
+    {
+      "file": "stage06_floor_z1.png",
+      "bytes": 246749,
+      "sha256": "ded30af94a0fd180de672377adc2725328fa8e83c35ca93108f91e501e12893e",
+      "description": "Faixa de piso em perspectiva; calibrar profundidade e escala; emendas não certificadas.",
+      "width": 2172,
+      "height": 69,
+      "mode": "RGB"
+    },
+    {
+      "file": "stage06_floor_z2.png",
+      "bytes": 268171,
+      "sha256": "009c457863a87f45b05981e7ced562282d21feec0f116fada961b6910a370c84",
+      "description": "Faixa de piso em perspectiva; calibrar profundidade e escala; emendas não certificadas.",
+      "width": 2172,
+      "height": 78,
+      "mode": "RGB"
+    },
+    {
+      "file": "stage06_floor_z3.png",
+      "bytes": 294825,
+      "sha256": "bd9452c27f485407d17c3cadbb4d85616ce516badf482a69d7ec8ad03bb5d6de",
+      "description": "Faixa de piso em perspectiva; calibrar profundidade e escala; emendas não certificadas.",
+      "width": 2172,
+      "height": 84,
+      "mode": "RGB"
+    },
+    {
+      "file": "stage06_openings_mask_z1.png",
+      "bytes": 856,
+      "sha256": "3a25fd5fa456033e7c788f3815b6d048798c829846a1542bfbc6375ca5125fd0",
+      "description": "Máscara candidata conservadora; preto=abertura. Conferir alinhamento visual.",
+      "width": 2172,
+      "height": 170,
+      "mode": "L"
+    },
+    {
+      "file": "stage06_parallax_far_z1.png",
+      "bytes": 33150,
+      "sha256": "36325a6ee92128fa7336adccb6085fd44f86d7d8ba23ba0308e0bb9f1d249a76",
+      "description": "Amostra de cidade digital através da janela; recorte pequeno, não seamless.",
+      "width": 178,
+      "height": 104,
+      "mode": "RGB"
+    },
+    {
+      "file": "stage06_parallax_far_z3.png",
+      "bytes": 39052,
+      "sha256": "bf5cc0a5476dac44dcaa66cccdfa0c9d058e8d43a80927cf8e86715ca431797b",
+      "description": "Amostra de núcleo digital; não seamless; avaliar arte de referência antes de ampliar.",
+      "width": 270,
+      "height": 74,
+      "mode": "RGB"
+    },
+    {
+      "file": "stage06_parallax_mid_z2.png",
+      "bytes": 35375,
+      "sha256": "e12bbf8f3c40cf84448345c39050eb8f22078982f6a28bae6e45954b7cf3acc7",
+      "description": "Amostra de infraestrutura atrás do vidro, referência; z2 predominantemente fechada.",
+      "width": 324,
+      "height": 64,
+      "mode": "RGB"
+    },
+    {
+      "file": "stage06_reference_panorama.png",
+      "bytes": 2798622,
+      "sha256": "f8fa28f6f3e33350dca21464e67c7395aadc46ddd906d3fdbd0d50df67a28308",
+      "description": "Referência de três zonas empilhadas; não usar como mapa único.",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB"
+    },
+    {
+      "file": "stage06_rtm_gate_closed_reference.png",
+      "bytes": 69793,
+      "sha256": "afa10e306d5d47f620493cb157e7ea2941babe108a1dc2b1ae15647d8ceddb97",
+      "description": "Porta RTM fechada, recorte retangular com moldura e fundo; requer separação da folha móvel.",
+      "width": 276,
+      "height": 136,
+      "mode": "RGB"
+    }
+  ]
+}

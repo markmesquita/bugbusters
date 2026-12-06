@@ -1,0 +1,262 @@
+{
+  "stage": 5,
+  "status": "SOURCE_ASSETS_PARTIAL_VISUAL_VALIDATION_PENDING",
+  "files": [
+    {
+      "path": "assets/originals/art-r05-stage05/CURSOR_INTEGRATION.md",
+      "bytes": 981,
+      "sha256": "0e1d89841ffb8c07be51e100613e3a1e0431177a32cb4623779cee026cca9b45"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/README.md",
+      "bytes": 2965,
+      "sha256": "2884188117569f6c7738c7d5a72be876d57d708c4aaa468a14ccc0fce836925a"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/character_sources/ze_infra_sheet.png.jpeg",
+      "bytes": 2318298,
+      "sha256": "3ad5fb34af5bccbe3aace8b6573d9c318ccfadb51d3d47f002ec7b0f65c1bac6",
+      "width": 2048,
+      "height": 2048,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/modules/wall_z1_01.png",
+      "bytes": 232543,
+      "sha256": "9ae00853981ac4af6f1895491187fb7b8149c28d4bf4a3e1086b18355ec5db76",
+      "width": 724,
+      "height": 167,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/modules/wall_z1_02.png",
+      "bytes": 217696,
+      "sha256": "2f3a95d1215e9a37fde3f30e83adafa566cb965db53fe9487ab8594cae8e2f5f",
+      "width": 724,
+      "height": 167,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/modules/wall_z1_03.png",
+      "bytes": 229095,
+      "sha256": "07cd63fa00833469e591823bbd27f8ad80edc5d8c3f4da77f1d353f8266b8f4a",
+      "width": 724,
+      "height": 167,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/modules/wall_z2_01.png",
+      "bytes": 205944,
+      "sha256": "bab918cd4c332542ceec57a0ef97db3f446e7ea909b4992ccbe868874ae27ee2",
+      "width": 724,
+      "height": 163,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/modules/wall_z2_02.png",
+      "bytes": 214363,
+      "sha256": "73b436dd81a7a0be1a88a66b8beea9a5dc1a1e17a749ebc4f7003b278666892c",
+      "width": 724,
+      "height": 163,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/modules/wall_z2_03.png",
+      "bytes": 205976,
+      "sha256": "479f9abd1565b9fcf3fe52ded53a251944539f30342d88b2af73bb2dada7fd5e",
+      "width": 724,
+      "height": 163,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/modules/wall_z3_01.png",
+      "bytes": 219893,
+      "sha256": "3d86fbdfd92832783f1cda5175593ddc1d913bd6a26f50acbc4f66f39630eb76",
+      "width": 724,
+      "height": 169,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/modules/wall_z3_02.png",
+      "bytes": 227113,
+      "sha256": "fcf615ef6888a397c6078d7b036b33fbdea63755b79f0b397693251f1299bc8c",
+      "width": 724,
+      "height": 169,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/modules/wall_z3_03.png",
+      "bytes": 244156,
+      "sha256": "d6f912d359254f9b8ec1919c189396374a68623befc5d852fea3da8f8fa45ba2",
+      "width": 724,
+      "height": 169,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/stage05_background_architecture_z1.png",
+      "bytes": 678160,
+      "sha256": "586d6705850dfd3313a96641128a3d51e26bf106a984436eefa2743683a4b701",
+      "width": 2172,
+      "height": 167,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/stage05_background_architecture_z1_masked_candidate.png",
+      "bytes": 774863,
+      "sha256": "c67d942509b5de2f3a3ad5c697a1477454222f190ade46ba0e8c399af6c8fba0",
+      "width": 2172,
+      "height": 167,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/stage05_background_architecture_z2.png",
+      "bytes": 625005,
+      "sha256": "e8b2cf62910b5357323e032f628d5f8a7687ce6d5c55bb188dfc515028c9d358",
+      "width": 2172,
+      "height": 163,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/stage05_background_architecture_z3.png",
+      "bytes": 691097,
+      "sha256": "09f73649219c82f0c9bea3346844cc738b571792cd6e36f0394ace18ab9c59a3",
+      "width": 2172,
+      "height": 169,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/stage05_consent_shield.png",
+      "bytes": 15050,
+      "sha256": "6ba5b0670a56015cd14f6517ad96f165bb531838b3e17e71f6434e82828c930e",
+      "width": 81,
+      "height": 92,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/stage05_firewall_vfx_sheet.png",
+      "bytes": 59987,
+      "sha256": "76edb4ac9b2c0f61b79a5534f3b87c2a9ef6eedce0eb7e375290c003e44b6df3",
+      "width": 374,
+      "height": 113,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/stage05_floor_tiles.png",
+      "bytes": 303290,
+      "sha256": "19e31fa83eff30079cd0fed63354fa08fe272cd8a7adc60a49559c8438407523",
+      "width": 370,
+      "height": 473,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/stage05_floor_z1.png",
+      "bytes": 250282,
+      "sha256": "f19781d9bf5a931bd176c0970f38e4bf4a88200ae6d2d2aaa3460ed9d3fb2801",
+      "width": 2172,
+      "height": 73,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/stage05_floor_z2.png",
+      "bytes": 242672,
+      "sha256": "05408f8a9dfae0718f33e37b5554653535ef9308856f8c2c3b272e41a451f344",
+      "width": 2172,
+      "height": 70,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/stage05_floor_z3.png",
+      "bytes": 245809,
+      "sha256": "0d96fca6c79b2dbee85bf41c4a1f92786e9903f731e359a7eac783b08100ad95",
+      "width": 2172,
+      "height": 72,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/stage05_foreground_sheet.png",
+      "bytes": 316121,
+      "sha256": "c5e4bd979960121cdf12624a6548d1dfc21509946ef67427c70a833531472f1f",
+      "width": 409,
+      "height": 473,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/stage05_modular_architecture.png",
+      "bytes": 339801,
+      "sha256": "ab18b899583770497a182dba1123c0cc6c58f5dc205034467f87b37d1ed4b1df",
+      "width": 429,
+      "height": 473,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/stage05_openings_mask_z1.png",
+      "bytes": 840,
+      "sha256": "3e62ba4b29c0411c8ebc99368c0d0d7972128b219638bb8d3512594ac96982df",
+      "width": 2172,
+      "height": 167,
+      "mode": "L"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/stage05_original_sheet.png",
+      "bytes": 2653244,
+      "sha256": "5317c183927fbbd16a7e5cd5b674abec3c934ef5122eaef52f027178caff1f69",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/stage05_parallax_far.png",
+      "bytes": 177355,
+      "sha256": "7f8074b938ef92bd67c8d645c4d37a477b2005d2134c6160a276ebb38ac43d52",
+      "width": 817,
+      "height": 152,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/stage05_parallax_far_z1.png",
+      "bytes": 177355,
+      "sha256": "7f8074b938ef92bd67c8d645c4d37a477b2005d2134c6160a276ebb38ac43d52",
+      "width": 817,
+      "height": 152,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/stage05_parallax_far_z3.png",
+      "bytes": 177507,
+      "sha256": "b1578ff3e19e368770e10ab65362ff4b38c250c34032d57d1a9f42033cb8de65",
+      "width": 817,
+      "height": 152,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/stage05_parallax_mid.png",
+      "bytes": 232173,
+      "sha256": "f06c316d81fefc80cdec2ae570cad899e7b2481d4439013d429d4d7025b3a678",
+      "width": 823,
+      "height": 152,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/stage05_props_sheet.png",
+      "bytes": 299443,
+      "sha256": "54bb7434a6e665774d88989c279d439c9441de3a8d41fb1b8dd7912acd5e6f9a",
+      "width": 388,
+      "height": 473,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/originals/art-r05-stage05/stage05_reference_panorama.png",
+      "bytes": 2759830,
+      "sha256": "a939d7d3826750ce2218d4baf6e1aa3e79dee303d58357d76500e6ccf9bccb32",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB"
+    }
+  ],
+  "missing": [
+    "parasite sheet",
+    "official genio and banco parceiro sources not bundled",
+    "validated animated breakables and hazards",
+    "verified z3 parallax mask"
+  ]
+}

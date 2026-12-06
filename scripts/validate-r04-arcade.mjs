@@ -466,7 +466,7 @@ async function sessionSkip() {
     for (const [slot, label, act] of methods) {
       await cdp.navigate(BASE);
       await sleep(500);
-      await hookOps(cdp).catch(() => {});
+      await hookOps(cdp).catch(() => { });
       const reached = await waitUntil(async () => (await ui(cdp))?.slotId === slot, 20000, 60);
       if (!reached) {
         outcomes.push({ slot, label, ok: false, why: 'slot não alcançado' });
@@ -476,7 +476,7 @@ async function sessionSkip() {
       await sleep(900);
       await act();
       const title = await waitForScene(cdp, 'TitleScene', 4000).catch(() => null);
-      await shot(cdp, `skip_${slot.toLowerCase()}.png`).catch(() => {});
+      await shot(cdp, `skip_${slot.toLowerCase()}.png`).catch(() => { });
       await sleep(5500); // maior que qualquer timer residual do slot
       const after = await ui(cdp);
       const ops = await getOps(cdp);
@@ -704,7 +704,7 @@ async function sessionLeaks() {
   const { cdp } = s;
   const samples = [];
   const domCounters = async () => {
-    await cdp.send('HeapProfiler.collectGarbage').catch(() => {});
+    await cdp.send('HeapProfiler.collectGarbage').catch(() => { });
     const c = await cdp.send('Memory.getDOMCounters').catch(() => ({}));
     const heap = await cdp.eval(`performance.memory ? performance.memory.usedJSHeapSize : 0`);
     return { listeners: c.jsEventListeners ?? 0, nodes: c.nodes ?? 0, heapMB: Number((heap / 1048576).toFixed(1)) };

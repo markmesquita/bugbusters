@@ -499,7 +499,12 @@ export class NpcSupportSystem {
   }
 
   /** Fase 3: Zé da Infra anuncia o bloqueio de rede. A porta só abre quando o prop é destruído. */
-  public triggerZeNetworkBlock(opts: { designStandX: number; groundY: number; onCompleted?: () => void }): boolean {
+  public triggerZeNetworkBlock(opts: {
+    designStandX: number;
+    groundY: number;
+    onCompleted?: () => void;
+    lines?: NpcLine[];
+  }): boolean {
     if (this.controllers.has('ze')) return false;
     const spec: NpcEventSpec = {
       id: 'ze',
@@ -521,7 +526,7 @@ export class NpcSupportSystem {
       minStayMs: NPC_DWELL.lucianoMinStayMs,
       postLastLineMs: NPC_DWELL.postLastLineMs,
       farewellMs: NPC_DWELL.farewellMs,
-      lines: [
+      lines: opts.lines ?? [
         {
           id: 'ze_stage03_rtm',
           text: '🔌 ZÉ DA INFRA: "Rede fechada. Sem liberação de porta, a RTM não passa. Quebrem o bloqueio."',

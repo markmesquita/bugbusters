@@ -194,14 +194,14 @@ async function runClearToMenu() {
     const overlay = await cdp.eval(`window.__BUGBUSTERS_STAGE03__.getState().stageClear`);
     rec(
       's3-clear',
-      'Stage Clear da Fase 3 anuncia Dona Fisco e não aponta uma Fase 4 jogável',
-      overlay?.stageNumber === 3 && overlay?.bossName === 'DONA FISCO' && overlay?.nextSceneKey === null,
+      'Stage Clear da Fase 3 anuncia Dona Fisco e abre a Fase 4',
+      overlay?.stageNumber === 3 && overlay?.bossName === 'DONA FISCO' && overlay?.nextSceneKey === 'Stage04Scene',
       `fase=${overlay?.stageNumber} chefe=${overlay?.bossName} proxima=${overlay?.nextSceneKey}`
     );
     await cdp.tap('Enter');
-    await waitForScene(cdp, 'MainMenuScene', 12000);
-    const session = await cdp.eval(`window.__BUGBUSTERS_SESSION__`);
-    rec('s3-menu', 'A Fase 3 devolve ao menu com a campanha gravada', session?.campaignScore === score && session?.selectedHeroId === 'roberio', `campanha=${session?.campaignScore} esperado=${score}`);
+    await waitForScene(cdp, 'Stage04Scene', 12000);
+    const next = await cdp.eval(`window.__BUGBUSTERS_STAGE04__ && window.__BUGBUSTERS_STAGE04__.getState()`);
+    rec('s3-menu', 'A Fase 3 entrega a Fase 4 com a campanha do mesmo herói', next?.stage === 4 && next?.heroId === 'roberio' && next?.campaignScore === score, `fase=${next?.stage} heroi=${next?.heroId}`);
   } finally {
     cdp.ws.onclose = null;
     proc.kill();

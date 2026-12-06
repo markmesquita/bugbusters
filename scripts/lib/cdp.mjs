@@ -24,7 +24,8 @@ const KEY_TABLE = {
   KeyS: ['s', 'KeyS', 83],
   KeyD: ['d', 'KeyD', 68],
   KeyZ: ['z', 'KeyZ', 90],
-  KeyX: ['x', 'KeyX', 88]
+  KeyX: ['x', 'KeyX', 88],
+  F3: ['F3', 'F3', 114]
 };
 
 export class Cdp {

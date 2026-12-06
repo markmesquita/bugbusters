@@ -7,7 +7,8 @@ export type ProjectileKind =
   | 'TIME_PULSE'
   | 'UNPLANNED_REQ'
   | 'THROWN_GEAR'
-  | 'FISCAL_STAMP';
+  | 'FISCAL_STAMP'
+  | 'SPARK';
 
 export interface ProjectileConfig {
   kind: ProjectileKind;
@@ -93,6 +94,9 @@ export class ProjectileEntity {
         })
         .setOrigin(0.5);
       this.container.add([note, tag]);
+    } else if (config.kind === 'SPARK') {
+      const bolt = scene.add.rectangle(0, 0, 36, 8, 0x67e8f9, 1).setStrokeStyle(2, 0xe0f2fe, 1);
+      this.container.add(bolt);
     } else if (config.kind === 'FISCAL_STAMP') {
       const note = scene.add
         .rectangle(0, 0, 58, 28, 0x7f1d1d, 1)

@@ -193,6 +193,30 @@ export class PreloadScene extends Phaser.Scene {
       'assets/processed/r05/enemies/enemy_glosa_401_atlas.png',
       'assets/processed/r05/enemies/enemy_glosa_401_atlas.json'
     );
+    this.load.json('stage04_map', 'assets/maps/stage04_map.json');
+    for (const key of ['stage04_wall_z1', 'stage04_wall_z2', 'stage04_wall_z3', 'stage04_floor_tile_z1', 'stage04_floor_tile_z2', 'stage04_floor_tile_z3', 'stage04_parallax_z1', 'stage04_parallax_z2', 'stage04_parallax_z3']) {
+      this.load.image(key, `assets/processed/r05/stage04/${key}.png`);
+    }
+    this.load.atlas(
+      'stage04_props_atlas',
+      'assets/processed/r05/stage04/stage04_props_atlas.png',
+      'assets/processed/r05/stage04/stage04_props_atlas.json'
+    );
+    this.load.atlas(
+      'boss_mecha_mainframe_atlas',
+      'assets/processed/r05/bosses/boss_mecha_mainframe_atlas.png',
+      'assets/processed/r05/bosses/boss_mecha_mainframe_atlas.json'
+    );
+    this.load.atlas(
+      'enemy_drone_500_atlas',
+      'assets/processed/r05/enemies/enemy_drone_500_atlas.png',
+      'assets/processed/r05/enemies/enemy_drone_500_atlas.json'
+    );
+    this.load.atlas(
+      'enemy_trojan_atlas',
+      'assets/processed/r05/enemies/enemy_trojan_atlas.png',
+      'assets/processed/r05/enemies/enemy_trojan_atlas.json'
+    );
 
     // Atlas RGBA + JSON dos 3 Heróis Jogáveis (R03)
     for (const hero of HEROES_CONFIG) {
@@ -352,6 +376,34 @@ export class PreloadScene extends Phaser.Scene {
       { name: 'radio', fps: 8, repeat: -1 },
       { name: 'command', fps: 10, repeat: -1 },
       { name: 'wave', fps: 8, repeat: -1 }
+    ]);
+    registerCharacterAnimations(this, 'boss_mecha_mainframe_atlas', 'boss_mecha', [
+      { name: 'idle', fps: 6, repeat: -1 },
+      { name: 'walk', fps: 8, repeat: -1 },
+      { name: 'run', fps: 8, repeat: -1 },
+      { name: 'punch', fps: 10, repeat: 0 },
+      { name: 'slam', fps: 10, repeat: 0 },
+      { name: 'throw', fps: 10, repeat: 0 },
+      { name: 'hurt', fps: 10, repeat: 0 },
+      { name: 'defeat', fps: 8, repeat: 0 }
+    ]);
+    registerCharacterAnimations(this, 'enemy_drone_500_atlas', 'enemy_drone500', [
+      { name: 'idle', fps: 6, repeat: -1 },
+      { name: 'walk', fps: 10, repeat: -1 },
+      { name: 'run', fps: 10, repeat: -1 },
+      { name: 'attack1', fps: 8, repeat: 0 },
+      { name: 'hurt', fps: 8, repeat: 0 },
+      { name: 'defeat', fps: 8, repeat: 0 }
+    ]);
+    registerCharacterAnimations(this, 'enemy_trojan_atlas', 'enemy_trojan', [
+      { name: 'idle', fps: 6, repeat: -1 },
+      { name: 'walk', fps: 10, repeat: -1 },
+      { name: 'run', fps: 12, repeat: -1 },
+      { name: 'attack1', fps: 12, repeat: 0 },
+      { name: 'attack2', fps: 12, repeat: 0 },
+      { name: 'hurt', fps: 10, repeat: 0 },
+      { name: 'malfunction', fps: 8, repeat: 0 },
+      { name: 'defeat', fps: 8, repeat: 0 }
     ]);
     registerCharacterAnimations(this, 'enemy_glosa_401_atlas', 'enemy_glosa', [
       { name: 'idle', fps: 6, repeat: -1 },

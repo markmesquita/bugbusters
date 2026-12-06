@@ -1,0 +1,30 @@
+{
+  "heroId": "mark",
+  "statesVisited": [
+    "ZONE1_EXPLORE",
+    "ZONE1_COMBAT",
+    "ZONE1_CLEARED",
+    "ZONE2_ENTRY",
+    "ZONE2_COMBAT",
+    "ZONE2_CLEARED",
+    "BOSS_INTRO",
+    "BOSS_FIGHT",
+    "BOSS_DEFEATED",
+    "STAGE_VICTORY",
+    "STAGE_COMPLETED"
+  ],
+  "maxHeroX": 6286,
+  "bossSeen": true,
+  "bossDefeated": true,
+  "victoryReached": true,
+  "gameOver": false,
+  "lucianoSeen": true,
+  "zeSeen": true,
+  "rdmReleased": true,
+  "destructibleBroken": true,
+  "vanSpawned": true,
+  "npcMaxX": 3523,
+  "finalHp": 63,
+  "finalScore": 7519,
+  "elapsedWallSec": 90.9
+}

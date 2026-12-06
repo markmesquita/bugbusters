@@ -81,12 +81,18 @@
 ## R05-STAGE03-PLAYABLE — Fase 3 jogável *(Entregue; validação do PO pendente; sem merge)*
 - Corredor da SEFAZ-BA em `Stage03Scene`: Recepção e Catracas, Sala de Certificação e Gabinete Fiscal. Mapa modular `6400×720`. O panorama não é o cenário.
 - Luciano negocia a RDM a pé. Não há blindado. Zé da Infra mantém a RTM fechada até o arquivo fiscal quebrar. Dona Fisco usa ondas de carimbos.
-- Stage Clear da Fase 2 abre a Fase 3 com herói, nome e pontuação. O fim da Fase 3 volta ao menu porque a Fase 4 não existe. `?devStage=3` não adiciona linha ao menu.
+- Stage Clear da Fase 2 abre a Fase 3 com herói, nome e pontuação. A partir de `R05-STAGE04-PLAYABLE`, o fim da Fase 3 abre a Fase 4. `?devStage=3` não adiciona linha ao menu.
 - **Asset ausente:** folha de Auditor Corrompido. O sprite provisório é o HTTP 400 oficial, sem ser tratado como arte definitiva. A colunata de `stage03_parallax_far.png` não entra no interior. A folha de foreground chegou opaca e não foi usada.
 - A dívida visual do fundo e do parallax da Fase 2 continua aberta. Nenhuma rodada de acabamento visual foi aberta aqui. Atributos dos heróis inalterados.
 
-## Fases 4, 5 e 6 + Chefão Final Apocalipse Zero-Day *(depois da Fase 3)*
-- Implementação das Fases 4 (*Data Center PRODEB* / **Mecha-Mainframe**), 5 (*Portal das Registradoras* / **Banco Parceiro**) e 6 (*A Alavanca do Deploy* / **Apocalipse Zero-Day**).
+## R05-STAGE04-PLAYABLE — Fase 4 jogável *(Entregue; validação do PO pendente; sem merge)*
+- Data Center PRODEB em `Stage04Scene`: Corredor Frio, Sala dos Geradores e Subestação Principal. Mapa modular `6400×720`. O panorama não é o cenário.
+- Zé da Infra trava a RDM; a caixa de homologação libera a barreira. Luciano e o blindado PLAC usam a faixa de serviço. Mecha-Mainframe usa a folha oficial.
+- Stage Clear da Fase 3 abre a Fase 4. O fim da Fase 4 volta ao menu porque a Fase 5 não existe. `?devStage=4` não adiciona linha ao menu.
+- A dívida visual do fundo e do parallax da Fase 2 continua aberta. Atributos dos heróis inalterados.
+
+## Fases 5 e 6 + Chefão Final Apocalipse Zero-Day *(depois da Fase 4)*
+- Implementação das Fases 5 (*Portal das Registradoras* / **Banco Parceiro**) e 6 (*A Alavanca do Deploy* / **Apocalipse Zero-Day**).
 - Efeitos sonoros arcade, trilha sintética e sequência final da Alavanca Vermelha.
 
 ## R06 — Salas Cooperativas (Até 3 Jogadores), Ranking Top 10 Persistente e PWA Vercel

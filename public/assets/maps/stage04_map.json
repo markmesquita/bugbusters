@@ -1,0 +1,407 @@
+{
+  "mapId": "stage04_prodeb_datacenter",
+  "stageNumber": 4,
+  "title": "Fase 4: Data Center & Infraestrutura da PRODEB",
+  "version": "1.0.0-R05",
+  "dimensions": {
+    "viewportWidth": 1280,
+    "viewportHeight": 720,
+    "authoredWorldWidth": 6400,
+    "worldHeight": 720,
+    "targetScreensPerZone": 1.7,
+    "targetScreensPerStage": 5.0,
+    "recommendedExpandedWorldWidth": 6400,
+    "expansionNote": "Paredes oficiais contínuas por zona. O panorama não é o mapa. O parallax distante não se repete."
+  },
+  "playerSpawn": {
+    "x": 180,
+    "y": 600
+  },
+  "layers": {
+    "parallax": [
+      {
+        "id": "wall_z1",
+        "textureKey": "stage04_wall_z1",
+        "x": 0,
+        "y": 315,
+        "width": 2100,
+        "height": 185,
+        "scrollFactorX": 1,
+        "depth": -40,
+        "repeat": false
+      },
+      {
+        "id": "wall_z2",
+        "textureKey": "stage04_wall_z2",
+        "x": 2100,
+        "y": 327,
+        "width": 2100,
+        "height": 173,
+        "scrollFactorX": 1,
+        "depth": -40,
+        "repeat": false
+      },
+      {
+        "id": "wall_z3",
+        "textureKey": "stage04_wall_z3",
+        "x": 4200,
+        "y": 317,
+        "width": 2200,
+        "height": 183,
+        "scrollFactorX": 1,
+        "depth": -40,
+        "repeat": false
+      }
+    ],
+    "background": [],
+    "floor": {
+      "textureKey": "stage04_floor_tile_z1",
+      "x": 0,
+      "y": 470,
+      "width": 2100,
+      "height": 250,
+      "depth": -60
+    },
+    "floorZones": [
+      {
+        "id": "floor_z1",
+        "textureKey": "stage04_floor_tile_z1",
+        "x": 0,
+        "y": 470,
+        "width": 2100,
+        "height": 250,
+        "depth": -60,
+        "repeat": true
+      },
+      {
+        "id": "floor_z2",
+        "textureKey": "stage04_floor_tile_z2",
+        "x": 2100,
+        "y": 470,
+        "width": 2100,
+        "height": 250,
+        "depth": -60,
+        "repeat": true
+      },
+      {
+        "id": "floor_z3",
+        "textureKey": "stage04_floor_tile_z3",
+        "x": 4200,
+        "y": 470,
+        "width": 2200,
+        "height": 250,
+        "depth": -60,
+        "repeat": true
+      }
+    ],
+    "architectureModules": [],
+    "props": [
+      {
+        "id": "rack_a",
+        "label": "rack_intact",
+        "atlasKey": "stage04_props_atlas",
+        "frame": "rack_intact",
+        "x": 640,
+        "groundY": 530,
+        "scale": 0.72,
+        "footprint": {
+          "w": 36,
+          "h": 14
+        },
+        "physicalHeightZ": 48,
+        "blocksJump": false,
+        "destructible": true,
+        "category": "DESTRUCTIBLE",
+        "destructibleFrames": [
+          "rack_intact",
+          "rack_broken",
+          "rack_fade",
+          "rack_fade"
+        ],
+        "maxHp": 3,
+        "debrisKind": "METAL",
+        "dropItemType": "TECLADO"
+      },
+      {
+        "id": "rack_b",
+        "label": "rack_intact",
+        "atlasKey": "stage04_props_atlas",
+        "frame": "rack_intact",
+        "x": 1280,
+        "groundY": 530,
+        "scale": 0.72,
+        "footprint": {
+          "w": 0,
+          "h": 0
+        },
+        "physicalHeightZ": 48,
+        "blocksJump": false,
+        "destructible": true,
+        "category": "DESTRUCTIBLE",
+        "destructibleFrames": [
+          "rack_intact",
+          "rack_broken",
+          "rack_fade",
+          "rack_fade"
+        ],
+        "maxHp": 3,
+        "debrisKind": "METAL"
+      },
+      {
+        "id": "box_a",
+        "label": "homolog_intact",
+        "atlasKey": "stage04_props_atlas",
+        "frame": "homolog_intact",
+        "x": 980,
+        "groundY": 545,
+        "scale": 0.7,
+        "footprint": {
+          "w": 0,
+          "h": 0
+        },
+        "physicalHeightZ": 48,
+        "blocksJump": false,
+        "destructible": true,
+        "category": "DESTRUCTIBLE",
+        "destructibleFrames": [
+          "homolog_intact",
+          "homolog_broken",
+          "homolog_fade",
+          "homolog_fade"
+        ],
+        "maxHp": 3,
+        "debrisKind": "METAL",
+        "dropItemType": "CAFE_EXPRESSO"
+      },
+      {
+        "id": "rdm_lock",
+        "label": "homolog_intact",
+        "atlasKey": "stage04_props_atlas",
+        "frame": "homolog_intact",
+        "x": 3000,
+        "groundY": 630,
+        "scale": 0.74,
+        "footprint": {
+          "w": 40,
+          "h": 16
+        },
+        "physicalHeightZ": 48,
+        "blocksJump": false,
+        "destructible": true,
+        "category": "DESTRUCTIBLE",
+        "destructibleFrames": [
+          "homolog_intact",
+          "homolog_broken",
+          "homolog_fade",
+          "homolog_fade"
+        ],
+        "maxHp": 3,
+        "debrisKind": "METAL",
+        "dropItemType": "NOTEBOOK_PLAC"
+      },
+      {
+        "id": "rack_c",
+        "label": "rack_intact",
+        "atlasKey": "stage04_props_atlas",
+        "frame": "rack_intact",
+        "x": 4700,
+        "groundY": 530,
+        "scale": 0.72,
+        "footprint": {
+          "w": 0,
+          "h": 0
+        },
+        "physicalHeightZ": 48,
+        "blocksJump": false,
+        "destructible": true,
+        "category": "DESTRUCTIBLE",
+        "destructibleFrames": [
+          "rack_intact",
+          "rack_broken",
+          "rack_fade",
+          "rack_fade"
+        ],
+        "maxHp": 3,
+        "debrisKind": "METAL"
+      },
+      {
+        "id": "cabinet_a",
+        "label": "cabinet_closed",
+        "atlasKey": "stage04_props_atlas",
+        "frame": "cabinet_closed",
+        "x": 2460,
+        "groundY": 528,
+        "scale": 0.62,
+        "footprint": {
+          "w": 0,
+          "h": 0
+        },
+        "physicalHeightZ": 48,
+        "blocksJump": false,
+        "destructible": false,
+        "category": "DECORATION"
+      },
+      {
+        "id": "cabinet_b",
+        "label": "cabinet_open",
+        "atlasKey": "stage04_props_atlas",
+        "frame": "cabinet_open",
+        "x": 5200,
+        "groundY": 528,
+        "scale": 0.62,
+        "footprint": {
+          "w": 0,
+          "h": 0
+        },
+        "physicalHeightZ": 48,
+        "blocksJump": false,
+        "destructible": false,
+        "category": "DECORATION"
+      }
+    ],
+    "walkableBands": [
+      {
+        "minX": 24,
+        "maxX": 6376,
+        "minY": 508,
+        "maxY": 686,
+        "description": "Corredor do data center, com faixa de serviço ao sul na zona 2"
+      }
+    ],
+    "staticColliders": [
+      {
+        "id": "back_wall",
+        "label": "Parede norte",
+        "type": "wall",
+        "rect": {
+          "x": 0,
+          "y": 492,
+          "w": 6400,
+          "h": 16
+        }
+      }
+    ],
+    "vehiclePaths": [
+      {
+        "id": "service_lane_z2",
+        "label": "Faixa de serviço da sala dos geradores",
+        "laneY": 662,
+        "minX": 2300,
+        "maxX": 4050,
+        "halfHeight": 16,
+        "sidewalkY": 590
+      }
+    ],
+    "dynamicGates": [
+      {
+        "id": "gate_zone1_door",
+        "label": "Porta do corredor frio",
+        "kind": "LEGACY_SPRITE",
+        "atlasKey": "stage04_props_atlas",
+        "closedFrame": "barrier",
+        "openFrame": "barrier",
+        "x": 2100,
+        "groundY": 620,
+        "scale": 0.9,
+        "closedRect": {
+          "x": 2072,
+          "y": 500,
+          "w": 56,
+          "h": 190
+        },
+        "blocksJump": true,
+        "initialOpen": false,
+        "openAlpha": 0
+      },
+      {
+        "id": "gate_rdm",
+        "label": "Barreira elétrica da RDM",
+        "kind": "LEGACY_SPRITE",
+        "atlasKey": "stage04_props_atlas",
+        "closedFrame": "bolt",
+        "openFrame": "bolt",
+        "x": 3300,
+        "groundY": 640,
+        "scale": 1.1,
+        "closedRect": {
+          "x": 3272,
+          "y": 500,
+          "w": 56,
+          "h": 190
+        },
+        "blocksJump": true,
+        "initialOpen": false,
+        "openAlpha": 0
+      },
+      {
+        "id": "gate_stage04_exit",
+        "label": "Saída da subestação",
+        "kind": "LEGACY_SPRITE",
+        "atlasKey": "stage04_props_atlas",
+        "closedFrame": "barrier",
+        "openFrame": "barrier",
+        "x": 6180,
+        "groundY": 620,
+        "scale": 0.9,
+        "closedRect": {
+          "x": 6152,
+          "y": 500,
+          "w": 56,
+          "h": 190
+        },
+        "blocksJump": true,
+        "initialOpen": false,
+        "openAlpha": 0
+      }
+    ],
+    "groundHazards": [],
+    "combatZones": [
+      {
+        "id": "z1",
+        "name": "Zona 1: Corredor Frio",
+        "minX": 0,
+        "maxX": 2100,
+        "triggerX": 420,
+        "gddEvents": [
+          "Drone Erro 500",
+          "Trojan"
+        ]
+      },
+      {
+        "id": "z2",
+        "name": "Zona 2: Sala dos Geradores",
+        "minX": 2101,
+        "maxX": 4200,
+        "triggerX": 2480,
+        "gddEvents": [
+          "Zé da Infra",
+          "barreira da RDM",
+          "Luciano"
+        ]
+      },
+      {
+        "id": "z3",
+        "name": "Zona 3: Subestação Principal",
+        "minX": 4201,
+        "maxX": 6400,
+        "triggerX": 4600,
+        "gddEvents": [
+          "Mecha-Mainframe"
+        ]
+      }
+    ],
+    "foreground": []
+  },
+  "pendingArt": [
+    {
+      "slot": "stage04_parallax_far",
+      "status": "withheld_opaque",
+      "note": "Os recortes não são vista lateral nem contínuos. A parede oficial permanece opaca, sem furo, sem mosaico e sem esticar."
+    },
+    {
+      "slot": "npc_ze_infra",
+      "status": "reused_stage03_atlas",
+      "note": "O atlas publicado na Fase 3 permanece. O JPEG desta pasta não substitui o arquivo homologado."
+    }
+  ]
+}

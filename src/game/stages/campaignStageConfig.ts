@@ -1,7 +1,7 @@
 /**
  * Contrato reutilizável das fases 2–6.
  * Cada fase nova declara um CampaignStageConfig e uma cena que consome os sistemas já consolidados
- * (mapa, arena, NPC, combate, HUD, pausa). A Fase 4 ainda não tem cena.
+ * (mapa, arena, NPC, combate, HUD, pausa). As Fases 5 e 6 ainda não têm cena.
  */
 export interface CampaignZoneConfig {
   id: string;
@@ -51,7 +51,7 @@ export const STAGE_03_CONFIG: CampaignStageConfig = {
   mapKey: 'stage03_map',
   defaultAtlasKey: 'stage03_arch_atlas',
   sprintSeconds: 240,
-  nextSceneKey: null,
+  nextSceneKey: 'Stage04Scene',
   bossDisplayName: 'DONA FISCO',
   bossMaxHp: 260,
   zones: [
@@ -61,9 +61,27 @@ export const STAGE_03_CONFIG: CampaignStageConfig = {
   ]
 };
 
+/** Fase 4 jogável. `nextSceneKey` permanece null enquanto a Fase 5 não existe. */
+export const STAGE_04_CONFIG: CampaignStageConfig = {
+  id: 'stage04_prodeb_datacenter',
+  stageNumber: 4,
+  sceneKey: 'Stage04Scene',
+  title: 'Fase 4: Data Center & Infraestrutura da PRODEB',
+  mapKey: 'stage04_map',
+  defaultAtlasKey: 'stage04_props_atlas',
+  sprintSeconds: 240,
+  nextSceneKey: null,
+  bossDisplayName: 'MECHA-MAINFRAME SOBRECARREGADO',
+  bossMaxHp: 280,
+  zones: [
+    { id: 'z1', name: 'Zona 1: Corredor Frio', minX: 0, maxX: 2100 },
+    { id: 'z2', name: 'Zona 2: Sala dos Geradores', minX: 2101, maxX: 4200 },
+    { id: 'z3', name: 'Zona 3: Subestação Principal', minX: 4201, maxX: 6400 }
+  ]
+};
+
 /** Fases futuras: só o contrato, sem cena. */
 export const FUTURE_STAGE_SLOTS: ReadonlyArray<Pick<CampaignStageConfig, 'stageNumber' | 'title' | 'nextSceneKey'>> = [
-  { stageNumber: 4, title: 'Fase 4: Data Center PRODEB', nextSceneKey: null },
   { stageNumber: 5, title: 'Fase 5: Portal das Registradoras', nextSceneKey: null },
   { stageNumber: 6, title: 'Fase 6: A Alavanca do Deploy', nextSceneKey: null }
 ];
@@ -105,7 +123,7 @@ export const CAMPAIGN_CLEAR_SLOTS: readonly CampaignClearSlot[] = [
     stageNumber: 4,
     title: 'Data Center & Infraestrutura da PRODEB',
     bossName: 'MECHA-MAINFRAME SOBRECARREGADO',
-    sceneKey: null,
+    sceneKey: 'Stage04Scene',
     finale: false
   },
   {

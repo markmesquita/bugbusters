@@ -808,7 +808,8 @@ export class CharacterSelectScene extends ArcadeUiScene {
       if (token !== this.countdownToken || this.phase !== 'CONFIRMING' || this.leaving) return;
       arcadeAudio.stopMusic();
       const pending = sessionState.getState().pendingStage;
-      const next = pending === 3 ? SCENE_KEYS.STAGE_03 : pending === 2 ? SCENE_KEYS.STAGE_02 : SCENE_KEYS.STAGE_01;
+      const next =
+        pending === 4 ? SCENE_KEYS.STAGE_04 : pending === 3 ? SCENE_KEYS.STAGE_03 : pending === 2 ? SCENE_KEYS.STAGE_02 : SCENE_KEYS.STAGE_01;
       this.transitionTo(next, CFG.TRANSITION_FADE_MS);
     });
   }

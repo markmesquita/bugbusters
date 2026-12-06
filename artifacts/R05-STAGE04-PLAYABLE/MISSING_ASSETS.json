@@ -1,0 +1,28 @@
+{
+  "round": "R05-STAGE04-PLAYABLE",
+  "missing": [],
+  "withheld": [
+    {
+      "file": "assets/originals/art-r05-stage04/stage04_reference_panorama.png",
+      "reason": "Referência de composição empilhada. Não é o mapa jogável."
+    },
+    {
+      "file": "assets/originals/art-r05-stage04/stage04_original_sheet.png",
+      "reason": "Folha-fonte consolidada. O pipeline usa as folhas segmentadas por zona/prop."
+    },
+    {
+      "file": "assets/originals/art-r05-stage04/character_sources/enemies_group2_sheet.png.jpeg",
+      "reason": "Grupo genérico. Drone e Trojan usam folhas oficiais dedicadas."
+    }
+  ],
+  "limitations": [
+    {
+      "slot": "enemy_drone_500_poses",
+      "note": "A folha oficial traz quatro poses (repouso, deslocamento, disparo, explosão). Idle/walk/run/attack/hurt/defeat reutilizam esses frames sem inventar animação."
+    },
+    {
+      "slot": "boss_mecha_mainframe_frames",
+      "note": "O atlas processado expõe dez frames oficiais. Estados de intro, idle, deslocamento, ataques, hurt e defeat reutilizam essa arte disponível."
+    }
+  ]
+}

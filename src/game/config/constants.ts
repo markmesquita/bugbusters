@@ -14,7 +14,8 @@ export const SCENE_KEYS = {
   CHARACTER_SELECT: 'CharacterSelectScene',
   STAGE_01: 'Stage01Scene',
   STAGE_02: 'Stage02Scene',
-  STAGE_03: 'Stage03Scene'
+  STAGE_03: 'Stage03Scene',
+  STAGE_04: 'Stage04Scene'
 } as const;
 
 export const STAGE_01_BOUNDS = {

@@ -258,6 +258,20 @@ export const WORLD_CHARACTER_SCALES: Record<string, EntityScaleSpec> = {
     blocksJump: false,
     causesDamage: false
   },
+  boss_mecha_mainframe: {
+    id: 'boss_mecha_mainframe',
+    label: 'Mecha-Mainframe Sobrecarregado',
+    category: 'SOLID',
+    proportionToRoberio: 1.4,
+    rawVisiblePx: { w: 180, h: 190 },
+    renderScale: 0.38,
+    targetVisiblePx: { w: 227, h: 239 },
+    pivot: { x: 0.5, y: 1.0 },
+    footprint: { w: 70, h: 22 },
+    physicalHeightZ: 239,
+    blocksJump: true,
+    causesDamage: true
+  },
   enemy_glosa_401: {
     id: 'enemy_glosa_401',
     label: 'Glosa 401',

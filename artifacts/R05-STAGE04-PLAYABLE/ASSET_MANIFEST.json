@@ -1,0 +1,165 @@
+{
+  "round": "R05-STAGE04-PLAYABLE",
+  "status": "PROCESSED_READY",
+  "sourceManifest": "assets/originals/art-r05-stage04/ASSET_MANIFEST.json",
+  "sourceStatus": "SOURCE_ASSETS_PARTIAL_VISUAL_VALIDATION_PENDING",
+  "processedCount": 23,
+  "processed": [
+    {
+      "path": "public/assets/maps/stage04_map.json",
+      "bytes": 9638,
+      "sha256": "601154b3dbed6ae0016be49bb6f5ff120fa5bfdf37a81939ebaaa89adf336329"
+    },
+    {
+      "path": "public/assets/processed/r05/stage04/stage04_floor_strip_z1.png",
+      "bytes": 177738,
+      "sha256": "df9ebcdea5c0639622027cbfa776c2b90e45a3d528950f536ac3f75bad4857c7"
+    },
+    {
+      "path": "public/assets/processed/r05/stage04/stage04_floor_strip_z2.png",
+      "bytes": 123420,
+      "sha256": "b38fbae21009a326eff97ac66cab9428c0bb31733a79d2c848169fb91fc94dd5"
+    },
+    {
+      "path": "public/assets/processed/r05/stage04/stage04_floor_strip_z3.png",
+      "bytes": 160094,
+      "sha256": "0034e71f1586b995741413b23c8e4b8406565c02da0f32fd07d761e2496f0d03"
+    },
+    {
+      "path": "public/assets/processed/r05/stage04/stage04_floor_tile_z1.png",
+      "bytes": 2319,
+      "sha256": "16604935f90f1197a9ba46a32009cde8543b497cf7ee0a94bf658a60e80274d9"
+    },
+    {
+      "path": "public/assets/processed/r05/stage04/stage04_floor_tile_z2.png",
+      "bytes": 1786,
+      "sha256": "412de794390a2312b6da2b8043fd623787b725b81f9ff86fa97df4e4992d7b73"
+    },
+    {
+      "path": "public/assets/processed/r05/stage04/stage04_floor_tile_z3.png",
+      "bytes": 2295,
+      "sha256": "3022294475944b3b3e674f0eb3a450e58c8419fab821b7afaa47698450505c99"
+    },
+    {
+      "path": "public/assets/processed/r05/stage04/stage04_parallax_z1.png",
+      "bytes": 118682,
+      "sha256": "74d79c45f54a938cdf6546d33f5a9847af51b45c39193f047a41be37065ca24c"
+    },
+    {
+      "path": "public/assets/processed/r05/stage04/stage04_parallax_z2.png",
+      "bytes": 82794,
+      "sha256": "bcf2acc1c5457f7f1f0144efa9d5438d38abbe6c2b7ace5e76001dd88aa3aaa3"
+    },
+    {
+      "path": "public/assets/processed/r05/stage04/stage04_parallax_z3.png",
+      "bytes": 88868,
+      "sha256": "fab81eb560d2c03e33e799a5354d5f2c1d39f8fb7a078dc909016c520f5534a5"
+    },
+    {
+      "path": "public/assets/processed/r05/stage04/stage04_props_atlas.json",
+      "bytes": 4187,
+      "sha256": "040ddd042b8030906254d146c395a62383fed88c3a544fb62480fc7ed1d5b214"
+    },
+    {
+      "path": "public/assets/processed/r05/stage04/stage04_props_atlas.png",
+      "bytes": 535737,
+      "sha256": "6c24222d8ee3f86ae0952fbac1c517c618d531f52dc1e98dab4f0b8c1d0c0bec"
+    },
+    {
+      "path": "public/assets/processed/r05/stage04/stage04_wall_z1.png",
+      "bytes": 710955,
+      "sha256": "fe0e2ff4b488523f4169860f9332ed787698623a233aa7d3b70624e061a67b4e"
+    },
+    {
+      "path": "public/assets/processed/r05/stage04/stage04_wall_z2.png",
+      "bytes": 632142,
+      "sha256": "c9e22db423bb4890a1d521e56acfbd943a9bdc35e1428cea04a3887d3927b9e7"
+    },
+    {
+      "path": "public/assets/processed/r05/stage04/stage04_wall_z3.png",
+      "bytes": 707591,
+      "sha256": "9f73f4ad4023c689b7d40c745addc478bf4723ff7d2c88d8b5c8bdd422b63e21"
+    },
+    {
+      "path": "public/assets/processed/r05/enemies/enemy_drone_500_atlas.json",
+      "bytes": 2572,
+      "sha256": "a02eeebe3dfd7fbe471c6ba62f620c63bbf876bc2d2efde804c30164f211bc21"
+    },
+    {
+      "path": "public/assets/processed/r05/enemies/enemy_drone_500_atlas.png",
+      "bytes": 630035,
+      "sha256": "8a2d32661aee6541948e7138136606c0bef52e6c0d493859504bc6c24cf90942"
+    },
+    {
+      "path": "public/assets/processed/r05/enemies/enemy_trojan_atlas.json",
+      "bytes": 19400,
+      "sha256": "78fde6fcf39520370f95d227bbca2ecc2ef9082ae6b75914b105a65172217c30"
+    },
+    {
+      "path": "public/assets/processed/r05/enemies/enemy_trojan_atlas.png",
+      "bytes": 3506360,
+      "sha256": "ed5ca04361275a7377c3f73c6ce168af93864127911114794cb5d445fd1d671d"
+    },
+    {
+      "path": "public/assets/processed/r05/bosses/boss_mecha_mainframe_atlas.json",
+      "bytes": 4177,
+      "sha256": "bbbff95be14e1d66127fc88d52d3a84a58c89b793709a377718a287514540a22"
+    },
+    {
+      "path": "public/assets/processed/r05/bosses/boss_mecha_mainframe_atlas.png",
+      "bytes": 4535146,
+      "sha256": "6151a5adb77f5c9ac73291473b597aced5e1112a961a9e4feb4cc8f810c656f5"
+    },
+    {
+      "path": "public/assets/processed/r05/npcs/npc_ze_infra_atlas.json",
+      "bytes": 19382,
+      "sha256": "f0eeb43d9a898eb816cf2c6f4ca358b2a472e5f680a9e559e9b458ac37429e20"
+    },
+    {
+      "path": "public/assets/processed/r05/npcs/npc_ze_infra_atlas.png",
+      "bytes": 1542438,
+      "sha256": "9cf9f9cf0283d30f7592a6382df5f0e1c31bf7cd76c50f76f9e8f14ffa1353cd"
+    }
+  ],
+  "atlases": {
+    "stage04_props_atlas": [
+      "rack_intact",
+      "rack_broken",
+      "rack_fade",
+      "homolog_intact",
+      "homolog_broken",
+      "homolog_fade",
+      "cabinet_closed",
+      "cabinet_open",
+      "barrier",
+      "bolt"
+    ],
+    "enemy_drone_500_atlas": [
+      "idle_01",
+      "walk_01",
+      "run_01",
+      "attack1_01",
+      "hurt_01",
+      "defeat_01"
+    ],
+    "enemy_trojan_atlas": "48 frames from art-r03/enemy_trojan_horse_sheet.png",
+    "boss_mecha_mainframe_atlas": [
+      "idle_01",
+      "idle_02",
+      "walk_01",
+      "run_01",
+      "punch_01",
+      "slam_01",
+      "throw_01",
+      "orb_01",
+      "hurt_01",
+      "defeat_01"
+    ],
+    "npc_ze_infra_atlas": "reused processed NPC atlas"
+  },
+  "notes": [
+    "stage04_reference_panorama.png e stage04_original_sheet.png nao sao mapa jogavel",
+    "Drone Erro 500 mapeia 4 poses originais para estados da engine sem inventar frames",
+    "Nomenclatura de UI da Fase 4 usa RDM (nao RTM)"
+  ]
+}

@@ -1,4 +1,4 @@
-# BUGBUSTERS — Handoff Técnico (`R01` ➔ … ➔ `R05-STAGE02-PLAYABLE` ➔ `R05-STAGE03-PLAYABLE`)
+# BUGBUSTERS — Handoff Técnico (`R01` ➔ … ➔ `R05-STAGE03-PLAYABLE` ➔ `R05-STAGE04-PLAYABLE`)
 
 ## 1. Status Atual do Projeto
 - **Rodada 01 (`R01`):** Concluída (Fundação Phaser 3 + TypeScript + Vite + InputAdapter + GDD + Preservação de originais).
@@ -37,7 +37,8 @@
 - **Rodada `R05-STAGE02-C5-ARCHITECTURE-NPC-LIFECYCLE`:** parede contínua da Fase 2 e saída dos NPCs antes da arena. Sem merge e sem Fase 3. Evidências em `artifacts/R05-STAGE02-C5-ARCHITECTURE-NPC-LIFECYCLE/`.
 - **Rodada `R05-STAGE02-C4-VISUAL-POLISH`:** portas, janelas, props quebráveis e modais da Fase 2. Sem merge e sem Fase 3. Evidências em `artifacts/R05-STAGE02-C4-VISUAL-POLISH/`.
 - **Rodada `R05-STAGE02-C3-STAGE-CLEAR`:** `StageClearOverlay` no lugar do modal de vitória, com a tipografia do menu. A Fase 1 segue para a Fase 2. Na época, a Fase 2 voltava ao menu. A partir de `R05-STAGE03-PLAYABLE`, o Stage Clear da Fase 2 abre a Fase 3.
-- **Rodada `R05-STAGE03-PLAYABLE`:** **ENTREGUE (`READY` | `BUILD_OK` | `PO_VALIDATION_PENDING` | sem merge)** — `Stage03Scene`, Dona Fisco, Zé da Infra e Glosas 401. Luciano negocia a RDM sem blindado. A RTM só abre quando o arquivo fiscal quebra. O fim da Fase 3 volta ao menu. Evidências em `artifacts/R05-STAGE03-PLAYABLE/`. A dívida visual do fundo da Fase 2 permanece. Folha de auditor ausente: provisório é o HTTP 400 oficial.
+- **Rodada `R05-STAGE03-PLAYABLE`:** **ENTREGUE (`READY` | `BUILD_OK` | `PO_VALIDATION_PENDING` | sem merge)** — `Stage03Scene`, Dona Fisco, Zé da Infra e Glosas 401. Luciano negocia a RDM sem blindado. A RTM só abre quando o arquivo fiscal quebra. O fim da Fase 3 abre a Fase 4 a partir de `R05-STAGE04-PLAYABLE`. Evidências em `artifacts/R05-STAGE03-PLAYABLE/`. A dívida visual do fundo da Fase 2 permanece. Folha de auditor ausente: provisório é o HTTP 400 oficial.
+- **Rodada `R05-STAGE04-PLAYABLE`:** **ENTREGUE (`READY` | `BUILD_OK` | `PO_VALIDATION_PENDING` | sem merge)** — `Stage04Scene`, Mecha-Mainframe, Drone Erro 500, Trojan, barreira da RDM e blindado PLAC na faixa de serviço. Stage Clear da Fase 3 abre a Fase 4. O fim da Fase 4 volta ao menu porque a Fase 5 não existe. `?devStage=4` não adiciona linha ao menu. Evidências em `artifacts/R05-STAGE04-PLAYABLE/`.
 
 ---
 
@@ -91,6 +92,16 @@ node scripts/validate-r05-stage02.mjs                          # 3 heróis, mult
 
 - Playtest direto: `?skipIntro=1&devStage=2&autostart=1&hero=roberio` (também `carlos` ou `mark`). Com só `?devStage=2`, a tecla `2` no menu principal abre a Fase 2. O menu homologado não ganha linha.
 - Após o Stage Clear da Fase 1, Enter avança para a Fase 2. `R` reinicia a Fase 1.
+
+### Fase 4 (R05)
+
+```bash
+python3 scripts/process-assets-r05-stage04.py                  # atlas, paredes, parallax e stage04_map.json
+node scripts/validate-r05-stage04.mjs                          # 3 heróis, RDM, blindado, Mecha, F3→F4
+```
+
+- Playtest direto: `?skipIntro=1&devStage=4&autostart=1&hero=roberio` (também `carlos` ou `mark`). Com só `?devStage=4`, a tecla `4` no menu principal abre a Fase 4. O menu homologado não ganha linha.
+- Após o Stage Clear da Fase 3, Enter avança para a Fase 4. Sem Fase 5, o clear da Fase 4 volta ao menu.
 - `?skipIntro=1` (somente dev/testes) pula direto para a Title. Navegação: setas/WASD, Enter/Espaço, ESC, mouse, toque e gamepad.
 - Configurações do jogador: `localStorage` chave `bugbusters.ui.settings.v1` (volumes, mudo, CRT, movimento reduzido, nome).
 

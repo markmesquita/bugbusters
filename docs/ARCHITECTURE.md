@@ -44,12 +44,13 @@ bugbusters_game/
         │   ├── heroesConfig.ts     # Perfis e atributos diferenciados de combate/movimento dos 3 heróis
         │   ├── uiConfig.ts         # Tempos, layout, cores e chaves de textura da experiência arcade (R04)
         │   ├── bossGolemBalance.ts # Números do Golem, sem alterar os heróis
-        │   └── devAccess.ts        # ?devStage=2 sem item novo no menu
+        │   └── devAccess.ts        # ?devStage=2|3|4 sem item novo no menu
         ├── entities/
         │   ├── HeroEntity.ts       # Entidade jogável 2.5D com corrida, salto Z, footBox, hurtBox, activeAttack e buffs/debuffs
-        │   ├── EnemyEntity.ts      # Inimigos da Fase 1 e da Fase 2 (MEMORY_VIRUS, NULL_POINTER)
+        │   ├── EnemyEntity.ts      # Inimigos das Fases 1–4 (incl. DRONE_500 e TROJAN)
         │   ├── CapitaoTimeoutBossEntity.ts # Chefão Capitão Timeout com IA tática e Poder Temporal de congelamento da Sprint
         │   ├── GolemEscopoBossEntity.ts # Chefão da Fase 2: soco, slam desviável e requisito não planejado
+        │   ├── MechaMainframeBossEntity.ts # Chefão da Fase 4: ataques físicos e feixe elétrico desviável
         │   ├── ProjectileEntity.ts # Projéteis 2.5D, inclusive UNPLANNED_REQ e THROWN_GEAR
         │   ├── CollectibleEntity.ts # Itens coletáveis do GDD (Café Expresso, Lanche, Moeda Alada, Chave de Consentimento, Rádio RDM)
         │   └── StagePropEntity.ts  # Objetos reais de cenário com footprint nos pés, 4 estágios de dano e gêiser de hidrante
@@ -68,9 +69,10 @@ bugbusters_game/
         │   ├── CharacterSelectScene.ts # Seleção dos 3 heróis com sprites RGBA R03
         │   ├── Stage01Scene.ts     # Fase 1 completa com máquina de 15 estados, combate 2.5D, eventos e modais
         │   ├── Stage02Scene.ts     # Fase 2 (Sala de Justiça) reusando os sistemas da Fase 1
-        │   └── Stage03Scene.ts     # Fase 3 (Corredor da SEFAZ-BA) reusando os mesmos sistemas
+        │   ├── Stage03Scene.ts     # Fase 3 (Corredor da SEFAZ-BA) reusando os mesmos sistemas
+        │   └── Stage04Scene.ts     # Fase 4 (Data Center PRODEB) reusando os mesmos sistemas
         ├── stages/
-        │   └── campaignStageConfig.ts # Fases 1–3 jogáveis; slots 4–6 sem cena
+        │   └── campaignStageConfig.ts # Fases 1–4 jogáveis; slots 5–6 sem cena
         ├── systems/
         │   ├── DepthSystem.ts      # Ordenação Y-sort (depth = groundY)
         │   ├── StageMapSystem.ts   # Carregador de mapa JSON, portões dinâmicos, colisões 2.5D e objetos destrutíveis
@@ -90,10 +92,10 @@ bugbusters_game/
 ## 3. Fluxo de cenas e arquitetura de UI (R04)
 
 ```text
-Boot → Preload → Intro → Title → MainMenu (páginas) → CharacterSelect → Stage01 → Stage02
+Boot → Preload → Intro → Title → MainMenu (páginas) → CharacterSelect → Stage01 → Stage02 → Stage03 → Stage04
 ```
 
-A seleção de herói abre a fase indicada por `sessionState.pendingStage`: 2 depois da Fase 1, 3 depois da Fase 2. Uma partida nova zera a campanha e volta à Fase 1. `?devStage=2` e `?devStage=3` armam a fase sem linha nova no menu. O fim de fase usa `StageClearOverlay`. A Fase 3 volta ao menu porque a Fase 4 não tem cena. `noteStageClear` só aponta `pendingStage` para uma cena que já existe.
+A seleção de herói abre a fase indicada por `sessionState.pendingStage`: 2 depois da Fase 1, 3 depois da Fase 2, 4 depois da Fase 3. Uma partida nova zera a campanha e volta à Fase 1. `?devStage=2|3|4` arma a fase sem linha nova no menu. O fim de fase usa `StageClearOverlay`. A Fase 4 volta ao menu porque a Fase 5 não tem cena. `noteStageClear` só aponta `pendingStage` para uma cena que já existe.
 
 - `ArcadeUiScene` (base abstrata) centraliza: `InputAdapter` (único ponto de entrada), `pollInput()`, `addCleanup()` (listeners/timers removidos no `SHUTDOWN`), bloqueio de entrada herdada (`inputLockMs`), `transitionTo()` com guarda `leaving` (sem confirmação dupla) e overlay CRT.
 - `MainMenuScene` é uma única cena com páginas (`main`, `start`, `multi`, `ranking`, `options`, `controls`, `credits`); a identificação usa `<input>` DOM (`dom.createContainer: true`) — `keydown` interrompe a propagação, `keyup` não.

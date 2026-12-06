@@ -1,0 +1,157 @@
+{
+  "frames": {
+    "defeat_01": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 459,
+        "h": 433
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 459,
+        "h": 433
+      },
+      "sourceSize": {
+        "w": 459,
+        "h": 433
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "attack1_01": {
+      "frame": {
+        "x": 461,
+        "y": 0,
+        "w": 414,
+        "h": 365
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 414,
+        "h": 365
+      },
+      "sourceSize": {
+        "w": 414,
+        "h": 365
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hurt_01": {
+      "frame": {
+        "x": 877,
+        "y": 0,
+        "w": 260,
+        "h": 351
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 351
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 351
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "idle_01": {
+      "frame": {
+        "x": 1139,
+        "y": 0,
+        "w": 260,
+        "h": 351
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 351
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 351
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "run_01": {
+      "frame": {
+        "x": 1401,
+        "y": 0,
+        "w": 375,
+        "h": 305
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 375,
+        "h": 305
+      },
+      "sourceSize": {
+        "w": 375,
+        "h": 305
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "walk_01": {
+      "frame": {
+        "x": 0,
+        "y": 435,
+        "w": 375,
+        "h": 305
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 375,
+        "h": 305
+      },
+      "sourceSize": {
+        "w": 375,
+        "h": 305
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    }
+  },
+  "meta": {
+    "app": "bugbusters-r05-stage02",
+    "image": "enemy_drone_500_atlas.png",
+    "size": {
+      "w": 1778,
+      "h": 742
+    },
+    "scale": "1"
+  }
+}

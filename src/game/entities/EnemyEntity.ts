@@ -13,7 +13,9 @@ export type Stage01EnemyKind =
   | 'MEMORY_VIRUS'
   | 'NULL_POINTER'
   | 'AUDITOR'
-  | 'GLOSA_401';
+  | 'GLOSA_401'
+  | 'DRONE_500'
+  | 'TROJAN';
 export type EnemyMovementDomain = 'GROUND' | 'FLYING';
 
 export type EnemyState =
@@ -193,6 +195,46 @@ const ENEMY_PROFILES: Record<Stage01EnemyKind, EnemyKindProfile> = {
     activeDurationMs: 240,
     recoveryDurationMs: 400,
     cooldownDurationMs: 1380
+  },
+  DRONE_500: {
+    kind: 'DRONE_500',
+    displayName: 'Drone Erro 500',
+    movementDomain: 'FLYING',
+    atlasKey: 'enemy_drone_500_atlas',
+    animPrefix: 'enemy_drone500',
+    maxHp: 42,
+    moveSpeedX: 130,
+    moveSpeedY: 96,
+    scale: 0.42,
+    hurtHeightPx: 72,
+    scoreValue: 220,
+    preferredRangeX: 220,
+    attackReachX: 260,
+    attackDamage: 6,
+    prepDurationMs: 380,
+    activeDurationMs: 200,
+    recoveryDurationMs: 420,
+    cooldownDurationMs: 1700
+  },
+  TROJAN: {
+    kind: 'TROJAN',
+    displayName: 'Trojan',
+    movementDomain: 'GROUND',
+    atlasKey: 'enemy_trojan_atlas',
+    animPrefix: 'enemy_trojan',
+    maxHp: 70,
+    moveSpeedX: 110,
+    moveSpeedY: 84,
+    scale: 0.92,
+    hurtHeightPx: 120,
+    scoreValue: 280,
+    preferredRangeX: 70,
+    attackReachX: 84,
+    attackDamage: 12,
+    prepDurationMs: 340,
+    activeDurationMs: 240,
+    recoveryDurationMs: 400,
+    cooldownDurationMs: 1400
   }
 };
 
@@ -494,15 +536,15 @@ export class EnemyEntity {
         this.state = 'ATTACK_ACTIVE';
         this.stateTimerMs = this.profile.activeDurationMs;
         this.hasDealtDamageInCurrentAttack = false;
-        if (this.profile.kind === 'REQ_SPAMMER') {
-          this.playAnim('throw_req', true);
+        if (this.profile.kind === 'REQ_SPAMMER' || this.profile.kind === 'DRONE_500') {
+          this.playAnim(this.profile.kind === 'DRONE_500' ? 'attack1' : 'throw_req', true);
           if (this.onSpawnProjectile) {
             this.onSpawnProjectile({
-              kind: 'REQ_ENVELOPE',
+              kind: this.profile.kind === 'DRONE_500' ? 'SPARK' : 'REQ_ENVELOPE',
               x: this.groundX + this.facing * 28,
               groundY: this.groundY,
-              heightZ: 62,
-              velocityX: this.facing * 320,
+              heightZ: this.profile.kind === 'DRONE_500' ? 92 : 62,
+              velocityX: this.facing * (this.profile.kind === 'DRONE_500' ? 360 : 320),
               velocityY: 0,
               damage: this.profile.attackDamage,
               stunsHero: false
@@ -516,7 +558,7 @@ export class EnemyEntity {
 
     if (this.state === 'ATTACK_ACTIVE') {
       this.stateTimerMs -= dtMs;
-      if (!this.hasDealtDamageInCurrentAttack && this.profile.kind !== 'REQ_SPAMMER') {
+      if (!this.hasDealtDamageInCurrentAttack && this.profile.kind !== 'REQ_SPAMMER' && this.profile.kind !== 'DRONE_500') {
         const distX = Math.abs(hero.groundX - this.groundX);
         const distY = Math.abs(hero.groundY - this.groundY);
         if (distX <= this.profile.attackReachX && distY <= 30 && hero.jumpHeightZ < 48) {

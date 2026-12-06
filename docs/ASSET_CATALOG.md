@@ -75,6 +75,8 @@ Processados por `scripts/process-assets-r05-stage02.py` a partir de `assets/orig
 
 Null Pointer e Vírus de Memória usam as folhas oficiais da C2. O horizonte `stage02_parallax_far.png` entra com scroll 0,28, sem repetir a imagem, e aparece nas janelas. Luminárias e vasos do `stage02_foreground_sheet.png` ficam no scroll do mapa, atrás do herói. O miolo do mapa não foi regerado. O complemento da Fase 3 em `assets/originals/art-r05-stage03/` alimenta `public/assets/processed/r05/stage03/` e `stage03_map.json`. A colunata externa e a folha de foreground opaca não entram no corredor. Não há folha de Auditor Corrompido.
 
+A Fase 4 em `assets/originals/art-r05-stage04/` alimenta `public/assets/processed/r05/stage04/`, `stage04_map.json`, `enemy_drone_500_atlas`, `enemy_trojan_atlas` (folha `art-r03`), `boss_mecha_mainframe_atlas` e reutiliza `npc_ze_infra_atlas`. O panorama de referência não é o mapa. Parallax `stage04_parallax_z1..z3` entra atrás das aberturas com scroll 0,20–0,35, sem repetição.
+
 ---
 
 ## 3. Assets de UI da Rodada `R04.03-V3-ARCADE-EXPERIENCE` (`public/assets/ui/`)

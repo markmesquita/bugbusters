@@ -1,0 +1,253 @@
+{
+  "frames": {
+    "hurt_01": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 653,
+        "h": 651
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 653,
+        "h": 651
+      },
+      "sourceSize": {
+        "w": 653,
+        "h": 651
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "idle_01": {
+      "frame": {
+        "x": 655,
+        "y": 0,
+        "w": 608,
+        "h": 617
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 608,
+        "h": 617
+      },
+      "sourceSize": {
+        "w": 608,
+        "h": 617
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "defeat_01": {
+      "frame": {
+        "x": 1265,
+        "y": 0,
+        "w": 646,
+        "h": 616
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 646,
+        "h": 616
+      },
+      "sourceSize": {
+        "w": 646,
+        "h": 616
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "idle_02": {
+      "frame": {
+        "x": 0,
+        "y": 653,
+        "w": 632,
+        "h": 599
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 632,
+        "h": 599
+      },
+      "sourceSize": {
+        "w": 632,
+        "h": 599
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "punch_01": {
+      "frame": {
+        "x": 634,
+        "y": 653,
+        "w": 632,
+        "h": 599
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 632,
+        "h": 599
+      },
+      "sourceSize": {
+        "w": 632,
+        "h": 599
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "run_01": {
+      "frame": {
+        "x": 1268,
+        "y": 653,
+        "w": 622,
+        "h": 595
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 622,
+        "h": 595
+      },
+      "sourceSize": {
+        "w": 622,
+        "h": 595
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "walk_01": {
+      "frame": {
+        "x": 0,
+        "y": 1254,
+        "w": 622,
+        "h": 595
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 622,
+        "h": 595
+      },
+      "sourceSize": {
+        "w": 622,
+        "h": 595
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "throw_01": {
+      "frame": {
+        "x": 624,
+        "y": 1254,
+        "w": 672,
+        "h": 577
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 672,
+        "h": 577
+      },
+      "sourceSize": {
+        "w": 672,
+        "h": 577
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "slam_01": {
+      "frame": {
+        "x": 1298,
+        "y": 1254,
+        "w": 671,
+        "h": 572
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 671,
+        "h": 572
+      },
+      "sourceSize": {
+        "w": 671,
+        "h": 572
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "orb_01": {
+      "frame": {
+        "x": 0,
+        "y": 1851,
+        "w": 401,
+        "h": 382
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 401,
+        "h": 382
+      },
+      "sourceSize": {
+        "w": 401,
+        "h": 382
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    }
+  },
+  "meta": {
+    "app": "bugbusters-r05-stage02",
+    "image": "boss_mecha_mainframe_atlas.png",
+    "size": {
+      "w": 1971,
+      "h": 2235
+    },
+    "scale": "1"
+  }
+}

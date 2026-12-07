@@ -1,0 +1,229 @@
+{
+  "frames": {
+    "scrolls_01": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 732,
+        "h": 597
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 732,
+        "h": 597
+      },
+      "sourceSize": {
+        "w": 732,
+        "h": 597
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "intro_01": {
+      "frame": {
+        "x": 734,
+        "y": 0,
+        "w": 372,
+        "h": 545
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 372,
+        "h": 545
+      },
+      "sourceSize": {
+        "w": 372,
+        "h": 545
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "float_01": {
+      "frame": {
+        "x": 1108,
+        "y": 0,
+        "w": 623,
+        "h": 523
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 623,
+        "h": 523
+      },
+      "sourceSize": {
+        "w": 623,
+        "h": 523
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "defeat_01": {
+      "frame": {
+        "x": 0,
+        "y": 599,
+        "w": 622,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 622,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 622,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "move_01": {
+      "frame": {
+        "x": 624,
+        "y": 599,
+        "w": 689,
+        "h": 504
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 689,
+        "h": 504
+      },
+      "sourceSize": {
+        "w": 689,
+        "h": 504
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hurt_01": {
+      "frame": {
+        "x": 0,
+        "y": 1113,
+        "w": 742,
+        "h": 490
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 742,
+        "h": 490
+      },
+      "sourceSize": {
+        "w": 742,
+        "h": 490
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "idle_01": {
+      "frame": {
+        "x": 744,
+        "y": 1113,
+        "w": 577,
+        "h": 485
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 577,
+        "h": 485
+      },
+      "sourceSize": {
+        "w": 577,
+        "h": 485
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "special_01": {
+      "frame": {
+        "x": 1323,
+        "y": 1113,
+        "w": 624,
+        "h": 464
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 624,
+        "h": 464
+      },
+      "sourceSize": {
+        "w": 624,
+        "h": 464
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "attack_01": {
+      "frame": {
+        "x": 0,
+        "y": 1605,
+        "w": 787,
+        "h": 459
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 787,
+        "h": 459
+      },
+      "sourceSize": {
+        "w": 787,
+        "h": 459
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    }
+  },
+  "meta": {
+    "app": "bugbusters-r05-stage02",
+    "image": "boss_genio_corrompido_atlas.png",
+    "size": {
+      "w": 1949,
+      "h": 2066
+    },
+    "scale": "1"
+  }
+}

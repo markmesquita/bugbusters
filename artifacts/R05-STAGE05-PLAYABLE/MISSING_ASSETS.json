@@ -1,0 +1,15 @@
+{
+  "stage": 5,
+  "missing": [
+    {
+      "asset": "Parasitas de Duplicidade",
+      "status": "PROVISIONAL_NOT_DEFINITIVE",
+      "runtimeSubstitute": "enemy_memory_virus_atlas",
+      "behavior": "duplicação com clones limitados pela cena",
+      "note": "Não existe folha oficial. O substituto não deve ser tratado como arte definitiva."
+    }
+  ],
+  "limitations": [
+    "Animações do Gênio e Banco usam as nove poses disponíveis, sem inventar quadros intermediários."
+  ]
+}

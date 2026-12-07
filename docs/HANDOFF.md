@@ -38,7 +38,8 @@
 - **Rodada `R05-STAGE02-C4-VISUAL-POLISH`:** portas, janelas, props quebráveis e modais da Fase 2. Sem merge e sem Fase 3. Evidências em `artifacts/R05-STAGE02-C4-VISUAL-POLISH/`.
 - **Rodada `R05-STAGE02-C3-STAGE-CLEAR`:** `StageClearOverlay` no lugar do modal de vitória, com a tipografia do menu. A Fase 1 segue para a Fase 2. Na época, a Fase 2 voltava ao menu. A partir de `R05-STAGE03-PLAYABLE`, o Stage Clear da Fase 2 abre a Fase 3.
 - **Rodada `R05-STAGE03-PLAYABLE`:** **ENTREGUE (`READY` | `BUILD_OK` | `PO_VALIDATION_PENDING` | sem merge)** — `Stage03Scene`, Dona Fisco, Zé da Infra e Glosas 401. Luciano negocia a RDM sem blindado. A RTM só abre quando o arquivo fiscal quebra. O fim da Fase 3 abre a Fase 4 a partir de `R05-STAGE04-PLAYABLE`. Evidências em `artifacts/R05-STAGE03-PLAYABLE/`. A dívida visual do fundo da Fase 2 permanece. Folha de auditor ausente: provisório é o HTTP 400 oficial.
-- **Rodada `R05-STAGE04-PLAYABLE`:** **ENTREGUE (`READY` | `BUILD_OK` | `PO_VALIDATION_PENDING` | sem merge)** — `Stage04Scene`, Mecha-Mainframe, Drone Erro 500, Trojan, barreira da RDM e blindado PLAC na faixa de serviço. Stage Clear da Fase 3 abre a Fase 4. O fim da Fase 4 volta ao menu porque a Fase 5 não existe. `?devStage=4` não adiciona linha ao menu. Evidências em `artifacts/R05-STAGE04-PLAYABLE/`.
+- **Rodada `R05-STAGE04-PLAYABLE`:** **ENTREGUE (`READY` | `BUILD_OK` | `PO_VALIDATION_PENDING` | merge na `main` + tag `v0.4.0-stage04-baseline`)** — `Stage04Scene`, Mecha-Mainframe, Drone Erro 500, Trojan, barreira da RDM e blindado PLAC. Evidências em `artifacts/R05-STAGE04-PLAYABLE/`.
+- **Rodada `R05-STAGE05-PLAYABLE`:** **ENTREGUE (`READY` | `BUILD_OK` | `PO_VALIDATION_PENDING` | 30/30)** — `Stage05Scene`, Portal das Registradoras, Parasitas com duplicação limitada, João, Zé da Infra, Banco Parceiro e Gênio Corrompido. Stage Clear da Fase 4 abre a Fase 5; o fim volta ao menu enquanto a Fase 6 não existir. O Parasita usa Vírus de Memória como arte provisória, não definitiva. Evidências em `artifacts/R05-STAGE05-PLAYABLE/`.
 
 ---
 
@@ -104,6 +105,16 @@ node scripts/validate-r05-stage04.mjs                          # 3 heróis, RDM,
 - Após o Stage Clear da Fase 3, Enter avança para a Fase 4. Sem Fase 5, o clear da Fase 4 volta ao menu.
 - `?skipIntro=1` (somente dev/testes) pula direto para a Title. Navegação: setas/WASD, Enter/Espaço, ESC, mouse, toque e gamepad.
 - Configurações do jogador: `localStorage` chave `bugbusters.ui.settings.v1` (volumes, mudo, CRT, movimento reduzido, nome).
+
+### Fase 5 (R05)
+
+```bash
+/tmp/bb-pil/bin/python scripts/process-assets-r05-stage05.py
+CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node scripts/validate-r05-stage05.mjs
+```
+
+- Playtest direto: `?skipIntro=1&devStage=5&autostart=1&hero=roberio` (também `carlos` ou `mark`).
+- Após o Stage Clear da Fase 4, Enter abre a Fase 5. Sem Fase 6, o clear da Fase 5 volta ao menu.
 
 ### Controles e Atalhos em `Stage01Scene`
 - **Movimentação 2.5D:** `WASD` ou `Setas`

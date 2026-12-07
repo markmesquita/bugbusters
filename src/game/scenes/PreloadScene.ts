@@ -217,6 +217,25 @@ export class PreloadScene extends Phaser.Scene {
       'assets/processed/r05/enemies/enemy_trojan_atlas.png',
       'assets/processed/r05/enemies/enemy_trojan_atlas.json'
     );
+    this.load.json('stage05_map', 'assets/maps/stage05_map.json');
+    for (const key of ['stage05_wall_z1', 'stage05_wall_z2', 'stage05_wall_z3', 'stage05_floor_tile_z1', 'stage05_floor_tile_z2', 'stage05_floor_tile_z3', 'stage05_parallax_z1', 'stage05_parallax_z3']) {
+      this.load.image(key, `assets/processed/r05/stage05/${key}.png`);
+    }
+    this.load.atlas(
+      'stage05_props_atlas',
+      'assets/processed/r05/stage05/stage05_props_atlas.png',
+      'assets/processed/r05/stage05/stage05_props_atlas.json'
+    );
+    this.load.atlas(
+      'boss_genio_corrompido_atlas',
+      'assets/processed/r05/bosses/boss_genio_corrompido_atlas.png',
+      'assets/processed/r05/bosses/boss_genio_corrompido_atlas.json'
+    );
+    this.load.atlas(
+      'npc_banco_parceiro_atlas',
+      'assets/processed/r05/npcs/npc_banco_parceiro_atlas.png',
+      'assets/processed/r05/npcs/npc_banco_parceiro_atlas.json'
+    );
 
     // Atlas RGBA + JSON dos 3 Heróis Jogáveis (R03)
     for (const hero of HEROES_CONFIG) {
@@ -404,6 +423,25 @@ export class PreloadScene extends Phaser.Scene {
       { name: 'hurt', fps: 10, repeat: 0 },
       { name: 'malfunction', fps: 8, repeat: 0 },
       { name: 'defeat', fps: 8, repeat: 0 }
+    ]);
+    registerCharacterAnimations(this, 'boss_genio_corrompido_atlas', 'boss_genio', [
+      { name: 'intro', fps: 6, repeat: 0 },
+      { name: 'idle', fps: 6, repeat: -1 },
+      { name: 'float', fps: 7, repeat: -1 },
+      { name: 'move', fps: 8, repeat: -1 },
+      { name: 'attack', fps: 10, repeat: 0 },
+      { name: 'scrolls', fps: 10, repeat: 0 },
+      { name: 'special', fps: 10, repeat: 0 },
+      { name: 'hurt', fps: 10, repeat: 0 },
+      { name: 'defeat', fps: 7, repeat: 0 }
+    ]);
+    registerCharacterAnimations(this, 'npc_banco_parceiro_atlas', 'npc_banco', [
+      { name: 'idle', fps: 6, repeat: -1 },
+      { name: 'walk', fps: 9, repeat: -1 },
+      { name: 'run', fps: 11, repeat: -1 },
+      { name: 'consent', fps: 8, repeat: 0 },
+      { name: 'shield', fps: 8, repeat: -1 },
+      { name: 'wave', fps: 8, repeat: 0 }
     ]);
     registerCharacterAnimations(this, 'enemy_glosa_401_atlas', 'enemy_glosa', [
       { name: 'idle', fps: 6, repeat: -1 },

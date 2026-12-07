@@ -15,7 +15,8 @@ export type Stage01EnemyKind =
   | 'AUDITOR'
   | 'GLOSA_401'
   | 'DRONE_500'
-  | 'TROJAN';
+  | 'TROJAN'
+  | 'DUPLICITY_PARASITE';
 export type EnemyMovementDomain = 'GROUND' | 'FLYING';
 
 export type EnemyState =
@@ -235,6 +236,30 @@ const ENEMY_PROFILES: Record<Stage01EnemyKind, EnemyKindProfile> = {
     activeDurationMs: 240,
     recoveryDurationMs: 400,
     cooldownDurationMs: 1400
+  },
+  /**
+   * Aparência provisória: a folha oficial do Parasita de Duplicidade não existe.
+   * Reutiliza o Vírus de Memória; a cena implementa a duplicação limitada.
+   */
+  DUPLICITY_PARASITE: {
+    kind: 'DUPLICITY_PARASITE',
+    displayName: 'Parasita de Duplicidade (provisório)',
+    movementDomain: 'FLYING',
+    atlasKey: 'enemy_memory_virus_atlas',
+    animPrefix: 'enemy_virus',
+    maxHp: 38,
+    moveSpeedX: 132,
+    moveSpeedY: 98,
+    scale: 0.88,
+    hurtHeightPx: 96,
+    scoreValue: 200,
+    preferredRangeX: 68,
+    attackReachX: 78,
+    attackDamage: 7,
+    prepDurationMs: 320,
+    activeDurationMs: 220,
+    recoveryDurationMs: 360,
+    cooldownDurationMs: 1380
   }
 };
 

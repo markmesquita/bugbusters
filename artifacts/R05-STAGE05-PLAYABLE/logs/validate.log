@@ -1,0 +1,40 @@
+
+=== Fase 5: roberio ===
+OK roberio-boot roberio entra na Fase 5
+OK roberio-boss roberio derrota O Gênio Corrompido — hp=90
+OK roberio-live roberio conclui sem game over — hp=90
+OK roberio-npcs roberio encontra João, Zé e Banco
+OK roberio-rdm roberio libera RDM com consentimento
+OK roberio-clones roberio respeita teto de duplicação — 4/4
+OK roberio-clear roberio chega ao Stage Clear — ZONE1_EXPLORE,ZONE1_COMBAT,ZONE1_CLEARED,ZONE2_ENTRY,ZONE2_JOAO_EVENT,ZONE2_RDM_BLOCKED,ZONE2_CLEARED,BOSS_INTRO,BOSS_FIGHT,BOSS_DEFEATED,STAGE_VICTORY,STAGE_COMPLETED
+OK roberio-horizon roberio mantém NPCs antes da arena — npcMax=3539
+
+=== Fase 5: carlos ===
+OK carlos-boot carlos entra na Fase 5
+OK carlos-boss carlos derrota O Gênio Corrompido — hp=59
+OK carlos-live carlos conclui sem game over — hp=59
+OK carlos-npcs carlos encontra João, Zé e Banco
+OK carlos-rdm carlos libera RDM com consentimento
+OK carlos-clones carlos respeita teto de duplicação — 4/4
+OK carlos-clear carlos chega ao Stage Clear — ZONE1_EXPLORE,ZONE1_COMBAT,ZONE1_CLEARED,ZONE2_ENTRY,ZONE2_JOAO_EVENT,ZONE2_RDM_BLOCKED,ZONE2_CLEARED,BOSS_INTRO,BOSS_FIGHT,BOSS_DEFEATED,STAGE_VICTORY,STAGE_COMPLETED
+OK carlos-horizon carlos mantém NPCs antes da arena — npcMax=3532
+
+=== Fase 5: mark ===
+OK mark-boot mark entra na Fase 5
+OK mark-boss mark derrota O Gênio Corrompido — hp=77
+OK mark-live mark conclui sem game over — hp=77
+OK mark-npcs mark encontra João, Zé e Banco
+OK mark-rdm mark libera RDM com consentimento
+OK mark-clones mark respeita teto de duplicação — 4/4
+OK mark-clear mark chega ao Stage Clear — ZONE1_EXPLORE,ZONE1_COMBAT,ZONE1_CLEARED,ZONE2_ENTRY,ZONE2_JOAO_EVENT,ZONE2_RDM_BLOCKED,ZONE2_CLEARED,BOSS_INTRO,BOSS_FIGHT,BOSS_DEFEATED,STAGE_VICTORY,STAGE_COMPLETED
+OK mark-horizon mark mantém NPCs antes da arena — npcMax=3536
+
+=== Fase 4 → Fase 5 ===
+OK handoff-f4-f5 Stage Clear da Fase 4 abre a Fase 5 — {"stage":5,"heroId":"roberio"}
+OK clear-overlay Fase 5 não declara final da campanha — {"phase":"present","runMs":900.0299999997025,"remainingMs":10000,"paused":false,"consumed":false,"stageNumber":5,"stageTitle":"O Portal das Registradoras – Núclea, CERC e B3","bossName":"O GÊNIO CORROMPIDO","score":2690,"defeatedEnemies":0,"gameplayMs":515.2033333351216,"nextStageNumber":6,"nextStageTitle":"A Alavanca do Deploy & O Crédito na Conta","finale":false,"nextSceneKey":null,"buttonCss":{"x":527.6944444444445,"y":472.81944444444446,"w":416.72222222222223,"h":48.083333333333336},"guardedConfirms":0}
+OK clear-menu Fase 5 volta ao menu sem Fase 6
+OK smoke-2 Fase 2 ainda abre — Stage02Scene
+OK smoke-3 Fase 3 ainda abre — Stage03Scene
+OK smoke-4 Fase 4 ainda abre — Stage04Scene
+
+FASE 5 OK 30/30

@@ -88,11 +88,18 @@
 ## R05-STAGE04-PLAYABLE — Fase 4 jogável *(Entregue; validação do PO pendente; sem merge)*
 - Data Center PRODEB em `Stage04Scene`: Corredor Frio, Sala dos Geradores e Subestação Principal. Mapa modular `6400×720`. O panorama não é o cenário.
 - Zé da Infra trava a RDM; a caixa de homologação libera a barreira. Luciano e o blindado PLAC usam a faixa de serviço. Mecha-Mainframe usa a folha oficial.
-- Stage Clear da Fase 3 abre a Fase 4. O fim da Fase 4 volta ao menu porque a Fase 5 não existe. `?devStage=4` não adiciona linha ao menu.
+- Stage Clear da Fase 3 abre a Fase 4. A partir da rodada seguinte, o fim da Fase 4 abre a Fase 5. `?devStage=4` não adiciona linha ao menu.
 - A dívida visual do fundo e do parallax da Fase 2 continua aberta. Atributos dos heróis inalterados.
 
-## Fases 5 e 6 + Chefão Final Apocalipse Zero-Day *(depois da Fase 4)*
-- Implementação das Fases 5 (*Portal das Registradoras* / **Banco Parceiro**) e 6 (*A Alavanca do Deploy* / **Apocalipse Zero-Day**).
+## R05-STAGE05-PLAYABLE — Fase 5 jogável *(Entregue; validação do PO pendente; sem merge)*
+- Portal das Registradoras em `Stage05Scene`: Ponte de Dados, Câmara dos Cofres e Núcleo do Portal, em mapa modular `6400×720`.
+- Parasitas de Duplicidade clonam com teto global; a arte provisória reutiliza o Vírus de Memória e não é declarada definitiva.
+- João amplia o escopo; Zé bloqueia a RDM; Banco Parceiro entrega o escudo de consentimento e sai antes da arena.
+- O Gênio Corrompido usa as nove poses oficiais disponíveis e ataques esquiváveis. O fim da Fase 5 volta ao menu porque a Fase 6 não existe.
+- Stage Clear da Fase 4 abre a Fase 5. `?devStage=5` não adiciona linha ao menu. Atributos dos heróis inalterados.
+
+## Fase 6 + Chefão Final Apocalipse Zero-Day *(depois da Fase 5)*
+- Implementação da Fase 6 (*A Alavanca do Deploy* / **Apocalipse Zero-Day**).
 - Efeitos sonoros arcade, trilha sintética e sequência final da Alavanca Vermelha.
 
 ## R06 — Salas Cooperativas (Até 3 Jogadores), Ranking Top 10 Persistente e PWA Vercel

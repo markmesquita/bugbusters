@@ -77,6 +77,8 @@ Null Pointer e Vírus de Memória usam as folhas oficiais da C2. O horizonte `st
 
 A Fase 4 em `assets/originals/art-r05-stage04/` alimenta `public/assets/processed/r05/stage04/`, `stage04_map.json`, `enemy_drone_500_atlas`, `enemy_trojan_atlas` (folha `art-r03`), `boss_mecha_mainframe_atlas` e reutiliza `npc_ze_infra_atlas`. O panorama de referência não é o mapa. Parallax `stage04_parallax_z1..z3` entra atrás das aberturas com scroll 0,20–0,35, sem repetição.
 
+A Fase 5 em `assets/originals/art-r05-stage05/` alimenta `public/assets/processed/r05/stage05/` e `stage05_map.json`. `genio_sheet.jpeg` gera `boss_genio_corrompido_atlas`; `banco_parceiro_sheet.jpeg` gera `npc_banco_parceiro_atlas` (suporte, não chefão). João e Zé reutilizam seus atlas publicados. O escudo vem de `stage05_consent_shield.png`. O panorama permanece apenas como referência. A arte do Parasita de Duplicidade está ausente: `enemy_memory_virus_atlas` é substituto provisório, não definitivo.
+
 ---
 
 ## 3. Assets de UI da Rodada `R04.03-V3-ARCADE-EXPERIENCE` (`public/assets/ui/`)

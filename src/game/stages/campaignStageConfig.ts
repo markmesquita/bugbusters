@@ -61,7 +61,7 @@ export const STAGE_03_CONFIG: CampaignStageConfig = {
   ]
 };
 
-/** Fase 4 jogável. `nextSceneKey` permanece null enquanto a Fase 5 não existe. */
+/** Fase 4 jogável. */
 export const STAGE_04_CONFIG: CampaignStageConfig = {
   id: 'stage04_prodeb_datacenter',
   stageNumber: 4,
@@ -70,7 +70,7 @@ export const STAGE_04_CONFIG: CampaignStageConfig = {
   mapKey: 'stage04_map',
   defaultAtlasKey: 'stage04_props_atlas',
   sprintSeconds: 240,
-  nextSceneKey: null,
+  nextSceneKey: 'Stage05Scene',
   bossDisplayName: 'MECHA-MAINFRAME SOBRECARREGADO',
   bossMaxHp: 280,
   zones: [
@@ -80,9 +80,26 @@ export const STAGE_04_CONFIG: CampaignStageConfig = {
   ]
 };
 
+export const STAGE_05_CONFIG: CampaignStageConfig = {
+  id: 'stage05_portal_registradoras',
+  stageNumber: 5,
+  sceneKey: 'Stage05Scene',
+  title: 'Fase 5: O Portal das Registradoras — Núclea, CERC e B3',
+  mapKey: 'stage05_map',
+  defaultAtlasKey: 'stage05_props_atlas',
+  sprintSeconds: 270,
+  nextSceneKey: null,
+  bossDisplayName: 'O GÊNIO CORROMPIDO',
+  bossMaxHp: 320,
+  zones: [
+    { id: 'z1', name: 'Zona 1: Ponte de Dados', minX: 0, maxX: 2100 },
+    { id: 'z2', name: 'Zona 2: Câmara dos Cofres', minX: 2101, maxX: 4200 },
+    { id: 'z3', name: 'Zona 3: Núcleo do Portal', minX: 4201, maxX: 6400 }
+  ]
+};
+
 /** Fases futuras: só o contrato, sem cena. */
 export const FUTURE_STAGE_SLOTS: ReadonlyArray<Pick<CampaignStageConfig, 'stageNumber' | 'title' | 'nextSceneKey'>> = [
-  { stageNumber: 5, title: 'Fase 5: Portal das Registradoras', nextSceneKey: null },
   { stageNumber: 6, title: 'Fase 6: A Alavanca do Deploy', nextSceneKey: null }
 ];
 
@@ -130,7 +147,7 @@ export const CAMPAIGN_CLEAR_SLOTS: readonly CampaignClearSlot[] = [
     stageNumber: 5,
     title: 'O Portal das Registradoras – Núclea, CERC e B3',
     bossName: 'O GÊNIO CORROMPIDO',
-    sceneKey: null,
+    sceneKey: 'Stage05Scene',
     finale: false
   },
   {

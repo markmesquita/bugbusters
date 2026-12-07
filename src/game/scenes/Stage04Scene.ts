@@ -365,7 +365,7 @@ export class Stage04Scene extends Phaser.Scene {
     );
   }
 
-  /** A Fase 5 ainda não existe: o Stage Clear volta ao menu com a campanha gravada. */
+  /** A Fase 5 implementada recebe herói, nome e pontuação da campanha. */
   private continueAfterClear(): void {
     if (this.clearHandedOff) return;
     this.clearHandedOff = true;

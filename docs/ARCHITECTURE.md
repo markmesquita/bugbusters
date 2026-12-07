@@ -70,7 +70,8 @@ bugbusters_game/
         │   ├── Stage01Scene.ts     # Fase 1 completa com máquina de 15 estados, combate 2.5D, eventos e modais
         │   ├── Stage02Scene.ts     # Fase 2 (Sala de Justiça) reusando os sistemas da Fase 1
         │   ├── Stage03Scene.ts     # Fase 3 (Corredor da SEFAZ-BA) reusando os mesmos sistemas
-        │   └── Stage04Scene.ts     # Fase 4 (Data Center PRODEB) reusando os mesmos sistemas
+        │   ├── Stage04Scene.ts     # Fase 4 (Data Center PRODEB) reusando os mesmos sistemas
+        │   └── Stage05Scene.ts     # Fase 5 (Portal das Registradoras) com duplicação limitada e consentimento
         ├── stages/
         │   └── campaignStageConfig.ts # Fases 1–4 jogáveis; slots 5–6 sem cena
         ├── systems/
@@ -92,10 +93,10 @@ bugbusters_game/
 ## 3. Fluxo de cenas e arquitetura de UI (R04)
 
 ```text
-Boot → Preload → Intro → Title → MainMenu (páginas) → CharacterSelect → Stage01 → Stage02 → Stage03 → Stage04
+Boot → Preload → Intro → Title → MainMenu (páginas) → CharacterSelect → Stage01 → Stage02 → Stage03 → Stage04 → Stage05
 ```
 
-A seleção de herói abre a fase indicada por `sessionState.pendingStage`: 2 depois da Fase 1, 3 depois da Fase 2, 4 depois da Fase 3. Uma partida nova zera a campanha e volta à Fase 1. `?devStage=2|3|4` arma a fase sem linha nova no menu. O fim de fase usa `StageClearOverlay`. A Fase 4 volta ao menu porque a Fase 5 não tem cena. `noteStageClear` só aponta `pendingStage` para uma cena que já existe.
+A seleção de herói abre a fase indicada por `sessionState.pendingStage`: 2–5 conforme a progressão implementada. Uma partida nova zera a campanha e volta à Fase 1. `?devStage=2|3|4|5` arma a fase sem linha nova no menu. O fim de fase usa `StageClearOverlay`. A Fase 5 volta ao menu porque a Fase 6 não tem cena. `noteStageClear` só aponta `pendingStage` para uma cena que já existe.
 
 - `ArcadeUiScene` (base abstrata) centraliza: `InputAdapter` (único ponto de entrada), `pollInput()`, `addCleanup()` (listeners/timers removidos no `SHUTDOWN`), bloqueio de entrada herdada (`inputLockMs`), `transitionTo()` com guarda `leaving` (sem confirmação dupla) e overlay CRT.
 - `MainMenuScene` é uma única cena com páginas (`main`, `start`, `multi`, `ranking`, `options`, `controls`, `credits`); a identificação usa `<input>` DOM (`dom.createContainer: true`) — `keydown` interrompe a propagação, `keyup` não.
@@ -130,4 +131,11 @@ A seleção de herói abre a fase indicada por `sessionState.pendingStage`: 2 de
 - Telemetria: `window.__BUGBUSTERS_STAGE02__.getState()` (progressão, portões, texto, destrutíveis, João, Golem).
 - NPCs: `markGameplayClear` separa o fim do combate da despedida. O mapa pode declarar `layers.vehiclePaths`. Sem essa faixa, `triggerLucianoRdmArmoredStrike` não cria Luciano nem blindado. A emergência provisória está em `config/lucianoSupportConfig.ts`.
 - Fase 2: Null Pointer e Vírus de Memória leem os atlas oficiais. `layers.parallax` com `repeat: false` não repete o horizonte. `layers.foreground` pode trazer vidro com parallax próprio e profundidade atrás do herói.
+
+### 3.6 Fase 5
+- `Stage05Scene` reutiliza mapa, arena, NPC, combate, HUD, pausa, mobile e Stage Clear. Não existe engine paralela.
+- `DUPLICITY_PARASITE` reutiliza provisoriamente o atlas do Vírus de Memória; a cena controla a clonagem por original e o teto global.
+- A barreira da RDM tem um único estado de verdade em `StageMapSystem`: abertura visual e colisão mudam juntas; o dano ambiental consulta o mesmo estado.
+- Banco Parceiro entra pelo `NpcEventController`, ativa `HeroEntity.activateConsentKeyBuff()` e sai antes da arena.
+- `GenioCorrompidoBossEntity` consome as nove poses disponíveis e expõe preparação visual em todos os ataques fortes.
 

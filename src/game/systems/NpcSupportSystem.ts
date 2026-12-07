@@ -147,12 +147,12 @@ export class NpcSupportSystem {
   }
 
   /** Estado de ciclo de vida atual de um NPC (null = nunca iniciado). */
-  public getState(id: 'joao' | 'renata' | 'luciano' | 'ze'): NpcLifecycleState | null {
+  public getState(id: 'joao' | 'renata' | 'luciano' | 'ze' | 'banco'): NpcLifecycleState | null {
     return this.lifecycle.get(id) ?? null;
   }
 
   /** Verdadeiro se o NPC já está saindo/saiu (libera eventos subsequentes sem sobrepor a cena). */
-  public hasFinishedPresenting(id: 'joao' | 'renata' | 'luciano' | 'ze'): boolean {
+  public hasFinishedPresenting(id: 'joao' | 'renata' | 'luciano' | 'ze' | 'banco'): boolean {
     const s = this.getState(id);
     return s === 'FAREWELL' || s === 'LEAVING' || s === 'COMPLETED';
   }
@@ -541,6 +541,60 @@ export class NpcSupportSystem {
       }
     };
     this.controllers.set('ze', new NpcEventController(this.scene, spec, this.contextWithOthers('ze'), this.logSink));
+    return true;
+  }
+
+  /** Fase 5: Banco Parceiro entrega a proteção de consentimento e sai antes da arena. */
+  public triggerBancoConsentSupport(opts: {
+    designStandX: number;
+    groundY: number;
+    onGrantShield: () => void;
+    onCompleted?: () => void;
+  }): boolean {
+    if (this.controllers.has('banco')) return false;
+    let granted = false;
+    const spec: NpcEventSpec = {
+      id: 'banco',
+      displayName: 'Banco Parceiro',
+      atlasKey: 'npc_banco_parceiro_atlas',
+      animPrefix: 'npc_banco',
+      idleFrame: 'idle_01',
+      renderScale: 0.9,
+      headHeightPx: 150,
+      accentColor: 0x22d3ee,
+      designStandX: opts.designStandX,
+      groundY: opts.groundY,
+      entrySide: 'auto',
+      entryAnim: 'walk',
+      walkSpeedPxPerSec: 190,
+      presentAnim: 'consent',
+      activeAnim: 'shield',
+      farewellAnim: 'wave',
+      minStayMs: NPC_DWELL.renataMinStayMs,
+      postLastLineMs: NPC_DWELL.postLastLineMs,
+      farewellMs: NPC_DWELL.farewellMs,
+      lines: [{
+        id: 'banco_stage05_consent',
+        text: '🛡️ BANCO PARCEIRO: "Consentimento confirmado. Escudo ativo para atravessar os cofres."',
+        origin: 'suggested',
+        anim: 'consent'
+      }],
+      cues: [{
+        id: 'banco_grant_shield',
+        atMs: 650,
+        anim: 'shield',
+        run: () => {
+          if (granted) return;
+          granted = true;
+          opts.onGrantShield();
+        }
+      }],
+      onCompleted: () => {
+        this.controllers.delete('banco');
+        opts.onCompleted?.();
+      }
+    };
+    this.controllers.set('banco', new NpcEventController(this.scene, spec, this.contextWithOthers('banco'), this.logSink));
     return true;
   }
 

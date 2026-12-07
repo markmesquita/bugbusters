@@ -9,7 +9,7 @@ export interface SessionState {
   /** Pontuação carregada entre fases da campanha. */
   campaignScore: number;
   /** Fase que a próxima entrada de gameplay deve abrir. */
-  pendingStage: 1 | 2 | 3 | 4;
+  pendingStage: 1 | 2 | 3 | 4 | 5;
 }
 
 class SessionStateStore {
@@ -47,7 +47,9 @@ class SessionStateStore {
   public noteStageClear(score: number, clearedStage: CampaignStageNumber = 1): void {
     this.state.campaignScore = Math.max(0, Math.round(score));
     const nextKey = nextImplementedSceneKey(clearedStage);
-    if (nextKey === 'Stage04Scene') {
+    if (nextKey === 'Stage05Scene') {
+      this.state.pendingStage = 5;
+    } else if (nextKey === 'Stage04Scene') {
       this.state.pendingStage = 4;
     } else if (nextKey === 'Stage03Scene') {
       this.state.pendingStage = 3;
@@ -61,7 +63,7 @@ class SessionStateStore {
   }
 
   /** Acesso de desenvolvimento direto à Fase 2 (não altera o menu homologado). */
-  public armDevStage(stage: 1 | 2 | 3 | 4): void {
+  public armDevStage(stage: 1 | 2 | 3 | 4 | 5): void {
     this.state.pendingStage = stage;
     if (stage > 1 && this.state.campaignScore < 0) {
       this.state.campaignScore = 0;

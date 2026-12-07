@@ -1,0 +1,229 @@
+{
+  "frames": {
+    "wave_01": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 465,
+        "h": 556
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 465,
+        "h": 556
+      },
+      "sourceSize": {
+        "w": 465,
+        "h": 556
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hurt_01": {
+      "frame": {
+        "x": 467,
+        "y": 0,
+        "w": 563,
+        "h": 495
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 563,
+        "h": 495
+      },
+      "sourceSize": {
+        "w": 563,
+        "h": 495
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "walk_01": {
+      "frame": {
+        "x": 1032,
+        "y": 0,
+        "w": 466,
+        "h": 482
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 466,
+        "h": 482
+      },
+      "sourceSize": {
+        "w": 466,
+        "h": 482
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "consent_01": {
+      "frame": {
+        "x": 1500,
+        "y": 0,
+        "w": 494,
+        "h": 481
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 494,
+        "h": 481
+      },
+      "sourceSize": {
+        "w": 494,
+        "h": 481
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "idle_01": {
+      "frame": {
+        "x": 0,
+        "y": 558,
+        "w": 458,
+        "h": 481
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 458,
+        "h": 481
+      },
+      "sourceSize": {
+        "w": 458,
+        "h": 481
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "run_01": {
+      "frame": {
+        "x": 460,
+        "y": 558,
+        "w": 420,
+        "h": 481
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 420,
+        "h": 481
+      },
+      "sourceSize": {
+        "w": 420,
+        "h": 481
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "shield_01": {
+      "frame": {
+        "x": 882,
+        "y": 558,
+        "w": 607,
+        "h": 481
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 607,
+        "h": 481
+      },
+      "sourceSize": {
+        "w": 607,
+        "h": 481
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "protect_01": {
+      "frame": {
+        "x": 1491,
+        "y": 558,
+        "w": 276,
+        "h": 269
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 276,
+        "h": 269
+      },
+      "sourceSize": {
+        "w": 276,
+        "h": 269
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "coin_01": {
+      "frame": {
+        "x": 1769,
+        "y": 558,
+        "w": 262,
+        "h": 188
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 262,
+        "h": 188
+      },
+      "sourceSize": {
+        "w": 262,
+        "h": 188
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    }
+  },
+  "meta": {
+    "app": "bugbusters-r05-stage02",
+    "image": "npc_banco_parceiro_atlas.png",
+    "size": {
+      "w": 2033,
+      "h": 1041
+    },
+    "scale": "1"
+  }
+}

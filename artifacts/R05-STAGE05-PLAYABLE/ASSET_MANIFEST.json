@@ -1,0 +1,14 @@
+{
+  "stage": 5,
+  "map": "public/assets/maps/stage05_map.json",
+  "processedRoot": "public/assets/processed/r05/stage05",
+  "boss": "boss_genio_corrompido_atlas",
+  "supportNpc": "npc_banco_parceiro_atlas",
+  "reused": [
+    "npc_joao_atlas",
+    "npc_ze_infra_atlas",
+    "enemy_memory_virus_atlas"
+  ],
+  "panoramaPlayable": false,
+  "terminology": "RDM"
+}

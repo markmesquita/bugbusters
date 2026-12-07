@@ -1,0 +1,402 @@
+{
+  "mapId": "stage05_portal_registradoras",
+  "stageNumber": 5,
+  "title": "Fase 5: O Portal das Registradoras — Núclea, CERC e B3",
+  "version": "1.0.0-R05",
+  "dimensions": {
+    "viewportWidth": 1280,
+    "viewportHeight": 720,
+    "authoredWorldWidth": 6400,
+    "worldHeight": 720,
+    "targetScreensPerZone": 1.7,
+    "targetScreensPerStage": 5,
+    "recommendedExpandedWorldWidth": 6400,
+    "expansionNote": "Paredes e pisos por zona; panorama apenas como referência. Z2 fechada sem parallax distante."
+  },
+  "playerSpawn": {
+    "x": 180,
+    "y": 600
+  },
+  "layers": {
+    "parallax": [
+      {
+        "id": "far_z1",
+        "textureKey": "stage05_parallax_z1",
+        "x": 0,
+        "y": 18,
+        "width": 817,
+        "height": 152,
+        "scrollFactorX": 0.28,
+        "depth": -96,
+        "repeat": false
+      },
+      {
+        "id": "wall_z1",
+        "textureKey": "stage05_wall_z1",
+        "x": 0,
+        "y": 339,
+        "width": 2100,
+        "height": 161,
+        "scrollFactorX": 1,
+        "depth": -40,
+        "repeat": false
+      },
+      {
+        "id": "wall_z2",
+        "textureKey": "stage05_wall_z2",
+        "x": 2100,
+        "y": 342,
+        "width": 2100,
+        "height": 158,
+        "scrollFactorX": 1,
+        "depth": -40,
+        "repeat": false
+      },
+      {
+        "id": "wall_z3",
+        "textureKey": "stage05_wall_z3",
+        "x": 4200,
+        "y": 329,
+        "width": 2200,
+        "height": 171,
+        "scrollFactorX": 1,
+        "depth": -40,
+        "repeat": false
+      },
+      {
+        "id": "far_z3",
+        "textureKey": "stage05_parallax_z3",
+        "x": 4200,
+        "y": 18,
+        "width": 817,
+        "height": 152,
+        "scrollFactorX": 0.28,
+        "depth": -96,
+        "repeat": false
+      }
+    ],
+    "background": [],
+    "floor": {
+      "textureKey": "stage05_floor_tile_z1",
+      "x": 0,
+      "y": 470,
+      "width": 2100,
+      "height": 250,
+      "depth": -60
+    },
+    "floorZones": [
+      {
+        "id": "floor_z1",
+        "textureKey": "stage05_floor_tile_z1",
+        "x": 0,
+        "y": 470,
+        "width": 2100,
+        "height": 250,
+        "depth": -60,
+        "repeat": true
+      },
+      {
+        "id": "floor_z2",
+        "textureKey": "stage05_floor_tile_z2",
+        "x": 2100,
+        "y": 470,
+        "width": 2100,
+        "height": 250,
+        "depth": -60,
+        "repeat": true
+      },
+      {
+        "id": "floor_z3",
+        "textureKey": "stage05_floor_tile_z3",
+        "x": 4200,
+        "y": 470,
+        "width": 2200,
+        "height": 250,
+        "depth": -60,
+        "repeat": true
+      }
+    ],
+    "architectureModules": [],
+    "props": [
+      {
+        "id": "console_z1",
+        "label": "console",
+        "atlasKey": "stage05_props_atlas",
+        "frame": "console",
+        "x": 720,
+        "groundY": 535,
+        "scale": 0.72,
+        "footprint": {
+          "w": 48,
+          "h": 16
+        },
+        "physicalHeightZ": 56,
+        "blocksJump": false,
+        "destructible": false,
+        "category": "SOLID"
+      },
+      {
+        "id": "server_z1",
+        "label": "server",
+        "atlasKey": "stage05_props_atlas",
+        "frame": "server",
+        "x": 1540,
+        "groundY": 530,
+        "scale": 0.72,
+        "footprint": {
+          "w": 42,
+          "h": 16
+        },
+        "physicalHeightZ": 56,
+        "blocksJump": false,
+        "destructible": false,
+        "category": "SOLID"
+      },
+      {
+        "id": "vault_a",
+        "label": "vault_door",
+        "atlasKey": "stage05_props_atlas",
+        "frame": "vault_door",
+        "x": 2460,
+        "groundY": 525,
+        "scale": 0.78,
+        "footprint": {
+          "w": 64,
+          "h": 18
+        },
+        "physicalHeightZ": 56,
+        "blocksJump": false,
+        "destructible": false,
+        "category": "SOLID"
+      },
+      {
+        "id": "shield_a",
+        "label": "consent_shield",
+        "atlasKey": "stage05_props_atlas",
+        "frame": "consent_shield",
+        "x": 2900,
+        "groundY": 635,
+        "scale": 0.9,
+        "footprint": {
+          "w": 0,
+          "h": 0
+        },
+        "physicalHeightZ": 56,
+        "blocksJump": false,
+        "destructible": false,
+        "category": "DECORATION"
+      },
+      {
+        "id": "vault_b",
+        "label": "vault_door",
+        "atlasKey": "stage05_props_atlas",
+        "frame": "vault_door",
+        "x": 3700,
+        "groundY": 525,
+        "scale": 0.78,
+        "footprint": {
+          "w": 64,
+          "h": 18
+        },
+        "physicalHeightZ": 56,
+        "blocksJump": false,
+        "destructible": false,
+        "category": "SOLID"
+      },
+      {
+        "id": "portal_pad",
+        "label": "portal_pad",
+        "atlasKey": "stage05_props_atlas",
+        "frame": "portal_pad",
+        "x": 5320,
+        "groundY": 650,
+        "scale": 0.9,
+        "footprint": {
+          "w": 0,
+          "h": 0
+        },
+        "physicalHeightZ": 56,
+        "blocksJump": false,
+        "destructible": false,
+        "category": "DECORATION"
+      }
+    ],
+    "walkableBands": [
+      {
+        "minX": 24,
+        "maxX": 6376,
+        "minY": 508,
+        "maxY": 686,
+        "description": "Passarela digital e câmaras do portal"
+      }
+    ],
+    "staticColliders": [
+      {
+        "id": "back_wall",
+        "label": "Parede norte",
+        "type": "wall",
+        "rect": {
+          "x": 0,
+          "y": 492,
+          "w": 6400,
+          "h": 16
+        },
+        "blocksJump": true
+      }
+    ],
+    "dynamicGates": [
+      {
+        "id": "gate_zone1",
+        "label": "Porta da Ponte de Dados",
+        "kind": "LEGACY_SPRITE",
+        "atlasKey": "stage05_props_atlas",
+        "closedFrame": "rdm_barrier",
+        "openFrame": "rdm_barrier",
+        "x": 2100,
+        "groundY": 650,
+        "scale": 0.85,
+        "closedRect": {
+          "x": 2072,
+          "y": 500,
+          "w": 56,
+          "h": 190
+        },
+        "blocksJump": true,
+        "initialOpen": false,
+        "openAlpha": 0
+      },
+      {
+        "id": "gate_rdm",
+        "label": "Barreira da RDM",
+        "kind": "LEGACY_SPRITE",
+        "atlasKey": "stage05_props_atlas",
+        "closedFrame": "rdm_barrier",
+        "openFrame": "rdm_barrier",
+        "x": 3500,
+        "groundY": 650,
+        "scale": 0.9,
+        "closedRect": {
+          "x": 3472,
+          "y": 500,
+          "w": 56,
+          "h": 190
+        },
+        "blocksJump": true,
+        "initialOpen": false,
+        "openAlpha": 0
+      },
+      {
+        "id": "gate_stage05_exit",
+        "label": "Saída do Portal",
+        "kind": "LEGACY_SPRITE",
+        "atlasKey": "stage05_props_atlas",
+        "closedFrame": "rdm_barrier",
+        "openFrame": "rdm_barrier",
+        "x": 6180,
+        "groundY": 650,
+        "scale": 0.85,
+        "closedRect": {
+          "x": 6152,
+          "y": 500,
+          "w": 56,
+          "h": 190
+        },
+        "blocksJump": true,
+        "initialOpen": false,
+        "openAlpha": 0
+      }
+    ],
+    "groundHazards": [
+      {
+        "id": "void_z1_a",
+        "label": "Abertura no abismo digital",
+        "kind": "OUT_OF_BOUNDS_HOLE",
+        "category": "GROUND_HAZARD",
+        "atlasKey": "stage05_props_atlas",
+        "frame": "portal_pad",
+        "x": 1160,
+        "groundY": 670,
+        "scale": 0.72,
+        "openingRect": {
+          "x": 1100,
+          "y": 648,
+          "w": 120,
+          "h": 40
+        },
+        "causesFall": true,
+        "damageHp": 10,
+        "safeRespawn": {
+          "x": 1010,
+          "y": 560
+        }
+      },
+      {
+        "id": "void_z1_b",
+        "label": "Fenda de dados",
+        "kind": "OUT_OF_BOUNDS_HOLE",
+        "category": "GROUND_HAZARD",
+        "atlasKey": "stage05_props_atlas",
+        "frame": "data_crack",
+        "x": 1770,
+        "groundY": 670,
+        "scale": 0.75,
+        "openingRect": {
+          "x": 1720,
+          "y": 648,
+          "w": 110,
+          "h": 40
+        },
+        "causesFall": true,
+        "damageHp": 10,
+        "safeRespawn": {
+          "x": 1640,
+          "y": 560
+        }
+      }
+    ],
+    "combatZones": [
+      {
+        "id": "z1",
+        "name": "Zona 1: Ponte de Dados",
+        "minX": 0,
+        "maxX": 2100,
+        "triggerX": 420,
+        "gddEvents": [
+          "Parasitas de Duplicidade",
+          "abismo digital"
+        ]
+      },
+      {
+        "id": "z2",
+        "name": "Zona 2: Câmara dos Cofres",
+        "minX": 2101,
+        "maxX": 4200,
+        "triggerX": 2440,
+        "gddEvents": [
+          "João",
+          "Zé da Infra",
+          "Banco Parceiro",
+          "barreira da RDM"
+        ]
+      },
+      {
+        "id": "z3",
+        "name": "Zona 3: Núcleo do Portal",
+        "minX": 4201,
+        "maxX": 6400,
+        "triggerX": 4620,
+        "gddEvents": [
+          "O Gênio Corrompido"
+        ]
+      }
+    ],
+    "foreground": []
+  },
+  "pendingArt": [
+    {
+      "slot": "parasitas_duplicidade",
+      "status": "provisional",
+      "note": "Reutiliza Vírus de Memória; folha oficial não existe."
+    }
+  ]
+}

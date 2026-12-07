@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-07T15:49:44.178Z",
+  "generatedAt": "2026-12-07T16:02:47.013Z",
   "pass": true,
-  "passed": 22,
+  "passed": 23,
   "failed": 0,
   "results": [
     {
@@ -14,13 +14,13 @@
       "id": "roberio-boss",
       "name": "roberio derrota Apocalipse Zero-Day",
       "pass": true,
-      "detail": "hp=89"
+      "detail": "hp=107"
     },
     {
       "id": "roberio-live",
       "name": "roberio conclui sem game over",
       "pass": true,
-      "detail": "hp=89"
+      "detail": "hp=107"
     },
     {
       "id": "roberio-rdm",
@@ -32,7 +32,7 @@
       "id": "roberio-finale",
       "name": "roberio inicia a finale específica",
       "pass": true,
-      "detail": "STABILIZE,COMPLETE"
+      "detail": "STABILIZE,RDM_ATTENDED,COMPLETE"
     },
     {
       "id": "roberio-menu",
@@ -50,13 +50,13 @@
       "id": "carlos-boss",
       "name": "carlos derrota Apocalipse Zero-Day",
       "pass": true,
-      "detail": "hp=51"
+      "detail": "hp=48"
     },
     {
       "id": "carlos-live",
       "name": "carlos conclui sem game over",
       "pass": true,
-      "detail": "hp=51"
+      "detail": "hp=48"
     },
     {
       "id": "carlos-rdm",
@@ -68,7 +68,7 @@
       "id": "carlos-finale",
       "name": "carlos inicia a finale específica",
       "pass": true,
-      "detail": "STABILIZE,COMPLETE"
+      "detail": "STABILIZE,RDM_ATTENDED,COMPLETE"
     },
     {
       "id": "carlos-menu",
@@ -86,13 +86,13 @@
       "id": "mark-boss",
       "name": "mark derrota Apocalipse Zero-Day",
       "pass": true,
-      "detail": "hp=114"
+      "detail": "hp=107"
     },
     {
       "id": "mark-live",
       "name": "mark conclui sem game over",
       "pass": true,
-      "detail": "hp=114"
+      "detail": "hp=107"
     },
     {
       "id": "mark-rdm",
@@ -104,7 +104,7 @@
       "id": "mark-finale",
       "name": "mark inicia a finale específica",
       "pass": true,
-      "detail": "STABILIZE,COMPLETE"
+      "detail": "STABILIZE,RDM_ATTENDED,LEVER_UNLOCKED,COMPLETE"
     },
     {
       "id": "mark-menu",
@@ -125,6 +125,12 @@
       "detail": "{\"stage\":6,\"heroId\":\"carlos\"}"
     },
     {
+      "id": "finale-sequence",
+      "name": "finale executa todos os marcos obrigatórios sem skip",
+      "pass": true,
+      "detail": "STABILIZE,RDM_ATTENDED,LEVER_UNLOCKED,HERO_APPROACH,LEVER_ACTIVATED,DEPLOY,PROCESSING,COIN_FLIGHT,CREDITED,CELEBRATION,CAMPAIGN_RESULT,CREDITS,COMPLETE"
+    },
+    {
       "id": "finale-skip",
       "name": "pular a finale mantém a vitória persistida",
       "pass": true,
@@ -134,7 +140,7 @@
       "id": "persistence-restart",
       "name": "reinício limpo preserva a vitória",
       "pass": true,
-      "detail": "{\"diskBefore\":{\"campaignCompleted\":true,\"campaignCompletedAt\":\"2026-12-07T15:49:41.481Z\",\"campaignFinalScore\":7980},\"saved\":{\"sessionCompleted\":true,\"sessionScore\":7980,\"disk\":{\"campaignCompleted\":true,\"campaignCompletedAt\":\"2026-12-07T15:49:41.481Z\",\"campaignFinalScore\":7980}}}"
+      "detail": "{\"diskBefore\":{\"campaignCompleted\":true,\"campaignCompletedAt\":\"2026-12-07T16:02:43.297Z\",\"campaignFinalScore\":5000},\"saved\":{\"sessionCompleted\":true,\"sessionScore\":5000,\"disk\":{\"campaignCompleted\":true,\"campaignCompletedAt\":\"2026-12-07T16:02:43.297Z\",\"campaignFinalScore\":5000}}}"
     }
   ]
 }

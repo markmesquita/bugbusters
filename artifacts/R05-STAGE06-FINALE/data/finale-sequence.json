@@ -1,0 +1,23 @@
+{
+  "step": "COMPLETE",
+  "steps": [
+    "STABILIZE",
+    "RDM_ATTENDED",
+    "LEVER_UNLOCKED",
+    "HERO_APPROACH",
+    "LEVER_ACTIVATED",
+    "DEPLOY",
+    "PROCESSING",
+    "COIN_FLIGHT",
+    "CREDITED",
+    "CELEBRATION",
+    "CAMPAIGN_RESULT",
+    "CREDITS",
+    "COMPLETE"
+  ],
+  "victoryPersisted": true,
+  "score": 5000,
+  "defeatedEnemies": 0,
+  "gameplayMs": 1766.1500000014892,
+  "heroId": "roberio"
+}

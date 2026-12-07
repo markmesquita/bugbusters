@@ -47,6 +47,12 @@ async function openDev(hero, stage, userDataDir = `/tmp/bb-r05-s6-${hero}-${stag
   return { proc, cdp, userDataDir };
 }
 
+async function forceFinaleStart(cdp) {
+  await cdp.eval(`(() => { window.__BUGBUSTERS_STAGE06__?.startFinaleForTest?.(); return true; })()`);
+  await sleep(100);
+  return cdp.eval(`window.__BUGBUSTERS_STAGE06__?.getState?.()?.finaleStarted === true`).catch(() => false);
+}
+
 function screenshotSampler(hero) {
   const seen = new Set();
   return async (state, cdp) => {
@@ -126,10 +132,9 @@ async function runSkipAndPersistence() {
       s.hero.groundX = 4700;
       return true;
     })()`);
-    await sleep(1800);
-    await cdp.eval(`(() => { window.__BUGBUSTERS_STAGE06__.defeatBossForTest(); return true; })()`);
-    await sleep(500);
-    const started = await cdp.eval(`window.__BUGBUSTERS_STAGE06__?.getState?.()?.finaleStarted === true`);
+    await sleep(1200);
+    const started = await forceFinaleStart(cdp);
+    await sleep(1300);
     await cdp.tap('Enter');
     await waitForScene(cdp, 'MainMenuScene', 12000);
     const diskBefore = await cdp.eval(`JSON.parse(localStorage.getItem('bugbusters.campaignCompletion.v1') || 'null')`);
@@ -170,8 +175,8 @@ async function runFinaleSkip() {
       s.hero.groundX = 4700;
       return true;
     })()`);
-    await sleep(1500);
-    await cdp.eval(`(() => { window.__BUGBUSTERS_STAGE06__.defeatBossForTest(); return true; })()`);
+    await sleep(1200);
+    await forceFinaleStart(cdp);
     await sleep(1400);
     const before = await cdp.eval(`(() => {
       const s = window.__BUGBUSTERS_STAGE06__?.getState?.();
@@ -201,12 +206,12 @@ async function runFinaleSequence() {
       s.hero.groundX = 4700;
       return true;
     })()`);
-    await sleep(1800);
-    await cdp.eval(`(() => { window.__BUGBUSTERS_STAGE06__.defeatBossForTest(); return true; })()`);
+    await sleep(1200);
+    await forceFinaleStart(cdp);
     const captured = new Set();
     const deadline = Date.now() + 30000;
     while (Date.now() < deadline) {
-      const state = await cdp.eval(`window.__BUGBUSTERS_STAGE06__?.getState?.() || null`);
+      const state = await cdp.eval(`window.__BUGBUSTERS_STAGE06__?.getState?.() || null`).catch(() => null);
       if (!state) break;
       const step = state.finaleStep;
       if (['LEVER_ACTIVATED', 'COIN_FLIGHT', 'CREDITED', 'CAMPAIGN_RESULT'].includes(step) &&

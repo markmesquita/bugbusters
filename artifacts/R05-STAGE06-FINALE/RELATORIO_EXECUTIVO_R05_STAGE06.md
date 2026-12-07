@@ -13,7 +13,7 @@ A Fase 6, A Alavanca do Deploy & O Crédito na Conta, encerra a campanha princip
 ## Validação
 
 - `pnpm typecheck` / `pnpm build`: OK.
-- Autoplay dos três heróis, F5→F6, campanha 1→6, skip da finale e reinício com vitória preservada: **22/22** em `TEST_RESULTS.json`.
+- Autoplay dos três heróis, F5→F6, campanha 1→6, finale completa, skip e reinício com vitória preservada: **23/23** em `TEST_RESULTS.json`.
 
 ## Limitações (R08)
 

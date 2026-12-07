@@ -1,22 +1,23 @@
 PASS roberio-boot 
-PASS roberio-boss hp=89
-PASS roberio-live hp=89
+PASS roberio-boss hp=107
+PASS roberio-live hp=107
 PASS roberio-rdm 
-PASS roberio-finale STABILIZE,COMPLETE
+PASS roberio-finale STABILIZE,RDM_ATTENDED,COMPLETE
 PASS roberio-menu 
 PASS carlos-boot 
-PASS carlos-boss hp=51
-PASS carlos-live hp=51
+PASS carlos-boss hp=48
+PASS carlos-live hp=48
 PASS carlos-rdm 
-PASS carlos-finale STABILIZE,COMPLETE
+PASS carlos-finale STABILIZE,RDM_ATTENDED,COMPLETE
 PASS carlos-menu 
 PASS mark-boot 
-PASS mark-boss hp=114
-PASS mark-live hp=114
+PASS mark-boss hp=107
+PASS mark-live hp=107
 PASS mark-rdm 
-PASS mark-finale STABILIZE,COMPLETE
+PASS mark-finale STABILIZE,RDM_ATTENDED,LEVER_UNLOCKED,COMPLETE
 PASS mark-menu 
 PASS handoff-f5-f6 
 PASS campaign-smoke-1-6 {"stage":6,"heroId":"carlos"}
+PASS finale-sequence STABILIZE,RDM_ATTENDED,LEVER_UNLOCKED,HERO_APPROACH,LEVER_ACTIVATED,DEPLOY,PROCESSING,COIN_FLIGHT,CREDITED,CELEBRATION,CAMPAIGN_RESULT,CREDITS,COMPLETE
 PASS finale-skip 
-PASS persistence-restart {"diskBefore":{"campaignCompleted":true,"campaignCompletedAt":"2026-12-07T15:49:41.481Z","campaignFinalScore":7980},"saved":{"sessionCompleted":true,"sessionScore":7980,"disk":{"campaignCompleted":true,"campaignCompletedAt":"2026-12-07T15:49:41.481Z","campaignFinalScore":7980}}}
+PASS persistence-restart {"diskBefore":{"campaignCompleted":true,"campaignCompletedAt":"2026-12-07T16:02:43.297Z","campaignFinalScore":5000},"saved":{"sessionCompleted":true,"sessionScore":5000,"disk":{"campaignCompleted":true,"campaignCompletedAt":"2026-12-07T16:02:43.297Z","campaignFinalScore":5000}}}

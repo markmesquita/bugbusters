@@ -14,9 +14,10 @@
   ],
   "finaleSteps": [
     "STABILIZE",
+    "RDM_ATTENDED",
     "COMPLETE"
   ],
-  "maxHeroX": 5385,
+  "maxHeroX": 5372,
   "bossSeen": true,
   "bossDefeated": true,
   "finaleStarted": true,
@@ -24,8 +25,8 @@
   "rdmReleased": true,
   "zeSeen": true,
   "gameOver": false,
-  "finalHp": 92,
-  "finalScore": 10111,
+  "finalHp": 107,
+  "finalScore": 10088,
   "menuReached": true,
-  "elapsedWallSec": 118.5
+  "elapsedWallSec": 120.9
 }

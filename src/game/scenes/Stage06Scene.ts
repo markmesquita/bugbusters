@@ -629,6 +629,12 @@ export class Stage06Scene extends Phaser.Scene {
         session: { ...sessionState.getState() }
       }),
       skipFinale: () => this.skipFinale(),
+      startFinaleForTest: () => {
+        if (this.finaleStarted) return;
+        this.progressionState = 'BOSS_DEFEATED';
+        this.score += 5000;
+        this.beginFinale();
+      },
       defeatBossForTest: () => this.boss?.tryReceiveHeroAttack({
         swingId: 999999, state: 'SPECIAL', damage: 9999, knockbackX: 0,
         isKnockdown: true, isStun: false, propBreakPower: 999,

@@ -11,6 +11,7 @@ import { Stage02Scene } from '../scenes/Stage02Scene';
 import { Stage03Scene } from '../scenes/Stage03Scene';
 import { Stage04Scene } from '../scenes/Stage04Scene';
 import { Stage05Scene } from '../scenes/Stage05Scene';
+import { Stage06Scene } from '../scenes/Stage06Scene';
 
 export const phaserGameConfig: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,
@@ -56,6 +57,7 @@ export const phaserGameConfig: Phaser.Types.Core.GameConfig = {
     Stage02Scene,
     Stage03Scene,
     Stage04Scene,
-    Stage05Scene
+    Stage05Scene,
+    Stage06Scene
   ]
 };

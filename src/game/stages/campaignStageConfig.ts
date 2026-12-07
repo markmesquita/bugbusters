@@ -1,7 +1,7 @@
 /**
  * Contrato reutilizável das fases 2–6.
  * Cada fase nova declara um CampaignStageConfig e uma cena que consome os sistemas já consolidados
- * (mapa, arena, NPC, combate, HUD, pausa). As Fases 5 e 6 ainda não têm cena.
+ * (mapa, arena, NPC, combate, HUD, pausa).
  */
 export interface CampaignZoneConfig {
   id: string;
@@ -88,7 +88,7 @@ export const STAGE_05_CONFIG: CampaignStageConfig = {
   mapKey: 'stage05_map',
   defaultAtlasKey: 'stage05_props_atlas',
   sprintSeconds: 270,
-  nextSceneKey: null,
+  nextSceneKey: 'Stage06Scene',
   bossDisplayName: 'O GÊNIO CORROMPIDO',
   bossMaxHp: 320,
   zones: [
@@ -98,10 +98,26 @@ export const STAGE_05_CONFIG: CampaignStageConfig = {
   ]
 };
 
-/** Fases futuras: só o contrato, sem cena. */
-export const FUTURE_STAGE_SLOTS: ReadonlyArray<Pick<CampaignStageConfig, 'stageNumber' | 'title' | 'nextSceneKey'>> = [
-  { stageNumber: 6, title: 'Fase 6: A Alavanca do Deploy', nextSceneKey: null }
-];
+export const STAGE_06_CONFIG: CampaignStageConfig = {
+  id: 'stage06_deploy_finale',
+  stageNumber: 6,
+  sceneKey: 'Stage06Scene',
+  title: 'Fase 6: A Alavanca do Deploy & O Crédito na Conta',
+  mapKey: 'stage06_map',
+  defaultAtlasKey: 'stage06_props_atlas',
+  sprintSeconds: 300,
+  nextSceneKey: null,
+  bossDisplayName: 'APOCALIPSE ZERO-DAY',
+  bossMaxHp: 300,
+  zones: [
+    { id: 'z1', name: 'Zona 1: Acesso à Alavanca', minX: 0, maxX: 2100 },
+    { id: 'z2', name: 'Zona 2: Último Bloqueio da RDM', minX: 2101, maxX: 4200 },
+    { id: 'z3', name: 'Zona 3: Batalha Final', minX: 4201, maxX: 6400 }
+  ]
+};
+
+/** Sem fases futuras anunciadas após a finale. */
+export const FUTURE_STAGE_SLOTS: ReadonlyArray<Pick<CampaignStageConfig, 'stageNumber' | 'title' | 'nextSceneKey'>> = [];
 
 export type CampaignStageNumber = 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -154,7 +170,7 @@ export const CAMPAIGN_CLEAR_SLOTS: readonly CampaignClearSlot[] = [
     stageNumber: 6,
     title: 'A Alavanca do Deploy & O Crédito na Conta',
     bossName: 'APOCALIPSE ZERO-DAY',
-    sceneKey: null,
+    sceneKey: 'Stage06Scene',
     finale: true
   }
 ];

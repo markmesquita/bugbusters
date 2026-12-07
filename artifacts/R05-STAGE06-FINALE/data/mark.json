@@ -1,0 +1,32 @@
+{
+  "heroId": "mark",
+  "statesVisited": [
+    "ZONE1_EXPLORE",
+    "ZONE1_COMBAT",
+    "ZONE1_CLEARED",
+    "ZONE2_ENTRY",
+    "ZONE2_SUBBOSSES",
+    "ZONE2_RDM_SYNC",
+    "ZONE2_CLEARED",
+    "BOSS_INTRO",
+    "BOSS_FIGHT",
+    "FINALE"
+  ],
+  "finaleSteps": [
+    "STABILIZE",
+    "RDM_ATTENDED",
+    "COMPLETE"
+  ],
+  "maxHeroX": 5355,
+  "bossSeen": true,
+  "bossDefeated": true,
+  "finaleStarted": true,
+  "victoryPersisted": true,
+  "rdmReleased": true,
+  "zeSeen": true,
+  "gameOver": false,
+  "finalHp": 96,
+  "finalScore": 10407,
+  "menuReached": true,
+  "elapsedWallSec": 106.4
+}

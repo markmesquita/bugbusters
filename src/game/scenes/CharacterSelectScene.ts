@@ -809,7 +809,7 @@ export class CharacterSelectScene extends ArcadeUiScene {
       arcadeAudio.stopMusic();
       const pending = sessionState.getState().pendingStage;
       const next =
-        pending === 5 ? SCENE_KEYS.STAGE_05 : pending === 4 ? SCENE_KEYS.STAGE_04 : pending === 3 ? SCENE_KEYS.STAGE_03 : pending === 2 ? SCENE_KEYS.STAGE_02 : SCENE_KEYS.STAGE_01;
+        pending === 6 ? SCENE_KEYS.STAGE_06 : pending === 5 ? SCENE_KEYS.STAGE_05 : pending === 4 ? SCENE_KEYS.STAGE_04 : pending === 3 ? SCENE_KEYS.STAGE_03 : pending === 2 ? SCENE_KEYS.STAGE_02 : SCENE_KEYS.STAGE_01;
       this.transitionTo(next, CFG.TRANSITION_FADE_MS);
     });
   }

@@ -235,8 +235,11 @@ export class Cdp {
   }
 }
 
-export async function launchChrome({ port, url, userDataDir, width = 1280, height = 720, extraFlags = [] }) {
-  fs.rmSync(userDataDir, { recursive: true, force: true });
+export async function launchChrome({
+  port, url, userDataDir, width = 1280, height = 720, extraFlags = [],
+  preserveUserDataDir = false
+}) {
+  if (!preserveUserDataDir) fs.rmSync(userDataDir, { recursive: true, force: true });
   const proc = spawn(
     process.env.CHROME_PATH || 'google-chrome',
     [

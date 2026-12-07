@@ -14,7 +14,7 @@
     "STAGE_VICTORY",
     "STAGE_COMPLETED"
   ],
-  "maxHeroX": 6287,
+  "maxHeroX": 6283,
   "bossSeen": true,
   "bossDefeated": true,
   "victoryReached": true,
@@ -26,8 +26,8 @@
   "consentGranted": true,
   "cloneCapRespected": true,
   "cloneSpawns": 4,
-  "npcMaxX": 3536,
-  "finalHp": 77,
-  "finalScore": 8834,
-  "elapsedWallSec": 96.1
+  "npcMaxX": 3535,
+  "finalHp": 64,
+  "finalScore": 8860,
+  "elapsedWallSec": 100
 }

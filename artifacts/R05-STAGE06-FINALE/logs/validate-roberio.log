@@ -1,0 +1,17 @@
+
+=== Fase 6: roberio ===
+OK roberio-boot roberio entra na Fase 6
+[stage06] ZONE1_EXPLORE x=180 hp=140 enemies=0 boss=null
+[stage06] ZONE1_COMBAT x=954 hp=134 enemies=1 boss=null
+[stage06] ZONE1_CLEARED x=1631 hp=116 enemies=0 boss=null
+[stage06] ZONE2_ENTRY x=2434 hp=116 enemies=0 boss=null
+[stage06] ZONE2_RDM_SYNC x=3172 hp=92 enemies=0 boss=null
+[stage06] ZONE2_CLEARED x=3458 hp=92 enemies=0 boss=null
+[stage06] ZONE2_CLEARED x=4247 hp=92 enemies=0 boss=null
+OK roberio-boss roberio derrota Apocalipse Zero-Day — hp=77
+OK roberio-live roberio conclui sem game over — hp=77
+OK roberio-rdm roberio sincroniza a liberação da RDM
+OK roberio-finale roberio inicia a finale específica — STABILIZE
+OK roberio-menu roberio termina no menu principal
+
+FASE 6 OK 6/6

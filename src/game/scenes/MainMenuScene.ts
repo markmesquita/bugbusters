@@ -193,6 +193,15 @@ export class MainMenuScene extends ArcadeUiScene {
         if (!this.leaving && this.page === 'main') this.startStage05Dev();
       });
     }
+    this.input.keyboard?.on('keydown-SIX', () => {
+      if (this.page !== 'main' || this.leaving || !isDevStageRequested(6)) return;
+      this.startStage06Dev();
+    });
+    if (isDevStageRequested(6) && isDevAutostart()) {
+      this.time.delayedCall(350, () => {
+        if (!this.leaving && this.page === 'main') this.startStage06Dev();
+      });
+    }
   }
 
   // ====================================================================== construção estática
@@ -1233,6 +1242,16 @@ export class MainMenuScene extends ArcadeUiScene {
     arcadeAudio.play('startGame');
     arcadeAudio.stopMusic();
     this.transitionTo(SCENE_KEYS.STAGE_05, MENU_ANIMATION.CONFIRM_TRANSITION_MS);
+  }
+
+  private startStage06Dev(): void {
+    if (this.leaving) return;
+    const hero = devHeroFromQuery();
+    if (hero) sessionState.setSelectedHero(hero);
+    sessionState.armDevStage(6);
+    arcadeAudio.play('startGame');
+    arcadeAudio.stopMusic();
+    this.transitionTo(SCENE_KEYS.STAGE_06, MENU_ANIMATION.CONFIRM_TRANSITION_MS);
   }
 
   private startStageDirect(): void {

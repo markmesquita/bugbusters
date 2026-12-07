@@ -79,6 +79,8 @@ A Fase 4 em `assets/originals/art-r05-stage04/` alimenta `public/assets/processe
 
 A Fase 5 em `assets/originals/art-r05-stage05/` alimenta `public/assets/processed/r05/stage05/` e `stage05_map.json`. `genio_sheet.jpeg` gera `boss_genio_corrompido_atlas`; `banco_parceiro_sheet.jpeg` gera `npc_banco_parceiro_atlas` (suporte, não chefão). João e Zé reutilizam seus atlas publicados. O escudo vem de `stage05_consent_shield.png`. O panorama permanece apenas como referência. A arte do Parasita de Duplicidade está ausente: `enemy_memory_virus_atlas` é substituto provisório, não definitivo.
 
+A Fase 6 em `assets/originals/art-r05-stage06/` alimenta `public/assets/processed/r05/stage06/` e `stage06_map.json`. `assets/originals/apocalipse_zeroday_sheet.png.jpeg` gera `boss_apocalipse_zeroday_atlas` com nove poses. A alavanca candidata gera `lever_rest` e `lever_activated`; o segundo estado é sintetizado por brilho/compressão porque só existe uma pose-fonte. A Moeda Alada reutiliza `shared_items_atlas`. O celular não existe: a finale usa painel abstrato de conta. Nenhum recurso processado da Fase 6 usa a sigla RTM; os originais permanecem intactos.
+
 ---
 
 ## 3. Assets de UI da Rodada `R04.03-V3-ARCADE-EXPERIENCE` (`public/assets/ui/`)

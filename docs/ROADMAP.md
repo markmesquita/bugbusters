@@ -91,16 +91,12 @@
 - Stage Clear da Fase 3 abre a Fase 4. A partir da rodada seguinte, o fim da Fase 4 abre a Fase 5. `?devStage=4` não adiciona linha ao menu.
 - A dívida visual do fundo e do parallax da Fase 2 continua aberta. Atributos dos heróis inalterados.
 
-## R05-STAGE05-PLAYABLE — Fase 5 jogável *(Entregue; validação do PO pendente; sem merge)*
-- Portal das Registradoras em `Stage05Scene`: Ponte de Dados, Câmara dos Cofres e Núcleo do Portal, em mapa modular `6400×720`.
-- Parasitas de Duplicidade clonam com teto global; a arte provisória reutiliza o Vírus de Memória e não é declarada definitiva.
-- João amplia o escopo; Zé bloqueia a RDM; Banco Parceiro entrega o escudo de consentimento e sai antes da arena.
-- O Gênio Corrompido usa as nove poses oficiais disponíveis e ataques esquiváveis. O fim da Fase 5 volta ao menu porque a Fase 6 não existe.
-- Stage Clear da Fase 4 abre a Fase 5. `?devStage=5` não adiciona linha ao menu. Atributos dos heróis inalterados.
+## R05-STAGE05-PLAYABLE — Fase 5 jogável *(Entregue; validação do PO pendente; merge + tag `v0.5.0-stage05-baseline`)*
+- Portal das Registradoras em `Stage05Scene`. Stage Clear da Fase 4 abre a Fase 5. `?devStage=5` sem linha no menu.
 
-## Fase 6 + Chefão Final Apocalipse Zero-Day *(depois da Fase 5)*
-- Implementação da Fase 6 (*A Alavanca do Deploy* / **Apocalipse Zero-Day**).
-- Efeitos sonoros arcade, trilha sintética e sequência final da Alavanca Vermelha.
+## R05-STAGE06-FINALE — Fase 6 e encerramento *(Entregue; validação do PO pendente; 22/22)*
+- *A Alavanca do Deploy & O Crédito na Conta* em `Stage06Scene`, sprint 300 s, Apocalipse Zero-Day e finale com crédito na conta.
+- Stage Clear da Fase 5 abre a Fase 6. `?devStage=6` sem item no menu. Dívidas visuais (alavanca/celular) registradas para a R08.
 
 ## R06 — Salas Cooperativas (Até 3 Jogadores), Ranking Top 10 Persistente e PWA Vercel
 - Multiplayer cooperativo completo, lobby de salas com senha opcional e Parceiros Bot IA.

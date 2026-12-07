@@ -1,0 +1,12 @@
+
+=== Fase 5 → Fase 6 ===
+OK handoff-f5-f6 Stage Clear da Fase 5 abre a Fase 6
+
+=== Campanha integrada Fase 1 → Fase 6 ===
+OK campaign-smoke-1-6 handoffs integrados percorrem Fases 1→6 — {"stage":6,"heroId":"carlos"}
+OK finale-skip pular a finale mantém a vitória persistida
+
+=== Persistência após reinício ===
+OK persistence-restart reinício limpo preserva a vitória — {"diskBefore":{"campaignCompleted":true,"campaignCompletedAt":"2026-12-07T15:44:02.056Z","campaignFinalScore":7980},"saved":{"sessionCompleted":true,"sessionScore":7980,"disk":{"campaignCompleted":true,"campaignCompletedAt":"2026-12-07T15:44:02.056Z","campaignFinalScore":7980}}}
+
+FASE 6 OK 4/4

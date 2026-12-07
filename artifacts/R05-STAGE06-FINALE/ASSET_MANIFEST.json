@@ -1,0 +1,15 @@
+{
+  "stage": 6,
+  "map": "public/assets/maps/stage06_map.json",
+  "processedRoot": "public/assets/processed/r05/stage06",
+  "boss": "boss_apocalipse_zeroday_atlas",
+  "reused": [
+    "npc_ze_infra_atlas",
+    "enemy_drone_500_atlas",
+    "enemy_trojan_atlas",
+    "shared_items_atlas",
+    "shared_vfx_atlas"
+  ],
+  "panoramaPlayable": false,
+  "terminology": "RDM"
+}

@@ -9,18 +9,41 @@ export interface SessionState {
   /** Pontuação carregada entre fases da campanha. */
   campaignScore: number;
   /** Fase que a próxima entrada de gameplay deve abrir. */
-  pendingStage: 1 | 2 | 3 | 4 | 5;
+  pendingStage: 1 | 2 | 3 | 4 | 5 | 6;
+  /** Conclusão histórica da campanha, persistida entre reinicializações limpas. */
+  campaignCompleted: boolean;
+  campaignCompletedAt: string | null;
+  campaignFinalScore: number;
 }
 
 class SessionStateStore {
+  private readonly completionStorageKey = 'bugbusters.campaignCompletion.v1';
   private state: SessionState = {
     playerName: 'DEV-01',
     selectedHeroId: 'roberio',
     roomName: 'Sprint-PLAC-Manhã',
     touchControlsVisible: false,
     campaignScore: 0,
-    pendingStage: 1
+    pendingStage: 1,
+    campaignCompleted: false,
+    campaignCompletedAt: null,
+    campaignFinalScore: 0
   };
+
+  public constructor() {
+    if (typeof localStorage === 'undefined') return;
+    try {
+      const saved = JSON.parse(localStorage.getItem(this.completionStorageKey) ?? 'null') as
+        Pick<SessionState, 'campaignCompleted' | 'campaignCompletedAt' | 'campaignFinalScore'> | null;
+      if (saved?.campaignCompleted) {
+        this.state.campaignCompleted = true;
+        this.state.campaignCompletedAt = saved.campaignCompletedAt ?? null;
+        this.state.campaignFinalScore = Math.max(0, Math.round(saved.campaignFinalScore ?? 0));
+      }
+    } catch {
+      // Estado inválido não impede uma nova campanha.
+    }
+  }
 
   public getState(): Readonly<SessionState> {
     return this.state;
@@ -49,6 +72,8 @@ class SessionStateStore {
     const nextKey = nextImplementedSceneKey(clearedStage);
     if (nextKey === 'Stage05Scene') {
       this.state.pendingStage = 5;
+    } else if (nextKey === 'Stage06Scene') {
+      this.state.pendingStage = 6;
     } else if (nextKey === 'Stage04Scene') {
       this.state.pendingStage = 4;
     } else if (nextKey === 'Stage03Scene') {
@@ -62,8 +87,24 @@ class SessionStateStore {
     bag.__BUGBUSTERS_SESSION__ = { ...this.state };
   }
 
-  /** Acesso de desenvolvimento direto à Fase 2 (não altera o menu homologado). */
-  public armDevStage(stage: 1 | 2 | 3 | 4 | 5): void {
+  public markCampaignCompleted(score: number): void {
+    this.state.campaignScore = Math.max(0, Math.round(score));
+    this.state.campaignCompleted = true;
+    this.state.campaignCompletedAt = new Date().toISOString();
+    this.state.campaignFinalScore = this.state.campaignScore;
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(this.completionStorageKey, JSON.stringify({
+        campaignCompleted: true,
+        campaignCompletedAt: this.state.campaignCompletedAt,
+        campaignFinalScore: this.state.campaignFinalScore
+      }));
+    }
+    const bag = globalThis as { __BUGBUSTERS_SESSION__?: SessionState };
+    bag.__BUGBUSTERS_SESSION__ = { ...this.state };
+  }
+
+  /** Acesso de desenvolvimento direto às fases implementadas (não altera o menu homologado). */
+  public armDevStage(stage: 1 | 2 | 3 | 4 | 5 | 6): void {
     this.state.pendingStage = stage;
     if (stage > 1 && this.state.campaignScore < 0) {
       this.state.campaignScore = 0;

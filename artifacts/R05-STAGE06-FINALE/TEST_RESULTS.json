@@ -1,0 +1,140 @@
+{
+  "generatedAt": "2026-12-07T15:49:44.178Z",
+  "pass": true,
+  "passed": 22,
+  "failed": 0,
+  "results": [
+    {
+      "id": "roberio-boot",
+      "name": "roberio entra na Fase 6",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "roberio-boss",
+      "name": "roberio derrota Apocalipse Zero-Day",
+      "pass": true,
+      "detail": "hp=89"
+    },
+    {
+      "id": "roberio-live",
+      "name": "roberio conclui sem game over",
+      "pass": true,
+      "detail": "hp=89"
+    },
+    {
+      "id": "roberio-rdm",
+      "name": "roberio sincroniza a liberação da RDM",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "roberio-finale",
+      "name": "roberio inicia a finale específica",
+      "pass": true,
+      "detail": "STABILIZE,COMPLETE"
+    },
+    {
+      "id": "roberio-menu",
+      "name": "roberio termina no menu principal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "carlos-boot",
+      "name": "carlos entra na Fase 6",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "carlos-boss",
+      "name": "carlos derrota Apocalipse Zero-Day",
+      "pass": true,
+      "detail": "hp=51"
+    },
+    {
+      "id": "carlos-live",
+      "name": "carlos conclui sem game over",
+      "pass": true,
+      "detail": "hp=51"
+    },
+    {
+      "id": "carlos-rdm",
+      "name": "carlos sincroniza a liberação da RDM",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "carlos-finale",
+      "name": "carlos inicia a finale específica",
+      "pass": true,
+      "detail": "STABILIZE,COMPLETE"
+    },
+    {
+      "id": "carlos-menu",
+      "name": "carlos termina no menu principal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mark-boot",
+      "name": "mark entra na Fase 6",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mark-boss",
+      "name": "mark derrota Apocalipse Zero-Day",
+      "pass": true,
+      "detail": "hp=114"
+    },
+    {
+      "id": "mark-live",
+      "name": "mark conclui sem game over",
+      "pass": true,
+      "detail": "hp=114"
+    },
+    {
+      "id": "mark-rdm",
+      "name": "mark sincroniza a liberação da RDM",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mark-finale",
+      "name": "mark inicia a finale específica",
+      "pass": true,
+      "detail": "STABILIZE,COMPLETE"
+    },
+    {
+      "id": "mark-menu",
+      "name": "mark termina no menu principal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "handoff-f5-f6",
+      "name": "Stage Clear da Fase 5 abre a Fase 6",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "campaign-smoke-1-6",
+      "name": "handoffs integrados percorrem Fases 1→6",
+      "pass": true,
+      "detail": "{\"stage\":6,\"heroId\":\"carlos\"}"
+    },
+    {
+      "id": "finale-skip",
+      "name": "pular a finale mantém a vitória persistida",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "persistence-restart",
+      "name": "reinício limpo preserva a vitória",
+      "pass": true,
+      "detail": "{\"diskBefore\":{\"campaignCompleted\":true,\"campaignCompletedAt\":\"2026-12-07T15:49:41.481Z\",\"campaignFinalScore\":7980},\"saved\":{\"sessionCompleted\":true,\"sessionScore\":7980,\"disk\":{\"campaignCompleted\":true,\"campaignCompletedAt\":\"2026-12-07T15:49:41.481Z\",\"campaignFinalScore\":7980}}}"
+    }
+  ]
+}

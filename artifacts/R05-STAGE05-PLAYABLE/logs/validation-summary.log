@@ -1,29 +1,29 @@
 PASS roberio-boot 
-PASS roberio-boss hp=90
-PASS roberio-live hp=90
+PASS roberio-boss hp=78
+PASS roberio-live hp=78
 PASS roberio-npcs 
 PASS roberio-rdm 
 PASS roberio-clones 4/4
 PASS roberio-clear ZONE1_EXPLORE,ZONE1_COMBAT,ZONE1_CLEARED,ZONE2_ENTRY,ZONE2_JOAO_EVENT,ZONE2_RDM_BLOCKED,ZONE2_CLEARED,BOSS_INTRO,BOSS_FIGHT,BOSS_DEFEATED,STAGE_VICTORY,STAGE_COMPLETED
-PASS roberio-horizon npcMax=3539
+PASS roberio-horizon npcMax=3535
 PASS carlos-boot 
-PASS carlos-boss hp=59
-PASS carlos-live hp=59
+PASS carlos-boss hp=8
+PASS carlos-live hp=8
 PASS carlos-npcs 
 PASS carlos-rdm 
 PASS carlos-clones 4/4
 PASS carlos-clear ZONE1_EXPLORE,ZONE1_COMBAT,ZONE1_CLEARED,ZONE2_ENTRY,ZONE2_JOAO_EVENT,ZONE2_RDM_BLOCKED,ZONE2_CLEARED,BOSS_INTRO,BOSS_FIGHT,BOSS_DEFEATED,STAGE_VICTORY,STAGE_COMPLETED
 PASS carlos-horizon npcMax=3532
 PASS mark-boot 
-PASS mark-boss hp=77
-PASS mark-live hp=77
+PASS mark-boss hp=64
+PASS mark-live hp=64
 PASS mark-npcs 
 PASS mark-rdm 
 PASS mark-clones 4/4
 PASS mark-clear ZONE1_EXPLORE,ZONE1_COMBAT,ZONE1_CLEARED,ZONE2_ENTRY,ZONE2_JOAO_EVENT,ZONE2_RDM_BLOCKED,ZONE2_CLEARED,BOSS_INTRO,BOSS_FIGHT,BOSS_DEFEATED,STAGE_VICTORY,STAGE_COMPLETED
-PASS mark-horizon npcMax=3536
+PASS mark-horizon npcMax=3535
 PASS handoff-f4-f5 {"stage":5,"heroId":"roberio"}
-PASS clear-overlay {"phase":"present","runMs":900.0299999997025,"remainingMs":10000,"paused":false,"consumed":false,"stageNumber":5,"stageTitle":"O Portal das Registradoras – Núclea, CERC e B3","bossName":"O GÊNIO CORROMPIDO","score":2690,"defeatedEnemies":0,"gameplayMs":515.2033333351216,"nextStageNumber":6,"nextStageTitle":"A Alavanca do Deploy & O Crédito na Conta","finale":false,"nextSceneKey":null,"buttonCss":{"x":527.6944444444445,"y":472.81944444444446,"w":416.72222222222223,"h":48.083333333333336},"guardedConfirms":0}
+PASS clear-overlay {"phase":"present","runMs":900.3700000002981,"remainingMs":10000,"paused":false,"consumed":false,"stageNumber":5,"stageTitle":"O Portal das Registradoras – Núclea, CERC e B3","bossName":"O GÊNIO CORROMPIDO","score":2690,"defeatedEnemies":0,"gameplayMs":516.2633333345253,"nextStageNumber":6,"nextStageTitle":"A Alavanca do Deploy & O Crédito na Conta","finale":false,"nextSceneKey":null,"buttonCss":{"x":527.6944444444445,"y":472.81944444444446,"w":416.72222222222223,"h":48.083333333333336},"guardedConfirms":0}
 PASS clear-menu 
 PASS smoke-2 Stage02Scene
 PASS smoke-3 Stage03Scene

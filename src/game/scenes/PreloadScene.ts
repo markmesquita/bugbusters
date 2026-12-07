@@ -236,6 +236,20 @@ export class PreloadScene extends Phaser.Scene {
       'assets/processed/r05/npcs/npc_banco_parceiro_atlas.png',
       'assets/processed/r05/npcs/npc_banco_parceiro_atlas.json'
     );
+    this.load.json('stage06_map', 'assets/maps/stage06_map.json');
+    for (const key of ['stage06_wall_z1', 'stage06_wall_z2', 'stage06_wall_z3', 'stage06_floor_tile_z1', 'stage06_floor_tile_z2', 'stage06_floor_tile_z3', 'stage06_parallax_z1', 'stage06_parallax_z2', 'stage06_parallax_z3']) {
+      this.load.image(key, `assets/processed/r05/stage06/${key}.png`);
+    }
+    this.load.atlas(
+      'stage06_props_atlas',
+      'assets/processed/r05/stage06/stage06_props_atlas.png',
+      'assets/processed/r05/stage06/stage06_props_atlas.json'
+    );
+    this.load.atlas(
+      'boss_apocalipse_zeroday_atlas',
+      'assets/processed/r05/stage06/boss_apocalipse_zeroday_atlas.png',
+      'assets/processed/r05/stage06/boss_apocalipse_zeroday_atlas.json'
+    );
 
     // Atlas RGBA + JSON dos 3 Heróis Jogáveis (R03)
     for (const hero of HEROES_CONFIG) {
@@ -432,6 +446,17 @@ export class PreloadScene extends Phaser.Scene {
       { name: 'attack', fps: 10, repeat: 0 },
       { name: 'scrolls', fps: 10, repeat: 0 },
       { name: 'special', fps: 10, repeat: 0 },
+      { name: 'hurt', fps: 10, repeat: 0 },
+      { name: 'defeat', fps: 7, repeat: 0 }
+    ]);
+    registerCharacterAnimations(this, 'boss_apocalipse_zeroday_atlas', 'boss_apocalipse', [
+      { name: 'idle', fps: 6, repeat: -1 },
+      { name: 'float', fps: 7, repeat: -1 },
+      { name: 'move', fps: 8, repeat: -1 },
+      { name: 'attack', fps: 10, repeat: 0 },
+      { name: 'storm', fps: 9, repeat: 0 },
+      { name: 'shield', fps: 7, repeat: 0 },
+      { name: 'projectile', fps: 10, repeat: 0 },
       { name: 'hurt', fps: 10, repeat: 0 },
       { name: 'defeat', fps: 7, repeat: 0 }
     ]);

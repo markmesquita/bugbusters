@@ -44,7 +44,7 @@ bugbusters_game/
         │   ├── heroesConfig.ts     # Perfis e atributos diferenciados de combate/movimento dos 3 heróis
         │   ├── uiConfig.ts         # Tempos, layout, cores e chaves de textura da experiência arcade (R04)
         │   ├── bossGolemBalance.ts # Números do Golem, sem alterar os heróis
-        │   └── devAccess.ts        # ?devStage=2|3|4 sem item novo no menu
+        │   └── devAccess.ts        # ?devStage=2|3|4|5|6 sem item novo no menu
         ├── entities/
         │   ├── HeroEntity.ts       # Entidade jogável 2.5D com corrida, salto Z, footBox, hurtBox, activeAttack e buffs/debuffs
         │   ├── EnemyEntity.ts      # Inimigos das Fases 1–4 (incl. DRONE_500 e TROJAN)
@@ -71,9 +71,10 @@ bugbusters_game/
         │   ├── Stage02Scene.ts     # Fase 2 (Sala de Justiça) reusando os sistemas da Fase 1
         │   ├── Stage03Scene.ts     # Fase 3 (Corredor da SEFAZ-BA) reusando os mesmos sistemas
         │   ├── Stage04Scene.ts     # Fase 4 (Data Center PRODEB) reusando os mesmos sistemas
-        │   └── Stage05Scene.ts     # Fase 5 (Portal das Registradoras) com duplicação limitada e consentimento
+        │   ├── Stage05Scene.ts     # Fase 5 (Portal das Registradoras) com duplicação limitada e consentimento
+        │   └── Stage06Scene.ts     # Fase 6 + finale persistente e pulável
         ├── stages/
-        │   └── campaignStageConfig.ts # Fases 1–4 jogáveis; slots 5–6 sem cena
+        │   └── campaignStageConfig.ts # Contrato das seis fases; Fase 6 marcada como finale
         ├── systems/
         │   ├── DepthSystem.ts      # Ordenação Y-sort (depth = groundY)
         │   ├── StageMapSystem.ts   # Carregador de mapa JSON, portões dinâmicos, colisões 2.5D e objetos destrutíveis
@@ -93,10 +94,10 @@ bugbusters_game/
 ## 3. Fluxo de cenas e arquitetura de UI (R04)
 
 ```text
-Boot → Preload → Intro → Title → MainMenu (páginas) → CharacterSelect → Stage01 → Stage02 → Stage03 → Stage04 → Stage05
+Boot → Preload → Intro → Title → MainMenu (páginas) → CharacterSelect → Stage01 → Stage02 → Stage03 → Stage04 → Stage05 → Stage06 → Finale → MainMenu
 ```
 
-A seleção de herói abre a fase indicada por `sessionState.pendingStage`: 2–5 conforme a progressão implementada. Uma partida nova zera a campanha e volta à Fase 1. `?devStage=2|3|4|5` arma a fase sem linha nova no menu. O fim de fase usa `StageClearOverlay`. A Fase 5 volta ao menu porque a Fase 6 não tem cena. `noteStageClear` só aponta `pendingStage` para uma cena que já existe.
+A seleção de herói abre a fase indicada por `sessionState.pendingStage`: 2–6 conforme a progressão implementada. Uma partida nova zera a pontuação corrente e volta à Fase 1. `?devStage=2|3|4|5|6` arma a fase sem linha nova no menu. As Fases 1–5 usam `StageClearOverlay`; a Fase 6 usa uma sequência narrativa própria. `SessionStateSystem.markCampaignCompleted` grava a vitória em `localStorage` antes da sequência pulável.
 
 - `ArcadeUiScene` (base abstrata) centraliza: `InputAdapter` (único ponto de entrada), `pollInput()`, `addCleanup()` (listeners/timers removidos no `SHUTDOWN`), bloqueio de entrada herdada (`inputLockMs`), `transitionTo()` com guarda `leaving` (sem confirmação dupla) e overlay CRT.
 - `MainMenuScene` é uma única cena com páginas (`main`, `start`, `multi`, `ranking`, `options`, `controls`, `credits`); a identificação usa `<input>` DOM (`dom.createContainer: true`) — `keydown` interrompe a propagação, `keyup` não.

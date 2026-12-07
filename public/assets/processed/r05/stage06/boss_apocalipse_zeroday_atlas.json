@@ -1,0 +1,229 @@
+{
+  "frames": {
+    "storm_01": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 607,
+        "h": 677
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 607,
+        "h": 677
+      },
+      "sourceSize": {
+        "w": 607,
+        "h": 677
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hurt_01": {
+      "frame": {
+        "x": 609,
+        "y": 0,
+        "w": 617,
+        "h": 658
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 617,
+        "h": 658
+      },
+      "sourceSize": {
+        "w": 617,
+        "h": 658
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "shield_01": {
+      "frame": {
+        "x": 1228,
+        "y": 0,
+        "w": 640,
+        "h": 651
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 651
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 651
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "idle_01": {
+      "frame": {
+        "x": 0,
+        "y": 679,
+        "w": 577,
+        "h": 618
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 577,
+        "h": 618
+      },
+      "sourceSize": {
+        "w": 577,
+        "h": 618
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "defeat_01": {
+      "frame": {
+        "x": 579,
+        "y": 679,
+        "w": 447,
+        "h": 589
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 447,
+        "h": 589
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 589
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "float_01": {
+      "frame": {
+        "x": 1028,
+        "y": 679,
+        "w": 454,
+        "h": 542
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 454,
+        "h": 542
+      },
+      "sourceSize": {
+        "w": 454,
+        "h": 542
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "attack_01": {
+      "frame": {
+        "x": 0,
+        "y": 1299,
+        "w": 675,
+        "h": 527
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 675,
+        "h": 527
+      },
+      "sourceSize": {
+        "w": 675,
+        "h": 527
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "move_01": {
+      "frame": {
+        "x": 677,
+        "y": 1299,
+        "w": 524,
+        "h": 509
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 524,
+        "h": 509
+      },
+      "sourceSize": {
+        "w": 524,
+        "h": 509
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "projectile_01": {
+      "frame": {
+        "x": 1203,
+        "y": 1299,
+        "w": 499,
+        "h": 232
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 499,
+        "h": 232
+      },
+      "sourceSize": {
+        "w": 499,
+        "h": 232
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    }
+  },
+  "meta": {
+    "app": "bugbusters-r05-stage02",
+    "image": "boss_apocalipse_zeroday_atlas.png",
+    "size": {
+      "w": 1870,
+      "h": 1828
+    },
+    "scale": "1"
+  }
+}

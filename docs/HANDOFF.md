@@ -1,4 +1,4 @@
-# BUGBUSTERS — Handoff Técnico (`R01` ➔ … ➔ `R05-STAGE03-PLAYABLE` ➔ `R05-STAGE04-PLAYABLE`)
+# BUGBUSTERS — Handoff Técnico (`R01` ➔ … ➔ `R05-STAGE06-FINALE`)
 
 ## 1. Status Atual do Projeto
 - **Rodada 01 (`R01`):** Concluída (Fundação Phaser 3 + TypeScript + Vite + InputAdapter + GDD + Preservação de originais).
@@ -39,7 +39,8 @@
 - **Rodada `R05-STAGE02-C3-STAGE-CLEAR`:** `StageClearOverlay` no lugar do modal de vitória, com a tipografia do menu. A Fase 1 segue para a Fase 2. Na época, a Fase 2 voltava ao menu. A partir de `R05-STAGE03-PLAYABLE`, o Stage Clear da Fase 2 abre a Fase 3.
 - **Rodada `R05-STAGE03-PLAYABLE`:** **ENTREGUE (`READY` | `BUILD_OK` | `PO_VALIDATION_PENDING` | sem merge)** — `Stage03Scene`, Dona Fisco, Zé da Infra e Glosas 401. Luciano negocia a RDM sem blindado. A RTM só abre quando o arquivo fiscal quebra. O fim da Fase 3 abre a Fase 4 a partir de `R05-STAGE04-PLAYABLE`. Evidências em `artifacts/R05-STAGE03-PLAYABLE/`. A dívida visual do fundo da Fase 2 permanece. Folha de auditor ausente: provisório é o HTTP 400 oficial.
 - **Rodada `R05-STAGE04-PLAYABLE`:** **ENTREGUE (`READY` | `BUILD_OK` | `PO_VALIDATION_PENDING` | merge na `main` + tag `v0.4.0-stage04-baseline`)** — `Stage04Scene`, Mecha-Mainframe, Drone Erro 500, Trojan, barreira da RDM e blindado PLAC. Evidências em `artifacts/R05-STAGE04-PLAYABLE/`.
-- **Rodada `R05-STAGE05-PLAYABLE`:** **ENTREGUE (`READY` | `BUILD_OK` | `PO_VALIDATION_PENDING` | 30/30)** — `Stage05Scene`, Portal das Registradoras, Parasitas com duplicação limitada, João, Zé da Infra, Banco Parceiro e Gênio Corrompido. Stage Clear da Fase 4 abre a Fase 5; o fim volta ao menu enquanto a Fase 6 não existir. O Parasita usa Vírus de Memória como arte provisória, não definitiva. Evidências em `artifacts/R05-STAGE05-PLAYABLE/`.
+- **Rodada `R05-STAGE05-PLAYABLE`:** **ENTREGUE (`READY` | `BUILD_OK` | `PO_VALIDATION_PENDING` | 30/30 | merge na `main` + tag `v0.5.0-stage05-baseline`)** — `Stage05Scene`, Portal das Registradoras, Parasitas, João, Zé, Banco Parceiro e Gênio Corrompido. Evidências em `artifacts/R05-STAGE05-PLAYABLE/`.
+- **Rodada `R05-STAGE06-FINALE`:** **ENTREGUE (`READY` | `BUILD_OK` | `PO_VALIDATION_PENDING` | 22/22)** — `Stage06Scene`, elite, RDM, Apocalipse Zero-Day e finale com Moeda Alada/crédito/créditos. Vitória persistida e pulável. Evidências em `artifacts/R05-STAGE06-FINALE/`.
 
 ---
 
@@ -114,7 +115,18 @@ CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node 
 ```
 
 - Playtest direto: `?skipIntro=1&devStage=5&autostart=1&hero=roberio` (também `carlos` ou `mark`).
-- Após o Stage Clear da Fase 4, Enter abre a Fase 5. Sem Fase 6, o clear da Fase 5 volta ao menu.
+- Após o Stage Clear da Fase 4, Enter abre a Fase 5. O clear da Fase 5 abre a Fase 6.
+
+### Fase 6 e finale (R05)
+
+```bash
+PYTHONPATH=/tmp/bugbusters-pydeps python3 scripts/process-assets-r05-stage06.py
+CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' node scripts/validate-r05-stage06.mjs
+```
+
+- Playtest direto: `?skipIntro=1&devStage=6&autostart=1&hero=roberio` (também `carlos` ou `mark`).
+- O fluxo obrigatório é: chefe derrotado → estabilização → RDM atendida → alavanca liberada/acionada → deploy/processamento → Moeda Alada → crédito → celebração → resultado real → créditos → menu.
+- `Enter` pula a finale sem perder a persistência em `localStorage` (`bugbusters.campaignCompletion.v1`).
 
 ### Controles e Atalhos em `Stage01Scene`
 - **Movimentação 2.5D:** `WASD` ou `Setas`

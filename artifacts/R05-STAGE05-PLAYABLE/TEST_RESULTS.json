@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T15:10:25.681Z",
+  "generatedAt": "2026-12-07T15:13:41.290Z",
   "pass": true,
   "results": [
     {
@@ -12,13 +12,13 @@
       "id": "roberio-boss",
       "name": "roberio derrota O Gênio Corrompido",
       "pass": true,
-      "detail": "hp=90"
+      "detail": "hp=78"
     },
     {
       "id": "roberio-live",
       "name": "roberio conclui sem game over",
       "pass": true,
-      "detail": "hp=90"
+      "detail": "hp=78"
     },
     {
       "id": "roberio-npcs",
@@ -48,7 +48,7 @@
       "id": "roberio-horizon",
       "name": "roberio mantém NPCs antes da arena",
       "pass": true,
-      "detail": "npcMax=3539"
+      "detail": "npcMax=3535"
     },
     {
       "id": "carlos-boot",
@@ -60,13 +60,13 @@
       "id": "carlos-boss",
       "name": "carlos derrota O Gênio Corrompido",
       "pass": true,
-      "detail": "hp=59"
+      "detail": "hp=8"
     },
     {
       "id": "carlos-live",
       "name": "carlos conclui sem game over",
       "pass": true,
-      "detail": "hp=59"
+      "detail": "hp=8"
     },
     {
       "id": "carlos-npcs",
@@ -108,13 +108,13 @@
       "id": "mark-boss",
       "name": "mark derrota O Gênio Corrompido",
       "pass": true,
-      "detail": "hp=77"
+      "detail": "hp=64"
     },
     {
       "id": "mark-live",
       "name": "mark conclui sem game over",
       "pass": true,
-      "detail": "hp=77"
+      "detail": "hp=64"
     },
     {
       "id": "mark-npcs",
@@ -144,7 +144,7 @@
       "id": "mark-horizon",
       "name": "mark mantém NPCs antes da arena",
       "pass": true,
-      "detail": "npcMax=3536"
+      "detail": "npcMax=3535"
     },
     {
       "id": "handoff-f4-f5",
@@ -156,7 +156,7 @@
       "id": "clear-overlay",
       "name": "Fase 5 não declara final da campanha",
       "pass": true,
-      "detail": "{\"phase\":\"present\",\"runMs\":900.0299999997025,\"remainingMs\":10000,\"paused\":false,\"consumed\":false,\"stageNumber\":5,\"stageTitle\":\"O Portal das Registradoras – Núclea, CERC e B3\",\"bossName\":\"O GÊNIO CORROMPIDO\",\"score\":2690,\"defeatedEnemies\":0,\"gameplayMs\":515.2033333351216,\"nextStageNumber\":6,\"nextStageTitle\":\"A Alavanca do Deploy & O Crédito na Conta\",\"finale\":false,\"nextSceneKey\":null,\"buttonCss\":{\"x\":527.6944444444445,\"y\":472.81944444444446,\"w\":416.72222222222223,\"h\":48.083333333333336},\"guardedConfirms\":0}"
+      "detail": "{\"phase\":\"present\",\"runMs\":900.3700000002981,\"remainingMs\":10000,\"paused\":false,\"consumed\":false,\"stageNumber\":5,\"stageTitle\":\"O Portal das Registradoras – Núclea, CERC e B3\",\"bossName\":\"O GÊNIO CORROMPIDO\",\"score\":2690,\"defeatedEnemies\":0,\"gameplayMs\":516.2633333345253,\"nextStageNumber\":6,\"nextStageTitle\":\"A Alavanca do Deploy & O Crédito na Conta\",\"finale\":false,\"nextSceneKey\":null,\"buttonCss\":{\"x\":527.6944444444445,\"y\":472.81944444444446,\"w\":416.72222222222223,\"h\":48.083333333333336},\"guardedConfirms\":0}"
     },
     {
       "id": "clear-menu",
@@ -200,7 +200,7 @@
         "STAGE_VICTORY",
         "STAGE_COMPLETED"
       ],
-      "maxHeroX": 6296,
+      "maxHeroX": 6282,
       "bossSeen": true,
       "bossDefeated": true,
       "victoryReached": true,
@@ -212,10 +212,10 @@
       "consentGranted": true,
       "cloneCapRespected": true,
       "cloneSpawns": 4,
-      "npcMaxX": 3539,
-      "finalHp": 90,
-      "finalScore": 8519,
-      "elapsedWallSec": 105
+      "npcMaxX": 3535,
+      "finalHp": 78,
+      "finalScore": 8570,
+      "elapsedWallSec": 108.7
     },
     "carlos": {
       "heroId": "carlos",
@@ -233,7 +233,7 @@
         "STAGE_VICTORY",
         "STAGE_COMPLETED"
       ],
-      "maxHeroX": 6281,
+      "maxHeroX": 6280,
       "bossSeen": true,
       "bossDefeated": true,
       "victoryReached": true,
@@ -246,9 +246,9 @@
       "cloneCapRespected": true,
       "cloneSpawns": 4,
       "npcMaxX": 3532,
-      "finalHp": 59,
-      "finalScore": 9044,
-      "elapsedWallSec": 82.4
+      "finalHp": 8,
+      "finalScore": 9017,
+      "elapsedWallSec": 95.6
     },
     "mark": {
       "heroId": "mark",
@@ -266,7 +266,7 @@
         "STAGE_VICTORY",
         "STAGE_COMPLETED"
       ],
-      "maxHeroX": 6287,
+      "maxHeroX": 6283,
       "bossSeen": true,
       "bossDefeated": true,
       "victoryReached": true,
@@ -278,10 +278,10 @@
       "consentGranted": true,
       "cloneCapRespected": true,
       "cloneSpawns": 4,
-      "npcMaxX": 3536,
-      "finalHp": 77,
-      "finalScore": 8834,
-      "elapsedWallSec": 96.1
+      "npcMaxX": 3535,
+      "finalHp": 64,
+      "finalScore": 8860,
+      "elapsedWallSec": 100
     }
   }
 }

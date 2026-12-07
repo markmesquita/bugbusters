@@ -1,0 +1,20 @@
+{
+  "stage": 6,
+  "missing": [
+    {
+      "asset": "Celular do cliente",
+      "runtimeSubstitute": "painel de conta abstrato",
+      "status": "MISSING_DOCUMENTED"
+    },
+    {
+      "asset": "Estados completos da Alavanca Vermelha",
+      "runtimeSubstitute": "duas poses sintetizadas por brilho/compressão",
+      "status": "SYNTHESIZED_FROM_SINGLE_STATE"
+    },
+    {
+      "asset": "Animação narrativa dos demais heróis",
+      "runtimeSubstitute": "menção narrativa no painel da finale",
+      "status": "MISSING_DOCUMENTED"
+    }
+  ]
+}

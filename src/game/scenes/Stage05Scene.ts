@@ -284,7 +284,7 @@ export class Stage05Scene extends Phaser.Scene {
     this.clearHandedOff = true;
     this.stageClear?.destroy();
     this.stageClear = null;
-    this.scene.start(SCENE_KEYS.MAIN_MENU);
+    this.scene.start(STAGE_05_CONFIG.nextSceneKey ?? SCENE_KEYS.MAIN_MENU);
   }
 
   private spawnEnemy(kind: Stage01EnemyKind, x: number, y: number, clone = false): void {

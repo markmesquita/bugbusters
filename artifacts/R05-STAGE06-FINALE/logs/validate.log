@@ -1,0 +1,59 @@
+
+=== Fase 6: roberio ===
+OK roberio-boot roberio entra na Fase 6
+[stage06] ZONE1_EXPLORE x=180 hp=140 enemies=0 boss=null
+[stage06] ZONE1_COMBAT x=792 hp=134 enemies=2 boss=null
+[stage06] ZONE1_CLEARED x=1463 hp=140 enemies=0 boss=null
+[stage06] ZONE1_CLEARED x=2150 hp=140 enemies=0 boss=null
+[stage06] ZONE2_RDM_SYNC x=2844 hp=140 enemies=0 boss=null
+[stage06] ZONE2_RDM_SYNC x=3407 hp=140 enemies=0 boss=null
+[stage06] ZONE2_CLEARED x=3855 hp=140 enemies=0 boss=null
+[stage06] ZONE2_CLEARED x=4511 hp=140 enemies=0 boss=null
+OK roberio-boss roberio derrota Apocalipse Zero-Day — hp=92
+OK roberio-live roberio conclui sem game over — hp=92
+OK roberio-rdm roberio sincroniza a liberação da RDM
+OK roberio-finale roberio inicia a finale específica — STABILIZE,COMPLETE
+OK roberio-menu roberio termina no menu principal
+
+=== Fase 6: carlos ===
+OK carlos-boot carlos entra na Fase 6
+[stage06] ZONE1_EXPLORE x=180 hp=110 enemies=0 boss=null
+[stage06] ZONE1_COMBAT x=973 hp=104 enemies=2 boss=null
+[stage06] ZONE1_CLEARED x=1809 hp=110 enemies=0 boss=null
+[stage06] ZONE2_SUBBOSSES x=2642 hp=110 enemies=1 boss=null
+[stage06] ZONE2_RDM_SYNC x=3407 hp=110 enemies=0 boss=null
+[stage06] ZONE2_CLEARED x=3638 hp=110 enemies=0 boss=null
+[stage06] ZONE2_CLEARED x=4429 hp=110 enemies=0 boss=null
+OK carlos-boss carlos derrota Apocalipse Zero-Day — hp=51
+OK carlos-live carlos conclui sem game over — hp=51
+OK carlos-rdm carlos sincroniza a liberação da RDM
+OK carlos-finale carlos inicia a finale específica — STABILIZE,COMPLETE
+OK carlos-menu carlos termina no menu principal
+
+=== Fase 6: mark ===
+OK mark-boot mark entra na Fase 6
+[stage06] ZONE1_EXPLORE x=180 hp=125 enemies=0 boss=null
+[stage06] ZONE1_COMBAT x=908 hp=119 enemies=2 boss=null
+[stage06] ZONE1_CLEARED x=1681 hp=125 enemies=0 boss=null
+[stage06] ZONE2_SUBBOSSES x=2487 hp=125 enemies=2 boss=null
+[stage06] ZONE2_RDM_SYNC x=3219 hp=125 enemies=0 boss=null
+[stage06] ZONE2_CLEARED x=3492 hp=125 enemies=0 boss=null
+[stage06] ZONE2_CLEARED x=4264 hp=125 enemies=0 boss=null
+OK mark-boss mark derrota Apocalipse Zero-Day — hp=96
+OK mark-live mark conclui sem game over — hp=96
+OK mark-rdm mark sincroniza a liberação da RDM
+OK mark-finale mark inicia a finale específica — STABILIZE,RDM_ATTENDED,COMPLETE
+OK mark-menu mark termina no menu principal
+
+=== Fase 5 → Fase 6 ===
+file:///Users/markmesquita/Sites/bugbusters/scripts/lib/cdp.mjs:293
+  throw new Error(`Timeout aguardando cena ${key}`);
+        ^
+
+Error: Timeout aguardando cena TitleScene
+    at waitForScene (file:///Users/markmesquita/Sites/bugbusters/scripts/lib/cdp.mjs:293:9)
+    at async openDev (file:///Users/markmesquita/Sites/bugbusters/scripts/validate-r05-stage06.mjs:38:3)
+    at async runHandoff (file:///Users/markmesquita/Sites/bugbusters/scripts/validate-r05-stage06.mjs:104:25)
+    at async file:///Users/markmesquita/Sites/bugbusters/scripts/validate-r05-stage06.mjs:252:5
+
+Node.js v24.21.0

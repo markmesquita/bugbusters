@@ -16,7 +16,8 @@ export const SCENE_KEYS = {
   STAGE_02: 'Stage02Scene',
   STAGE_03: 'Stage03Scene',
   STAGE_04: 'Stage04Scene',
-  STAGE_05: 'Stage05Scene'
+  STAGE_05: 'Stage05Scene',
+  STAGE_06: 'Stage06Scene'
 } as const;
 
 export const STAGE_01_BOUNDS = {
